@@ -9,7 +9,7 @@ For detail about latency, read [LowLatency](v3_EN_LowLatency).
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 Or update the exists code:

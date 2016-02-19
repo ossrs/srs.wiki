@@ -8,7 +8,7 @@ SRS启动后，自动启动Ingest开始采集file/stream/device，并将流推�
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 或者使用git更新已有代码：

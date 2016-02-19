@@ -9,7 +9,7 @@ FFMPEG对RTMP直播流转码，SRS在收到编码器推送的直播流后，可�
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 或者使用git更新已有代码：

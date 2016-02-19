@@ -21,7 +21,7 @@ Please study all [Usage](https://github.com/simple-rtmp-server/srs/tree/1.0relea
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 Or update the exists code:

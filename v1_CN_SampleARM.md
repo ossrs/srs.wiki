@@ -14,7 +14,7 @@ SRS可以在SRS上作为服务器运行，播放器可以从arm设备上取流�
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 或者使用git更新已有代码：

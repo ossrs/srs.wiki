@@ -14,7 +14,7 @@ We use master to listen at 1935, and slave listen at 19350.
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 Or update the exists code:

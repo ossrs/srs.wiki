@@ -11,14 +11,14 @@ The SRS release binary can be downloaded from release site, we can install as sy
 We donot need to add to linux service to directly start SRS:
 
 ```bash
-cd /home/winlin/_git/simple-rtmp-server/trunk &&
+cd srs/trunk &&
 ./etc/init.d/srs start
 ```
 
 or
 
 ```bash
-cd /home/winlin/_git/simple-rtmp-server/trunk &&
+cd srs/trunk &&
 ./objs/srs -c conf/srs.conf
 ```
 

@@ -17,7 +17,7 @@ HLS需要h.264+aac，若符合这个要求可以按照[Usage: HLS](v2_CN_Deliver
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 或者使用git更新已有代码：

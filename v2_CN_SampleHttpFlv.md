@@ -10,7 +10,7 @@ SRS的HTTP FLV边缘只能使用单进程，如何做到多进程呢？可以使
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 或者使用git更新已有代码：

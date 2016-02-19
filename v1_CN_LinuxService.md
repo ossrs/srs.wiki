@@ -11,7 +11,7 @@ SRS提供多种启动的方式，包括：
 若不需要添加到系统服务，每次重启后需要手动启动SRS，可以直接在srs的trunk目录执行脚本：
 
 ```bash
-cd /home/winlin/_git/simple-rtmp-server/trunk &&
+cd srs/trunk &&
 ./etc/init.d/srs start
 ```
 

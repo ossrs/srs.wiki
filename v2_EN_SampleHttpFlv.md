@@ -10,7 +10,7 @@ How to use multiple process for HTTP FLV? You can use HTTP reverse proxy, and SR
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 Or update the exists code:

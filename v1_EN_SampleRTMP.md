@@ -8,7 +8,7 @@ RTMP is the kernel feature of SRS.
 
 ```bash
 git clone https://github.com/simple-rtmp-server/srs
-cd simple-rtmp-server/trunk
+cd srs/trunk
 ```
 
 Or update the exists code:
