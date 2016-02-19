@@ -433,6 +433,10 @@ news-431.ts
 #EXT-X-ENDLIST
 ```
 
+## Apple
+
+https://developer.apple.com/library/ios/technotes/tn2288/_index.html
+
 ## HLS in RAM
 
 SRS支持内存直接分发HLS，不写入磁盘。参考：[136](https://github.com/simple-rtmp-server/srs/issues/136)
