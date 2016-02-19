@@ -4,7 +4,7 @@ The performance benchmark for SRS, compare with nginx-rtmp single process.
 
 Provides detail benchmark steps.
 
-The latest data, read [performance](https://github.com/ossrs/srs/tree/develop#performance).
+The latest data, read [performance](https://github.com/wenjiegit/srs/tree/develop#performance).
 
 ## Hardware
 

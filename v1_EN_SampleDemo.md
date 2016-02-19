@@ -3,7 +3,7 @@
 The DEMO of SRS, to study RTMP and HLS, show the player/publisher/meeting/transcoding features.
 
 <strong>Note: Strongly recomment that fresher never modify demo, just study. 
-Please study all [Usage](https://github.com/ossrs/srs/tree/1.0release#usage).</strong>
+Please study all [Usage](https://github.com/wenjiegit/srs/tree/1.0release#usage).</strong>
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 

@@ -17,7 +17,7 @@ git clone https://git.oschina.net/winlinvip/srs.oschina.git && cd srs.oschina &&
 git remote set-url origin https://github.com/ossrs/srs.git
 ```
 
-其他国内镜像参考：https://github.com/ossrs/srs/tree/develop#mirrors
+其他国内镜像参考：https://github.com/wenjiegit/srs/tree/develop#mirrors
 
 ## Checkout Branch
 
@@ -65,7 +65,7 @@ develop是开发版，目前是2.0。
 git clone https://github.com/wenjiegit/srs
 ```
 
-其他镜像git地址: https://github.com/ossrs/srs/tree/1.0release#mirrors
+其他镜像git地址: https://github.com/wenjiegit/srs/tree/1.0release#mirrors
 
 ## Update SRS Code
 

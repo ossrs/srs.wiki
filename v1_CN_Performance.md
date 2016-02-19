@@ -4,7 +4,7 @@
 
 提供详细的性能测试的过程，可以为其他性能测试做参考，譬如测试nginx-rtmp的多进程，和srs的forward对比之类。
 
-最新的性能测试数据，请参考[performance](https://github.com/ossrs/srs/tree/develop#performance)。
+最新的性能测试数据，请参考[performance](https://github.com/wenjiegit/srs/tree/develop#performance)。
 
 ## Hardware
 

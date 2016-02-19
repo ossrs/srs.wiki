@@ -47,7 +47,7 @@ User can git clone the SRS project:
 git clone https://github.com/wenjiegit/srs
 ```
 
-Mirrors: https://github.com/ossrs/srs/tree/1.0release#mirrors
+Mirrors: https://github.com/wenjiegit/srs/tree/1.0release#mirrors
 
 ## How to update code?
 

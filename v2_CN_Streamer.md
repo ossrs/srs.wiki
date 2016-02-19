@@ -34,7 +34,7 @@ The config for stream casters:
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
+# @see https://github.com/wenjiegit/srs/tree/develop#stream-architecture
 stream_caster {
     # whether stream caster is enabled.
     # default: off
@@ -76,7 +76,7 @@ SRS可以侦听一个udp端口，编码器将流推送到这个udp端口（SPTS�
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
+# @see https://github.com/wenjiegit/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          mpegts_over_udp;
@@ -95,7 +95,7 @@ SRS可以侦听一个tcp端口，编码器将流推送到这个tcp端口（RTSP�
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
+# @see https://github.com/wenjiegit/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          rtsp;
@@ -116,7 +116,7 @@ SRS可以侦听一个HTTP端口，编码器将流推送到这个http端口后，
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
+# @see https://github.com/wenjiegit/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          flv;
