@@ -7,7 +7,7 @@ RTMP is the kernel feature of SRS.
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
 
 ```bash
-git clone https://github.com/simple-rtmp-server/srs
+git clone https://github.com/wenjiegit/srs
 cd srs/trunk
 ```
 

@@ -19,7 +19,7 @@ SRS的DEMO的部署，提供网页演示播放/推送RTMP到SRS，播放HLS，�
 <strong>第二步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
 
 ```bash
-git clone https://github.com/simple-rtmp-server/srs
+git clone https://github.com/wenjiegit/srs
 cd srs/trunk
 ```
 

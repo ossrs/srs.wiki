@@ -62,7 +62,7 @@ develop是开发版，目前是2.0。
 安装好git后，执行以下命令获取SRS最新代码：
 
 ```bash
-git clone https://github.com/simple-rtmp-server/srs
+git clone https://github.com/wenjiegit/srs
 ```
 
 其他镜像git地址: https://github.com/simple-rtmp-server/srs/tree/1.0release#mirrors

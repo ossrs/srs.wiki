@@ -44,7 +44,7 @@ The stable is: master >= 1.0release >> develop.
 User can git clone the SRS project:
 
 ```bash
-git clone https://github.com/simple-rtmp-server/srs
+git clone https://github.com/wenjiegit/srs
 ```
 
 Mirrors: https://github.com/simple-rtmp-server/srs/tree/1.0release#mirrors

@@ -7,7 +7,7 @@ SRS支持HLS的详细步骤；本文介绍的是使用NGINX作为HTTP服务器�
 <strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
 
 ```bash
-git clone https://github.com/simple-rtmp-server/srs
+git clone https://github.com/wenjiegit/srs
 cd srs/trunk
 ```
 
