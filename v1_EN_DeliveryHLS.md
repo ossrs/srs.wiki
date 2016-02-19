@@ -52,7 +52,7 @@ The m3u8 url must embed in HTML5 for Android. For example:
 </video>
 ```
 
-The [m3u8](https://github.com/simple-rtmp-server/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt) of HLS is a play list actually. For example:
+The [m3u8](https://github.com/ossrs/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt) of HLS is a play list actually. For example:
 
 ```bash
 #EXTM3U

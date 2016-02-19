@@ -9,7 +9,7 @@ The config for security of vhost:
 ```
 vhost your_vhost {
     # security for host to allow or deny clients.
-    # @see https://github.com/simple-rtmp-server/srs/issues/211   
+    # @see https://github.com/ossrs/srs/issues/211   
     security {
         # whether enable the security for vhost.
         # default: off
@@ -40,11 +40,11 @@ Please see `conf/security.deny.publish.conf` for detail.
 
 ## Kickoff Client
 
-SRS provides api to kickoff user, read [wiki](https://github.com/simple-rtmp-server/srs/wiki/v2_EN_HTTPApi#kickoff-client).
+SRS provides api to kickoff user, read [wiki](https://github.com/ossrs/srs/wiki/v2_EN_HTTPApi#kickoff-client).
 
 ## Bug
 
-The bug about this feature, read [#211](https://github.com/simple-rtmp-server/srs/issues/211)
+The bug about this feature, read [#211](https://github.com/ossrs/srs/issues/211)
 
 ## Reload
 

@@ -36,7 +36,7 @@ The config for stream casters:
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     # whether stream caster is enabled.
     # default: off
@@ -78,7 +78,7 @@ The config for pushing MPEG-TS over UDP, see `conf/push.mpegts.over.udp.conf`:
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          mpegts_over_udp;
@@ -87,7 +87,7 @@ stream_caster {
 }
 ```
 
-For more information, read https://github.com/simple-rtmp-server/srs/issues/250#issuecomment-72321769
+For more information, read https://github.com/ossrs/srs/issues/250#issuecomment-72321769
 
 # Push RTSP to SRS
 
@@ -97,7 +97,7 @@ The config for pushing MPEG-TS over UDP, see `conf/push.rtsp.conf`：
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          rtsp;
@@ -108,7 +108,7 @@ stream_caster {
 }
 ```
 
-For more information, read https://github.com/simple-rtmp-server/srs/issues/133#issuecomment-75531884
+For more information, read https://github.com/ossrs/srs/issues/133#issuecomment-75531884
 
 ## Push HTTP FLV to SRS
 
@@ -118,7 +118,7 @@ The config for pushing HTTP FLV to SRS, read `conf/push.flv.conf`：
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          flv;

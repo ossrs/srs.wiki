@@ -199,9 +199,9 @@ srs_h264_write_raw_frame('0000000165B8041014C038008B0D0D3A071......', size, dts,
 srs_h264_write_raw_frame('0000000141E02041F8CDDC562BBDEFAD2F......', size, dts, pts) 
 ```
 
-About the api, read https://github.com/simple-rtmp-server/srs/issues/66#issuecomment-62240521
+About the api, read https://github.com/ossrs/srs/issues/66#issuecomment-62240521
 
-About to use the api, read https://github.com/simple-rtmp-server/srs/issues/66#issuecomment-62245512
+About to use the api, read https://github.com/ossrs/srs/issues/66#issuecomment-62245512
 
 ## Publish Audio Raw Stream
 
@@ -256,7 +256,7 @@ The api:
 * @remark for aac, only support profile 1-4, AAC main/LC/SSR/LTP,
 *       @see aac-mp4a-format-ISO_IEC_14496-3+2001.pdf, page 23, 1.5.1.1 Audio object type
 *
-* @see https://github.com/simple-rtmp-server/srs/issues/212
+* @see https://github.com/ossrs/srs/issues/212
 * @see E.4.2.1 AUDIODATA of video_file_format_spec_v10_1.pdf
 * 
 * @return 0, success; otherswise, failed.
@@ -291,11 +291,11 @@ extern srs_bool srs_aac_is_adts(char* aac_raw_data, int ac_raw_size);
 extern int srs_aac_adts_frame_size(char* aac_raw_data, int ac_raw_size);
 ```
 
-The example for bug [#212](https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-63648892) is srs_audio_raw_publish.c and srs_aac_raw_publish.c, read [examples](v2_EN_SrsLibrtmp#srs-librtmp-examples).
+The example for bug [#212](https://github.com/ossrs/srs/issues/212#issuecomment-63648892) is srs_audio_raw_publish.c and srs_aac_raw_publish.c, read [examples](v2_EN_SrsLibrtmp#srs-librtmp-examples).
 
-About the api, read https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-63755405
+About the api, read https://github.com/ossrs/srs/issues/212#issuecomment-63755405
 
-About to use the example, read https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-64164018
+About to use the example, read https://github.com/ossrs/srs/issues/212#issuecomment-64164018
 
 ## srs-librtmp Examples
 

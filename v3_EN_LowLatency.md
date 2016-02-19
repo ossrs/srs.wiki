@@ -37,7 +37,7 @@ When netowork is ok:
 
 When min-latency is enabled, SRS will diable the mr(merged-read) and use timeout cond wait, to send about 1-2 video packets when got it.
 
-We can got 0.1s latency for vp6 video only stream, read [#257](https://github.com/simple-rtmp-server/srs/issues/257#issuecomment-66773208). The config:
+We can got 0.1s latency for vp6 video only stream, read [#257](https://github.com/ossrs/srs/issues/257#issuecomment-66773208). The config:
 
 ```
 vhost mrw.srs.com {
@@ -45,7 +45,7 @@ vhost mrw.srs.com {
     # for min latence mode:
     # 1. disable the publish.mr for vhost.
     # 2. use timeout for cond wait for consumer queue.
-    # @see https://github.com/simple-rtmp-server/srs/issues/257
+    # @see https://github.com/ossrs/srs/issues/257
     # default: off
     min_latency     off;
 }
@@ -64,7 +64,7 @@ To improve the read performance, SRS2.0 introduced the merged-read, which read N
 vhost mrw.srs.com {
     # the config for FMLE/Flash publisher, which push RTMP to SRS.
     publish {
-        # about MR, read https://github.com/simple-rtmp-server/srs/issues/241
+        # about MR, read https://github.com/ossrs/srs/issues/241
         # when enabled the mr, SRS will read as large as possible.
         # default: off
         mr          off;

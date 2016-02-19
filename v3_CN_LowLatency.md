@@ -45,7 +45,7 @@ HLS解决延时，就像是爬到枫树上去捉鱼，奇怪的是还有人喊�
 
 当开启最低延迟配置后，SRS会禁用mr(merged-read)，并且在consumer队列中使用超时等待，大约每收到1-2个视频包就发送给客户端，达到最低延迟目标。
 
-测试vp6纯视频流能达到0.1秒延迟，参考[#257](https://github.com/simple-rtmp-server/srs/issues/257#issuecomment-66773208)。配置文件：
+测试vp6纯视频流能达到0.1秒延迟，参考[#257](https://github.com/ossrs/srs/issues/257#issuecomment-66773208)。配置文件：
 
 ```
 vhost mrw.srs.com {
@@ -53,7 +53,7 @@ vhost mrw.srs.com {
     # for min latence mode:
     # 1. disable the publish.mr for vhost.
     # 2. use timeout for cond wait for consumer queue.
-    # @see https://github.com/simple-rtmp-server/srs/issues/257
+    # @see https://github.com/ossrs/srs/issues/257
     # default: off
     min_latency     off;
 }
@@ -72,7 +72,7 @@ RTMP的Read效率非常低，需要先读一个字节，判断是哪个chunk，�
 vhost mrw.srs.com {
     # the config for FMLE/Flash publisher, which push RTMP to SRS.
     publish {
-        # about MR, read https://github.com/simple-rtmp-server/srs/issues/241
+        # about MR, read https://github.com/ossrs/srs/issues/241
         # when enabled the mr, SRS will read as large as possible.
         # default: off
         mr          off;

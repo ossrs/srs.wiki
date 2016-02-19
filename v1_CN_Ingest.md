@@ -91,6 +91,6 @@ ingest指令后面是ingest的id，全局需要唯一，用来标识这个ingest
 实现方法：
 * 可以把输入文件变成文件列表。自己写工具实现采集列表。
 
-参考：https://github.com/simple-rtmp-server/srs/issues/55
+参考：https://github.com/ossrs/srs/issues/55
 
 Winlin 2014.4

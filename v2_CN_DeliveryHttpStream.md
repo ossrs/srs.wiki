@@ -153,7 +153,7 @@ HSTRS(http stream trigger rtmp source)由HTTP流触发的RTMP回源，该功能�
 
 HSTRS需要开启配置项`http_remux`的`hstrs`，默认是开启的。
 
-详细信息参考：https://github.com/simple-rtmp-server/srs/issues/324
+详细信息参考：https://github.com/ossrs/srs/issues/324
 
 ## About HTTP FLV
 
@@ -192,7 +192,7 @@ SRS的HTTP FLV容易和下面的几种分发方式混淆：
 
 ## Sample
 
-配置实例参考：https://github.com/simple-rtmp-server/srs/issues/293#issuecomment-70449126
+配置实例参考：https://github.com/ossrs/srs/issues/293#issuecomment-70449126
 
 一步一步配置HTTP FLV： [Sample](v2_CN_SampleHttpFlv)
 

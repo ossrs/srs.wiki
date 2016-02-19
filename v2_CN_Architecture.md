@@ -40,4 +40,4 @@ ST参考：[ST](https://github.com/winlinvip/state-threads)
 
 Winlin 2015.5
 
-[hls]: https://github.com/simple-rtmp-server/srs/issues/351
+[hls]: https://github.com/ossrs/srs/issues/351

@@ -18,5 +18,5 @@ Using SRS in your company? Add your site [to our list](v1_EN_Sample)!
 
 Winlin 2015.3
 
-[issues]: https://github.com/simple-rtmp-server/srs/issues
-[wiki]: https://github.com/simple-rtmp-server/srs/wiki
+[issues]: https://github.com/ossrs/srs/issues
+[wiki]: https://github.com/ossrs/srs/wiki

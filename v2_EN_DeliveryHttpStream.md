@@ -153,7 +153,7 @@ HSTRS(http stream trigger rtmp source) used for http-flv cluster and the http-fl
 
 HSTRS should set `hstrs` to "on" of `http_remux`, default is "on".
 
-For more information, read https://github.com/simple-rtmp-server/srs/issues/324
+For more information, read https://github.com/ossrs/srs/issues/324
 
 ## About HTTP FLV
 
@@ -192,7 +192,7 @@ Why SRS supports HTTP FLV?
 
 ## Sample
 
-The config sample, read https://github.com/simple-rtmp-server/srs/issues/293#issuecomment-70449126
+The config sample, read https://github.com/ossrs/srs/issues/293#issuecomment-70449126
 
 To config HTTP FLV, read [Sample](v2_EN_SampleHttpFlv)
 

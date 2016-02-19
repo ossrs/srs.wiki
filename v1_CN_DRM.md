@@ -61,7 +61,7 @@ Token防盗链的穿越，指的是在origin-edge集群中，客户播放edge边
 边缘将认证的token发送给源站进行验证，即token穿越。
 
 FMS的edge和FMS的origin使用私有协议，使用一个连接回源取数据，一个连接回源传输控制命令，
-譬如token穿越就是在这个连接做的。参考：https://github.com/simple-rtmp-server/srs/issues/104
+譬如token穿越就是在这个连接做的。参考：https://github.com/ossrs/srs/issues/104
 
 token认证建议使用http方式，也就是说客户端连接到边缘时，边缘使用http回调方式验证token。
 像fms那种token穿越，是需要走RTMP协议，其他开源服务器一般都不支持这种方式（中国特色）。

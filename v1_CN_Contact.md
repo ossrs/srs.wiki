@@ -51,4 +51,4 @@ Gitter链接：[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://git
 Winlin 2015.3
 
 [email]: mailto:winlin@vip.126.com
-[issues]: https://github.com/simple-rtmp-server/srs/issues/new
+[issues]: https://github.com/ossrs/srs/issues/new

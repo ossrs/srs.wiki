@@ -34,7 +34,7 @@ The config for stream casters:
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     # whether stream caster is enabled.
     # default: off
@@ -76,7 +76,7 @@ SRS可以侦听一个udp端口，编码器将流推送到这个udp端口（SPTS�
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          mpegts_over_udp;
@@ -85,7 +85,7 @@ stream_caster {
 }
 ```
 
-参考：https://github.com/simple-rtmp-server/srs/issues/250#issuecomment-72321769
+参考：https://github.com/ossrs/srs/issues/250#issuecomment-72321769
 
 # Push RTSP to SRS
 
@@ -95,7 +95,7 @@ SRS可以侦听一个tcp端口，编码器将流推送到这个tcp端口（RTSP�
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          rtsp;
@@ -106,7 +106,7 @@ stream_caster {
 }
 ```
 
-参考：https://github.com/simple-rtmp-server/srs/issues/133#issuecomment-75531884
+参考：https://github.com/ossrs/srs/issues/133#issuecomment-75531884
 
 ## Push HTTP FLV to SRS
 
@@ -116,7 +116,7 @@ SRS可以侦听一个HTTP端口，编码器将流推送到这个http端口后，
 
 ```
 # the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/simple-rtmp-server/srs/tree/develop#stream-architecture
+# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
 stream_caster {
     enabled         on;
     caster          flv;

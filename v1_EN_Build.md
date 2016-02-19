@@ -42,7 +42,7 @@ Also easy to start SRS:
 
 Publish RTMP, please see: [Usage: RTMP](v1_EN_SampleRTMP)
 
-More usages, please see: [Usage](https://github.com/simple-rtmp-server/srs/tree/1.0release#usage)
+More usages, please see: [Usage](https://github.com/ossrs/srs/tree/1.0release#usage)
 
 ## Build Options and Presets
 
@@ -124,7 +124,7 @@ The outputs of configure and make are put in objs.
 * ./objs/nginx/sbin/nginx delivery HLS.
 * research/api-server/server.py the api-server for demo of SRS.
 * ./objs/ffmpeg/bin/ffmpeg the FFMEPG tool to transcode for SRS.
-* ./objs/lib/srs_librtmp.a the client librtmp of SRS, see: <a href="https://github.com/simple-rtmp-server/srs/wiki/v1_EN_SrsLibrtmp">srs-librtmp</a>
+* ./objs/lib/srs_librtmp.a the client librtmp of SRS, see: <a href="https://github.com/ossrs/srs/wiki/v1_EN_SrsLibrtmp">srs-librtmp</a>
 * ./objs/nginx/html/players the players of demo of SRS.
 
 ## Configure Options

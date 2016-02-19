@@ -93,6 +93,6 @@ Note: Engine is copy, when:
 SRS does not ingest a file list, a wordaround:
 * Use script as the ingest tool, which use ffmpeg to copy file to RTMP stream one by one.
 
-Read https://github.com/simple-rtmp-server/srs/issues/55
+Read https://github.com/ossrs/srs/issues/55
 
 Winlin 2014.11

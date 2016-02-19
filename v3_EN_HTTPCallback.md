@@ -208,6 +208,6 @@ When playing a stream on SRS, SRS will call the registered HTTP callback:
 
 ## Snapshot
 
-The HttpCallback can used to snapshot, please read [snapshot](https://github.com/simple-rtmp-server/srs/wiki/v3_EN_Snapshot#httpcallback)
+The HttpCallback can used to snapshot, please read [snapshot](https://github.com/ossrs/srs/wiki/v3_EN_Snapshot#httpcallback)
 
 Winlin 2015.1

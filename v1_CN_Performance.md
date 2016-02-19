@@ -4,7 +4,7 @@
 
 提供详细的性能测试的过程，可以为其他性能测试做参考，譬如测试nginx-rtmp的多进程，和srs的forward对比之类。
 
-最新的性能测试数据，请参考[performance](https://github.com/simple-rtmp-server/srs/tree/develop#performance)。
+最新的性能测试数据，请参考[performance](https://github.com/ossrs/srs/tree/develop#performance)。
 
 ## Hardware
 
@@ -85,7 +85,7 @@ SRS接受RTMP流，并转发给nginx-rtmp做为对比。
 
 SRS的版本和编译参数。
 
-* SRS: [SRS 0.9](https://github.com/simple-rtmp-server/srs/releases/tag/0.9)
+* SRS: [SRS 0.9](https://github.com/ossrs/srs/releases/tag/0.9)
 * 编译参数：``./configure && make``
 * 配置SRS：`conf/srs.conf`
 
@@ -369,10 +369,10 @@ usr sys idl wai hiq siq| read  writ| recv  send|  in   out | int   csw
 
 ## Performance Banchmark 6k
 
-SRS2.0.15（注意是SRS2.0，而不是SRS1.0）支持6k客户端，522kbps的流可以跑到近4Gbps带宽，单进程。参考：https://github.com/simple-rtmp-server/srs/issues/194
+SRS2.0.15（注意是SRS2.0，而不是SRS1.0）支持6k客户端，522kbps的流可以跑到近4Gbps带宽，单进程。参考：https://github.com/ossrs/srs/issues/194
 
 ## Performance Banchmark 7.5k
 
-SRS2.0.30支持7.5k客户端，参考：https://github.com/simple-rtmp-server/srs/issues/217
+SRS2.0.30支持7.5k客户端，参考：https://github.com/ossrs/srs/issues/217
 
 Winlin 2014.2

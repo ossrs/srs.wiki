@@ -2,7 +2,7 @@ Welcome to the simple-rtmp-server wiki!
 
 ## [QQ群和微信](v1_CN_Contact)
 
-关于SRS的QQ群和微信，参考：[https://github.com/simple-rtmp-server/srs/wiki/v1_CN_Contact](v1_CN_Contact)
+关于SRS的QQ群和微信，参考：[https://github.com/ossrs/srs/wiki/v1_CN_Contact](v1_CN_Contact)
 
 ## [如何提问](v1_CN_HowToAskQuestion)
 

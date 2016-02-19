@@ -50,7 +50,7 @@ Android不能直接打开，需要使用html5的video标签，然后在浏览器
 </video>
 ```
 
-HLS的[m3u8](https://github.com/simple-rtmp-server/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt)，是一个ts的列表，也就是告诉浏览器可以播放这些ts文件，譬如：
+HLS的[m3u8](https://github.com/ossrs/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt)，是一个ts的列表，也就是告诉浏览器可以播放这些ts文件，譬如：
 ```bash
 #EXTM3U
 #EXT-X-VERSION:3

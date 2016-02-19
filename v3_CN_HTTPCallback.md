@@ -185,6 +185,6 @@ SRS自带了一个默认的处理HTTP Callback的服务器，启动时需要指�
 
 ## Snapshot
 
-HttpCallback也可以用来截图，参考[snapshot](https://github.com/simple-rtmp-server/srs/wiki/v3_CN_Snapshot#httpcallback)
+HttpCallback也可以用来截图，参考[snapshot](https://github.com/ossrs/srs/wiki/v3_CN_Snapshot#httpcallback)
 
 Winlin 2015.1

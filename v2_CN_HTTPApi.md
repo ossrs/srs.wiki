@@ -67,7 +67,7 @@ vhost __defaultVhost__ {
 
 其中，`http_api`开启了HTTP API，`stats`配置了SRS后台统计的信息，包括：
 
-* network: 这个配置了heartbeat使用的网卡ip，即SRS主动汇报的网卡信息。参考[Heartbeat](https://github.com/simple-rtmp-server/srs/wiki/v1_CN_Heartbeat)
+* network: 这个配置了heartbeat使用的网卡ip，即SRS主动汇报的网卡信息。参考[Heartbeat](https://github.com/ossrs/srs/wiki/v1_CN_Heartbeat)
 * disk: 这个配置了需要统计的磁盘的IOPS，可以通过`cat /proc/diskstats`命令获得名称，譬如阿里云的磁盘名称叫xvda.
 
 ## Start
@@ -156,7 +156,7 @@ SRS提供了api的面包屑，可以从根目录开始导航，不需要任何�
 ```bash
 # curl http://192.168.1.170:1985/api/v1/authors
         "primary_authors": "winlin,wenjie.zhao",
-        "contributors_link": "https://github.com/simple-rtmp-server/srs/blob/master/AUTHORS.txt",
+        "contributors_link": "https://github.com/ossrs/srs/blob/master/AUTHORS.txt",
         "contributors": "winlin<winlin@vip.126.com> wenjie.zhao<740936897@qq.com> xiangcheng.liu<liuxc0116@foxmail.com> naijia.liu<youngcow@youngcow.net> alcoholyi<alcoholyi@qq.com> "
 ```
 

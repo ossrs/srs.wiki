@@ -1,1 +1,1 @@
-See: https://github.com/simple-rtmp-server/srs/wiki/v1_CN_SampleHTTP
+See: https://github.com/ossrs/srs/wiki/v1_CN_SampleHTTP

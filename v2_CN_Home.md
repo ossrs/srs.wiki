@@ -74,15 +74,15 @@ Winlin 2015.7
 [website]: http://ossrs.net
 
 [sharp]: https://github.com/simple-rtmp-server/go-sharp
-[dolphin]: https://github.com/simple-rtmp-server/srs-dolphin
+[dolphin]: https://github.com/ossrs/srs-dolphin
 
-[qstart]: https://github.com/simple-rtmp-server/srs/tree/2.0release#usage
-[mirrors]: https://github.com/simple-rtmp-server/srs/tree/2.0release#mirrors
-[features]: https://github.com/simple-rtmp-server/srs/tree/2.0release#features
-[releases]: https://github.com/simple-rtmp-server/srs/tree/2.0release#releases
+[qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/2.0release#features
+[releases]: https://github.com/ossrs/srs/tree/2.0release#releases
 
 [donation]: http://www.ossrs.net/srs.release/donation/index.html
-[issue]: https://github.com/simple-rtmp-server/srs/issues/new
+[issue]: https://github.com/ossrs/srs/issues/new
 
-[compare]: https://github.com/simple-rtmp-server/srs/tree/2.0release#compare
-[performance]: https://github.com/simple-rtmp-server/srs/tree/2.0release#performance
+[compare]: https://github.com/ossrs/srs/tree/2.0release#compare
+[performance]: https://github.com/ossrs/srs/tree/2.0release#performance

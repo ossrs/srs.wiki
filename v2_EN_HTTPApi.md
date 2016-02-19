@@ -69,7 +69,7 @@ vhost __defaultVhost__ {
 
 The `http_api` enable the HTTP API, and `stats` used for SRS to stat the system info, including:
 
-* network: Used for heartbeat to report the network info, where heartbeat used to report system info. Please read [Heartbeat](https://github.com/simple-rtmp-server/srs/wiki/v1_EN_Heartbeat)
+* network: Used for heartbeat to report the network info, where heartbeat used to report system info. Please read [Heartbeat](https://github.com/ossrs/srs/wiki/v1_EN_Heartbeat)
 * disk: Used to stat the specified disk iops. You can use command `cat /proc/diskstats` to get the right disk names, for instance, xvda.
 
 ## Start
@@ -136,7 +136,7 @@ Or:
 ```bash
 # curl http://192.168.1.102:1985/api/v1/authors
         "primary_authors": "winlin,wenjie.zhao",
-        "contributors_link": "https://github.com/simple-rtmp-server/srs/blob/master/AUTHORS.txt",
+        "contributors_link": "https://github.com/ossrs/srs/blob/master/AUTHORS.txt",
         "contributors": "winlin<winlin@vip.126.com> wenjie.zhao<740936897@qq.com> xiangcheng.liu<liuxc0116@foxmail.com> naijia.liu<youngcow@youngcow.net> alcoholyi<alcoholyi@qq.com> "
 ```
 

@@ -42,7 +42,7 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 推RTMP流和观看，参考[Usage: RTMP](v1_CN_SampleRTMP)
 
-更多使用方法，参考[Usage](https://github.com/simple-rtmp-server/srs/tree/1.0release#usage)
+更多使用方法，参考[Usage](https://github.com/ossrs/srs/tree/1.0release#usage)
 
 ## 编译选项和预设集
 
@@ -126,7 +126,7 @@ configure和make将会生成一些项目，都在objs目录，其他会自动软
 * ./objs/nginx/sbin/nginx 分发HLS用到的nginx服务器
 * research/api-server/server.py 启动HTTP hooks和DEMO视频会议用到的api-server
 * ./objs/ffmpeg/bin/ffmpeg SRS转码用的FFMPEG，DEMO推流也是用它
-* ./objs/lib/srs_librtmp.a SRS提供的客户端库，参考<a href="https://github.com/simple-rtmp-server/srs/wiki/v1_CN_SrsLibrtmp">srs-librtmp</a>
+* ./objs/lib/srs_librtmp.a SRS提供的客户端库，参考<a href="https://github.com/ossrs/srs/wiki/v1_CN_SrsLibrtmp">srs-librtmp</a>
 * ./objs/nginx/html/players SRS的DEMO的静态页面，当没有开启HttpCallback时
 
 ## 配置参数说明

@@ -9,7 +9,7 @@ Vhost中安全策略的配置：
 ```
 vhost your_vhost {
     # security for host to allow or deny clients.
-    # @see https://github.com/simple-rtmp-server/srs/issues/211   
+    # @see https://github.com/ossrs/srs/issues/211   
     security {
         # whether enable the security for vhost.
         # default: off
@@ -47,11 +47,11 @@ SRS应用安全策略的方式是:
 
 ## Kickoff Client
 
-可以踢掉连接的用户，参考[WIKI](https://github.com/simple-rtmp-server/srs/wiki/v2_CN_HTTPApi#kickoff-client)。
+可以踢掉连接的用户，参考[WIKI](https://github.com/ossrs/srs/wiki/v2_CN_HTTPApi#kickoff-client)。
 
 ## Bug
 
-关于这个功能的Bug，参考：[#211](https://github.com/simple-rtmp-server/srs/issues/211)
+关于这个功能的Bug，参考：[#211](https://github.com/ossrs/srs/issues/211)
 
 ## Reload
 

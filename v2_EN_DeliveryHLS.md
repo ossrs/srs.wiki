@@ -52,7 +52,7 @@ The m3u8 url must be embedded in HTML5 for Android. For example:
 </video>
 ```
 
-The [m3u8](https://github.com/simple-rtmp-server/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt) file of HLS is actually a play list. For example:
+The [m3u8](https://github.com/ossrs/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt) file of HLS is actually a play list. For example:
 
 ```bash
 #EXTM3U
@@ -105,7 +105,7 @@ vhost __defaultVhost__ {
         # the hls m3u8 target duration ratio,
         #   EXT-X-TARGETDURATION = hls_td_ratio * hls_fragment // init
         #   EXT-X-TARGETDURATION = max(ts_duration, EXT-X-TARGETDURATION) // for each ts
-        # @see https://github.com/simple-rtmp-server/srs/issues/304#issuecomment-74000081
+        # @see https://github.com/ossrs/srs/issues/304#issuecomment-74000081
         # default: 1.5
         hls_td_ratio    1.5;
         # the audio overflow ratio.
@@ -121,7 +121,7 @@ vhost __defaultVhost__ {
         #       ignore, when error ignore and disable hls.
         #       disconnect, when error disconnect the publish connection.
         #       continue, when error ignore and continue output hls.
-        # @see https://github.com/simple-rtmp-server/srs/issues/264
+        # @see https://github.com/ossrs/srs/issues/264
         # default: ignore
         hls_on_error    ignore;
         # the hls storage: disk, ram or both.
@@ -159,8 +159,8 @@ vhost __defaultVhost__ {
         #       [999], repleace this const to current millisecond.
         #       [timestamp],replace this const to current UNIX timestamp in ms.
         #       [seq], the sequence number of ts.
-        # @see https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DVR#custom-path
-        # @see https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DeliveryHLS#hls-config
+        # @see https://github.com/ossrs/srs/wiki/v2_EN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#hls-config
         # default: [app]/[stream]-[seq].ts
         hls_ts_file     [app]/[stream]-[seq].ts;
         # the hls entry prefix, which is base url of ts url.
@@ -213,15 +213,15 @@ vhost __defaultVhost__ {
 
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DeliveryHLS#http-callback
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
         
         # on_hls_notify, never config in here, should config in http_hooks.
         # we support the variables to generate the notify url:
         #       [ts_url], replace with the ts url.
         # for the hls http callback, @see http_hooks.on_hls_notify of vhost hooks.callback.srs.com
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
     }
 }
 ```
@@ -235,7 +235,7 @@ hls_fragment: The length, in seconds, per ts file, for example, 5s.
 gop_size: The stream gop size, for example, the fps is 20, gop is 200frames, then gop_size=gop/fps=10s.
 So, the actual ts duration is max(5, 10)=10s, that is why the ts duration is larger than hls_fragment.
 ```
-* hls_td_ratio: The ratio to calculate the m3u8 EXT-X-TARGETDURATION, read https://github.com/simple-rtmp-server/srs/issues/304#issuecomment-74000081
+* hls_td_ratio: The ratio to calculate the m3u8 EXT-X-TARGETDURATION, read https://github.com/ossrs/srs/issues/304#issuecomment-74000081
 * hls_aof_ratio: The ratio to determine whether the pure audio should be reap. For example, when hls_fragment is 10s, the hls_aof_ratio is 2.0, for pure audio, reap ts every 10s*2.0=20s.
 * hls_window: The total HLS windows size in seconds, the sum of all ts durations in the m3u8. SRS will drop the old ts file in the m3u8 and delete the files from the filesystem. SRS will keep:
 ```bash
@@ -280,7 +280,7 @@ For how to deploy SRS to deliver HLS, read [Usage: HLS](v2_EN_SampleHLS)
 
 To configure `on_hls` for HTTP hooks, you should configure them in the `http_hooks` section, not in the hls section.
 
-Remark: The HLS fault backup can base on this callback, read [#351](https://github.com/simple-rtmp-server/srs/issues/351)
+Remark: The HLS fault backup can base on this callback, read [#351](https://github.com/ossrs/srs/issues/351)
 
 ## ON HLS Notify
 
@@ -434,7 +434,7 @@ news-431.ts
 
 ## HLS in RAM
 
-SRS supports HLS delivery from RAM, without writing m3u8/ts to disk. Read [136](https://github.com/simple-rtmp-server/srs/issues/136)
+SRS supports HLS delivery from RAM, without writing m3u8/ts to disk. Read [136](https://github.com/ossrs/srs/issues/136)
 
 For an example configuration, refer to `conf/ram.hls.conf`:
 

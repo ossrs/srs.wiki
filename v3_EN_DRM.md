@@ -76,7 +76,7 @@ tranverse from edge to origin server.
 
 FMS edge and origin use private protocol, use a connection to fetch data, 
 another to transport the control message, for example, the token tranverse
-is a special command, @see https://github.com/simple-rtmp-server/srs/issues/104
+is a special command, @see https://github.com/ossrs/srs/issues/104
 
 Recomment the token authentication to use http protocol;
 the token tranverse must use RTMP protocol, so many RTMP servers do not 

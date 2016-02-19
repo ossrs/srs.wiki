@@ -50,7 +50,7 @@ Android不能直接打开，需要使用html5的video标签，然后在浏览器
 </video>
 ```
 
-HLS的[m3u8](https://github.com/simple-rtmp-server/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt)，是一个ts的列表，也就是告诉浏览器可以播放这些ts文件，譬如：
+HLS的[m3u8](https://github.com/ossrs/srs/blob/master/trunk/doc/hls-m3u8-draft-pantos-http-live-streaming-12.txt)，是一个ts的列表，也就是告诉浏览器可以播放这些ts文件，譬如：
 ```bash
 #EXTM3U
 #EXT-X-VERSION:3
@@ -100,7 +100,7 @@ vhost __defaultVhost__ {
         # the hls m3u8 target duration ratio,
         #   EXT-X-TARGETDURATION = hls_td_ratio * hls_fragment // init
         #   EXT-X-TARGETDURATION = max(ts_duration, EXT-X-TARGETDURATION) // for each ts
-        # @see https://github.com/simple-rtmp-server/srs/issues/304#issuecomment-74000081
+        # @see https://github.com/ossrs/srs/issues/304#issuecomment-74000081
         # default: 1.5
         hls_td_ratio    1.5;
         # the audio overflow ratio.
@@ -116,7 +116,7 @@ vhost __defaultVhost__ {
         #       ignore, when error ignore and disable hls.
         #       disconnect, when error disconnect the publish connection.
         #       continue, when error ignore and continue output hls.
-        # @see https://github.com/simple-rtmp-server/srs/issues/264
+        # @see https://github.com/ossrs/srs/issues/264
         # default: ignore
         hls_on_error    ignore;
         # the hls storage: disk, ram or both.
@@ -154,8 +154,8 @@ vhost __defaultVhost__ {
         #       [999], repleace this const to current millisecond.
         #       [timestamp],replace this const to current UNIX timestamp in ms.
         #       [seq], the sequence number of ts.
-        # @see https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DVR#custom-path
-        # @see https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DeliveryHLS#hls-config
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#hls-config
         # default: [app]/[stream]-[seq].ts
         hls_ts_file     [app]/[stream]-[seq].ts;
         # the hls entry prefix, which is base url of ts url.
@@ -208,15 +208,15 @@ vhost __defaultVhost__ {
 
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DeliveryHLS#http-callback
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#http-callback
         
         # on_hls_notify, never config in here, should config in http_hooks.
         # we support the variables to generate the notify url:
         #       [ts_url], replace with the ts url.
         # for the hls http callback, @see http_hooks.on_hls_notify of vhost hooks.callback.srs.com
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
-        # @read https://github.com/simple-rtmp-server/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
     }
 }
 ```
@@ -230,7 +230,7 @@ hls_fragment：配置文件中的长度。譬如：5秒。
 gop_size：编码器配置的gop的长度，譬如ffmpeg指定fps为20帧/秒，gop为200帧，则gop_size=gop/fps=10秒。
 那么，最终ts的时长为max(5, 10) = 10秒。这也是为什么有些流配置了hls_fragment，但是ts时长仍然比这个大的原因。
 ```
-* hls_td_ratio：倍数。控制m3u8的EXT-X-TARGETDURATION，参考：https://github.com/simple-rtmp-server/srs/issues/304#issuecomment-74000081
+* hls_td_ratio：倍数。控制m3u8的EXT-X-TARGETDURATION，参考：https://github.com/ossrs/srs/issues/304#issuecomment-74000081
 * hls_aof_ratio: 倍数。纯音频时，当ts时长超过配置的ls_fragment乘以这个系数时就切割文件。例如，当ls_fragment是10秒，hls_aof_ratio是2.0时，对于纯音频，10s*2.0=20秒时就切割ts文件。
 * hls_window：秒，指定HLS窗口大小，即m3u8中ts文件的时长之和，超过总时长后，丢弃第一个m3u8中的第一个切片，直到ts的总时长在这个配置项范围之内。即SRS保证下面的公式：
 ```bash
@@ -275,7 +275,7 @@ HLS配置路径：
 
 可以配置`on_hls`实现回调，应该在`http_hooks`中配置，而不是在hls中配置。
 
-备注：HLS热备可以基于这个回调实现，参考[#351](https://github.com/simple-rtmp-server/srs/issues/351).
+备注：HLS热备可以基于这个回调实现，参考[#351](https://github.com/ossrs/srs/issues/351).
 
 备注：HLS热备必须保证两个服务器的切片<b>完全</b>一样，因为负载均衡器或者边缘可能从两个服务器取切片，必须完全一样。因此在切片上保证两个服务器切片完全一致，是一个非常非常复杂的流媒体问题；但是通过业务系统和回调，通过选择两个服务器的切片的方式，可以做到非常简单可靠的HLS热备系统。
 
@@ -439,7 +439,7 @@ https://developer.apple.com/library/ios/technotes/tn2288/_index.html
 
 ## HLS in RAM
 
-SRS支持内存直接分发HLS，不写入磁盘。参考：[136](https://github.com/simple-rtmp-server/srs/issues/136)
+SRS支持内存直接分发HLS，不写入磁盘。参考：[136](https://github.com/ossrs/srs/issues/136)
 
 配置实例，参考`conf/ram.hls.conf`：
 

@@ -209,9 +209,9 @@ srs_h264_write_raw_frame('0000000165B8041014C038008B0D0D3A071......', size, dts,
 srs_h264_write_raw_frame('0000000141E02041F8CDDC562BBDEFAD2F......', size, dts, pts) 
 ```
 
-参考：https://github.com/simple-rtmp-server/srs/issues/66#issuecomment-62240521
+参考：https://github.com/ossrs/srs/issues/66#issuecomment-62240521
 
-使用：https://github.com/simple-rtmp-server/srs/issues/66#issuecomment-62245512
+使用：https://github.com/ossrs/srs/issues/66#issuecomment-62245512
 
 ## Publish Audio Raw Stream
 
@@ -266,7 +266,7 @@ API定义如下：
 * @remark for aac, only support profile 1-4, AAC main/LC/SSR/LTP,
 *       @see aac-mp4a-format-ISO_IEC_14496-3+2001.pdf, page 23, 1.5.1.1 Audio object type
 *
-* @see https://github.com/simple-rtmp-server/srs/issues/212
+* @see https://github.com/ossrs/srs/issues/212
 * @see E.4.2.1 AUDIODATA of video_file_format_spec_v10_1.pdf
 * 
 * @return 0, success; otherswise, failed.
@@ -301,11 +301,11 @@ extern srs_bool srs_aac_is_adts(char* aac_raw_data, int ac_raw_size);
 extern int srs_aac_adts_frame_size(char* aac_raw_data, int ac_raw_size);
 ```
 
-调用实例参考[#212](https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-63648892)，以及srs_audio_raw_publish.c和srs_aac_raw_publish.c，参考[examples](v2_CN_SrsLibrtmp#srs-librtmp-examples).
+调用实例参考[#212](https://github.com/ossrs/srs/issues/212#issuecomment-63648892)，以及srs_audio_raw_publish.c和srs_aac_raw_publish.c，参考[examples](v2_CN_SrsLibrtmp#srs-librtmp-examples).
 
-参考：https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-63755405
+参考：https://github.com/ossrs/srs/issues/212#issuecomment-63755405
 
-使用实例：https://github.com/simple-rtmp-server/srs/issues/212#issuecomment-64164018
+使用实例：https://github.com/ossrs/srs/issues/212#issuecomment-64164018
 
 ## srs-librtmp Examples
 
