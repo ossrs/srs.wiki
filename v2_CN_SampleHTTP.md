@@ -2,8 +2,6 @@
 
 SRS内嵌了http服务器，支持分发hls流和文件。
 
-注意：SRS内嵌的HTTP服务器是实验性的，不推荐使用。
-
 以分发HLS为例，使用SRS分发RTMP和HLS流，不依赖于外部服务器。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
