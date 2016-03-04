@@ -2,8 +2,6 @@
 
 SRS embeded HTTP server, to delivery HLS and files.
 
-Note: Never use SRS HTTP server for online service.
-
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
