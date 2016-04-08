@@ -11,7 +11,7 @@
 <strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
 
 ```bash
-git clone https://github.com/wenjiegit/srs
+git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 

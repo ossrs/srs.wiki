@@ -159,16 +159,16 @@ Winlin, 2014.10
 [bug319]: https://github.com/ossrs/srs/issues/319
 [bug152]: https://github.com/ossrs/srs/issues/152
 
-[3.0release]: https://github.com/wenjiegit/srs/tree/develop
-[2.0release]: https://github.com/wenjiegit/srs/tree/2.0release
-[1.0release]: https://github.com/wenjiegit/srs/tree/1.0release
+[3.0release]: https://github.com/ossrs/srs/tree/develop
+[2.0release]: https://github.com/ossrs/srs/tree/2.0release
+[1.0release]: https://github.com/ossrs/srs/tree/1.0release
 [p2.0release]: https://github.com/ossrs/srs/wiki/v1_EN_Product#release20
 [p1.0release]: https://github.com/ossrs/srs/wiki/v1_EN_Product#release10
 [backlog]: https://github.com/ossrs/srs/wiki/v1_EN_Product#backlog
 [donations]: https://github.com/ossrs/srs/blob/develop/DONATIONS.txt
 [issues]: https://github.com/ossrs/srs/issues
 [releases]: https://github.com/ossrs/srs/releases
-[authors]: https://github.com/wenjiegit/srs/tree/develop#authors
+[authors]: https://github.com/ossrs/srs/tree/develop#authors
 [librtmp]: https://github.com/winlinvip/srs.librtmp
 [load]: https://github.com/winlinvip/st-load
 [console]: http://ossrs.net:1985/console

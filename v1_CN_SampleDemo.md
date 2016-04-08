@@ -2,7 +2,7 @@
 
 SRS的DEMO的部署，提供网页演示播放/推送RTMP到SRS，播放HLS，转码，视频会议等。
 
-<strong>注意：强烈建议初学者不要动demo，只要看demo就好；建议学完[Usage](https://github.com/wenjiegit/srs/tree/1.0release#usage)的每个单独的使用，然后再动demo。</strong>
+<strong>注意：强烈建议初学者不要动demo，只要看demo就好；建议学完[Usage](https://github.com/ossrs/srs/tree/1.0release#usage)的每个单独的使用，然后再动demo。</strong>
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
@@ -19,7 +19,7 @@ SRS的DEMO的部署，提供网页演示播放/推送RTMP到SRS，播放HLS，�
 <strong>第二步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
 
 ```bash
-git clone https://github.com/wenjiegit/srs
+git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 

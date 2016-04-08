@@ -68,12 +68,12 @@ Winlin 2015.7
 [st]: https://github.com/winlinvip/state-threads
 [website]: http://ossrs.net
 
-[qstart]: https://github.com/wenjiegit/srs/tree/1.0release#usage
-[mirrors]: https://github.com/wenjiegit/srs/tree/1.0release#mirrors
-[features]: https://github.com/wenjiegit/srs/tree/1.0release#summary
-[releases]: https://github.com/wenjiegit/srs/tree/1.0release#releases
+[qstart]: https://github.com/ossrs/srs/tree/1.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/1.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/1.0release#summary
+[releases]: https://github.com/ossrs/srs/tree/1.0release#releases
 
 [donation]: http://www.ossrs.net/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
-[performance]: https://github.com/wenjiegit/srs/tree/1.0release#performance
+[performance]: https://github.com/ossrs/srs/tree/1.0release#performance

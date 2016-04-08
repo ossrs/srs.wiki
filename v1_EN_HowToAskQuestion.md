@@ -14,12 +14,12 @@ Some FAQs:
 * The performance benchmark: [Performance](v1_EN_Performance)
 * What is the license of SRS? Why MIT? Please see: [License](https://github.com/ossrs/srs/blob/master/LICENSE)
 * How to run the demo pages of SRS: [Demo](v1_EN_SampleDemo)
-* The authors and contributors: [Readme](https://github.com/wenjiegit/srs/tree/1.0release#authors)
-* The architecture of SRS: [Readme](https://github.com/wenjiegit/srs/tree/1.0release#architecture)
-* The key features of SRS: [Readme](https://github.com/wenjiegit/srs/tree/1.0release#summary)
-* The releases of SRS: [Readme](https://github.com/wenjiegit/srs/tree/1.0release#releases)
+* The authors and contributors: [Readme](https://github.com/ossrs/srs/tree/1.0release#authors)
+* The architecture of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#architecture)
+* The key features of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#summary)
+* The releases of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#releases)
 * Comparaton to other servers: [Compare](v1_EN_Compare)
-* The history of SRS: [Readme](https://github.com/wenjiegit/srs/tree/1.0release#history)
+* The history of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#history)
 
 File new bug when you still have questions, please follow the following bug template.
 

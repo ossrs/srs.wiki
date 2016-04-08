@@ -8,7 +8,7 @@ For detail about latency, read [LowLatency](v3_EN_LowLatency).
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
 
 ```bash
-git clone https://github.com/wenjiegit/srs
+git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 

@@ -7,7 +7,7 @@ SRS embeded HTTP server, to delivery HLS and files.
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
 
 ```bash
-git clone https://github.com/wenjiegit/srs
+git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 
