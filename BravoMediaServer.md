@@ -43,7 +43,7 @@ BMS比SRS增强了10项大功能，新增了8个大功能。详细对比如下�
 | ------  | ---- | ---- | ----- |
 | 输入 | RTMP | RTMP, **_FLV, RTSP, UDP_**| 推流到服务器的输入方式 |
 | 输出 | RTMP, HLS | RTMP, HLS, **_FLV, TS, MP3, HLS+_** | 服务器分发给客户端的方式 |
-| 边缘回源 | RTMP | RTMP, **_FLV_, HLS** | 边缘支持以RTMP或HTTP FLV方式回源 |
+| 边缘回源 | RTMP | RTMP, **_FLV_, HLS** | 边缘支持以RTMP或HTTP FLV/HLS方式回源 |
 | DVR | FLV文件 | **_对接观止收录系统_** | 支持录制RTMP到FLV文件 |
 | 低延迟 | RTMP(3s+) | **RTMP/_FLV(1s+)_** | 低延迟模式 |
 | 转码 | FFMPEG | **_对接观止转码云_** | 转码消耗非常多的系统资源 |
