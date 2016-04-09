@@ -2,6 +2,8 @@
 
 BMS(Bravo Media Server)是基于SRS开发的商业版，由[chnvideo](http://www.chnvideo.com)研发。
 
+SRS和其他服务器的对比，参考[Compare](https://github.com/simple-rtmp-server/srs/wiki/v1_CN_Compare).
+
 ## Major Compare
 
 BMS和SRS的主要区别如下：
