@@ -46,6 +46,7 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[VHOST|v1_EN_RtmpUrlVhost]]: Support multiple customers in the same cluster by vhost.
 * [[Reload|v1_EN_Reload]]: Apply changed config by reload.
 * [[Tracable Log|v1_EN_SrsLog]]: Debug and trace user in cluster log.
+* [[Log Rotate|v3_EN_LogRotate]]: How to rotate the log.
 * [[Kafka|v3_EN_Kafka]]: SRS report to Kafka/Spark big-data system.
 
 ***Integration Guides:***
