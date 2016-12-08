@@ -46,6 +46,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[VHOST|v1_CN_RtmpUrlVhost]]: 如何一个集群支持多个用户，即Vhost。
 * [[Reload|v1_CN_Reload]]: 如何不中断服务的前提下应用新的配置，即Reload。
 * [[Tracable Log|v1_CN_SrsLog]]: 如何在集群中追溯错误和日志，基于连接的日志，排错日志。
+* [[Log Rotate|v3_CN_LogRotate]]: 如何切割服务器的日志，然后压缩或者清理。
 * [[Kafka|v3_CN_Kafka]]: SRS如何对接到Kafka/Spark大数据系统。
 
 ***Integration Guides:***
