@@ -434,32 +434,9 @@ news-431.ts
 
 ## HLS in RAM
 
-SRS supports HLS delivery from RAM, without writing m3u8/ts to disk. Read [136](https://github.com/ossrs/srs/issues/136)
+SRS supports HLS delivery from RAM, without writing m3u8/ts to disk. Read [513](https://github.com/ossrs/srs/issues/513)
 
-For an example configuration, refer to `conf/ram.hls.conf`:
-
-```
-http_server {
-    enabled         on;
-    listen          8080;
-    dir             ./objs/nginx/html;
-}
-vhost __defaultVhost__ {
-    hls {
-        enabled         on;
-        hls_fragment    10;
-        hls_window      60;
-        hls_storage     ram;
-        hls_mount       /[app]/[stream].m3u8;
-    }
-}
-```
-
-Note: The HTTP server must enabled.
-
-For example, if RTMP is published at `rtmp://192.168.1.173/live/livestream`, the HLS stream URL will be `http://192.168.1.173:8080/live/livestream.m3u8`
-
-For information about configuration, read [Config](v2_EN_DeliveryHLS#hls-config)
+> Warning: HLS RAM is removed from SRS2 to SRS3.
 
 ## SRS How to Support HLS
 

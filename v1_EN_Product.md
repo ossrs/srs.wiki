@@ -65,7 +65,6 @@ Dev code: ZhouGuowen, my teacher.
 * Support [custom dvr path][bug179] and [dvr http callback][bug274].
 * Rewrite the embedded HTTP server, refer to go HTTP. Read [#277][bug277].
 * Remux RTMP to HTTP flv/mp3/aac/ts live stream, read [#293][bug293].
-* Support HLS in RAM, without writing to disk. Read [#136][bug136].
 * Enhanced DVR, support append/callback, read [#179][bug179].
 * Enhanced HTTP API, support query stream/vhost, read [#316][bug316].
 * Support HSTRS(http stream trigger ramp source), for HTTP-FLV standby and edge server, read [#324][bug324].
@@ -88,6 +87,7 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
 * Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
 * [plan]Support snapshot thumbnail by HttpCallback and Transcoder, read [#152][bug152].
+* [plan]Support HLS in RAM, without writing to disk. Read [#513][bug513].
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
 * [plan]Support H.265, push RTMP with H.265, delivery in HLS, read [#465][bug465].
 * [plan]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
@@ -131,8 +131,9 @@ Winlin, 2014.10
 [bug328]: https://github.com/ossrs/srs/issues/328
 [bug316]: https://github.com/ossrs/srs/issues/316
 [bug179]: https://github.com/ossrs/srs/issues/179
-[bug136]: https://github.com/ossrs/srs/issues/136
 [bug293]: https://github.com/ossrs/srs/issues/293
+[bug136]: https://github.com/ossrs/srs/issues/136
+[bug513]: https://github.com/ossrs/srs/issues/513
 [bug194]: https://github.com/ossrs/srs/issues/194
 [bug237]: https://github.com/ossrs/srs/issues/237
 [bug251]: https://github.com/ossrs/srs/issues/251

@@ -439,32 +439,9 @@ https://developer.apple.com/library/ios/technotes/tn2288/_index.html
 
 ## HLS in RAM
 
-SRS支持内存直接分发HLS，不写入磁盘。参考：[136](https://github.com/ossrs/srs/issues/136)
+SRS支持内存直接分发HLS，不写入磁盘。参考：[513](https://github.com/ossrs/srs/issues/513)
 
-配置实例，参考`conf/ram.hls.conf`：
-
-```
-http_server {
-    enabled         on;
-    listen          8080;
-    dir             ./objs/nginx/html;
-}
-vhost __defaultVhost__ {
-    hls {
-        enabled         on;
-        hls_fragment    10;
-        hls_window      60;
-        hls_storage     ram;
-        hls_mount       /[app]/[stream].m3u8;
-    }
-}
-```
-
-必须开启SRS的内置HTTP服务器功能，否则无法分发HLS。
-
-譬如，推流地址：`rtmp://192.168.1.173/live/livestream`，上面的配置生成的HLS地址是：`http://192.168.1.173:8080/live/livestream.m3u8`
-
-配置项的具体含义参考：[Config](v2_CN_DeliveryHLS#hls-config)
+> 注意：由于该功能很鸡肋，所以会从SRS2中移除，在SRS3再考虑。
 
 ## SRS How to Support HLS
 
