@@ -37,10 +37,25 @@ vhost __defaultVhost__ {
         # the transcode engine for matched stream.
         # all matched stream will transcoded to the following stream.
         # the transcode set name(ie. hd) is optional and not used.
+        # we will build the parameters to fork ffmpeg:
+        #       ffmpeg <perfile>
+        #               -i <iformat> 
+        #               <vfilter> 
+        #               -vcodec <vcodec> -b:v <vbitrate> -r <vfps> -s <vwidth>x<vheight> -profile:v <vprofile> -preset <vpreset>
+        #               <vparams>
+        #               -acodec <acodec> -b:a <abitrate> -ar <asample_rate> -ac <achannels>
+        #               <aparams>
+        #               -f <oformat>
+        #               -y <output>
         engine example {
             # whether the engine is enabled
             # default: off.
             enabled         on;
+            # pre-file options, before "-i"
+            perfile {
+                re;
+                rtsp_transport tcp;
+            }
             # input format, can be:
             # off, do not specifies the format, ffmpeg will guess it.
             # flv, for flv or RTMP stream.
@@ -194,14 +209,15 @@ SRS的转码参数全是FFMPEG的参数，有些参数SRS做了自定义，见�
 | asample_rate | ar | ffmpeg ... -ar 44100 ... | 音频采样率 |
 | achannels | ac | ffmpeg ... -ac 2 ... | 音频声道 |
 
-另外，还有三个是可以加其他ffmpeg参数：
+另外，还有四个是可以加其他ffmpeg参数：
+* perfile: 添加在iformat之前的参数。譬如指定rtsp的transport为tcp。
 * vfilter：添加在vcodec之前的滤镜参数。
 * vparams：添加在vcodec之后，acodec之前的视频编码参数。
 * aparams：添加在acodec之后，-y之前的音频编码参数。
 
 这些参数应用的顺序是：
 ```bash
-ffmpeg -f flv -i <input_rtmp> {vfilter} -vcodec ... {vparams} -acodec ... {aparams} -f flv -y {output}
+ffmpeg <perfile> -f flv -i <input_rtmp> {vfilter} -vcodec ... {vparams} -acodec ... {aparams} -f flv -y {output}
 ```
 
 具体参数可以查看SRS的日志，譬如：
