@@ -331,7 +331,7 @@ curl -v -X DELETE http://192.168.1.170:1985/api/v1/clients/426 && echo ""
 
 ## Persistence Config
 
-调用SRS的API，将当前系统的配置写入配置文件。主要用于：
+调用SRS的RAW API时，会自动Reload，并将当前系统的配置写入配置文件。
 
 1. 去掉注释，没有用的配置，格式化配置。
 2. 支持HTTP API写入配置，通过HTTP API改变配置后写入然后Reload，参考：[HTTP RAW API][HttpRawAPI].
