@@ -311,17 +311,12 @@ curl -v -X DELETE http://192.168.1.170:1985/api/v1/clients/426 && echo ""
 
 ## Persistence Config
 
-User can send signal `SIGUSR1` to SRS to persistence config to file.
+HTTP RAW API will reload and persistence config to file.
 
 1. To reformat config without comments.
 2. To support HTTP RAW API, please read [HTTP RAW API][HttpRawAPI].
 
-For example:
-
-```
-killall -s SIGUSR1 srs
-killall -30 srs
-```
+> Remark: Signal `SIGUSR1` used for Log Rotate, not for persistence config anymore.
 
 The config persistence file maybe:
 
