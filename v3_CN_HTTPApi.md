@@ -331,17 +331,12 @@ curl -v -X DELETE http://192.168.1.170:1985/api/v1/clients/426 && echo ""
 
 ## Persistence Config
 
-可以发送信号`SIGUSR1`给SRS，用来将当前系统的配置写入配置文件。主要用于：
+调用SRS的API，将当前系统的配置写入配置文件。主要用于：
 
 1. 去掉注释，没有用的配置，格式化配置。
 2. 支持HTTP API写入配置，通过HTTP API改变配置后写入然后Reload，参考：[HTTP RAW API][HttpRawAPI].
 
-命令实例：
-
-```
-killall -s SIGUSR1 srs
-killall -30 srs
-```
+> 注意：信号`SIGUSR1`用于Log Rotate，不再用于Persistence Config。调用RAW API（涉及到修改配置的API）后，会写入配置文件和Reload，SRS没有单独提供一个API写入配置和Reload（这个没有意义不是么？）。
 
 写出来的配置文件可能是：
 
