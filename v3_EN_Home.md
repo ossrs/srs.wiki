@@ -67,7 +67,6 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 **Join Us:***
 
-* [Donation][donation]: Donate SRS.
 * [File Issue][issue]: File an issue.
 * [[Contact|v1_EN_Contact]]: Contact us.
 
