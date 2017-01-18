@@ -67,7 +67,6 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Join Us:***
 
-* [Donation][donation]: 给SRS捐献。
 * [File Issue][issue]: 提交需求、Bug和反馈。
 * [[Contact|v1_CN_Contact]]: 用QQ、邮箱、微信联系我们。
 
