@@ -67,6 +67,7 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 **Join Us:***
 
+* [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
 * [[Contact|v1_EN_Contact]]: Contact us.
 
