@@ -145,12 +145,12 @@ eth0      Link encap:Ethernet  HWaddr 08:00:27:8A:EC:94
 
 ## Client
 
-使用linux工具模拟RTMP客户端访问，参考：[st-load](https://github.com/winlinvip/st-load)
+使用linux工具模拟RTMP客户端访问，参考：[SB](https://github.com/ossrs/srs-bench)
 
-st_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000个客户端。为了避免过高负载，一个进程模拟800个客户端。
+sb_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000个客户端。为了避免过高负载，一个进程模拟800个客户端。
 
 * 编译：`./configure && make`
-* 启动参数：`./objs/st_rtmp_load -c 800 -r <rtmp_url>`
+* 启动参数：`./objs/sb_rtmp_load -c 800 -r <rtmp_url>`
 
 ## Record Data
 
@@ -161,7 +161,7 @@ st_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000�
 ```bash
 srs_pid=`ps aux|grep srs|grep conf|awk '{print $2}'`; \
 nginx_pid=`ps aux|grep nginx|grep worker|awk '{print $2}'`; \
-load_pids=`ps aux|grep objs|grep st_rtmp_load|awk '{ORS=",";print $2}'`; \
+load_pids=`ps aux|grep objs|grep sb_rtmp_load|awk '{ORS=",";print $2}'`; \
 top -p $load_pids$srs_pid,$nginx_pid
 ```
 
@@ -198,7 +198,7 @@ usr sys idl wai hiq siq| read  writ| recv  send|  in   out | int   csw
 
 客户端延迟(C延迟)：粗略计算即为客户端的缓冲区长度，假设服务器端的缓冲区可以忽略不计。一般RTMP直播播放器的缓冲区设置为0.8秒，由于网络原因，或者服务器性能问题，数据未能及时发送到客户端，就会造成客户端卡（缓冲区空），网络好时将队列中的数据全部给客户端（缓冲区变大）。
 
-st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模拟1000个客户端没有问题，若模拟1000个，则CPU简单除以2。
+SB(srs-bench)：指模拟500客户端的st-load的平均CPU。一般模拟1000个客户端没有问题，若模拟1000个，则CPU简单除以2。
 
 其中，“不适用”是指还未开始测试带宽，所以未记录数据。
 
@@ -213,12 +213,12 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 
 ## Benchmark SRS
 
-开始启动st-load模拟客户端并发测试SRS的性能。
+开始启动SB模拟客户端并发测试SRS的性能。
 
 * 启动500客户端：
 
 ```bash
-./objs/st_rtmp_load -c 500 -r rtmp://127.0.0.1:1935/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 500 -r rtmp://127.0.0.1:1935/live/livestream >/dev/null &
 ```
 
 * 客户端开始播放30秒以上，并记录数据：
@@ -227,28 +227,28 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | SRS | 9.0% | 8MB | 503 | 100Mbps | 112Mbps | 12.6% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共1000个连接。
+* 再启动一个模拟500个连接的SB，共1000个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | SRS | 23.6% | 13MB | 1003 | 200Mbps | 239Mbps | 16.6% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共1500个连接。
+* 再启动一个模拟500个连接的SB，共1500个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | SRS | 38.6% | 20MB | 1503 | 300Mbps | 360Mbps | 17% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共2000个连接。
+* 再启动一个模拟500个连接的SB，共2000个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | SRS | 65.2% | 34MB | 2003 | 400Mbps | 480Mbps | 22% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共2500个连接。
+* 再启动一个模拟500个连接的SB，共2500个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
@@ -259,12 +259,12 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 
 ## Benchmark NginxRTMP
 
-开始启动st-load模拟客户端并发测试SRS的性能。
+开始启动SB模拟客户端并发测试SRS的性能。
 
 * 启动500客户端：
 
 ```bash
-./objs/st_rtmp_load -c 500 -r rtmp://127.0.0.1:19350/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 500 -r rtmp://127.0.0.1:19350/live/livestream >/dev/null &
 ```
 * 客户端开始播放30秒以上，并记录数据：
 
@@ -272,14 +272,14 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | nginx-rtmp | 8.3% | 13MB | 502 | 100Mbps | 120Mbps | 16.3% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共1000个连接。
+* 再启动一个模拟500个连接的SB，共1000个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
 | ------ | -------- | ---- | ---- | ------- | ------ | ------- | -------- |
 | nginx-rtmp | 27.3% | 19MB | 1002 | 200Mbps | 240Mbps | 30% | 0.8秒 |
 
-* 再启动一个模拟500个连接的st-load，共1500个连接。
+* 再启动一个模拟500个连接的SB，共1500个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | 内存 | 连接数 | E带宽 | A带宽 | sb | C延迟 |
