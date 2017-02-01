@@ -36,7 +36,7 @@ SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能�
 * <strong>cpu</strong>: arm61
 * <strong>服务器</strong>: srs 0.9.38
 * <strong>服务器类型</strong>: raspberry pi
-* <strong>客户端</strong>：[st-load](https://github.com/winlinvip/st-load)
+* <strong>客户端</strong>：[srs-bench](https://github.com/ossrs/srs-bench)
 * <strong>客户端类型</strong>: 虚拟机，CentOS6
 * <strong>观看客户端</strong>: PC win7, flash
 * <strong>网络</strong>: 百兆交换机（pi只支持百兆）
@@ -96,12 +96,12 @@ eth0      Link encap:Ethernet  HWaddr 08:00:27:8A:EC:94
 
 ## Client
 
-使用linux工具模拟RTMP客户端访问，参考：[st-load](https://github.com/winlinvip/st-load)
+使用linux工具模拟RTMP客户端访问，参考：[srs-bench](https://github.com/ossrs/srs-bench)
 
-st_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000个客户端。为了避免过高负载，一个进程模拟800个客户端。
+sb_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000个客户端。为了避免过高负载，一个进程模拟800个客户端。
 
 * 编译：`./configure && make`
-* 启动参数：`./objs/st_rtmp_load -c 800 -r <rtmp_url>`
+* 启动参数：`./objs/sb_rtmp_load -c 800 -r <rtmp_url>`
 
 ## Record Data
 
@@ -113,7 +113,7 @@ st_rtmp_load为RTMP流负载测试工具，单个进程可以模拟1000至3000�
 pid=`ps aux|grep srs|grep objs|awk '{print $2}'` && top -p $pid
 ```
 
-* 查看客户端st-load消耗的CPU：
+* 查看客户端srs-bench消耗的CPU：
 
 ```bash
 pid=`ps aux|grep load|grep rtmp|awk '{print $2}'` && top -p $pid
@@ -152,7 +152,7 @@ usr sys idl wai hiq siq| read  writ| recv  send|  in   out | int   csw
 
 客户端延迟(延迟)：粗略计算即为客户端的缓冲区长度，假设服务器端的缓冲区可以忽略不计。一般RTMP直播播放器的缓冲区设置为0.8秒，由于网络原因，或者服务器性能问题，数据未能及时发送到客户端，就会造成客户端卡（缓冲区空），网络好时将队列中的数据全部给客户端（缓冲区变大）。
 
-st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模拟1000个客户端没有问题，若模拟1000个，则CPU简单除以2。
+srs-bench(srs-bench/sb)：指模拟500客户端的srs-bench的平均CPU。一般模拟1000个客户端没有问题，若模拟1000个，则CPU简单除以2。
 
 其中，“不适用”是指还未开始测试带宽，所以未记录数据。
 
@@ -160,14 +160,14 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 
 本章测试SRS使用Epoll机制的性能。
 
-开始启动st-load模拟客户端并发测试SRS的性能。
+开始启动srs-bench模拟客户端并发测试SRS的性能。
 
 树莓派一般10个以内的连接比较常用，所以我们先测试10个链接的情况。加上推流链接实际上11个。
 
 * 启动10客户端：
 
 ```bash
-./objs/st_rtmp_load -c 10 -r rtmp://192.168.1.105:1935/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 10 -r rtmp://192.168.1.105:1935/live/livestream >/dev/null &
 ```
 
 * 客户端开始播放30秒以上，并记录数据：
@@ -176,14 +176,14 @@ st-load(srs-bench/sb)：指模拟500客户端的st-load的平均CPU。一般模�
 | ------ | --- | ---- | ---- | ---- | ---- | ---- | ----- |
 | SRS | 17% | 1.4MB | 11 | 2.53Mbps | 2.6Mbps | 1.3% | 1.7秒 |
 
-* 再启动一个模拟10个连接的st-load，共20个连接。
+* 再启动一个模拟10个连接的srs-bench，共20个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | Mem | Conn | E带宽 | A带宽 | sb | 延迟 |
 | ------ | --- | ---- | ---- | ---- | ---- | ---- | ----- |
 | SRS | 23% | 2MB | 21 | 4.83Mbps | 5.5Mbps | 2.3% | 1.5秒 |
 
-* 再启动一个模拟10个连接的st-load，共30个连接。
+* 再启动一个模拟10个连接的srs-bench，共30个连接。
 * 客户端开始播放30秒以上，并记录数据：
 
 | Server | CPU | Mem | Conn | E带宽 | A带宽 | sb | 延迟 |
@@ -206,7 +206,7 @@ SRS使用epoll时，RaspberryPi B型，230Kbps视频性能测试如下表：
 * 硬件：raspberry-pi，B型，700MHZCPU，500MB内存，百兆有线网络
 * 编码器：SRS自己采集，视频码率516kbps，音频码率63kbps，数据码率580kbps。时长220秒。avatar宣传片。
 * 服务器：SRS 0.9.72。服务器至少有一个连接：采集程序推流到SRS。
-* 客户端：flash播放器，RTMP协议，st-load（RTMP负载测试工具）
+* 客户端：flash播放器，RTMP协议，srs-bench（RTMP负载测试工具）
 
 数据如下：
 

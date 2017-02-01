@@ -32,7 +32,7 @@ Software:
 * <strong>cpu</strong>: arm61
 * <strong>Server</strong>: srs 0.9.38
 * <strong>ServerType</strong>: raspberry pi
-* <strong>Client</strong>：[st-load](https://github.com/winlinvip/st-load)
+* <strong>Client</strong>：[srs-bench](https://github.com/ossrs/srs-bench)
 * <strong>ClientType</strong>: Virtual Machine Centos6
 * <strong>Play</strong>: PC win7, flash
 * <strong>Network</strong>: 100Mbps
@@ -80,12 +80,12 @@ done
 
 ## Client
 
-The RTMP load test tool, read [st-load](https://github.com/winlinvip/st-load)
+The RTMP load test tool, read [srs-bench](https://github.com/ossrs/srs-bench)
 
-The st_rtmp_load used to test RTMP load, support 800-3k concurrency for each process.
+The sb_rtmp_load used to test RTMP load, support 800-3k concurrency for each process.
 
 * Build: `./configure && make`
-* Start: `./objs/st_rtmp_load -c 800 -r <rtmp_url>`
+* Start: `./objs/sb_rtmp_load -c 800 -r <rtmp_url>`
 
 ## Record Data
 
@@ -97,7 +97,7 @@ Record data before test:
 pid=`ps aux|grep srs|grep objs|awk '{print $2}'` && top -p $pid
 ```
 
-* The cpu for st-load:
+* The cpu for srs-bench:
 
 ```bash
 pid=`ps aux|grep load|grep rtmp|awk '{print $2}'` && top -p $pid
@@ -145,7 +145,7 @@ Let's start performance benchmark.
 * The data for 10 clients:
 
 ```bash
-./objs/st_rtmp_load -c 10 -r rtmp://192.168.1.105:1935/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 10 -r rtmp://192.168.1.105:1935/live/livestream >/dev/null &
 ```
 
 | Server | CPU | Mem | Conn | ENbps | ANbps | sb | Lat |

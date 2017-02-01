@@ -65,7 +65,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 学习和简化st，只保留linux/arm部分代码。参考：[#182][bug182]
 * srs-librtmp支持windows平台。参考：[bug #213][bug213], 以及[srs-librtmp][librtmp]
 * 简化握手，使用模板方法代替union。参考：[#235][bug235]
-* srs-librtmp支持劫持IO，应用于[st-load][load].
+* srs-librtmp支持劫持IO，应用于[srs-bench][load].
 * 支持实时模式，最低支持0.1秒延迟。参考：[#257][bug257]
 * 支持允许和禁止客户端推流或播放。参考：[#211][bug211]
 * DVR支持[自定义文件路径][bug179]和[DVR http callback][bug274].
@@ -177,7 +177,7 @@ Winlin
 [releases]: https://github.com/ossrs/srs/releases
 [authors]: https://github.com/ossrs/srs/tree/develop#authors
 [librtmp]: https://github.com/winlinvip/srs.librtmp
-[load]: https://github.com/winlinvip/st-load
+[load]: https://github.com/ossrs/srs-bench
 [console]: http://ossrs.net:1985/console
 
 [blog_go]: http://blog.csdn.net/win_lin/article/details/41379799

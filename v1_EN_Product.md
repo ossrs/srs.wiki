@@ -59,7 +59,7 @@ Dev code: ZhouGuowen, my teacher.
 * Research and simplify st, remove platform code to only support linux/arm. Read [#182][bug182].
 * Support srs-librtmp compilation on windows, read [bug #213][bug213] and [srs-librtmp][librtmp].
 * Simplify the handshake, use template method to remove union. Read [#235][bug235].
-* The srs-librtmp supports hijack io for [st-load][load].
+* The srs-librtmp supports hijack io for [srs-bench][load].
 * Support min-latency(realtime) mode, 0.1s+ latency. Read [#257][bug257].
 * Support security features allow/deny publish/play all/ip. Read [#211][bug211].
 * Support [custom dvr path][bug179] and [dvr http callback][bug274].
@@ -171,7 +171,7 @@ Winlin, 2014.10
 [releases]: https://github.com/ossrs/srs/releases
 [authors]: https://github.com/ossrs/srs/tree/develop#authors
 [librtmp]: https://github.com/winlinvip/srs.librtmp
-[load]: https://github.com/winlinvip/st-load
+[load]: https://github.com/ossrs/srs-bench
 [console]: http://ossrs.net:1985/console
 
 [blog_go]: http://blog.csdn.net/win_lin/article/details/41379799

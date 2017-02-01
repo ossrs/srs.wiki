@@ -132,12 +132,12 @@ done
 
 ## Client
 
-The RTMP load test tool, read [st-load](https://github.com/winlinvip/st-load)
+The RTMP load test tool, read [srs-bench](https://github.com/ossrs/srs-bench)
 
-The st_rtmp_load used to test RTMP load, support 800-3k concurrency for each process.
+The sb_rtmp_load used to test RTMP load, support 800-3k concurrency for each process.
 
 * Build: `./configure && make`
-* Start: `./objs/st_rtmp_load -c 800 -r <rtmp_url>`
+* Start: `./objs/sb_rtmp_load -c 800 -r <rtmp_url>`
 
 ## Record Data
 
@@ -148,7 +148,7 @@ Record data before test:
 ```bash
 srs_pid=`ps aux|grep srs|grep conf|awk '{print $2}'`; \
 nginx_pid=`ps aux|grep nginx|grep worker|awk '{print $2}'`; \
-load_pids=`ps aux|grep objs|grep st_rtmp_load|awk '{ORS=",";print $2}'`; \
+load_pids=`ps aux|grep objs|grep sb_rtmp_load|awk '{ORS=",";print $2}'`; \
 top -p $load_pids$srs_pid,$nginx_pid
 ```
 
@@ -187,7 +187,7 @@ ExpectNbps(ENbps): The expect network bandwidth in Xbps.
 
 ActualNbps(ANBps): The actual network bandwidth in Xbps.
 
-st-load(srs-bench/sb): The mock benchmark client tool.
+srs-bench(srs-bench/sb): The mock benchmark client tool.
 
 Latency(Lat): The latency of client.
 
@@ -198,7 +198,7 @@ Let's start performance benchmark.
 * Start 500 clients
 
 ```bash
-./objs/st_rtmp_load -c 500 -r rtmp://127.0.0.1:1935/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 500 -r rtmp://127.0.0.1:1935/live/livestream >/dev/null &
 ```
 
 * The data:
@@ -238,7 +238,7 @@ Let's start performance benchmark.
 * Start 500 clients:
 
 ```bash
-./objs/st_rtmp_load -c 500 -r rtmp://127.0.0.1:19350/live/livestream >/dev/null &
+./objs/sb_rtmp_load -c 500 -r rtmp://127.0.0.1:19350/live/livestream >/dev/null &
 ```
 * The data for 500 clients:
 
@@ -248,7 +248,7 @@ Let's start performance benchmark.
 
 * The data for 1000 clients:
 
-| Server | CPU | Memory | Clients | ExpectNbps | ActualNbps | st-load | Latency</td>
+| Server | CPU | Memory | Clients | ExpectNbps | ActualNbps | srs-bench | Latency</td>
 </tr>
 | nginx-rtmp | 27.3% | 19MB | 1002 | 200Mbps | 240Mbps | 30% | 0.8s |
 
@@ -305,11 +305,11 @@ Swap:  2064376k total,     3184k used,  2061192k free,   926124k cached
 
   PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND                                                                          
 17034 root      20   0  415m 151m 2040 R 94.4  7.6  14:29.33 ./objs/srs -c console.conf                                                        
- 1063 winlin    20   0  131m  68m 1336 S 17.9  3.4  54:05.77 ./objs/st_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
- 1011 winlin    20   0  132m  68m 1336 R 17.6  3.4  54:45.53 ./objs/st_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
-18736 winlin    20   0  113m  48m 1336 S 17.6  2.4   1:37.96 ./objs/st_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
- 1051 winlin    20   0  131m  68m 1336 S 16.9  3.4  53:25.04 ./objs/st_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
-18739 winlin    20   0  104m  39m 1336 R 15.6  2.0   1:25.71 ./objs/st_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream   
+ 1063 winlin    20   0  131m  68m 1336 S 17.9  3.4  54:05.77 ./objs/sb_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
+ 1011 winlin    20   0  132m  68m 1336 R 17.6  3.4  54:45.53 ./objs/sb_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
+18736 winlin    20   0  113m  48m 1336 S 17.6  2.4   1:37.96 ./objs/sb_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
+ 1051 winlin    20   0  131m  68m 1336 S 16.9  3.4  53:25.04 ./objs/sb_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream               
+18739 winlin    20   0  104m  39m 1336 R 15.6  2.0   1:25.71 ./objs/sb_rtmp_load -c 800 -r rtmp://127.0.0.1:1935/live/livestream   
 ```
 
 ```
