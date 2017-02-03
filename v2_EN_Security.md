@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [Security](#)**
+
 # Security
 
 SRS provides simple security strategy to allow or deny specifies clients.

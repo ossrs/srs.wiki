@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [Time Jitter](#)**
+
 # TimeJitter
 
 This article describes the timestamp correct of SRS.

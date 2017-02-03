@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [Index](#)**
+
 Welcome to the simple-rtmp-server wiki!
 
 ## [How To Ask Questions](v1_EN_HowToAskQuestion)

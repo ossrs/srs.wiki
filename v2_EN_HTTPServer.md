@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [HTTP Server](#)**
+
 # SRS Embeded HTTP Server
 
 SRS Embeded a HTTP web server, supports api and simple HTTP file for HLS.

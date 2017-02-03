@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [IDE](#)**
+
 # IDE
 
 About xcode to develop SRS, read [SRS for OSX](https://github.com/ossrs/srs/issues/155#issuecomment-77995950).
