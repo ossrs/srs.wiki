@@ -1,10 +1,16 @@
 [**HOME**](Home) > [**CN(1.0)**](v1_CN_Home) > [**HowToAskQuestion**](v1_CN_HowToAskQuestion)
 
-为了减少沟通成本，帮助大家直接解决问题，提问前请阅读这个wiki，帮助大家提出更好的问题，更快速高效的解决问题。
+如果你遇到了问题，请按照下面的步骤处理。
 
-提问前请先在[wiki][wiki]中找您需要的答案，如果wiki没有在[issues][issues]中找找，如果还是没有就可以在[群里][group]问问，群里也不知道就提[issues][new]。
+## Step
 
-## 常见问题
+1. 首先，阅读下面的`常见问题`，大部分问题都是重复的，我会不断更新这个wiki。
+1. 然后，在[issues][issues]中搜索下你的问题，看是否出现过。我会列出每个issue详细的解决方案，以及分析过程。
+1. 再次，读一读相关的[wiki][wiki]，譬如HLS读读HLS的wiki，集群问题读读Edge的wiki。
+1. 如果还是没有解决，可以在[微信群里][group]问问别人，看是否有知道的。
+1. 最后一招，提[issues][new]吧。
+
+## FAQ
 
 提问前需要做什么？确保别人已经碰到过类似的问题，或者wiki中已经说明了，这种问题就不要提了。
 
@@ -31,7 +37,7 @@
 * SRS和Nginx-Rtmp/CRtmpServer/Red5/Wowza/FMS/Helix相比，优势在哪里？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#compare)
 * SRS最近有哪些更新？参考[Change Logs](https://github.com/ossrs/srs#change-logs)
 
-如果上面都不是你要提的问题，查看[Wiki](https://github.com/ossrs/srs/wiki)，若Wiki都翻遍了，还是没有，那就参考下面的提问要求提问吧。
+没有找到你的问题？试试其他的[步骤](v1_CN_HowToAskQuestion#step)
 
 ## File Issue
 
