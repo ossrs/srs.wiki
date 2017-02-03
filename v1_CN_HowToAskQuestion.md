@@ -1,8 +1,8 @@
 [**HOME**](Home) > [**CN(1.0)**](v1_CN_Home) > [**HowToAskQuestion**](v1_CN_HowToAskQuestion)
 
-如果你遇到了问题，请按照下面的步骤处理。
-
 ## Step
+
+如果你遇到了问题，请按照下面的步骤：
 
 1. 首先，阅读下面的`常见问题`，大部分问题都是重复的，我会不断更新这个wiki。
 1. 然后，在[issues][issues]中搜索下你的问题，看是否出现过。我会列出每个issue详细的解决方案，以及分析过程。
