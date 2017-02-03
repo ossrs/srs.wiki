@@ -4,9 +4,13 @@ Before ask any question, read the [wiki][wiki], or find in [issues][issues], or 
 
 ## FAQ
 
-Some FAQs:
+First FAQs:
 
 * Why my SRS has so many problems? Such as crash or bad performance? Please use release branches, for example, [1.0](https://github.com/ossrs/srs/tree/1.0release) or [2.0](https://github.com/ossrs/srs/tree/2.0release), never use develop branch.
+* How to support VOD? Realtime messages? HTTPS? Timeshift? P2P? All these features wouldn't be supported, it's not our goal.
+
+Others:
+
 * How to build: [Build](v1_EN_Build)
 * The hardware required: [Build](v1_EN_Build)
 * The os required: [Build](v1_EN_Build)
