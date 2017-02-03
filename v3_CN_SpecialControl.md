@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Special Control](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Special Control](#)**
 
 # SpecialControl
 

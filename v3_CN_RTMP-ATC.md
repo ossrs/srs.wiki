@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [ATC](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [ATC](#)**
 
 # ATC支持HLS/HDS热备
 

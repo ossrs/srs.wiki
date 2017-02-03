@@ -150,9 +150,9 @@ Why doesn't SRS support ServerSide script? How to use HTTP callbacks instead? Pl
 
 How does SRS support Flash/Android/IOS P2P? Please read [Flash/Android/IOS P2P](v2_EN_WebP2P)
 
-## [SRS-librtmp](v2_EN_SrsLibrtmp)
+## [SRS-librtmp](v3_EN_SrsLibrtmp)
 
-Why does SRS provide a client RTMP library? How to use srs-librtmp? How to modify the amf0 metadata to use srs-librtmp? How to get server debug info from srs-librtmp? Please read [SRS-librtmp](v2_EN_SrsLibrtmp)
+Why does SRS provide a client RTMP library? How to use srs-librtmp? How to modify the amf0 metadata to use srs-librtmp? How to get server debug info from srs-librtmp? Please read [SRS-librtmp](v3_EN_SrsLibrtmp)
 
 ## [SRS for linux-arm](v1_EN_SrsLinuxArm)
 

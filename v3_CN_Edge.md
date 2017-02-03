@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Edge Cluster](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Edge Cluster](#)**
 
 # Edge Server
 

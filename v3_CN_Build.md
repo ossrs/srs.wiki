@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Build](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Build](#)**
 
 # 编译SRS
 
@@ -128,7 +128,7 @@ configure和make将会生成一些项目，都在objs目录，其他会自动软
 * ./objs/nginx/sbin/nginx 分发HLS用到的nginx服务器
 * research/api-server/server.py 启动HTTP hooks和DEMO视频会议用到的api-server
 * ./objs/ffmpeg/bin/ffmpeg SRS转码用的FFMPEG，DEMO推流也是用它
-* ./objs/lib/srs_librtmp.a SRS提供的客户端库，参考<a href="https://github.com/ossrs/srs/wiki/v2_CN_SrsLibrtmp">srs-librtmp</a>
+* ./objs/lib/srs_librtmp.a SRS提供的客户端库，参考<a href="https://github.com/ossrs/srs/wiki/v3_CN_SrsLibrtmp">srs-librtmp</a>
 * ./objs/nginx/html/players SRS的DEMO的静态页面，当没有开启HttpCallback时
 
 ## 配置参数说明
@@ -156,7 +156,7 @@ SRS的配置(configure)参数说明如下：
 * --with-gmp 是否使用gperf的内存性能分析，编译后srs退出时会生成内存分析报告。这个选项会导致地性能，只应该在调优时开启。默认关闭。参考：[gperf](v1_CN_GPERF)
 * --with-gcp 是否启用gperf的CPU性能分析，编译后srs退出时会生成CPU分析报告。这个选项会导致地性能，只应该在调优时开启。默认关闭。参考：[gperf](v1_CN_GPERF)
 * --with-gprof 是否启用gprof性能分析，编译后srs会生成CPU分析报告。这个选项会导致地性能，只应该在调优时开启。默认关闭。参考：[gprof](v1_CN_GPROF)
-* --with-librtmp 客户端推流/播放库，参考[srs-librtmp](v2_CN_SrsLibrtmp)
+* --with-librtmp 客户端推流/播放库，参考[srs-librtmp](v3_CN_SrsLibrtmp)
 * --with-arm-ubuntu12 交叉编译ARM上运行的SRS，要求系统是Ubuntu12。参考[srs-arm](v1_CN_SrsLinuxArm)
 * --jobs[=N] 开启的编译进程数，和make的-j（--jobs）一样，在configure时可能会编译nginx/ffmpeg等工具，可以开启多个jobs编译，可以显著加速。参考：[Build: jobs](v3_CN_Build#wiki-jobs%E5%8A%A0%E9%80%9F%E7%BC%96%E8%AF%91)
 * --static 使用静态链接。指定arm编译时，会自动打开这个选项。手动编译需要用户自身打开。参考：[ARM](v1_CN_SrsLinuxArm)

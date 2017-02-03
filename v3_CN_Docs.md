@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Index](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Index](#)**
 
 Welcome to the simple-rtmp-server wiki!
 
@@ -154,9 +154,9 @@ SRS为何不支持服务器端脚本？链接：[服务器端脚本](v1_CN_Serve
 
 SRS支持Flash/Android/IOS P2P吗？如何支持？参考：[Flash/Android/IOS P2P](v2_CN_WebP2P)
 
-## [SRS-librtmp](v2_CN_SrsLibrtmp)
+## [SRS-librtmp](v3_CN_SrsLibrtmp)
 
-如何使用SRS提供的客户端rtmp库？为何要提供？结构是什么？主要流程是什么？实例如何使用？参考：[SRS-librtmp](v2_CN_SrsLibrtmp)
+如何使用SRS提供的客户端rtmp库？为何要提供？结构是什么？主要流程是什么？实例如何使用？参考：[SRS-librtmp](v3_CN_SrsLibrtmp)
 
 ## [SRS应用于linux-arm](v1_CN_SrsLinuxArm)
 
