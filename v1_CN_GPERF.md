@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [GPERF Performance](#)**
+
 # GPERF内存和性能分析
 
 valgrind一个很好用的内存和CPU分析工具，srs由于使用了st(state-threads)，st是基于c函数setjmp和longjmp，valgrind不支持这两个函数，所以srs没法用valgrind分析内存错误和泄漏。

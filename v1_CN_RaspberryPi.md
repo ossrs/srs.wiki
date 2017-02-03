@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [RaspberryPi](#)**
+
 # Performance benchmark for SRS on RaspberryPi
 
 SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能指标。

@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Live Show](#)**
+
 # LiveShow
 
 公用机器是SRS提供给所有人使用的服务器。

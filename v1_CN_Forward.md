@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Forward](#)**
+
 # Forward For Small Cluster
 
 srs定位为直播服务器，其中一项重要的功能是forward，即将服务器的流转发到其他服务器。

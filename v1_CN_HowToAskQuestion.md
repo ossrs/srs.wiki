@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HowToAskQuestion](v1_CN_HowToAskQuestion)**
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [FAQ](#)**
 
 ## Step
 

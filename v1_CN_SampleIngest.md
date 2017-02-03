@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Ingest](#)**
+
 # Ingest采集实例
 
 SRS启动后，自动启动Ingest开始采集file/stream/device，并将流推送到SRS。详细规则参考：[Ingest](v1_CN_Ingest)，本文列出了具体的部署的实例。

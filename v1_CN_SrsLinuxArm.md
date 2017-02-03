@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [ARM](#)**
+
 # SRS for linux-arm
 
 arm芯片上，如何使用SRS？一般arm上的硬件可以获取到h.264裸码流。有几个方案：

@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Index](#)**
+
 Welcome to the simple-rtmp-server wiki!
 
 ## [QQ群和微信](v1_CN_Contact)

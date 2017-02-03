@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HTTP Server](#)**
+
 # SRS Embeded HTTP Server
 
 SRS内嵌了一个web服务器，支持api和简单的文件分发。

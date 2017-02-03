@@ -1,4 +1,6 @@
-|  | |# Performance Banchmark
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Performance](#)**
+
+# Performance Banchmark
 
 对比SRS和高性能nginx-rtmp的Performance，SRS为单进程，nginx-rtmp支持多进程，为了对比nginx-rtmp也只开启一个进程。
 

@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Reload](#)**
+
 # Reload
 
 SRS配置完全支持Reload，即在不中断服务时应用配置的修改。

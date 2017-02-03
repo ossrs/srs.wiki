@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [System Service](#)**
+
 # SRS系统服务
 
 SRS提供多种启动的方式，包括：

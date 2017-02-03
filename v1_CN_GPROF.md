@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [GPROF Performance](#)**
+
 # gprof性能分析
 
 SRS支持gprof性能分析。

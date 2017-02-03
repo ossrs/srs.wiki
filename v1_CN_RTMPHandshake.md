@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [RTMP Handshake](#)**
+
 # RTMP Handshake
 
 rtmp 1.0规范中，指定了RTMP的握手协议：

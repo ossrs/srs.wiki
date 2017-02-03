@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [LOG](#)**
+
 # SRS Log System
 
 SRS支持打印到console和file，支持设置level，支持连接级别的日志，支持可追溯日志。

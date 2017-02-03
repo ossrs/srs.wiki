@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**CN(1.0)**](v1_CN_Home) > [**Project**](v1_CN_Project)
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Project](#)**
 
 # Project
 
@@ -13,6 +13,7 @@ SRS团队致力于和开源社区一起打造最牛逼的流媒体分发平台�
 ## Improve SRS
 
 * [问题跟踪] [issues] - 提交Bug和功能。
+* [遇到问题](v1_CN_HowToAskQuestion) - 解决你的问题
 * 和我们沟通 - 使用 [QQ、微信或电邮](v1_CN_Contact)
 * [SRS wiki] [wiki] - 改进wiki
 

@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Delivery Method](#)**
+
 # 分发方式比较
 
 互联网上的两种主要的分发方式：[HLS](v1_CN_DeliveryHLS)和[RTMP](v1_CN_DeliveryRTMP)，什么时候用谁，完全决定于应用场景。

@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**CN(1.0)**](v1_CN_Home) > [**Git**](v1_CN_Git)
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [GIT Repository](#)**
 
 # GIT
 
