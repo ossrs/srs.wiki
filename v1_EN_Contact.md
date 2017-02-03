@@ -20,29 +20,14 @@ Gitter: [![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/
 
 For international user who can not use TencentQQ.
 
-## TencentQQ
-
-Join us by Tencent QQ:
-
-[[/images/srs_qq_95.png]]
-
-or join by number: 365936885
-
 ## Weixin
+## Wechat
 
-Join us by weixin:
+Join us by wechat:
 
 [[/images/srs_weixin_430.jpg]]
 
 or join by account srs-server
-
-## Donation
-
-Donation by alipay:
-
-[[/images/alipay-w/alipay.72px.png]]
-
-Or alipay account: winterserver@126.com
 
 Winlin 2015.3
 
