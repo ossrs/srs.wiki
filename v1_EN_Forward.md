@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Forward](#)**
+
 # Forward For Small Cluster
 
 SRS is design for live server, the forward is a important feature, used to 

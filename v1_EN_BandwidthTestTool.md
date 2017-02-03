@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Bandwidth Test](#)**
+
 # Bandwidth Test
 
 When publish stream very slow to server, or play always buffer, maybe the bandwidth to server is low.

@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Log](#)**
+
 # SRS Log System
 
 SRS can log to console or file, with level, session oriented log and tracable log.

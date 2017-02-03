@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [ARM](#)**
+
 # ARM Transcoding
 
 It's ok to transcode the audio only on ARM. FFMPEG consumes about 50% to transcode audio.

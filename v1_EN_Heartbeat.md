@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Heartbeat](#)**
+
 # Heartbeat
 
 On the ARM device, SRS can report the status to control center.

@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**EN(1.0)**](v1_EN_Home) > [**Project**](v1_EN_Project)
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Project](#)**
 
 # Project
 
@@ -13,6 +13,7 @@ Using SRS in your company? Add your site [to our list](v1_EN_Sample)!
 ## Improve SRS
 
 * [Ticket system] [issues] - report bugs and make feature requests
+* [How to file issue](v1_EN_HowToAskQuestion)
 * Chat to us - by [qq, weixin or email](v1_EN_Contact)
 * [SRS wiki] [wiki] - fork it to contribute tips and documentation
 

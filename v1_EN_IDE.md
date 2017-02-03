@@ -1,8 +1,9 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [IDE](#)**
+
 # IDE
 
-About IDE for SRS on windows, read 
-[http://blog.csdn.net/win_lin/article/details/39579799](http://blog.csdn.net/win_lin/article/details/39579799)
-
+About IDE for SRS on windows, read
+[http://blog.csdn.net/win_lin/article/details/39579799](http://blog.csdn.net/win_lin/article/details/39579799
 I also compared other IDEs, read [About IDE](http://blog.csdn.net/win_lin/article/details/8142981)
 
 ## QtCreator

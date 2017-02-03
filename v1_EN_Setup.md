@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**EN(1.0)**](v1_EN_Home) > [**Setup**](v1_EN_Setup)
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Setup](#)**
 
 The following guide you to basic feature of SRS:
 

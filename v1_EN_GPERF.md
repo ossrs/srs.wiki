@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [GPERF](#)**
+
 # Gperf memory and cpu analysis
 
 The valgrind is a very good memory and cpu profile tool, but the st(state-threads)

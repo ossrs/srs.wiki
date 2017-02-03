@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**EN(1.0)**](v1_EN_Home) > [**Git**](v1_EN_Git)
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [GIT](#)**
 
 # Git Usage
 

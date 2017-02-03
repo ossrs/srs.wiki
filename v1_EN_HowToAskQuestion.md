@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**EN(1.0)**](v1_EN_Home) > [**HowToAskQuestion**](v1_EN_HowToAskQuestion)
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [How to Ask Question](#)**
 
 ## Step
 

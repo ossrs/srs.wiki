@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Reload](#)**
+
 # Reload
 
 Almost all features of SRS support reload, donot disconnect 

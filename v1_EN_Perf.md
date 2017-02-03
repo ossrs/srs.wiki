@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [PERF](#)**
+
 # Perf analysi
 
 SRS can use perf to analysis, see the `man perf`.

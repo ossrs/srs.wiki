@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [RaspberryPi](#)**
+
 # Performance benchmark for SRS on RaspberryPi
 
 SRS can running on armv6(RaspberryPi) or armv7(Android). 

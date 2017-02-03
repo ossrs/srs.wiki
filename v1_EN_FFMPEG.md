@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Transcode](#)**
+
 # Live Streaming Transcode
 
 SRS can transcode the RTMP stream and output to any RTMP server, typically itself.

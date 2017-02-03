@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**CN(1.0)**](v1_EN_Home)
+**[HOME](Home) > [EN(1.0)](#)**
 
 ## SRS Overview
 

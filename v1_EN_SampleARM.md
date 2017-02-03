@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [ARM](#)**
+
 # SRS ARM deploy example
 
 SRS can deploy on ARM linux. SRS provides srs-librtmp as client library for ARM.
