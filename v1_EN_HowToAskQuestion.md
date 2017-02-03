@@ -1,6 +1,14 @@
 [**HOME**](Home) > [**EN(1.0)**](v1_EN_Home) > [**HowToAskQuestion**](v1_EN_HowToAskQuestion)
 
-Before ask any question, read the [wiki][wiki], or find in [issues][issues], or [contact][group] us, file an [issues][new] when still have questions.
+## Step
+
+When blocked by question, please:
+
+1. First, read the bellow [FAQs](v1_EN_HowToAskQuestion#faq).
+1. Second, search with the [issues][issues].
+1. Third, read relative [wiki][wiki].
+1. Forth, ask some guys in wechat[group] group.
+1. Finally, file an [issues][new], please follow the [rules](v1_EN_HowToAskQuestion#file-issue).
 
 ## FAQ
 
@@ -28,7 +36,7 @@ Others:
 
 File new bug when you still have questions, please follow the following bug template.
 
-## Bug Template
+## File Issue
 
 Please file bug with following description:
 * Issue: the descrpition of your issue.
