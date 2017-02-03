@@ -11,6 +11,10 @@
 下面是一些基本的问题：
 
 * 为何我的SRS性能那么差，总是崩溃，出各种问题？请使用release版本分支，譬如[1.0](https://github.com/ossrs/srs/tree/1.0release)或[2.0](https://github.com/ossrs/srs/tree/2.0release)，不要使用develop分支。
+* SRS如何支持点播？如何支持消息分发？如何支持HTTPS？如何支持时移？如何支持P2P？这些都是确定的SRS不会支持的功能，这不是SRS的目标。
+
+下面的问题也经常问到：
+
 * 如何编译：参考[Build](v1_CN_Build)
 * SRS需要什么硬件环境：参考[Build](v1_CN_Build)
 * SRS需要什么软件环境：参考[Build](v1_CN_Build)
