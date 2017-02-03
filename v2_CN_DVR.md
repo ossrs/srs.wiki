@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [DVR](#)**
+
 # DVR
 
 SRS支持将RTMP流录制成flv文件。

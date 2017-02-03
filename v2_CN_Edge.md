@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Cluster Edge](#)**
+
 # Edge Server
 
 SRS的Edge提供访问时回源机制，在CDN/VDN等流众多的应用场景中有重大意义，

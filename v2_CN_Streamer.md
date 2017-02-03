@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Stream Caster](#)**
+
 # Streamer
 
 Streamer是SRS作为服务器侦听并接收其他协议的流（譬如RTSP，MPEG-TS over UDP等等），将这些协议的流转换成RTMP推送给自己，以使用RTMP/HLS/HTTP分发流。

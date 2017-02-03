@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [HDS](#)**
+
 # DeliveryHDS
 
 HDS指Adobe的Http Dynamic Stream，和Apple的[HLS](v2_CN_DeliveryHLS)类似。

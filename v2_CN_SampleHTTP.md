@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [HTTP](#)**
+
 # SRS-HTTP服务部署实例
 
 SRS内嵌了http服务器，支持分发hls流和文件。

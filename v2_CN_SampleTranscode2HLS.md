@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [HLS](#)**
+
 # 转码后分发HLS部署实例
 
 HLS需要h.264+aac，若符合这个要求可以按照[Usage: HLS](v2_CN_DeliveryHLS)部署，若不符合这个要求则需要转码。

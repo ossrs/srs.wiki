@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Special Control](#)**
+
 # SpecialControl
 
 SRS提供了一些特殊的配置，主要用来和各种系统对接的设置。

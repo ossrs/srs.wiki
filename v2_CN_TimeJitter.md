@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Time Jitter](#)**
+
 # TimeJitter
 
 描述了SRS的时间戳矫正机制。

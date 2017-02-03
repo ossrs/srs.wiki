@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Security](#)**
+
 # Security
 
 SRS提供了禁用或允许客户端的简单安全策略。

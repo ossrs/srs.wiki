@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [IDE](#)**
+
 # 集成开发环境
 
 xcode开发SRS，参考：[SRS for osx](https://github.com/ossrs/srs/issues/155#issuecomment-77995950).
