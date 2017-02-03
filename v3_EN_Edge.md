@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Cluster Edge](#)**
+
 # Edge Server
 
 SRS edge is a RTMP cluster for CDN/VDN. The Forward will always 

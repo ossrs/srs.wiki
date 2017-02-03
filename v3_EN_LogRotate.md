@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Log Rotate](#)**
+
 # LogRotate
 
 SRS always writes log to a single log file `srs.log`, so it will become very larger. We can use rotate the log to zip or remove it.

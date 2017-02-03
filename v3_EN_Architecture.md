@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Architecture](#)**
+
 # SRS Architecture
 
 SRS is a high performance server, single thread, async and none-blocking using epoll. Similar to NGINX, but without multiple process right now.

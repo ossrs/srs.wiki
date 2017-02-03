@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Kafka](#)**
+
 # Kafka
 
 SRS support to write events to Kafka cluster, from which Spark can consume data.

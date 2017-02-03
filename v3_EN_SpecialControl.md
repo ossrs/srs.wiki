@@ -1,3 +1,5 @@
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Special Control](#)**
+
 # SpecialControl
 
 SRS provides a set of config to ingerate with other systems.
