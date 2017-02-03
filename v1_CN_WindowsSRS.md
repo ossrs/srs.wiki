@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Windows](#)**
+
 #Windows下的SRS
 
 SRS服务器不支持windows平台，几个分支也已经被撤销。
