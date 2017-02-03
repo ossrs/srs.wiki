@@ -65,5 +65,5 @@ Winlin 2014.1
 
 [wiki]: https://github.com/ossrs/srs/wiki/Home
 [issues]: https://github.com/ossrs/srs/issues?q=
-[group]: https://github.com/ossrs/srs/wiki/v1_CN_Contact
+[group]: https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat
 [new]: https://github.com/ossrs/srs/issues/new
