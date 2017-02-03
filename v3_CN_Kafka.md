@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Kafka](#)**
+
 # Kafka
 
 SRS可以将信息以JSON形式发送到KAFKA集群，Spark等大数据系统从Kafka获取数据并处理。

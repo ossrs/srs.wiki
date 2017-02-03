@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Architecture](#)**
+
 # SRS Arch
 
 SRS最关键是Simple，最简单的方案就是最佳方案；这个文章记录了SRS关键的Simple方案，也就是50%代码完成200%功能，100%代码完成400%功能的要点。

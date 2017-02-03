@@ -1,3 +1,5 @@
+**[HOME](Home) > [CN(3.0)](v2_CN_Home) > [Snapshot](#)**
+
 # Snapshot
 
 截图有以下几种方式可以实现：
