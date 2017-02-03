@@ -21,6 +21,7 @@ Gitter链接：[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://git
 国外用户，没有QQ，可以考虑用Skype或Gitter。
 
 ## Weixin
+## Wechat
 
 扫描下面的二维码加SRS微信号：
 
