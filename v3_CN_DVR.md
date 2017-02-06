@@ -2,7 +2,7 @@
 
 # DVR
 
-SRS支持将RTMP流录制成flv文件。
+SRS支持将RTMP流录制成FLV或MP4文件。下面的描述以FLV为例，但是对MP4也是一样的。
 
 ## Build
 
@@ -231,6 +231,7 @@ api-server的日志：
 
 * 文件名规则：[#179](https://github.com/ossrs/srs/issues/179)
 * DVR时HTTP回调：[#274](https://github.com/ossrs/srs/issues/274)
+* DVR支持MP4格式：[#738](https://github.com/ossrs/srs/issues/738)
 
 ## Reload
 
