@@ -76,7 +76,7 @@ vhost your_vhost {
         #       =>
         #       dvr_path ./objs/nginx/html/live/livestream.1420254068776.mp4;
         # @see https://github.com/ossrs/srs/wiki/v3_CN_DVR#custom-path
-        # @see https://github.com/ossrs/srs/wiki/v3_EN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v3_CN_DVR#custom-path
         #       segment,session apply it.
         # default: ./objs/nginx/html/[app]/[stream].[timestamp].flv
         dvr_path        ./objs/nginx/html/[app]/[stream].[timestamp].flv;
@@ -108,8 +108,8 @@ vhost your_vhost {
 
         # on_dvr, never config in here, should config in http_hooks.
         # for the dvr http callback, @see http_hooks.on_dvr of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v2_CN_DVR#http-callback
-        # @read https://github.com/ossrs/srs/wiki/v2_EN_DVR#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v3_CN_DVR#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v3_CN_DVR#http-callback
     }
 }
 ```
