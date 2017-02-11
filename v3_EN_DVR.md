@@ -6,10 +6,9 @@ SRS supports DVR RTMP stream to FLV/MP4 file. Although the bellow using FLV as e
 
 ## Build
 
-Use `--with-dvr` to enable dvr, while `--without-dvr` to disable it.
+DVR is always enabled for SRS3+.
 
-For information about the dvr option, read 
-[Build](v3_EN_Build)
+For information about the dvr option, read [Build](v3_EN_Build)
 
 ## Config
 

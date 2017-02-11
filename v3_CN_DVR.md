@@ -6,7 +6,7 @@ SRS支持将RTMP流录制成FLV或MP4文件。下面的描述以FLV为例，但�
 
 ## Build
 
-DVR的编译选项为`--with-dvr`，关闭DVR的选项为`--without-dvr`。
+DVR作为SRS3的核心功能，永远开启DVR。
 
 参考：[Build](v3_CN_Build)
 
