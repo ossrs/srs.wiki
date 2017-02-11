@@ -134,7 +134,6 @@ The outputs of configure and make are put in objs.
 The options of configure:
 * --help print help and exit.
 * --with-ssl support RTMP complex handshake. Please read [RTMP Handshake](v1_EN_RTMPHandshake)。
-* --with-hls support output HLS for mobile(IOS/Android), and PC can use HLS now. See: [HLS](v2_EN_DeliveryHLS)
 * --with-hds support output HDS for Adobe OSMF. See: [HDS](v2_EN_DeliveryHDS)
 * --with-dvr dvr RTMP to FLV file. Please read [DVR](v3_EN_DVR)
 * --with-nginx build nginx to delivery HLS files and demo pages of SRS.
@@ -174,6 +173,7 @@ Always enabled options from SRS3+:
 * --with-http-callback support http callback, for authentication, statistic and event handler. Please read [HTTP callback](v3_EN_HTTPCallback)
 * --with-http-api support http api. Please read [HTTP API](v3_EN_HTTPApi)
 * --with-http-server enable embeded http server to delivery HTTP files and stream. Please read [HTTP Server](v2_EN_HTTPServer)
+* --with-hls support output HLS for mobile(IOS/Android), and PC can use HLS now. See: [HLS](v2_EN_DeliveryHLS)
 
 The expert options, maybe compile failed:
 * --use-sys-ssl use the ssl of linux system, which installed by yum or apt-get. This is ok when --with-ssl specified and donot compile the ssl of 3rdparty.
