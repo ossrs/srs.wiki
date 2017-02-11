@@ -2,7 +2,7 @@
 
 ## SRS Overview
 
-SRS定位是运营级的互联网直播服务器集群，追求更好的概念完整性和最简单实现的代码。SRS提供了丰富的接入方案将RTMP流接入SRS，包括[[推送RTMP到SRS | v1_CN_SampleRTMP ]]、[[推送RTSP/UDP/FLV到SRS | v2_CN_Streamer]]、[[拉取流到SRS | v1_CN_Ingest]]。SRS还支持将接入的RTMP流进行各种变换，譬如[[将RTMP流转码 | v1_CN_SampleFFMPEG]]、[[流截图| v3_CN_Snapshot]]、[[转发给其他服务器 | v3_CN_SampleForward]]、[[转封装成HTTP-FLV流 | v2_CN_SampleHttpFlv]]、[[转封装成HLS | v1_CN_SampleHLS]]、[[转封装成HDS | v2_CN_DeliveryHDS]]、[[录制成FLV | v3_CN_DVR]]。SRS包含支大规模集群如CDN业务的关键特性，譬如[[RTMP多级集群 | v3_CN_SampleRTMPCluster]]、[[VHOST虚拟服务器  | v1_CN_RtmpUrlVhost]]、[[无中断服务Reload | v1_CN_Reload]]、[[HTTP-FLV集群 | v3_CN_SampleHttpFlvCluster]]、[[Kafka对接 | v3_CN_Kafka]]。此外，SRS还提供丰富的应用接口，包括[[HTTP回调 | v3_CN_HTTPCallback]]、[[安全策略Security | v2_CN_Security]]、[[HTTP API接口 | v3_CN_HTTPApi]]、[[RTMP测速 | v1_CN_BandwidthTestTool]]。
+SRS定位是运营级的互联网直播服务器集群，追求更好的概念完整性和最简单实现的代码。SRS提供了丰富的接入方案将RTMP流接入SRS，包括[[推送RTMP到SRS | v1_CN_SampleRTMP ]]、[[推送RTSP/UDP/FLV到SRS | v2_CN_Streamer]]、[[拉取流到SRS | v1_CN_Ingest]]。SRS还支持将接入的RTMP流进行各种变换，譬如[[将RTMP流转码 | v1_CN_SampleFFMPEG]]、[[流截图| v3_CN_Snapshot]]、[[转发给其他服务器 | v3_CN_SampleForward]]、[[转封装成HTTP-FLV流 | v3_CN_SampleHttpFlv]]、[[转封装成HLS | v3_CN_SampleHLS]]、[[转封装成HDS | v2_CN_DeliveryHDS]]、[[录制成FLV | v3_CN_DVR]]。SRS包含支大规模集群如CDN业务的关键特性，譬如[[RTMP多级集群 | v3_CN_SampleRTMPCluster]]、[[VHOST虚拟服务器  | v1_CN_RtmpUrlVhost]]、[[无中断服务Reload | v1_CN_Reload]]、[[HTTP-FLV集群 | v3_CN_SampleHttpFlvCluster]]、[[Kafka对接 | v3_CN_Kafka]]。此外，SRS还提供丰富的应用接口，包括[[HTTP回调 | v3_CN_HTTPCallback]]、[[安全策略Security | v2_CN_Security]]、[[HTTP API接口 | v3_CN_HTTPApi]]、[[RTMP测速 | v1_CN_BandwidthTestTool]]。
 
 ## Downloading
 
@@ -26,15 +26,15 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 ***Deployment Guides:***
 
 * [[Delivery RTMP|v1_CN_SampleRTMP]]: 如何部署SRS提供RTMP服务。
-* [[Delivery HLS|v1_CN_SampleHLS]]: 如何部署SRS提供RTMP和HLS服务。
-* [[Delivery HTTP FLV|v2_CN_SampleHttpFlv]]: 如何部署SRS分发FLV流。
+* [[Delivery HLS|v3_CN_SampleHLS]]: 如何部署SRS提供RTMP和HLS服务。
+* [[Delivery HTTP FLV|v3_CN_SampleHttpFlv]]: 如何部署SRS分发FLV流。
 * [[Delivery HDS|v2_CN_DeliveryHDS]]: 如何部署SRS分发HDS流。
 * [[Transcode|v1_CN_SampleFFMPEG]]: 如何部署SRS对直播流转码。
 * [[Snapshot| v3_CN_Snapshot]]: 如何对直播流截图。
 * [[Forward|v3_CN_SampleForward]]: 如何部署SRS转发RTMP流到其他服务器。
 * [[Low latency|v3_CN_SampleRealtime]]: 如何部署SRS为低延迟模式。
 * [[Ingest|v1_CN_SampleIngest]]: 如何将其他流拉到SRS作为RTMP流。
-* [[HTTP Server|v1_CN_SampleHTTP]]: 如何部署SRS为HTTP服务器。
+* [[HTTP Server|v3_CN_SampleHTTP]]: 如何部署SRS为HTTP服务器。
 * [[SRS DEMO|v1_CN_SampleDemo]]: 如何启动SRS的DEMO。
 * [[Projects|v1_CN_Sample]]: 都有谁在使用SRS。
 * [[Setup|v1_CN_Setup]]: SRS安装和部署摘要。

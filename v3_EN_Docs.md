@@ -58,9 +58,9 @@ How to use SRS to transcode live streams? How to transcode audio only? How to pa
 
 How to support RTMP streaming with SRS? How to configure SRS to support RTMP? What is the benefit of RTMP? Please read [RTMP Delivery](v1_EN_DeliveryRTMP)
 
-## [HLS Delivery](v2_EN_DeliveryHLS)
+## [HLS Delivery](v3_EN_DeliveryHLS)
 
-How to convert RTMP to be delivered as HLS? What is HLS? How to configure HLS in SRS? Please read [HLS Delivery](v2_EN_DeliveryHLS)
+How to convert RTMP to be delivered as HLS? What is HLS? How to configure HLS in SRS? Please read [HLS Delivery](v3_EN_DeliveryHLS)
 
 ## [HDS Delivery](v2_EN_DeliveryHDS)
 
@@ -210,21 +210,21 @@ Usage: How to use SRS to deliver RTMP? Please read [Usage: RTMP](v1_EN_SampleRTM
 
 Usage: How to use SRS to deliver RTMP cluster? Please read [Usage: RTMP Cluster](v3_EN_SampleRTMPCluster)
 
-## [Usage: HTTP FLV](v2_EN_SampleHttpFlv)
+## [Usage: HTTP FLV](v3_EN_SampleHttpFlv)
 
-Usage: How to use SRS to deliver HTTP FLV live streaming? Please read [Usage: HTTP FLV](v2_EN_SampleHttpFlv)
+Usage: How to use SRS to deliver HTTP FLV live streaming? Please read [Usage: HTTP FLV](v3_EN_SampleHttpFlv)
 
 ## [Usage: HTTP FLV Cluster](v3_EN_SampleHttpFlvCluster)
 
 Usage: How to use SRS to deliver HTTP FLV live streaming cluster? Please read [Usage: HTTP FLV Cluster](v3_EN_SampleHttpFlvCluster)
 
-## [Usage: HLS](v1_EN_SampleHLS)
+## [Usage: HLS](v3_EN_SampleHLS)
 
-Usage: How to use SRS to deliver HLS? Please read [Usage: HLS](v1_EN_SampleHLS)
+Usage: How to use SRS to deliver HLS? Please read [Usage: HLS](v3_EN_SampleHLS)
 
-## [Usage: Transcode2HLS](v1_EN_SampleTranscode2HLS)
+## [Usage: Transcode2HLS](v3_EN_SampleTranscode2HLS)
 
-Usage: How to use SRS to transcode stream (non H.264+AAC) to deliver HLS? Please read [Usage: Transcode2HLS](v1_EN_SampleTranscode2HLS)
+Usage: How to use SRS to transcode stream (non H.264+AAC) to deliver HLS? Please read [Usage: Transcode2HLS](v3_EN_SampleTranscode2HLS)
 
 ## [Usage: FFMPEG](v1_EN_SampleFFMPEG)
 
@@ -246,9 +246,9 @@ Usage: How to decrease the latency to <1s? How to configure SRS in minimum laten
 
 Usage: How to run SRS on ARM linux? Please read [Usage: ARM](v1_EN_SampleARM)
 
-## [Usage: HTTP](v2_EN_SampleHTTP)
+## [Usage: HTTP](v3_EN_SampleHTTP)
 
-Usage: How to deliver HLS without an external HTTP server? How to use the embedded HTTP server of SRS? Please read [Usage: HTTP](v2_EN_SampleHTTP)
+Usage: How to deliver HLS without an external HTTP server? How to use the embedded HTTP server of SRS? Please read [Usage: HTTP](v3_EN_SampleHTTP)
 
 ## [Usage: DEMO](v1_EN_SampleDemo)
 

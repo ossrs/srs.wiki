@@ -62,9 +62,9 @@ RTMP为何要依赖ssl？什么是RTMP简单握手和复杂握手？什么时候
 
 SRS如何支持RTMP流？如何配置SRS分发RTMP流？参考：[RTMP分发](v1_CN_DeliveryRTMP)
 
-## [HLS分发](v2_CN_DeliveryHLS)
+## [HLS分发](v3_CN_DeliveryHLS)
 
-如何将RTMP流切片成HLS分发？HLS相关知识，SRS配置HLS？参考链接：[Delivery HLS](v2_CN_DeliveryHLS)
+如何将RTMP流切片成HLS分发？HLS相关知识，SRS配置HLS？参考链接：[Delivery HLS](v3_CN_DeliveryHLS)
 
 ## [HDS分发](v2_CN_DeliveryHDS)
 
@@ -214,9 +214,9 @@ SRS的稳定版本是什么？如何获取SRS最新代码？GIT下载很慢怎�
 
 使用实例：如何使用SRS分发RTMP直播流集群？参考：[Usage: RTMP Cluster](v3_CN_SampleRTMPCluster)
 
-## [Usage: HTTP FLV](v2_CN_SampleHttpFlv)
+## [Usage: HTTP FLV](v3_CN_SampleHttpFlv)
 
-使用实例：如何使用SRS分发HTTP FLV直播流？参考：[Usage: HTTP FLV](v2_CN_SampleHttpFlv)
+使用实例：如何使用SRS分发HTTP FLV直播流？参考：[Usage: HTTP FLV](v3_CN_SampleHttpFlv)
 
 ## [Usage: HTTP FLV Cluster](v3_CN_SampleHttpFlvCluster)
 
@@ -226,13 +226,13 @@ SRS的稳定版本是什么？如何获取SRS最新代码？GIT下载很慢怎�
 
 使用实例：如何使用SRS分发RTMP流？参考：[Usage: RTMP](v1_CN_SampleRTMP)
 
-## [Usage: HLS](v1_CN_SampleHLS)
+## [Usage: HLS](v3_CN_SampleHLS)
 
-使用实例：如何使用SRS分发HLS(m3u8/ts)流？参考：[Usage: HLS](v1_CN_SampleHLS)
+使用实例：如何使用SRS分发HLS(m3u8/ts)流？参考：[Usage: HLS](v3_CN_SampleHLS)
 
-## [Usage: Transcode2HLS](v1_CN_SampleTranscode2HLS)
+## [Usage: Transcode2HLS](v3_CN_SampleTranscode2HLS)
 
-使用实例：如何对不符合要求的流(h.264+aac)进行HLS流分发？参考：[Usage: Transcode2HLS](v1_CN_SampleTranscode2HLS)
+使用实例：如何对不符合要求的流(h.264+aac)进行HLS流分发？参考：[Usage: Transcode2HLS](v3_CN_SampleTranscode2HLS)
 
 ## [Usage: FFMPEG](v1_CN_SampleFFMPEG)
 
@@ -254,9 +254,9 @@ SRS的稳定版本是什么？如何获取SRS最新代码？GIT下载很慢怎�
 
 使用实例：如何搭建ARM虚拟开发环境？如何在ARM上部署SRS服务器端？参考：[Usage: ARM](v1_CN_SampleARM)
 
-## [Usage: HTTP](v2_CN_SampleHTTP)
+## [Usage: HTTP](v3_CN_SampleHTTP)
 
-使用实例：如何不依赖外部服务器分发HLS流？如何使用SRS内置的HTTP Server？参考：[Usage: HTTP](v2_CN_SampleHTTP)
+使用实例：如何不依赖外部服务器分发HLS流？如何使用SRS内置的HTTP Server？参考：[Usage: HTTP](v3_CN_SampleHTTP)
 
 ## [Usage: DEMO](v1_CN_SampleDemo)
 

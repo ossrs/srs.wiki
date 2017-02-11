@@ -2,7 +2,7 @@
 
 ## SRS Overview
 
-SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation. SRS provides variety of inputs, for example, [[Push RTMP to SRS | v1_EN_SampleRTMP ]], [[Push RTSP/UDP/FLV to SRS | v2_EN_Streamer]], [[Pull Stream to SRS | v1_EN_Ingest]]. SRS can transform the RTMP to other protocols or deliveries, for example, [[RTMP Transcode | v1_EN_SampleFFMPEG]], [[Snapshot| v3_EN_Snapshot]], [[Forward to Other Servers | v3_EN_SampleForward]], [[Remux to HTTP-FLV | v2_EN_SampleHttpFlv]], [[Remux to HLS | v1_EN_SampleHLS]], [[Remux to HDS | v2_EN_DeliveryHDS]], [[DVR to FLV | v3_EN_DVR]]. SRS canbe used in CDN for large stream clusters, for example, [[RTMP Cluster | v3_EN_SampleRTMPCluster]], [[VHOST | v1_EN_RtmpUrlVhost]], [[Reload | v1_EN_Reload]], [[HTTP-FLV Cluster | v3_EN_SampleHttpFlvCluster]]、[[Kafka | v3_EN_Kafka]]. Futhermore, SRS provides apis, for example, [[HTTP Callback | v3_EN_HTTPCallback]], [[Security | v2_EN_Security]], [[HTTP API | v3_EN_HTTPApi]], [[RTMP Bandwidth Test | v1_EN_BandwidthTestTool]].
+SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation. SRS provides variety of inputs, for example, [[Push RTMP to SRS | v1_EN_SampleRTMP ]], [[Push RTSP/UDP/FLV to SRS | v2_EN_Streamer]], [[Pull Stream to SRS | v1_EN_Ingest]]. SRS can transform the RTMP to other protocols or deliveries, for example, [[RTMP Transcode | v1_EN_SampleFFMPEG]], [[Snapshot| v3_EN_Snapshot]], [[Forward to Other Servers | v3_EN_SampleForward]], [[Remux to HTTP-FLV | v3_EN_SampleHttpFlv]], [[Remux to HLS | v3_EN_SampleHLS]], [[Remux to HDS | v2_EN_DeliveryHDS]], [[DVR to FLV | v3_EN_DVR]]. SRS canbe used in CDN for large stream clusters, for example, [[RTMP Cluster | v3_EN_SampleRTMPCluster]], [[VHOST | v1_EN_RtmpUrlVhost]], [[Reload | v1_EN_Reload]], [[HTTP-FLV Cluster | v3_EN_SampleHttpFlvCluster]]、[[Kafka | v3_EN_Kafka]]. Futhermore, SRS provides apis, for example, [[HTTP Callback | v3_EN_HTTPCallback]], [[Security | v2_EN_Security]], [[HTTP API | v3_EN_HTTPApi]], [[RTMP Bandwidth Test | v1_EN_BandwidthTestTool]].
 
 ## Downloading
 
@@ -26,15 +26,15 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 **Deployment Guides:***
 
 * [[Delivery RTMP|v1_EN_SampleRTMP]]: How to delivery RTMP using SRS.
-* [[Delivery HLS|v1_EN_SampleHLS]]: How to delivery RTMP and HLS using SRS.
-* [[Delivery HTTP FLV|v2_EN_SampleHttpFlv]]: How to remux RTMP to HTTP FLV stream.
+* [[Delivery HLS|v3_EN_SampleHLS]]: How to delivery RTMP and HLS using SRS.
+* [[Delivery HTTP FLV|v3_EN_SampleHttpFlv]]: How to remux RTMP to HTTP FLV stream.
 * [[Delivery HDS|v2_EN_DeliveryHDS]]: How to delivery HDS using SRS.
 * [[Transcode|v1_EN_SampleFFMPEG]]: How to transcode the RTMP stream.
 * [[Snapshot| v3_EN_Snapshot]]: How to snapshot thumbnail of RTMP stream.
 * [[Forward|v3_EN_SampleForward]]: How to forward RTMP to other servers.
 * [[Low latency|v3_EN_SampleRealtime]]: How to deploy the low latency SRS.
 * [[Ingest|v1_EN_SampleIngest]]: How to ingest other streams to SRS.
-* [[HTTP Server|v1_EN_SampleHTTP]]: How to deploy SRS as HTTP server.
+* [[HTTP Server|v3_EN_SampleHTTP]]: How to deploy SRS as HTTP server.
 * [[SRS DEMO|v1_EN_SampleDemo]]: How to deploy the demo of SRS.
 * [[Projects|v1_EN_Sample]]: Who are using SRS.
 * [[Setup|v1_EN_Setup]]: How to setup SRS.

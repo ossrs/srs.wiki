@@ -3,7 +3,7 @@
 # Low Latency Live Stream
 
 The RTMP and HLS can cover all requires for internet live stream,
-read  [DeliveryHLS](v2_EN_DeliveryHLS),
+read  [DeliveryHLS](v3_EN_DeliveryHLS),
 while RTMP is designed for low latency live stream.
 
 The deploy for low latency, read [Usage: Realtime](v3_EN_SampleRealtime)

@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [HTTP FLV Cluster](#)**
+**[HOME](Home) > [EN(2.0)](v3_EN_Home) > [HTTP FLV Cluster](#)**
 
 # SRS HTTP FLV cluster deploy example
 
@@ -67,10 +67,8 @@ http_server {
     dir             ./objs/nginx/html;
 }
 vhost __defaultVhost__ {
-    cluster {
-        mode            remote;
-        origin          127.0.0.1;
-    }
+    mode remote;
+    origin 127.0.0.1;
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].flv;

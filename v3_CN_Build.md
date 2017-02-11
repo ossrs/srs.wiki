@@ -175,7 +175,7 @@ SRS的配置(configure)参数说明如下：
 * --with-http-callback 支持http回调接口，用于认证，统计，事件处理等。参考：[HTTP callback](v3_CN_HTTPCallback)
 * --with-http-api 打开HTTP管理接口。参考：[HTTP API](v3_CN_HTTPApi)
 * --with-http-server 打开内置HTTP服务器，支持分发HTTP流。参考：[HTTP Server](v2_CN_HTTPServer)
-* --with-hls 支持HLS输出，将RTMP流切片成ts，可用于支持移动端HLS（IOS/Android），不过PC端jwplayer也支持HLS。参考：[HLS](v2_CN_DeliveryHLS)
+* --with-hls 支持HLS输出，将RTMP流切片成ts，可用于支持移动端HLS（IOS/Android），不过PC端jwplayer也支持HLS。参考：[HLS](v3_CN_DeliveryHLS)
 
 专家选项：有可能编译失败，不是专家就不要用这个。
 * --use-sys-ssl 使用系统的ssl，不单独编译ssl（在--with-ssl时有效）。

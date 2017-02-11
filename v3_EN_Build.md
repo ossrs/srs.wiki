@@ -173,7 +173,7 @@ Always enabled options from SRS3+:
 * --with-http-callback support http callback, for authentication, statistic and event handler. Please read [HTTP callback](v3_EN_HTTPCallback)
 * --with-http-api support http api. Please read [HTTP API](v3_EN_HTTPApi)
 * --with-http-server enable embeded http server to delivery HTTP files and stream. Please read [HTTP Server](v2_EN_HTTPServer)
-* --with-hls support output HLS for mobile(IOS/Android), and PC can use HLS now. See: [HLS](v2_EN_DeliveryHLS)
+* --with-hls support output HLS for mobile(IOS/Android), and PC can use HLS now. See: [HLS](v3_EN_DeliveryHLS)
 
 The expert options, maybe compile failed:
 * --use-sys-ssl use the ssl of linux system, which installed by yum or apt-get. This is ok when --with-ssl specified and donot compile the ssl of 3rdparty.

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [HTTP FLV](#)**
+**[HOME](Home) > [CN(2.0)](v3_CN_Home) > [HTTP FLV Cluster](#)**
 
 # SRS-HTTP-FLV集群部署实例
 
@@ -67,10 +67,8 @@ http_server {
     dir             ./objs/nginx/html;
 }
 vhost __defaultVhost__ {
-    cluster {
-        mode            remote;
-        origin          127.0.0.1;
-    }
+    mode remote;
+    origin 127.0.0.1;
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].flv;
@@ -84,7 +82,7 @@ vhost __defaultVhost__ {
 ```bash
 ./objs/srs -c conf/http.flv.live.conf &&
 ./objs/srs -c conf/http.flv.live.edge1.conf &&
-./objs/srs -c conf/http.flv.live.edge2.conf
+./objs/srs -c conf/http.flv.live.edg2.conf
 ```
 
 <strong>第六步，启动推流编码器。</strong>详细参考[HTTP FLV](v2_CN_DeliveryHttpStream)
