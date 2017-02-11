@@ -18,7 +18,9 @@ function do_replace() {
         echo "process file $file from $from to $to"
         for exist in $exists; do
             #echo "for $file, replace $from to $to on $exist"
+            #echo "sed -i '' \"s/${from}_CN_${exist}/${to}_CN_${exist}/g\" $file"
             sed -i '' "s/${from}_CN_${exist}/${to}_CN_${exist}/g" $file
+            #echo "sed -i '' \"s/${from}_EN_${exist}/${to}_EN_${exist}/g\" $file"
             sed -i '' "s/${from}_EN_${exist}/${to}_EN_${exist}/g" $file
         done
     done
