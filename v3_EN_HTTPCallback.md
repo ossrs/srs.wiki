@@ -9,7 +9,7 @@ For token authentication based on HTTP callbacks, read [Token Authentication](v3
 
 ## Compile
 
-Use `--with-http-callback` to enable HttpCallback, while `--without-http-callback` to disable it.
+SRS always enable http callbacks.
 
 For more information, read [Build](v3_EN_Build)
 

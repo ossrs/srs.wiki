@@ -50,9 +50,9 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 SRS提供了详细的编译选项来控制功能的开关，以及提供了一些有用的预设，针对不同的应用场景默认选项。
 
-SRS会先应用预设集，然后应用用户的选项，譬如：`./configure --rtmp-hls --with-http-api`，应用顺序为：
-* 首先应用预设集：--rtmp-hls，开启ssl/hls，其他功能都处于关闭状态。
-* 应用用户选项：--with-http-api，开启http api接口。
+SRS会先应用预设集，然后应用用户的选项，譬如：`./configure --x86-x64 --with-ffmpeg`，应用顺序为：
+* 首先应用预设集：--x86-x64，开启x86_64常用的功能。
+* 应用用户选项：--with-ffmpeg，编译额外的转码工具FFMPEG。
 
 所以这个编译命令最后支持的功能是：RTMP+HLS+HTTP接口
 
@@ -140,9 +140,6 @@ SRS的配置(configure)参数说明如下：
 * --with-hds 支持HDS输出，OSMF可以播放HDS流。参考：[HDS](v2_CN_DeliveryHDS)
 * --with-dvr 支持将RTMP流录制成FLV。参考：[DVR](v3_CN_DVR)
 * --with-nginx 编译nginx，使用nginx作为web服务器分发HLS文件，以及demo的静态页等。
-* --with-http-callback 支持http回调接口，用于认证，统计，事件处理等。参考：[HTTP callback](v3_CN_HTTPCallback)
-* --with-http-api 打开HTTP管理接口。参考：[HTTP API](v3_CN_HTTPApi)
-* --with-http-server 打开内置HTTP服务器，支持分发HTTP流。参考：[HTTP Server](v2_CN_HTTPServer)
 * --with-stream-caster 打开StreamCaster输入流协议转换功能。参考：[Stream Caster](v2_CN_Streamer)
 * --with-kafka 打开Kafka支持，SRS将关键数据对接到Kafka集群。参考：[Kafka](v3_CN_Kafka)
 * --with-ffmpeg 编译转码/转封装/采集用的工具FFMPEG。参考：[FFMPEG](v3_CN_FFMPEG)
@@ -171,10 +168,14 @@ SRS的配置(configure)参数说明如下：
 * --dev，开发选项，尽可能开启功能。
 * --fast，关闭所有功能，只支持基本RTMP（不支持h264/aac），最快的编译速度。
 * --pure-rtmp，支持RTMP（支持h264+aac），需要编译ssl。
-* --rtmp-hls，支持RTMP和HLS，典型的应用方式。还可以加上内置的http服务器（--with-http-server）。
 * --disable-all, 禁用所有功能，只支持rtmp（vp6）。
 * --demo，SRS的演示编译选项。
 * --full，开启SRS所有的功能。
+
+总是开启的核心功能，从SRS3+起：
+* --with-http-callback 支持http回调接口，用于认证，统计，事件处理等。参考：[HTTP callback](v3_CN_HTTPCallback)
+* --with-http-api 打开HTTP管理接口。参考：[HTTP API](v3_CN_HTTPApi)
+* --with-http-server 打开内置HTTP服务器，支持分发HTTP流。参考：[HTTP Server](v2_CN_HTTPServer)
 
 专家选项：有可能编译失败，不是专家就不要用这个。
 * --use-sys-ssl 使用系统的ssl，不单独编译ssl（在--with-ssl时有效）。

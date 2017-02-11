@@ -18,11 +18,10 @@ The HTTP API of SRS follows the simple priciple:
 
 ## Build
 
-To enable http api, configure SRS with `--with-http-api`, 
-read [configure](v3_EN_Build)
+SRS always enable the http api, read [configure](v3_EN_Build)
 
 ```bash
-./configure --with-http-api && make
+./configure && make
 ```
 
 ## Config

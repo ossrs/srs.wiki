@@ -50,9 +50,9 @@ More usages, please see: [Usage](https://github.com/ossrs/srs/tree/1.0release#us
 
 Each big feature is controlled by a build option, while a preset provides a set of options.
 
-SRS will apply preset first, then apply user specified options, for example, `./configure --rtmp-hls --with-http-api` will:
-* apply preset: --rtmp-hls, enable rtmp ssl and hls, disable others.
-* apply user specified options: --with-http-api, enable http api.
+SRS will apply preset first, then apply user specified options, for example, `./configure --x86-x64 --with-ffmpeg` will:
+* apply preset: --x86-x64, enable options for x86_64 servers.
+* apply user specified options: --with-ffmpeg, to build the FFMPEG transcoding tools.
 
 So, the built SRS will support RTMP+HLS+HttpApi.
 
@@ -138,9 +138,6 @@ The options of configure:
 * --with-hds support output HDS for Adobe OSMF. See: [HDS](v2_EN_DeliveryHDS)
 * --with-dvr dvr RTMP to FLV file. Please read [DVR](v3_EN_DVR)
 * --with-nginx build nginx to delivery HLS files and demo pages of SRS.
-* --with-http-callback support http callback, for authentication, statistic and event handler. Please read [HTTP callback](v3_EN_HTTPCallback)
-* --with-http-api support http api. Please read [HTTP API](v3_EN_HTTPApi)
-* --with-http-server enable embeded http server to delivery HTTP files and stream. Please read [HTTP Server](v2_EN_HTTPServer)
 * --with-stream-caster enable the stream caster, read [Stream Caster](v2_EN_Streamer)
 * --with-kafka report log to Kafka cluster for big-data. Please read [Kafka](v3_EN_Kafka)
 * --with-ffmpeg build FFMPEG for transcode, remux and ingest. Please read [FFMPEG](v3_EN_FFMPEG)
@@ -169,10 +166,14 @@ The preset of configure:
 * --dev，for dev to enable the most features.
 * --fast，for fast build, disable almost all features, only enable basic RTMP without complex handshake(ssl).
 * --pure-rtmp，only enalbe RTMP, with complex handshake(ssl) to support delivery h.264+aac.
-* --rtmp-hls，support RTMP and HLS, typical features.
 * --disable-all, disable all, only support RTMP without complex handshake, delivery vp6, depneds on st only.
 * --demo，enable the demo of SRS.
 * --full，enable all features of SRS.
+
+Always enabled options from SRS3+:
+* --with-http-callback support http callback, for authentication, statistic and event handler. Please read [HTTP callback](v3_EN_HTTPCallback)
+* --with-http-api support http api. Please read [HTTP API](v3_EN_HTTPApi)
+* --with-http-server enable embeded http server to delivery HTTP files and stream. Please read [HTTP Server](v2_EN_HTTPServer)
 
 The expert options, maybe compile failed:
 * --use-sys-ssl use the ssl of linux system, which installed by yum or apt-get. This is ok when --with-ssl specified and donot compile the ssl of 3rdparty.

@@ -26,10 +26,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v3_EN_Build)
 
 ```bash
-./configure --disable-all \
-    --with-hls --with-ssl --with-http-server \
-    --with-http-api && 
-make
+./configure && make
 ```
 
 <strong>Step 3, config origin srs.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)

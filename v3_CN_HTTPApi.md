@@ -17,10 +17,10 @@ SRS的HTTP接口遵循最简单原则，主要包括：
 
 ## Build
 
-SRS需要打开HTTPApi选项，参考：[configure选项](v3_CN_Build)
+SRS自动打开HTTPApi选项，参考：[configure选项](v3_CN_Build)
 
 ```bash
-./configure --with-http-api && make
+./configure && make
 ```
 
 ## Config
