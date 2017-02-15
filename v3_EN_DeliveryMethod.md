@@ -69,6 +69,10 @@ HLS is bad for:
 * Large lantency: The http stream atleast N10s latency.
 * Pieces of file: CDN does not like small file.
 
+## MPEG-DASH
+
+SRS3 will support DASH.
+
 ## Use Scenario
 
 See [HTTP](v1_EN_DeliveryHLS)
