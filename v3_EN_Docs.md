@@ -72,7 +72,7 @@ How to deliver FLV VOD stream, or to support `xxx.flv?start=offset`? How to deli
 
 ## [Delivery Method](v3_EN_DeliveryMethod)
 
-How to choose a delivery protocol? What about RTMP? What about HTTP? What about HLS? The history and use scenarios of RTMP, HTTP and HLS. Please read [Delivery Method](v3_EN_DeliveryMethod)
+How to choose a delivery protocol? What about RTMP? What about HTTP? What about HLS? What about DASH? The history and use scenarios of RTMP, HTTP and HLS. Please read [Delivery Method](v3_EN_DeliveryMethod)
 
 ## [Embedded HTTP Server](v2_EN_HTTPServer)
 
