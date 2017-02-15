@@ -66,6 +66,10 @@ HLS的主要劣势是：
 * 实时性差：基本上HLS的延迟在10秒以上。
 * 文件碎片：若分发HLS，码流低，切片较小时，小文件分发不是很友好。特别是一些对存储比较敏感的情况，譬如源站的存储，嵌入式的SD卡。
 
+## MPEG-DASH
+
+SRS3计划支持DASH。
+
 ## 应用方式
 
 参考[HTTP](v1_CN_DeliveryHLS)和[RTMP](v1_CN_DeliveryRTMP)
