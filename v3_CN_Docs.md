@@ -74,7 +74,7 @@ SRS如何支持RTMP流？如何配置SRS分发RTMP流？参考：[RTMP分发](v1
 
 如何分发点播flv流，支持`xxx.flv?start=offset`请求？如何分发直播flv流，rtmp流转换为flv流？如何分发HTTP流？如何分发HTTP aac流？分发HTTP ts流？分发HTTP mp3流？参考链接：[HTTP Stream分发](v2_CN_DeliveryHttpStream)
 
-## [Delivery Methods](v1_CN_RTMP.PK.HTTP)
+## [Delivery Methods](v3_CN_DeliveryMethod)
 
 如何选择分发协议？RTMP的优势在哪里？什么时候用HTTP？HLS优势和缺点是什么？参考：[Delivery Methods](v3_CN_DeliveryMethod)
 
