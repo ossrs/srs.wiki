@@ -70,9 +70,9 @@ How to convert RTMP to be delivered as HDS? What is HDS? How to configure HDS in
 
 How to deliver FLV VOD stream, or to support `xxx.flv?start=offset`? How to deliver FLV live stream, or to remux RTMP to FLV? How to deliver HTTP AAC stream? How to deliver HTTP TS stream? How to deliver HTTP MP3 stream? Please read [HTTP Stream Delivery](v2_EN_DeliveryHttpStream)
 
-## [RTMP PK HLS](v1_EN_RTMP.PK.HTTP)
+## [Delivery Method](v3_EN_DeliveryMethod)
 
-How to choose a delivery protocol? What about RTMP? What about HTTP? What about HLS? The history and use scenarios of RTMP, HTTP and HLS. Please read [RTMP PK HLS](v1_EN_RTMP.PK.HTTP)
+How to choose a delivery protocol? What about RTMP? What about HTTP? What about HLS? The history and use scenarios of RTMP, HTTP and HLS. Please read [Delivery Method](v3_EN_DeliveryMethod)
 
 ## [Embedded HTTP Server](v2_EN_HTTPServer)
 
