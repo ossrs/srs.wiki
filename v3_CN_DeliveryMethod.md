@@ -1,6 +1,7 @@
 **[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Delivery Method](#)**
 
-目前用到的分发有三种：
+目前用到的分发有三类：
+
 1. LIVE streaming: RTMP/HTTP-FLV/HTTP-TS/HTTP-MP3，这种都是内存直接把内容给客户端了，通过TCP传输。对接CDN一般是用RTMP，譬如用RTMP推送流到CDN。
 1. LIVE psedo streaming:HLS/DASH/HDS，这种切片协议，内容存储的要求很低，一般就几十秒，老的内容切片要删除，所以不用云存储，就本地磁盘就可以。
 1. VOD: DVR录制直播成点播，时移直播，这种都是点播到范畴，需要云存储。
