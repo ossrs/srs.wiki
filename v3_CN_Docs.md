@@ -76,7 +76,7 @@ SRS如何支持RTMP流？如何配置SRS分发RTMP流？参考：[Delivery RTMP]
 
 ## [流媒体分发方式](v3_CN_DeliveryMethod)
 
-如何选择分发协议？RTMP的优势在哪里？什么时候用HTTP-FLV？HLS优势和缺点是什么？为什么要DASH？参考：[Delivery Methods](v3_CN_DeliveryMethod)
+如何选择分发协议？RTMP的优势在哪里？什么时候用HTTP-FLV？HLS优势和缺点是什么？为什么要DASH？参考：[Delivery Method](v3_CN_DeliveryMethod)
 
 > 备注：SRS1或2叫做`RTMP PK HLS`。
 
