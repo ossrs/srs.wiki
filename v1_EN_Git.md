@@ -27,17 +27,15 @@ To checkout SRS3.0 branch(if no 3.0release branch, it's develop):
 git pull && git checkout develop
 ```
 
-Note: The master branch is main release.
-
 ## SRS Branches
 
 Each release will branch with hotfix, for example, 1.0release with latest bug fixed.
 
-The main stable branch is the main release branch. The hotfixes will be merged from release to master every 1 or 2 months. For example, the hotfixes of 1.0release will be merged to master for 1.0r1, 1.0r2 to 1.0rN.
+The master branch used as links. All release branches, including 1.0release, 2.0release, are stable branch.
 
-The develop is the dev branch, for example, 2.0 dev branch.
+The develop is the dev branch.
 
-The stable is: master >= 1.0release >> develop.
+The stable is: 2.0release/1.0release >> develop.
 
 ## How to get code?
 
