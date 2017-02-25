@@ -29,7 +29,7 @@ git pull && git checkout develop
 
 ## SRS Branches
 
-Each release will branch with hotfix, for example, 1.0release with latest bug fixed.
+Each release will branch with hotfix, for example, 1.0release or 2.0release with latest bug fixed.
 
 The master branch used as links. All release branches, including 1.0release, 2.0release, are stable branch.
 
