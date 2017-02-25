@@ -43,7 +43,7 @@ git pull && git checkout develop
 
 ## SRS Branches
 
-稳定的SRS版本会新建branch，譬如1.0release。1.0release是1.0的release，有最新的bug fix。
+稳定的SRS版本会新建branch，譬如1.0release，或2.0release。1.0release是1.0的release，有最新的bug fix。
 
 Master分支目前用做了链接和说明。
 
