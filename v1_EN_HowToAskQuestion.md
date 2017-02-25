@@ -4,11 +4,11 @@
 
 When blocked by question, please:
 
-1. First, read the bellow [FAQs](v1_EN_HowToAskQuestion#faq).
+1. First, read the bellow [FAQs](#faq).
 1. Second, search with the [issues][issues].
 1. Third, read relative [wiki][wiki].
 1. Forth, ask some guys in wechat[group] group.
-1. Finally, file an [issues][new], please follow the [rules](v1_EN_HowToAskQuestion#file-issue).
+1. Finally, file an [issues][new], please follow the [rules](#file-issue).
 
 ## FAQ
 
@@ -19,20 +19,20 @@ First FAQs:
 
 Others:
 
-* How to build: [Build](v1_EN_Build)
-* The hardware required: [Build](v1_EN_Build)
-* The os required: [Build](v1_EN_Build)
-* Why publish/play failed when SRS start ok? Maybe you should disable selinux and stop iptables: [Build](v1_EN_Build)
-* How to use the cluster: [Cluster](v1_Cluster)
-* The performance benchmark: [Performance](v1_EN_Performance)
-* What is the license of SRS? Why MIT? Please see: [License](https://github.com/ossrs/srs/blob/master/LICENSE)
+* How to build: [Build](v2_EN_Build)
+* The hardware required: [Build](v2_EN_Build)
+* The os required: [Build](v2_EN_Build)
+* Why publish/play failed when SRS start ok? Maybe you should disable selinux and stop iptables: [Build](v2_EN_Build)
+* How to use the cluster: [Cluster](v2_Cluster)
+* The performance benchmark: [Performance](v2_EN_Performance)
+* What is the license of SRS? Why MIT? Please see: [License](https://github.com/ossrs/srs/blob/develop/LICENSE)
 * How to run the demo pages of SRS: [Demo](v1_EN_SampleDemo)
-* The authors and contributors: [Readme](https://github.com/ossrs/srs/tree/1.0release#authors)
-* The architecture of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#architecture)
-* The key features of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#summary)
-* The releases of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#releases)
-* Comparaton to other servers: [Compare](v1_EN_Compare)
-* The history of SRS: [Readme](https://github.com/ossrs/srs/tree/1.0release#history)
+* The authors and contributors: [Readme](https://github.com/ossrs/srs/tree/2.0release#authors)
+* The architecture of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#architecture)
+* The key features of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#summary)
+* The releases of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#releases)
+* Comparaton to other servers: [Compare](v2_EN_Compare)
+* The history of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#history)
 
 File new bug when you still have questions, please follow the following bug template.
 
