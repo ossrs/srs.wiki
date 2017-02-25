@@ -6,9 +6,9 @@
 
 ## Fast Checkout
 
-很多人希望缩减仓库大小，很多doc和3rdparty中的第三方代码压缩包。我在这里集中说明一次，为何需要把doc收集那么全？这个不言自明，srs中23%的代码都是注释，注释会说明是哪个文档的哪一页，难道还需要再下载一次这个文档吗？为何需要把依赖的第三方代码放进来，譬如ffmpeg和nignx还有openssl？谁会无聊到再执行几个命令去下载？
+很多人希望缩减仓库大小，很多doc和3rdparty中的第三方代码压缩包。我在这里集中说明一次，为何需要把doc收集那么全？这个不言自明，srs中23%的代码都是注释，注释会说明是哪个文档的哪一页，难道还需要再下载一次这个文档吗？为何需要把依赖的第三方代码放进来，譬如ffmpeg和nignx还有openssl？再去下载这些相关的程序会比较麻烦，而且对于新手来说，下载正确的版本和编译都是比较复杂的问题。为了好用，大一点的仓库我觉得而是可以接受的。
 
-为何不做这些改变？这些是次要复杂度，仓库多大对于代码质量没有任何影响。而且更重要的是，国内很多git镜像站点，SRS是同步更新的，阿里云提供服务的oschina，我git clone一次是40秒左右。难道一定得是3秒clone下来才叫做满意吗？不要纠缠这个问题了。
+为何不做这些改变？这些是次要复杂度，仓库多大对于代码质量没有任何影响。而且更重要的是，国内很多git镜像站点，SRS是同步更新的，阿里云提供服务的oschina，我git clone一次是40秒左右。这个问题就变成一个小问题了。
 
 如何使用国内镜像站点clone，然后把服务器设置为github上？这样和直接从github上clone一模一样了。执行下面的命令就可以了：
 
@@ -47,11 +47,9 @@ git pull && git checkout develop
 
 稳定的SRS版本会新建branch，譬如1.0release。1.0release是1.0的release，有最新的bug fix。
 
-Master分支是主要的release，目前就是1.0。对比1.0release分支，master分支bug fix频率低，每隔1-2个月会集中merge 1.0release的bug fix到master。
+Master分支目前用做了链接和说明。
 
-develop是开发版，目前是2.0。
-
-所以稳定度master >= 1.0release >> develop.
+所以稳定度 2.0release/1.0release >> develop.
 
 ## Get SRS Code
 
@@ -65,7 +63,7 @@ develop是开发版，目前是2.0。
 git clone https://github.com/ossrs/srs
 ```
 
-其他镜像git地址: https://github.com/ossrs/srs/tree/1.0release#mirrors
+其他镜像git地址: https://github.com/ossrs/srs/tree/develop#mirrors
 
 ## Update SRS Code
 
