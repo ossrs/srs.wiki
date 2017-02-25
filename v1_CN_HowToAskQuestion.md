@@ -24,7 +24,7 @@
 * 如何编译？SRS需要什么硬件环境？SRS需要什么软件环境？ 参考[Build](v2_CN_Build)
 * 为何看不到流？可能是防火墙问题，参考[Build](v2_CN_Build)
 * 如何搭建集群：参考[Cluster](v1_Cluster)
-* 如何测SRS性能：参考[Performance](v2_CN_Performance)
+* 如何测SRS性能：参考[Performance](v1_CN_Performance)
 * SRS的授权是MIT？参考[License](https://github.com/ossrs/srs/blob/develop/LICENSE)
 * 如何看SRS的DEMO？如何一步一步编译SRS的DEMO？参考[Readme](v1_EN_SampleDemo)
 * SRS的主要作者是谁？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#authors)
