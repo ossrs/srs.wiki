@@ -232,6 +232,7 @@ api-server的日志：
 * 文件名规则：[#179](https://github.com/ossrs/srs/issues/179)
 * DVR时HTTP回调：[#274](https://github.com/ossrs/srs/issues/274)
 * DVR支持MP4格式：[#738](https://github.com/ossrs/srs/issues/738)
+* 如何录制成一个文件：[#776](https://github.com/ossrs/srs/pull/776)
 
 ## Reload
 
