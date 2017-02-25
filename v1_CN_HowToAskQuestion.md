@@ -21,23 +21,23 @@
 
 下面的问题也经常问到：
 
-* 如何编译：参考[Build](v1_CN_Build)
-* SRS需要什么硬件环境：参考[Build](v1_CN_Build)
-* SRS需要什么软件环境：参考[Build](v1_CN_Build)
-* 为何看不到流？可能是防火墙问题，参考[Build](v1_CN_Build)
-* 如何搭建集群：参考[Cluster](v1_Cluster)
-* 如何测SRS性能：参考[Performance](v1_CN_Performance)
+* 如何编译：参考[Build](v2_CN_Build)
+* SRS需要什么硬件环境：参考[Build](v2_CN_Build)
+* SRS需要什么软件环境：参考[Build](v2_CN_Build)
+* 为何看不到流？可能是防火墙问题，参考[Build](v2_CN_Build)
+* 如何搭建集群：参考[Cluster](v2_Cluster)
+* 如何测SRS性能：参考[Performance](v2_CN_Performance)
 * SRS的授权是MIT？参考[License](https://github.com/ossrs/srs/blob/master/LICENSE)
-* 如何看SRS的DEMO？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#usagesimple)
-* 如何一步一步编译SRS的DEMO？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#usagedetail)
-* SRS的主要作者是谁？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#authors)
-* SRS的架构是什么？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#architecture)
-* SRS的功能有哪些，哪些是开发中的？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#summary)
-* SRS发布的版本有哪些？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#releases)
+* 如何看SRS的DEMO？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#usagesimple)
+* 如何一步一步编译SRS的DEMO？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#usagedetail)
+* SRS的主要作者是谁？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#authors)
+* SRS的架构是什么？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#architecture)
+* SRS的功能有哪些，哪些是开发中的？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#summary)
+* SRS发布的版本有哪些？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#releases)
 * SRS和Nginx-Rtmp/CRtmpServer/Red5/Wowza/FMS/Helix相比，优势在哪里？参考[Readme](https://github.com/ossrs/srs/tree/1.0release#compare)
 * SRS最近有哪些更新？参考[Change Logs](https://github.com/ossrs/srs#change-logs)
 
-没有找到你的问题？试试其他的[步骤](v1_CN_HowToAskQuestion#step)
+没有找到你的问题？试试其他的[步骤](#step)
 
 ## File Issue
 
