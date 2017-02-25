@@ -231,6 +231,7 @@ The bugs of dvr:
 * The dir and filename rules: [#179](https://github.com/ossrs/srs/issues/179)
 * The http callback for dvr: [#274](https://github.com/ossrs/srs/issues/274)
 * The MP4 format support: [#738](https://github.com/ossrs/srs/issues/738)
+* How to DVR multiple segments to a file?  Read [#776](https://github.com/ossrs/srs/pull/776).
 
 ## Reload
 
