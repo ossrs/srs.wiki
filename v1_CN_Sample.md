@@ -14,6 +14,18 @@ SRS真实的应用实例。
 1. 学习流媒体可以用SRS。SRS提供了大量的协议的文档，wiki，和文档对应的代码，详细的issues，流媒体常见的功能实现，还有新流媒体技术的尝试。
 1. 还可以装逼用，在SRS微信群里涉及到很多流媒体和传输的问题，是个装逼的好平台。
 
+## UPYUN
+
+[又拍云直播部分](https://www.upyun.com/solutions/video.html)，在SRS3基础上深度定制的版本。
+
+## bravovcloud
+
+[观止云直播服务器](http://www.bravovcloud.com/product/yff/)，在SRS3基础上深度定制的版本。
+
+## gosun
+
+[高升CDN直播部分](http://www.gosun.com/service/streaming_acceleration.html)，在SRS2的基础上深度定制的版本。
+
 ## 北京云博视
 
 2014.10.10 by 谁变  63110982<br/>
