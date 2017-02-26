@@ -29,7 +29,7 @@ Others:
 * The architecture of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#architecture)
 * The key features of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#summary)
 * The releases of SRS: [Readme](https://github.com/ossrs/srs/tree/2.0release#releases)
-* Comparaton to other servers: [Compare](https://github.com/ossrs/srs/tree/2.0release#compare)
+* Comparaton to other servers: [Compare](https://github.com/ossrs/srs/tree/2.0release#compare) and [Product](v1_CN_Compare).
 * The history and change logs of SRS: [Readme](https://github.com/ossrs/srs/tree/develop#change-logs)
 * Who are using SRS? What's the applications? How to deploy in CDN? How to deploy origin to delivery to multiple CDNs? Read [Applications](v1_CN_Sample).
 
