@@ -33,6 +33,7 @@
 * SRS发布的版本有哪些？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#releases)
 * SRS和Nginx-Rtmp/CRtmpServer/Red5/Wowza/FMS/Helix相比，优势在哪里？参考[Readme](https://github.com/ossrs/srs/tree/2.0release#compare)
 * SRS最近有哪些更新？参考[Change Logs](https://github.com/ossrs/srs/tree/develop#change-logs)
+* 都有谁在用SRS？如何和CDN配合使用SRS？为何要自己搭源站？参考[Applications](v1_CN_Sample)
 
 没有找到你的问题？试试其他的[步骤](#step)
 
