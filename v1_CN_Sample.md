@@ -24,7 +24,7 @@ SRS真实的应用实例。
 
 ## gosun
 
-2015，[高升CDN直播部分](http://www.gosun.com/service/streaming_acceleration.html)，在SRS2的基础上深度定制的版本。
+2014.11，[高升CDN直播部分](http://www.gosun.com/service/streaming_acceleration.html)，在SRS1的基础上深度定制的版本。
 
 ## 北京云博视
 
