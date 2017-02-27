@@ -42,9 +42,9 @@ How to get the SRS logs? How to trace logs to console? How to get less verbose l
 
 The architecture for all SRS developers。Please read [SRS Architecture](v3_EN_Architecture)
 
-## [RTMP URL & Vhost](v1_EN_RtmpUrlVhost)
+## [RTMP URL & Vhost](v3_EN_RtmpUrlVhost)
 
-What is the vhost or app or stream of RTMP? How to pass the authentication params to the server in the RTMP URL? Please read [RTMP URL & Vhost](v1_EN_RtmpUrlVhost)
+What is the vhost or app or stream of RTMP? How to pass the authentication params to the server in the RTMP URL? Please read [RTMP URL & Vhost](v3_EN_RtmpUrlVhost)
 
 ## [RTMP Handshake](v1_EN_RTMPHandshake)
 

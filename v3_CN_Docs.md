@@ -46,9 +46,9 @@ SRS的实际应用，可以用SRS实际做点什么？参考：[Examples/Samples
 
 SRS开发者必看的基础wiki，SRS的基础架构。链接：[Architecture](v3_CN_Architecture)
 
-## [RTMP URL & Vhost](v1_CN_RtmpUrlVhost)
+## [RTMP URL & Vhost](v3_CN_RtmpUrlVhost)
 
-搞不清楚RTMP的那些个vhost/app/stream？特别还有参数的时候？参考链接：[RTMP URL & Vhost](v1_CN_RtmpUrlVhost)
+搞不清楚RTMP的那些个vhost/app/stream？特别还有参数的时候？参考链接：[RTMP URL & Vhost](v3_CN_RtmpUrlVhost)
 
 ## [RTMP握手协议](v1_CN_RTMPHandshake)
 

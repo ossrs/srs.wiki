@@ -8,7 +8,7 @@ There are three major delivery methods for media streaming:
 
 # RTMP PK HTTP
 
-The two major delivery methods on internet, [HLS](v1_EN_DeliveryHLS)
+The two major delivery methods on internet, [HLS](v3_EN_DeliveryHLS)
 and [RTMP](v1_EN_DeliveryRTMP).
 
 Ignore other delivery protocol, which is not used on internet:
@@ -75,7 +75,7 @@ SRS3 will support DASH.
 
 ## Use Scenario
 
-See [HTTP](v1_EN_DeliveryHLS)
+See [HTTP](v3_EN_DeliveryHLS)
 and [RTMP](v1_EN_DeliveryRTMP)
 
 I recomment to use these delivery protocols in:
