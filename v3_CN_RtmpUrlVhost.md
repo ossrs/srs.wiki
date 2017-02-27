@@ -1,12 +1,12 @@
 **[HOME](Home) > [CN(1.0)](v3_CN_Home) > [RTMP URL](#)**
 
-# RTMP的URL/Vhost规则
+# URL Specification
 
 RTMP的url其实很简单，vhost其实也没有什么新的概念，但是对于没有使用过的同学来讲，还是很容易混淆。几乎每个新人都必问的问题：RTMP那个URL推流时应该填什么，什么是vhost，什么是app？
 
 RTMP和HLS的优势参考：[HLS](v3_CN_DeliveryHLS)
 
-## 应用场景
+## Use Scenarios
 
 Vhost的主要应用场景包括：
 * 一个分发网络支持多个客户：譬如CDN，一个分发网络中，有N个客户公用一套流媒体系统，如何区分用户，计费，监控等等？通过app么？大家可能都叫做live之类。最好是通过各自的域名。
@@ -14,7 +14,7 @@ Vhost的主要应用场景包括：
 
 总之，vhost作为应用配置的单元，能隔离客户，应用不同的配置。
 
-## 标准RTMP URL
+## Standard RTMP URL
 
 标准RTMP URL指的是最大兼容的RTMP URL，基本上所有的服务器和播放器都能识别的URL，和HTTP URL其实很相似，例如：
 
@@ -31,7 +31,7 @@ Vhost的主要应用场景包括：
 * App：RTMP的Application（应用）名称，可以类比为文件夹。以文件夹来分类不同的流，没有特殊约定，可以任意划分。
 * Stream：RTMP的Stream（流）名称，可以类比为文件。
 
-## NoVhost
+## NO Vhost
 
 其实，vhost大多数用户都用不到，而且不推荐用，有点复杂。一般的用户用app就可以了。因为vhost/app/stream，只是一个分类方法而已；vhost需要在配置文件中说明，app/stream都不需要配置。
 
@@ -53,7 +53,7 @@ vhost __defaultVhost__ {
 
 另外，读书栏目可以用app名称为`reader`，栏目下的某个聊天室叫`红楼梦`，这个页面的流可以用：`rtmp://yourdomain.com/reader/red_mansion`，所有在这个聊天室的人都是播放这个流。
 
-## Vhost的应用
+## Vhost Use Scenarios
 
 RTMP的Vhost和HTTP的Vhost概念是一样的：虚拟主机。详见下表（假设域名demo.srs.com被解析到IP为192.168.1.10的服务器）：
 
@@ -67,7 +67,7 @@ Vhost主要的作用是：
 * 域名调度：CDN分发内容时，需要让用户访问离自己最近的边缘节点，边缘节点再从源站或上层节点获取数据，达到加速访问的效果。一般的做法就是Host是DNS域名，这样可以根据用户的信息解析到不同的节点。
 * 支持多配置：有时候需要使用不同的配置，考虑一个支持多终端（PC/Apple/Android）的应用，PC上RTMP分发，Apple和Android是HLS分发，如何让PC延迟最低，同时HLS也能支持，而且终端播放时尽量地址一致（降低终端开发难度）？可以使用两个Vhost，PC和HLS；PC配置为最低延迟的RTMP，并且将流转发给HLS的Vhost，可以对音频转码（可能不是H264/AAC）后切片为HLS。PC和HLS这两个Vhost的配置肯定是不一样的，播放时，流名称是一样，只需要使用不同的Host就可以。
 
-### Vhost支持多用户
+### Multiple Customers
 
 假设cctv和wasu都运行在一台边缘节点(192.168.1.10)上，用户访问这两个媒体的流时，Vhost的作用见下表：
 
@@ -86,11 +86,11 @@ vhost show.wasu.cn {
 }
 ```
 
-### Vhost域名调度
+### DNS GSLB
 
 详细参考DNS和CDN的实现。
 
-### Vhost支持多配置
+### Config Unit
 
 以上面举的例子，若cctv需要延迟最低（意味着启动时只有声音，画面是黑屏），而wasu需要快速启动（打开就能看到视频，服务器cache了最后一个gop，延迟会较大）。
 
@@ -108,7 +108,7 @@ vhost show.wasu.cn {
 
 总之，这两个Vhost的配置完全没有关系，不会相互影响。
 
-## \_\_defaultVhost\_\_
+## Default Vhost
 
 FMS的\_\_defaultVhost\_\_是默认的vhost，当用户请求的vhost没有匹配成功时，若配置了defaultVhost，则使用它来提供服务。若匹配失败，也没有defaultVhost，则返回错误。
 
@@ -127,7 +127,7 @@ vhost demo.srs.com {
 
 defaultVhost和其他vhost的规则一样，只是用来匹配那些没有匹配成功的vhost的请求的。
 
-## 访问指定的Vhost
+## Locate Vhost
 
 如何访问某台服务器上的Vhost？有两个方法：
 * 配置hosts：因为Vhost实际上就是DNS解析，所以可以配置客户端的hosts，将域名（Vhost）解析到指定的服务器，就可以访问这台服务器上的指定的vhost。
@@ -158,7 +158,7 @@ RTMP URL: rtmp://demo.srs.com/live/livestream
 
 访问其他服务器的流也类似。
 
-## FMLE的奇怪URL方式
+## URL of FMLE
 
 FMLE推流时，URL那个地方，有三个可以输入的框，参考[Adobe FMLE](http://help.adobe.com/en_US/FlashMediaLiveEncoder/3.0/Using/WS5b3ccc516d4fbf351e63e3d11c104ba878-7ff7.html)：
 * FMS URL: 需要输入rtmp://host:port/app，例如：rtmp://demo.srs.com/live
@@ -192,7 +192,7 @@ HDS: not support yet.
 
 既然谈到了RTMP URL中的参数，下一章就说说这个。
 
-## RTMP URL参数
+## Parameters in URL
 
 RTMP URL一般是不带参数，类似于http的query，有时候为了特殊的要求，会在RTMP URL中带参数，譬如：
 * Vhost：前面讲过，在app后面加参数，可以访问指定服务器的指定Vhost。这个SRS的特殊约定，方便排错。
@@ -214,7 +214,7 @@ stream.play("livestream");
 * NetConnection.connect(vhost+app)：这一步会完成握手，connect到vhost，切换到app。类似于登录到vhost后，cd到app这个目录。也就是vhost的验证，都可以在这一步做，也就是指定vhost也是在一步了，所以app后面跟的参数都是和vhost/app相关的。
 * NetStream.play(stream)：这一步是播放指定的直播流。所以和stream相关的事件，都可以传递参数，譬如Adobe的event。SRS是没有这些事件的，流启动时，若配置了HLS会自动开始切片。
 
-## SRS的URL规则
+## URL of SRS
 
 SRS只做简化的事情，绝对不把简单的事情搞复杂。
 
@@ -252,7 +252,7 @@ SRS常见的三种RTMP URL，详细见下表：
 | rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | 运维对特定服务器排错 |
 | rtmp://demo.srs.com/live?key=ER892ID839KD9D0A1D87D/livestream | token验证用户，或者带宽测试的key验证 |
 
-## SRS的Vhost
+## Example Vhosts in SRS
 
 SRS的full.conf配置文件中，有很多Vhost，主要是为了说明各个功能，每个功能都单独列出一个vhost。所有功能都放在demo.srs.com这个vhost中。
 
