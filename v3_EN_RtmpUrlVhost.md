@@ -31,7 +31,7 @@ It is:
 * App：The application for RTMP, similar to the directory of resource(stream).
 * Stream：The stream for RTMP, similar to the resource(file) in specified app.
 
-## NoVhost
+## NO Vhost
 
 However, most user donot need the vhost, and it's a little complex, so donot use it when you donot need it. Most user actually only need app and stream.
 
@@ -53,7 +53,7 @@ When generate the pages, add new stream, the config of SRS no need to change. Fo
 
 The reader category can use app `reader`, and the `red_mansion` chat room can use the url `rtmp://yourdomain.com/reader/red_mansion`.
 
-## Vhost Use scenario
+## Vhost Use Scenarios
 
 The vhost of RTMP is same to HTTP virtual server. For example, the demo.srs.com is resolve to 192.168.1.10 by dns or hosts:
 
@@ -67,7 +67,7 @@ The use scenario of vhost:
 * DNS scheduler: When CDN delivery content, the fast edge for the specified user is resolved for the dns name. We can use vhost as the dns name to scheduler user to different edge.
 * Multiple Config sections: Sometimes we need different config, for example, to delivery RTMP for PC and transcode RTMP to HLS for android and IOS, we can use one vhost to delivery RTMP and another for HLS.
 
-### Vhost For Multiple Customers
+### Multiple Customers
 
 For example, we got two customers cctv and wasu, use the same edge server 192.168.1.10, when user access the stream of these two customers:
 
@@ -86,11 +86,11 @@ vhost show.wasu.cn {
 }
 ```
 
-### Vhost For DNS scheduler
+### DNS GSLB
 
 Please refer to the tech for DNS and CDN.
 
-### Vhost For Multiple Config
+### Config Unit
 
 For example, two customers cctv and wasu, and cctv needs mininum latency, while wasu needs fast startup. 
 
@@ -108,7 +108,7 @@ vhost show.wasu.cn {
 
 These two vhosts is completely isolated.
 
-## \_\_defaultVhost\_\_
+## Default Vhost
 
 The default vhost is \_\_defaultVhost\_\ introduced by FMS. When mismatch and vhost not found, use the default vhost if configed.
 
@@ -126,7 +126,7 @@ Then, when user access the vhost:
 
 The rule of default vhost is same to other vhost, the default is used for the vhost not matched and not find.
 
-## Access Specified Vhost
+## Locate Vhost
 
 There are two ways to access the vhost on server:
 * DNS name: When access the dns name equals to the vhost, by dns resolve or hosts file, we can access the vhost on server.
@@ -157,7 +157,7 @@ The ways to access the url on edge servers:
 
 It is sample way to access other servers.
 
-## The Publish URL of FMLE
+## URL of FMLE
 
 The publish URL of FMLE, see: [Adobe FMLE](http://help.adobe.com/en_US/FlashMediaLiveEncoder/3.0/Using/WS5b3ccc516d4fbf351e63e3d11c104ba878-7ff7.html)：
 * FMS URL: The tcUrl, the vhost and app. For example: rtmp://demo.srs.com/live
@@ -192,7 +192,7 @@ HDS: not support yet.
 
 The next section descripts the parameters of RTMP url.
 
-## Parameters in RTMP URL
+## Parameters in URL
 
 There is no parameters for RTMP URL, similar to query string of HTTP, we can pass parameters in RTMP URL for SRS:
 * Vhost：Specifies the vhost in the RTMP URL for SRS.
@@ -214,7 +214,7 @@ From the perspective of RTMP protcol:
 * NetConnection.connect(vhost+app): Complete the handshake protocol, send the connect packet to connect at the vhost and app. The parameters, for instance, the token or vhost, must specifies in the tcUrl(vhost/app).
 * NetStream.play(stream): Send a play packet and start play the stream.
 
-## RTMP URL of SRS
+## URL of SRS
 
 SRS always simplify the problem, never make it more complex.
 
@@ -252,7 +252,7 @@ The RTMP URL of SRS:
 | rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | URL specifies vhost |
 | rtmp://demo.srs.com/live?key=ER892ID839KD9D0A1D87D/livestream | URL specifies token authentication |
 
-## Vhost of SRS config
+## Example Vhosts in SRS
 
 The full.conf of conf of SRS contains many vhost, which used to show each feature. All features is put into the vhost demo.srs.com:
 
