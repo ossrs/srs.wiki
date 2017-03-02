@@ -14,7 +14,7 @@ SRS真实的应用实例。
 1. 学习流媒体可以用SRS。SRS提供了大量的协议的文档，wiki，和文档对应的代码，详细的issues，流媒体常见的功能实现，还有新流媒体技术的尝试。
 1. 还可以装逼用，在SRS微信群里涉及到很多流媒体和传输的问题，是个装逼的好平台。
 
-## BOSNIA: Forward+EXEC
+## Europe: Forward+EXEC
 
 BEGINHO STREAMING PROJECT
 
