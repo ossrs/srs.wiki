@@ -14,6 +14,106 @@ SRS真实的应用实例。
 1. 学习流媒体可以用SRS。SRS提供了大量的协议的文档，wiki，和文档对应的代码，详细的issues，流媒体常见的功能实现，还有新流媒体技术的尝试。
 1. 还可以装逼用，在SRS微信群里涉及到很多流媒体和传输的问题，是个装逼的好平台。
 
+## BOSNIA: Forward+EXEC
+
+BEGINHO STREAMING PROJECT
+
+I needed solution for pushing streams from origin server 
+to edge server. On origin server all streams are avaliable 
+in multicast (prepared with ffmpeg, h264 in mpegts container). 
+But routing multicast through GRE tunnel to the edge 
+server was very buggy. Any networks hickups in origin-edge 
+route were affecting streams in bad way (freezeing, pixelation and such)...
+So, I found SRS project and after some reading of docs, I 
+decided to give it a try. Most intereseting feature of SRS 
+to me was a "forward" option. It allows to push all streams 
+you have avaliable on local server (SRS origin) to remote 
+server (SRS edge) with a single line in config file.
+https://github.com/ossrs/srs/wiki/v1_EN_SampleForward
+
+SRS2 config on origin server:
+```
+    vhost __defaultVhost__ {
+           forward         xxx:19350;
+    }
+```
+
+I "told" to ffmpegs on transcoder to publish stream to rtmp, 
+instead of multicast (and yes, I used multicast group as rtmp stream name):
+```
+    ffmpeg -i udp://xxx:1234 -vcodec libx264 -acodec libfdk_aac \
+      -metadata service_name="Channel 1" -metadata service_provider="PBS" \
+      -f flv rtmp://xxx:1935/live/xxx:1234
+```
+
+Tested stream with ffprobe:
+```
+    [root@encoder1 ~]# ffprobe rtmp://xxx:1935/live/xxx:1234
+    Input #0, flv, from 'rtmp://xxx:1935/live/xxx:1234':
+      Metadata:
+        service_name    : Channel 1
+        service_provider: PBS
+        encoder         : Lavf57.24.100
+        server          : SRS/2.0.209(ZhouGuowen)
+        srs_primary     : SRS/1.0release
+        srs_authors     : winlin,wenjie.zhao
+        server_version  : 2.0.209
+      Duration: N/A, start: 0.010000, bitrate: N/A
+        Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 128 kb/s
+        Stream #0:1: Video: h264 (High), yuvj420p(pc, bt709), 720x576 [SAR 16:11 DAR 20:11], 24 fps, 24 tbr, 1k tbn
+```
+
+On edge server (example IP xxx), there is a streaming software 
+wich accepts only mpegts as source. So, after receiving rtmp streams 
+from origin server, I needed all streams back to mpegts.
+SRS have support for several types for output (hls, hds, rtmp, http-flv...) 
+but not mpegts, and i need udp mpegts. Then I asked Winlin for help 
+and he suggested to use SRS3 on edge server, as SRS3 have an feature 
+that SRS2 dont, and thats "exec" option. In SRS3 config, you can use 
+exec option, to call ffmpeg for every incoming stream and convert it to
+whatever you like. I compiled SRS3 with "--with-ffmpeg" switch 
+(yes, source tree comes with ffmpeg in it) on edge server and...
+
+SRS3 config on edge:
+```
+    listen              19350;
+    max_connections     1024;
+    srs_log_tank        file;
+    srs_log_file        ./objs/srs.slave.log;
+    srs_log_level       error;
+    vhost __defaultVhost__ {
+        exec {
+            enabled     on;
+            publish     ./objs/ffmpeg/bin/ffmpeg -v quiet -re -i rtmp://127.0.0.1:1935/[app]?vhost=[vhost]/[stream] -c copy -vbsf h264_mp4toannexb -f mpegts "udp://[stream]?localaddr=127.0.0.1&pkt_size=1316";
+        }
+    }
+```
+
+FFmpeg will convert all incoming streams to udp mpegts, binding them 
+to lo (127.0.0.1) interface (you dont want multicast to leak all around).
+SRS3 will use [stream] for udp address, thats why rtmp stream have name 
+by its multicast group on origin server ;)
+When converting from rtmp to mpegts, "-vbsf h264_mp4toannexb" option is needed!
+After starting SRS3 with this config, i checked is stream forwarded from 
+master server properly. So, ffprobe again, now on edge server:
+```
+    [root@edge ~]# ffprobe  udp://xxx:1234?localaddr=127.0.0.1
+    Input #0, mpegts, from 'udp://xxx:5002?localaddr=127.0.0.1':
+      Duration: N/A, start: 29981.146500, bitrate: 130 kb/s
+      Program 1
+        Metadata:
+          service_name    : Channel 1
+          service_provider: PBS
+        Stream #0:0[0x100]: Video: h264 (High) ([27][0][0][0] / 0x001B), yuvj420p(pc, bt709), 720x576 [SAR 16:11 DAR 20:11], 24 fps, 24 tbr, 90k tbn, 180k tbc
+        Stream #0:1[0x101]: Audio: aac ([15][0][0][0] / 0x000F), 48000 Hz, stereo, fltp, 130 kb/s
+```
+
+I keep adding new streams with ffmpeg at origin server and they are avaliable 
+on slave server after second or two. Its almost a year when I started this origin 
+and edge SRS instances and they are still working without single restart ;)
+
+Many thanks to Winlin!
+
 ## LijiangTV
 
 [丽江热线](https://www.lijiangtv.com/live/)，丽江广播电视台。
