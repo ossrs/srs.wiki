@@ -2,13 +2,13 @@
 
 # Delivery RTMP
 
-The kernel feature of SRS is RTMP.
+Adobe RTMP stands for Real Time Message Protocol, which is the basic feature of SRS(Simple RTMP Server).
 
-The RTMP and HLS, see: [HLS](v1_EN_DeliveryHLS)
+About Apple HLS, another variety used protocol, please read [HLS](v1_EN_DeliveryHLS).
 
-For information about compare the RTMP and HLS, read [RTMP PK HLS](v1_EN_RTMP.PK.HTTP).
+About the different between RTMP and HLS, please read [RTMP or HLS](v1_EN_RTMP.PK.HTTP).
 
-For information about how to deploy SRS to support RTMP, read [Usage: RTMP](v1_EN_SampleRTMP).
+About how to deploy SRS as RTMP server, please read [Usage: RTMP](v1_EN_SampleRTMP).
 
 ## Use Scenario
 
