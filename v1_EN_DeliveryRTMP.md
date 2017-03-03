@@ -4,7 +4,7 @@
 
 Adobe RTMP stands for Real Time Message Protocol, which is the basic feature of SRS(Simple RTMP Server).
 
-The bellow are some useful links:
+For more information about protocol of SRS:
 
 1. About Apple HLS, another variety used protocol, please read [HLS](v1_EN_DeliveryHLS).
 1. About the different between RTMP and HLS, please read [RTMP or HLS](v1_EN_RTMP.PK.HTTP).
