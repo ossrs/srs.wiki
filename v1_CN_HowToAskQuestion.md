@@ -21,7 +21,7 @@
 
 下面的问题也经常问到：
 
-* 为何OBS推流失败？SRS显示找不到流名称？是因为OBS的翻译很扑街，参考[#796](https://github.com/ossrs/srs/issues/796)
+* 为何OBS推流失败？SRS显示找不到流名称？是因为OBS的翻译很扑街(Poor guy)，参考[#796](https://github.com/ossrs/srs/issues/796)
 * 如何支持HTTPS？如何支持HTTPS-FLV？参考[#792](https://github.com/ossrs/srs/issues/792)
 * 如何编译？SRS需要什么硬件环境？SRS需要什么软件环境？ 参考[Build](v2_CN_Build)
 * 为何看不到流？可能是防火墙问题，参考[Build](v2_CN_Build)
