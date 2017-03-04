@@ -21,6 +21,7 @@
 
 下面的问题也经常问到：
 
+* 如何支持HTTPS？如何支持HTTPS-FLV？参考[#792](https://github.com/ossrs/srs/issues/792)
 * 如何编译？SRS需要什么硬件环境？SRS需要什么软件环境？ 参考[Build](v2_CN_Build)
 * 为何看不到流？可能是防火墙问题，参考[Build](v2_CN_Build)
 * 如何搭建集群：参考[Cluster](v1_Cluster)
