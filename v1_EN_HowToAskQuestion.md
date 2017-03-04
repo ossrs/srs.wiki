@@ -19,6 +19,7 @@ First FAQs:
 
 Others:
 
+* How to config SRS to support HTTPS? Or, HTTPS-FLV? Read [#792](https://github.com/ossrs/srs/issues/792)
 * How to build? The hardware required? The os required? Read [Build](v2_EN_Build)
 * Why publish/play failed when SRS start ok? Maybe you should disable selinux and stop iptables: [Build](v2_EN_Build)
 * How to use the cluster: [Cluster](v1_Cluster)
