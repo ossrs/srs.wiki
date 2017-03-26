@@ -212,6 +212,6 @@ python ~/srs/research/code-statistic/csr.py ~/srs/src *.*pp utest,upp
 
 以上就是我所知道的流媒体服务器，特别是是直播流媒体服务器，目前来看SRS还是相当让我满意的。
 
-如果你希望知道其他服务器和SRS的PK结果，在QQ群里告知我，我看看然后加上。如果还不错，可以PK一下的话。
+如果你希望知道其他服务器和SRS的PK结果，在微信群里告知我，我看看然后加上。如果还不错，可以PK一下的话。
 
 Winlin 2014.5
