@@ -18,6 +18,8 @@ SRS是2013.9我从蓝汛离职后，我参考nginx_rtmp写了个简洁直播源�
 
 2014.10启动[SRS2.0][p2.0release]研发，预计6个月左右的研发周期，主要目标是完全了解和掌握st，简化服务器的客户端模型，以及其他小功能的完善。比较[大的方向][backlog]在3.0+支持。
 
+2017.3.3, [SRS2.0 r0](https://github.com/ossrs/srs/releases/tag/v2.0-r0)正式发布，足足延期了24个月，主要是工作太忙了，没有大块的时间维护SRS。2017年初换工作了，中间有2个月时间撸起袖子加油干的时间，就把r0给刨出来了。一共挣扎了869天(+100%)，234次(+5%)更新，新增1550次(+80%)提交，平均每天1.78次(-60%)提交，新增了2.69万行(+45%)代码，解决了229个(+27%)ISSUE。参考[微信文章](http://mp.weixin.qq.com/s/DJaRjZ_ItmpdUkA23cn5Dw).
+
 感谢我自己像个偏执狂一样独自坚持完成srs的定位，架构，编码，测试和文档。感谢父母的养育，老师的培养，尤其是初中的胡开群高昂老师，高中的周国文老师，大学的欧旭理老师。感谢刚毕业在大唐工作时何力对我的帮助，以及微软时期赵斌对于接口设计的教导。感谢蓝汛时期付亮副总裁，我的研发管理启蒙老师对我认可和支持；感谢蓝汛时期Micheal热情大气无私，以及精湛的能力教我解决蓝汛边缘服务器的异步状态问题，让我领悟到要不断学习和进步；感谢蓝汛流媒体团队的各位同事，陪我走过我技术发展的黄金时期之一，尤其是文杰和刘岐能把蓝汛流媒体团队发展更上一层楼。感谢观止创想各位老大信任和支持我的管理方法和工作，以及认同SRS的架构在SRS基础上开发商用服务器平台。感谢所有关注和使用SRS的公司和用户，以及SRS的贡献者和主作者们，共同推动SRS向前发展。
 
 SRS虽然是重新编码和架构(不使用一行任何公司的现有代码是开源软件的底线)，实际上过去三年在直播集群中积累的经验最重要。SRS是我对于软件设计和开发的一个总结，是我对于产品研发的最好诠释。周末没多少时间，不过好产品不是靠人力的，靠的是毅力，经验和信仰。我要做的是不断成长的产品，几十年的产品，不着急这一时半会儿。
@@ -83,7 +85,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * [experimental]支持远程控制台，链接： [console][console].
 * 其他小功能的完善。
 
-[SRS Release 2.0][2.0release]预计在2015.12发布alpha，暂时没有release版本的发布计划。
+[SRS Release 2.0][2.0release]于2017.3.3正式发布。
 
 ## Release3.0
 
@@ -95,12 +97,15 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 支持NGINX-RTMP的dvr control module功能。参考：[#459][bug459].
 * 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
 * 支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
+* 支持DVR 为MP4文件。参考: [#738][bug738].
+* [plan]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
 * [plan]支持截图，HttpCallback和Transcoder两种方式。参考：[#152][bug152].
 * [plan]支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
 * [plan]支持h.265直播，在RTMP中加入265支持，输出HLS。参考：[#465][bug465].
-* [plan]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
 * [plan]支持HLS边缘服务器。参考：[#466][bug466].
 * [plan]支持HLS低延迟模式。参考：[#468][bug468].
+* [plan]学习英语，重写English WIKI。
+* [plan]重写错误处理的工作流，准确定义异常情况。
 * [plan]其他。
 
 [SRS Release 3.0][3.0release]暂时没有发布计划。
@@ -167,6 +172,7 @@ Winlin
 [bug470]: https://github.com/ossrs/srs/issues/470
 [bug319]: https://github.com/ossrs/srs/issues/319
 [bug152]: https://github.com/ossrs/srs/issues/152
+[bug738]: https://github.com/ossrs/srs/issues/738
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
@@ -183,5 +189,5 @@ Winlin
 [console]: http://ossrs.net:1985/console
 
 [blog_go]: http://blog.csdn.net/win_lin/article/details/41379799
-[srs_go]: https://github.com/winlinvip/srs.go
+[srs_go]: https://github.com/ossrs/go-oryx
 [qgzxol]: http://www.qgzxol.com
