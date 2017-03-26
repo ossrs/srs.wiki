@@ -18,7 +18,9 @@ About the SRS History, Vision and Roadmap.
 
 2014.10 start [SRS2.0](v1_EN_Product#release20) development，6 months to complete，To research and master st, simplify client packet send model, and refine other small features. [Other features](v1_EN_Product#backlog) postponed to 3.0+。
 
-Thanks to winlin for creating, architecting, coding, testing and writing the wiki for SRS. Thanks to my parents and teachers. Thanks to my colleagues who helped me. Thanks to all contributors and users of SRS. Let's push SRS to be better together~
+2017.3.3, [SRS2.0 r0](https://github.com/ossrs/srs/releases/tag/v2.0-r0) was released, although delayed about 24 months. I was too busy and had very little time to push SRS. At early 2017, I got about 2 months to release SRS2.0, for I quit my job. Comparing 2.0 to 1.0, we spent 879 days(+100%), published 234 minor versions(+5%), pushed 1550 commits(+80%), averaged 1.78 commit per day(-60%), wrote 26.9k lines of code(+45%), fixed 229 issues(+27%). Please enjoy SRS2! For more information about SRS2r0, click [here](http://mp.weixin.qq.com/s/DJaRjZ_ItmpdUkA23cn5Dw).
+
+Thanks to myself for creating, architecting, coding, testing and writing the wiki for SRS. Thanks to my parents and teachers. Thanks to my colleagues who helped me. Thanks to all contributors and users of SRS. Let's push SRS to be better together~
 
 SRS will be a very important member in server software development.
 
@@ -76,7 +78,7 @@ Dev code: ZhouGuowen, my teacher.
 * [experimental]Support remote console management, read [console][console].
 * Other small changes.
 
-[SRS Release 2.0][2.0release] planned alpha on 2015.12, no plan for release.
+[SRS Release 2.0][2.0release] released at 2017.3.3.
 
 ## Release3.0
 
@@ -95,6 +97,8 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * [plan]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
 * [plan]Support HLS edge server, read [#466][bug466].
 * [plan]Support HLS realtime latency mode, read [#468][bug468].
+* [plan]Study English and rewrite the English WIKI.
+* [plan]Rewrite the error handling mechenism.
 * [plan]Others.
 
 [SRS Release 3.0][3.0release] no plan for release.
@@ -108,7 +112,7 @@ SRS 3.0+ features backlog:
 * Realtime：[FRSC][bug90]，[UDP in cluster][bug94]
 * Research SRS.GO implementation, read [SRS.GO project][srs_go] and the [GO Benchmark][blog_go].
 
-SRS features: the best or nothing!
+SRS features: The best or nothing!
 
 Winlin, 2014.10
 
