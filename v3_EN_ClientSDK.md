@@ -113,13 +113,15 @@ All SDKs are listed bellow:
 
 ## ALIYUN
 
-[阿里云](https://www.aliyun.com/)提供了推流和播放的SDK，[下载地址和文档](https://help.aliyun.com/document_detail/45270.html)。SDK是zip格式，目前没有开放源码，但是可以向其他CDN推流。
+[ALIYUN](https://www.aliyun.com/) provides encoder and player SDK, read [here](https://help.aliyun.com/document_detail/45270.html). Although SDK is not open-source, but it fine to publish/play stream to any server.
 
-编码器特性：
+The basic features of encoder:
 
 |Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
 |---|---|---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP|YES|NO|NO|
+
+The advanced features of encoder:
 
 |美颜|横竖屏|摄像头<br/>切换|对焦|动态码率|水印|贴纸|
 |---|---|---|---|---|---|---|
