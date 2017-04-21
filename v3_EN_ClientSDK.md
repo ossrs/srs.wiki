@@ -206,6 +206,6 @@ The low latency around 1s workflow is verified:
 +-----------------+         +-------+         +-----------+
 ```
 
-But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck!
+But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck! 
 
 Winlin 2017.4
