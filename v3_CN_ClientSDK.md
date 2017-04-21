@@ -66,9 +66,9 @@
 
 播放器特性：
 
-|Android|iOS|Codec|Transport|Lowlatency|Advanced<br/>Features|
-|---|---|---|---|---|---|
-|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|HTTPS|
+|Android|iOS|Codec|Transport|Lowlatency|
+|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
 
 播放器高级特性：
 
