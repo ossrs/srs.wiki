@@ -174,33 +174,31 @@ All SDKs are listed bellow:
 
 ## EXOPlayer
 
-[EXOPlayer](https://github.com/google/ExoPlayer)是基于Android新的播放器框架的新播放器，支持众多的协议，包括HTTP-FLV和HLS。虽然不支持RTMP，但是支持FLV，因此延迟可以比HLS低很多。
+The [EXOPlayer](https://github.com/google/ExoPlayer) is a Android player which support HTTP-FLV and HLS.
 
-播放器特性：
+The basic features of player:
 
 |Android|iOS|Codec|Transport|Lowlatency|
 |---|---|---|---|---|
 |YES|NO|H.264+AAC|FLV/HLS|YES|
 
-YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/FLV的方案，是3秒左右直播的一个可选方案。
+Using encoder YASEA and player EXOPlayer, we can make a Android solution for live streaming around 3s latency.
 
 ## LIBRTMP
 
-[LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
+The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
 
-[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v3_CN_SrsLibrtmp)。
+The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v3_EN_SrsLibrtmp)。
 
 ## PC
 
-PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
+Although the number of PC users are smaller, there are still some use scenarios for [OBS](https://github.com/jp9000/OBS) or [OBS Studio](https://github.com/jp9000/obs-studio).
 
-不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://github.com/jp9000/OBS)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
-
-PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
+The players for PC platform, either Flash(RTMP, FLV, HLS) or MSE(H5, DASH, videojs, FLV).
 
 ## Low Latency
 
-对于低延迟直播，下面的场景是验证过的，可以在1s左右：
+The low latency around 1s workflow is verified:
 
 ```
 +-----------------+         +-------+         +-----------+
@@ -208,6 +206,6 @@ PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs
 +-----------------+         +-------+         +-----------+
 ```
 
-当两端改成Android/iOS后，竟然没有一个SDK或者端考虑了如何支持低延迟，延迟他妈的全部都不考虑了，艹。
+But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck!
 
 Winlin 2017.4
