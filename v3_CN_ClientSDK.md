@@ -46,6 +46,10 @@
 * 背景音乐。
 * 混音。
 
+> H.265是单独的项目，参考[ks265codec](https://github.com/ksvc/ks265codec)。
+
+> 推流低延迟优化，只在[KSYLive_Android](https://github.com/ksvc/KSYLive_Android)中做了。
+
 播放器特性：
 
 |Android|iOS|Codec|Transport|Lowlatency|
@@ -54,18 +58,9 @@
 
 播放器高级特性：
 
-* 秒开。
-* 硬件解码和软件解码。
-* 视频旋转。
-* 播放截图。
-* 画面缩放。
-* 音量调节。
-* H.265。
-* 反交错。
-
-> H.265是单独的项目，参考[ks265codec](https://github.com/ksvc/ks265codec)。
-
-> 推流低延迟优化，只在[KSYLive_Android](https://github.com/ksvc/KSYLive_Android)中做了。
+|秒开|硬件<br/>解码|软件<br/>解码|音量|缩放|截图|旋转|H.265|反交错|HTTPS|弱网<br/>丢帧|
+|---|---|---|---|---|---|---|---|---|---|---|
+|YES|YES|YES|YES|YES|YES|YES|YES|YES|NO|NO|
 
 SDK链接：
 
@@ -99,13 +94,9 @@ SDK链接：
 
 播放器高级特性：
 
-* 秒开。
-* 硬件解码和软件解码。
-* 视频旋转。
-* 播放截图。
-* 画面缩放。
-* 音量调节。
-* HTTPS。
+|秒开|硬件<br/>解码|软件<br/>解码|音量|缩放|截图|旋转|H.265|反交错|HTTPS|弱网<br/>丢帧|
+|---|---|---|---|---|---|---|---|---|---|---|
+|YES|YES|YES|YES|YES|YES|YES|NO|NO|YES|NO|
 
 SDK链接：
 
@@ -124,6 +115,10 @@ SDK链接：
 |---|---|---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP|YES|NO|NO|
 
+|美颜|横竖屏|摄像头<br/>切换|对焦|动态码率|水印|贴纸|
+|---|---|---|---|---|---|---|
+|NO|NO|NO|NO|NO|NO|NO|
+
 播放器特性：
 
 |Android|iOS|Codec|Transport|Lowlatency|
@@ -132,9 +127,9 @@ SDK链接：
 
 播放器高级特性：
 
-* 弱网丢帧。
-* HTTPS。
-* 秒开。
+|秒开|硬件<br/>解码|软件<br/>解码|音量|缩放|截图|旋转|H.265|反交错|HTTPS|弱网<br/>丢帧|
+|---|---|---|---|---|---|---|---|---|---|---|
+|YES|NO|NO|NO|NO|NO|NO|NO|NO|YES|YES|
 
 SDK链接：
 
