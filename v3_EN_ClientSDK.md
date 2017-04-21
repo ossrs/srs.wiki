@@ -127,19 +127,19 @@ The advanced features of encoder:
 |---|---|---|---|---|---|---|
 |NO|NO|NO|NO|NO|NO|NO|
 
-播放器特性：
+The basic features of player:
 
 |Android|iOS|Codec|Transport|Lowlatency|
 |---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
 
-播放器高级特性：
+The advanced features of player:
 
 |秒开|硬件<br/>解码|软件<br/>解码|音量|缩放|截图|旋转|HTTPS|弱网<br/>丢帧|
 |---|---|---|---|---|---|---|---|---|
 |YES|NO|NO|NO|NO|NO|NO|YES|YES|
 
-SDK链接：
+All SDKs are listed bellow:
 
 * iOS player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45284.html)
 * Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
@@ -148,27 +148,27 @@ SDK链接：
 
 ## YASEA
 
-[YASEA](https://github.com/begeekmyfriend/yasea)是[SRS-SEA](https://github.com/ossrs/srs-sea)的超级升级版。YASEA是一个可商用的版本，关注的人也非常多，无比强大，有RTMP推流和美颜。SRS-SEA只是一个原型，想了解Android推流可以看这个代码。
+[YASEA](https://github.com/begeekmyfriend/yasea) is advanced [SRS-SEA](https://github.com/ossrs/srs-sea). YASEA can be used in product, while SRS-SEA is only experimental.
 
-编码器特性：
+The basic features of encoder:
 
 |Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
 |---|---|---|---|---|---|---|
 |YES|NO|H.264+AAC|RTMP/FLV|YES|YES|NO|
 
-编码器高级特性：
+The advanced features of encoder:
 
 |美颜|横竖屏|摄像头<br/>切换|对焦|动态码率|水印|贴纸|
 |---|---|---|---|---|---|---|
 |YES|NO|NO|NO|NO|NO|NO|
 
-编码器其他特性：
+Other features of encoder:
 
 * 回声抑制。
 
-> 版本要求：Android SDK level 16+, Android 4.1, the JELLY_BEAN
+> Requirement: Android SDK level 16+, Android 4.1, the JELLY_BEAN
 
-SDK链接：
+All SDKs are listed bellow:
 
 * Android Encoder: [YASEA](https://github.com/begeekmyfriend/yasea)
 
