@@ -22,6 +22,61 @@
 +-------------------------------------------+
 ```
 
+关于Codec，可以使用硬件编码器或者软件编码器。硬件编码器指移动端设备中专用的编码芯片；软件编码指用FFMPEG/LIBX264直接编码设备的YUV/PCM原始数据。硬件编码的效率高，库很小，但是可以控制的参数，以及出现问题后的解决周期很长。软件编码效率当然是低，但是方便控制每个参数，如果需要做特殊处理，比如降低编码延迟，可以选软件方案，另外，软件方案的适配性会更好。
+
+## KSVC
+
+[KSVC(Kingsoft Video Cloud)](https://github.com/ksvc)是[金山云](https://www.ksyun.com/)提供的移动端SDK。金山云在编解码方面动作比较多，支持了h.265。
+
+编码器特性：
+
+|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
+|---|---|---|---|---|---|---|
+|YES|YES|H.264+AAC<br/>H.265|RTMP|YES|YES|NO|
+
+编码器高级特性：
+
+* 动态调整码率。
+* 动态横屏和竖屏。
+* 动态前后置摄像头切换。
+* 手动对焦。
+* 变焦。
+* 美颜滤镜。
+* 美声。
+* 背景音乐。
+* 图片和时间戳水印。
+* 画中画，贴纸。
+* 混音。
+
+播放器特性：
+
+|Android|iOS|Codec|Transport|Lowlatency|
+|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
+
+播放器高级特性：
+
+* 秒开。
+* 硬件解码和软件解码。
+* 视频旋转。
+* 播放截图。
+* 画面缩放。
+* 音量调节。
+* H.265。
+* 反交错。
+
+> H.265是单独的项目，参考[ks265codec](https://github.com/ksvc/ks265codec)。
+
+> 推流低延迟优化，只在[KSYLive_Android](https://github.com/ksvc/KSYLive_Android)中做了。
+
+SDK链接：
+
+* iOS encoder: [KSYLive_iOS](https://github.com/ksvc/KSYLive_iOS)
+* Android encoder: [KSYStreamer_Android](https://github.com/ksvc/KSYStreamer_Android)
+* Android encoder and player: [KSYLive_Android](https://github.com/ksvc/KSYLive_Android)
+* Android player: [KSYMediaPlayer_Android](https://github.com/ksvc/KSYMediaPlayer_Android)
+* iOS player: [KSYMediaPlayer_iOS](https://github.com/ksvc/KSYMediaPlayer_iOS)
+
 ## PILI
 
 [PILI engineering](https://github.com/pili-engineering)是[七牛云](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk)提供的移动端SDK。七牛云是国内最早提供整套SDK的厂家，目前也支持向非七牛云推流和播放。
@@ -30,29 +85,39 @@
 
 |Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
 |---|---|---|---|---|---|---|
-|YES|YES|H.264+AAC|RTMP|YES|NO|NO|
+|YES|YES|H.264+AAC|RTMP|YES|YES|NO|
+
+编码器高级特性：
+
+* 动态调整码率。
+* 动态横屏和竖屏。
+* 动态前后置摄像头切换。
+* 手动对焦。
+* 变焦。
+* 美颜滤镜。
 
 播放器特性：
 
 |Android|iOS|Codec|Transport|Lowlatency|
 |---|---|---|---|---|
-|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|NO|
 
-> Codec：硬件编码方案。以及FFMPEG+LIBX264，软件编码方案。
+播放器高级特性：
 
-> Transport: RTMP/FLV/HLS/RTSP。
+* 秒开。
+* 硬件解码和软件解码。
+* 视频旋转。
+* 播放截图。
+* 画面缩放。
+* 音量调节。
+* HTTPS。
 
-> 平台：Android/iOS, Encoder/Player.
+SDK链接：
 
-## KSVC
-
-[KSVC(Kingsoft Video Cloud)](https://github.com/ksvc)是[金山云](https://www.ksyun.com/)提供的移动端SDK。金山云在编解码方面动作比较多，支持了h.265。
-
-> Codec：硬件编码方案。以及FFMPEG+LIBX264，软件编码方案。
-
-> Transport: RTMP/FLV/HLS/RTSP。
-
-> 平台：Android/iOS, Encoder/Player.
+* Android encoder: [PLDroidMediaStreaming](https://github.com/pili-engineering/PLDroidMediaStreaming)
+* iOS encoder: [PLCameraStreamingKit](https://github.com/pili-engineering/PLMediaStreamingKit)
+* Android player: [PLDroidPlayer](https://github.com/pili-engineering/PLDroidPlayer)
+* iOS player: [PLPlayerKit](https://github.com/pili-engineering/PLPlayerKit)
 
 ## ALIYUN
 
@@ -87,15 +152,22 @@ SDK链接：
 
 [YASEA](https://github.com/begeekmyfriend/yasea)是[SRS-SEA](https://github.com/ossrs/srs-sea)的超级升级版。YASEA是一个可商用的版本，关注的人也非常多，无比强大，有RTMP推流和美颜。SRS-SEA只是一个原型，想了解Android推流可以看这个代码。
 
-YASEA使用的是Android硬件编码，一般的SDK使用FFMPEG+libx264软件编码。硬件编码的效率高，库很小，但是可以控制的参数，以及出现问题后的解决周期很长；软件编码效率当然是低，但是方便控制每个参数，如果需要做特殊处理，比如降低编码延迟，可以选软件方案，另外，软件方案的适配性会更好。
+编码器特性：
+
+|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
+|---|---|---|---|---|---|---|
+|YES|NO|H.264+AAC|RTMP/FLV|YES|YES|NO|
+
+编码器高级特性：
+
+* 美颜滤镜。
+* 回声抑制。
 
 > 版本要求：Android SDK level 16+, Android 4.1, the JELLY_BEAN
 
-> Codec：设备硬件编码芯片，硬件编码方案。
+SDK链接：
 
-> Transport: RTMP/FLV。
-
-> 平台：Android, Encoder.
+* Android Encoder: [YASEA](https://github.com/begeekmyfriend/yasea)
 
 ## LIBRTMP
 
