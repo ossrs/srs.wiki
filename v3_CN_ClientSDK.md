@@ -30,9 +30,29 @@
 
 [YASEA](https://github.com/begeekmyfriend/yasea)是[SRS-SEA](https://github.com/ossrs/srs-sea)的超级升级版。YASEA是一个可商用的版本，关注的人也非常多，无比强大，有RTMP推流和美颜。SRS-SEA只是一个原型，想了解Android推流可以看这个代码。
 
-> 注意：YASEA使用的是Android硬件编码，一般的SDK使用FFMPEG+libx264软件编码。硬件编码的效率高，库很小，但是可以控制的参数，以及出现问题后的解决周期很长；软件编码效率当然是低，但是方便控制每个参数，如果需要做特殊处理，比如降低编码延迟，可以选软件方案，另外，软件方案的适配性会更好。
+YASEA使用的是Android硬件编码，一般的SDK使用FFMPEG+libx264软件编码。硬件编码的效率高，库很小，但是可以控制的参数，以及出现问题后的解决周期很长；软件编码效率当然是低，但是方便控制每个参数，如果需要做特殊处理，比如降低编码延迟，可以选软件方案，另外，软件方案的适配性会更好。
 
 > 版本要求：Android SDK level 16+, Android 4.1, the JELLY_BEAN
+
+> Codec：设备硬件编码芯片，硬件编码方案。
+
+> 平台：Android, Encoder.
+
+## PILI
+
+[PILI engineering](https://github.com/pili-engineering)是[七牛云](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk)提供的移动端SDK。七牛云是国内最早提供整套SDK的厂家，目前也支持向非七牛云推流和播放。
+
+> Codec：FFMPEG+LIBX264，软件编码方案。
+
+> 平台：Android/iOS, Encoder/Player.
+
+## KSVC
+
+[KSVC(Kingsoft Video Cloud)](https://github.com/ksvc)是[金山云](https://www.ksyun.com/)提供的移动端SDK。金山云在编解码方面动作比较多，支持了h.265。
+
+> Codec：FFMPEG+LIBX264，软件编码方案。
+
+> 平台：Android/iOS, Encoder/Player.
 
 ## LIBRTMP
 
