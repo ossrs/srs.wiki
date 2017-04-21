@@ -61,14 +61,14 @@
 编码器特性：
 
 |Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|Advanced<br/>Features|
-|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP|YES|NO|NO|NO|
 
 播放器特性：
 
 |Android|iOS|Codec|Transport|Lowlatency|Advanced<br/>Features|
 |---|---|---|---|---|---|
-|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|NO|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|HTTPS|
 
 * iOS player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45284.html)
 * Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
