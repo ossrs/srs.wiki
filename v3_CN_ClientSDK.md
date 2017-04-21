@@ -186,3 +186,23 @@ YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/
 [LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
 
 [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v3_CN_SrsLibrtmp)。
+
+## PC
+
+PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
+
+不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://github.com/jp9000/OBS)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
+
+PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
+
+## Low Latency
+
+对于低延迟直播，下面的场景是验证过的，可以在3s左右：
+
+```
++-----------------+         +-------+         +-----------+
+| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
++-----------------+         +-------+         +-----------+
+```
+
+当两端改成Android/iOS后，竟然没有一个SDK或者端考虑了如何支持低延迟，延迟他妈的全部都不考虑了，艹。
