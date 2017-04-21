@@ -22,9 +22,9 @@
 +-------------------------------------------+
 ```
 
-## ALIYUN
+## PILI
 
-[阿里云](https://www.aliyun.com/)提供了推流和播放的SDK，[下载地址和文档](https://help.aliyun.com/document_detail/45270.html)。SDK是zip格式，目前没有开放源码，但是可以向其他CDN推流。
+[PILI engineering](https://github.com/pili-engineering)是[七牛云](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk)提供的移动端SDK。七牛云是国内最早提供整套SDK的厂家，目前也支持向非七牛云推流和播放。
 
 编码器特性：
 
@@ -37,10 +37,6 @@
 |Android|iOS|Codec|Transport|Lowlatency|
 |---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
-
-## PILI
-
-[PILI engineering](https://github.com/pili-engineering)是[七牛云](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk)提供的移动端SDK。七牛云是国内最早提供整套SDK的厂家，目前也支持向非七牛云推流和播放。
 
 > Codec：硬件编码方案。以及FFMPEG+LIBX264，软件编码方案。
 
@@ -57,6 +53,27 @@
 > Transport: RTMP/FLV/HLS/RTSP。
 
 > 平台：Android/iOS, Encoder/Player.
+
+## ALIYUN
+
+[阿里云](https://www.aliyun.com/)提供了推流和播放的SDK，[下载地址和文档](https://help.aliyun.com/document_detail/45270.html)。SDK是zip格式，目前没有开放源码，但是可以向其他CDN推流。
+
+编码器特性：
+
+|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|Advanced<br/>Features|
+|---|---|---|---|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP|YES|NO|NO|NO|
+
+播放器特性：
+
+|Android|iOS|Codec|Transport|Lowlatency|Advanced<br/>Features|
+|---|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|NO|
+
+* iOS player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45284.html)
+* Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
+* iOS encoder: [SDK](https://help.aliyun.com/document_detail/45263.html)
+* Android encoder: [SDK](https://help.aliyun.com/document_detail/45265.html)
 
 ## YASEA
 
