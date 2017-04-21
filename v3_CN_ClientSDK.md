@@ -60,15 +60,23 @@
 
 编码器特性：
 
-|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|Advanced<br/>Features|
-|---|---|---|---|---|---|---|---|
-|YES|YES|H.264+AAC|RTMP|YES|NO|NO|NO|
+|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
+|---|---|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP|YES|NO|NO|
 
 播放器特性：
 
 |Android|iOS|Codec|Transport|Lowlatency|Advanced<br/>Features|
 |---|---|---|---|---|---|
 |YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|HTTPS|
+
+播放器高级特性：
+
+* 弱网丢帧。
+* HTTPS。
+* 秒开。
+
+SDK链接：
 
 * iOS player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45284.html)
 * Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
