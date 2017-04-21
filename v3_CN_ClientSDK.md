@@ -28,9 +28,9 @@
 
 编码器特性：
 
-| Android  | iOS | Codec | Transport | Encoder |
-|----------|-----|-------|-----------|---------|
-| YES      | YES | H.264+AAC| RTMP  | Hardware |
+| Android  | iOS | Codec     | Transport | Hardware<br/>Encoding | Software |
+|----------|-----|-----------|-----------|----------|----------|
+| YES      | YES | H.264+AAC | RTMP      | YES      | NO |
 
 ## PILI
 
