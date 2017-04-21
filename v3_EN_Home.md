@@ -10,7 +10,7 @@ Get SRS from the [downloads page][website] of the project website. If you'd like
 
 SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. MacOS only supports code edit and build. SRS does not support other Unix-like system, neither windows. SRS build on the coroutine library [state-threads][st], which simplify the complex protocol imlementations.
 
-SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple processes model; you can use [go-sharp][sharp] for HTTP-FLV multiple processes, and [srs-dolphin][dolphin] for RTMP.
+SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple processes model; you can use [go-oryx][oryx] for multiple processes.
 
 ## Where to Go from Here
 
@@ -69,11 +69,16 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 * [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
-* [[Contact|v1_EN_Contact]]: Contact us.
+* [[Contact|v1_EN_Contact]]: Contact us by Skype.
 
 ## Questions or need help?
 
 For any help, [contact us](v1_EN_Contact).
+
+***Client SDK Guide***
+
+* [[SRS Librtmp|v3_EN_SrsLibrtmp]]: Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
+* [[Third-party Client SDK|v3_EN_ClientSDK]]: For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
 
 Winlin 2015.7
 
@@ -82,6 +87,7 @@ Winlin 2015.7
 
 [sharp]: https://github.com/simple-rtmp-server/go-sharp
 [dolphin]: https://github.com/ossrs/srs-dolphin
+[oryx]: https://github.com/ossrs/go-oryx
 
 [qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
 [mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
