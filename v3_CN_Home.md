@@ -10,7 +10,7 @@ SRS发布版本提供安装包下载，请访问[**ossrs.net**][website]。若�
 
 SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、ARM和MIPS。MacOS支持代码编辑和编译。其他Unix-like系统不支持，SRS也不支持Windows系统。SRS的系统偏好主要是由于[state-threads][st]导致的，它极大的简化了服务器在复杂协议的处理。
 
-SRS可以在一台服务器上运行集群，或者在多台服务器上也可以运行集群。SRS是单进程模型，不支持多进程；您可以使用[go-sharp][sharp]支持HTTP FLV的多进程，以及[srs-dolphin][dolphin]支持RTMP的多进程。
+SRS可以在一台服务器上运行集群，或者在多台服务器上也可以运行集群。SRS是单进程模型，不支持多进程；您可以使用[go-oryx][oryx]支持多进程。
 
 ## Where to Go from Here
 
@@ -71,9 +71,10 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [File Issue][issue]: 提交需求、Bug和反馈。
 * [[Contact|v1_CN_Contact]]: 用QQ、邮箱、微信联系我们。
 
-***Programming Guide***
+***Client SDK Guide***
 
-* [[HTTP Server|v3_CN_Dev_HttpServer]]: 如何定制SRS的HTTP服务器。
+* [[SRS Librtmp|v3_CN_SrsLibrtmp]]: 使用SRS提供的librtmp客户端库，C++代码，可以在Android和iOS上编译，基于RTMP协议推送和拉取流。
+* [[Third-party Client SDK|v3_CN_ClientSDK]]: 第三方厂商提供的客户端推流和播放的SDK，一般是移动端包括Andoird和iOS。
 
 ## Questions or need help?
 
@@ -86,6 +87,7 @@ Winlin 2015.7
 
 [sharp]: https://github.com/simple-rtmp-server/go-sharp
 [dolphin]: https://github.com/ossrs/srs-dolphin
+[oryx]: https://github.com/ossrs/go-oryx
 
 [qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
 [mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
