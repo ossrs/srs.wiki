@@ -30,7 +30,7 @@
 
 | Android  | iOS | Codec | Transport | Encoder |
 |----------|-----|-------|-----------|---------|
-| [x]      | [x] | H.264+AAC| RTMP  | Hardware |
+| YES      | YES | H.264+AAC| RTMP  | Hardware |
 
 ## PILI
 
