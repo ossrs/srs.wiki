@@ -30,7 +30,13 @@
 
 |Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
 |---|---|---|---|---|---|---|
-| YES|YES|H.264+AAC|RTMP|YES|NO|NO|
+|YES|YES|H.264+AAC|RTMP|YES|NO|NO|
+
+播放器特性：
+
+|Android|iOS|Codec|Transport|Lowlatency|
+|---|---|---|---|---|
+|YES|YES|H.264+AAC|RTMP/FLV/HLS|YES|
 
 ## PILI
 
