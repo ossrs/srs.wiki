@@ -169,6 +169,18 @@ SDK链接：
 
 * Android Encoder: [YASEA](https://github.com/begeekmyfriend/yasea)
 
+## EXOPlayer
+
+[EXOPlayer](https://github.com/google/ExoPlayer)是基于Android新的播放器框架的新播放器，支持众多的协议，包括HTTP-FLV和HLS。虽然不支持RTMP，但是支持FLV，因此延迟可以比HLS低很多。
+
+播放器特性：
+
+|Android|iOS|Codec|Transport|Lowlatency|
+|---|---|---|---|---|
+|YES|NO|H.264+AAC|FLV/HLS|YES|
+
+YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/FLV的方案，是3秒左右直播的一个可选方案。
+
 ## LIBRTMP
 
 [LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
