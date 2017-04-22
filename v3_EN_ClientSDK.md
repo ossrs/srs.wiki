@@ -73,7 +73,35 @@ Using encoder YASEA and player EXOPlayer, we can make a Android solution for liv
 
 [ijkplayer](https://github.com/Bilibili/ijkplayer) is a player from [bilibili](http://www.bilibili.com/), for both Android and iOS.
 
-## KSVC
+## LIBRTMP
+
+The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
+
+The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v3_EN_SrsLibrtmp)。
+
+## PC
+
+Although the number of PC users are smaller, there are still some use scenarios for [OBS](https://github.com/jp9000/OBS) or [OBS Studio](https://github.com/jp9000/obs-studio).
+
+The players for PC platform, either Flash(RTMP, FLV, HLS) or MSE(H5, DASH, videojs, FLV).
+
+## Low Latency
+
+The low latency around 1s workflow is verified:
+
+```
++-----------------+         +-------+         +-----------+
+| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
++-----------------+         +-------+         +-----------+
+```
+
+But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck! 
+
+## NOT Open Source Version
+
+The bellow are some project, they are not open-source, but provide libraries or partial-open-source.
+
+### KSVC
 
 [KSVC(Kingsoft Video Cloud)](https://github.com/ksvc) is mobile SDK of [ksyun](https://www.ksyun.com/).
 
@@ -124,7 +152,7 @@ All SDKs are listed bellow:
 * Android player: [KSYMediaPlayer_Android](https://github.com/ksvc/KSYMediaPlayer_Android)
 * iOS player: [KSYMediaPlayer_iOS](https://github.com/ksvc/KSYMediaPlayer_iOS)
 
-## PILI
+### PILI
 
 [PILI engineering](https://github.com/pili-engineering) is mobile SDK of [qiniu](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk).
 
@@ -159,7 +187,7 @@ All SDKs are listed bellow:
 * Android player: [PLDroidPlayer](https://github.com/pili-engineering/PLDroidPlayer)
 * iOS player: [PLPlayerKit](https://github.com/pili-engineering/PLPlayerKit)
 
-## ALIYUN
+### ALIYUN
 
 [ALIYUN](https://www.aliyun.com/) provides encoder and player SDK, read [here](https://help.aliyun.com/document_detail/45270.html). Although SDK is not open-source, but it fine to publish/play stream to any server.
 
@@ -193,29 +221,5 @@ All SDKs are listed bellow:
 * Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
 * iOS encoder: [SDK](https://help.aliyun.com/document_detail/45263.html)
 * Android encoder: [SDK](https://help.aliyun.com/document_detail/45265.html)
-
-## LIBRTMP
-
-The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
-
-The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v3_EN_SrsLibrtmp)。
-
-## PC
-
-Although the number of PC users are smaller, there are still some use scenarios for [OBS](https://github.com/jp9000/OBS) or [OBS Studio](https://github.com/jp9000/obs-studio).
-
-The players for PC platform, either Flash(RTMP, FLV, HLS) or MSE(H5, DASH, videojs, FLV).
-
-## Low Latency
-
-The low latency around 1s workflow is verified:
-
-```
-+-----------------+         +-------+         +-----------+
-| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
-+-----------------+         +-------+         +-----------+
-```
-
-But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck! 
 
 Winlin 2017.4
