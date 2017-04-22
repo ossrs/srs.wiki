@@ -72,7 +72,37 @@ YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/
 
 [ijkplayer](https://github.com/Bilibili/ijkplayer)是[B站](http://www.bilibili.com/)出的一个播放器，基于FFMPEG软件解码，可以在Android和iOS上用。
 
-## KSVC
+## LIBRTMP
+
+[LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
+
+[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v3_CN_SrsLibrtmp)。
+
+## PC
+
+PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
+
+不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://github.com/jp9000/OBS)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
+
+PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
+
+## Low Latency
+
+对于低延迟直播，下面的场景是验证过的，可以在1s左右：
+
+```
++-----------------+         +-------+         +-----------+
+| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
++-----------------+         +-------+         +-----------+
+```
+
+当两端改成Android/iOS后，竟然没有一个SDK或者端考虑了如何支持低延迟，延迟他妈的全部都不考虑了，艹。
+
+## NOT Open Source Version
+
+下面的是一些商业版本的SDK，有些是提供链接库，有些是部分开源。
+
+### KSVC
 
 [KSVC(Kingsoft Video Cloud)](https://github.com/ksvc)是[金山云](https://www.ksyun.com/)提供的移动端SDK。金山云在编解码方面动作比较多，支持了h.265。
 
@@ -123,7 +153,7 @@ SDK链接：
 * Android player: [KSYMediaPlayer_Android](https://github.com/ksvc/KSYMediaPlayer_Android)
 * iOS player: [KSYMediaPlayer_iOS](https://github.com/ksvc/KSYMediaPlayer_iOS)
 
-## PILI
+### PILI
 
 [PILI engineering](https://github.com/pili-engineering)是[七牛云](https://developer.qiniu.com/pili/sdk/1216/ios-push-flow-the-sdk)提供的移动端SDK。七牛云是国内最早提供整套SDK的厂家，目前也支持向非七牛云推流和播放。
 
@@ -158,7 +188,7 @@ SDK链接：
 * Android player: [PLDroidPlayer](https://github.com/pili-engineering/PLDroidPlayer)
 * iOS player: [PLPlayerKit](https://github.com/pili-engineering/PLPlayerKit)
 
-## ALIYUN
+### ALIYUN
 
 [阿里云](https://www.aliyun.com/)提供了推流和播放的SDK，[下载地址和文档](https://help.aliyun.com/document_detail/45270.html)。SDK是zip格式，目前没有开放源码，但是可以向其他CDN推流。
 
@@ -192,31 +222,5 @@ SDK链接：
 * Android player: [AlivcMediaPlayer](https://help.aliyun.com/document_detail/45285.html)
 * iOS encoder: [SDK](https://help.aliyun.com/document_detail/45263.html)
 * Android encoder: [SDK](https://help.aliyun.com/document_detail/45265.html)
-
-## LIBRTMP
-
-[LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
-
-[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v3_CN_SrsLibrtmp)。
-
-## PC
-
-PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
-
-不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://github.com/jp9000/OBS)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
-
-PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
-
-## Low Latency
-
-对于低延迟直播，下面的场景是验证过的，可以在1s左右：
-
-```
-+-----------------+         +-------+         +-----------+
-| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
-+-----------------+         +-------+         +-----------+
-```
-
-当两端改成Android/iOS后，竟然没有一个SDK或者端考虑了如何支持低延迟，延迟他妈的全部都不考虑了，艹。
 
 Winlin 2017.4
