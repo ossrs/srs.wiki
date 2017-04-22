@@ -183,6 +183,16 @@ SDK链接：
 
 YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/FLV的方案，是3秒左右直播的一个可选方案。
 
+## LFLiveKit
+
+[LFLiveKit](https://github.com/LaiFengiOS/LFLiveKit)是来疯开源的一个iOS推流端。
+
+> 备注：[lf.swift](https://github.com/shogo4405/lf.swift)是一个iOS推流的库，也比较活跃，不过还没有LFLiveKit这么成熟。
+
+## IJKPlayer
+
+[ijkplayer](https://github.com/Bilibili/ijkplayer)是[B站](http://www.bilibili.com/)出的一个播放器，基于FFMPEG软件解码，可以在Android和iOS上用。
+
 ## LIBRTMP
 
 [LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
