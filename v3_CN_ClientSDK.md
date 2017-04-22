@@ -136,7 +136,7 @@ SDK链接：
 
 |秒开|硬件<br/>解码|软件<br/>解码|音量|缩放|截图|旋转|HTTPS|弱网<br/>丢帧|
 |---|---|---|---|---|---|---|---|---|
-|YES|NO|NO|NO|NO|NO|NO|YES|YES|
+|YES|iOS|Android|NO|NO|NO|NO|YES|YES|
 
 SDK链接：
 
