@@ -71,14 +71,14 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [File Issue][issue]: File an issue.
 * [[Contact|v1_EN_Contact]]: Contact us by Skype.
 
-## Questions or need help?
-
-For any help, [contact us](v1_EN_Contact).
-
 ***Client SDK Guide***
 
 * [[SRS Librtmp|v3_EN_SrsLibrtmp]]: Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
 * [[Third-party Client SDK|v3_EN_ClientSDK]]: For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
+
+## Questions or need help?
+
+For any help, [contact us](v1_EN_Contact).
 
 Winlin 2015.7
 
