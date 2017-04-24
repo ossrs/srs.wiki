@@ -158,7 +158,7 @@ RTMP URL: rtmp://demo.srs.com/live/livestream
 
 访问其他服务器的流也类似。
 
-## FMLE的奇怪URL方式
+## The Publish URL of FMLE
 
 FMLE推流时，URL那个地方，有三个可以输入的框，参考[Adobe FMLE](http://help.adobe.com/en_US/FlashMediaLiveEncoder/3.0/Using/WS5b3ccc516d4fbf351e63e3d11c104ba878-7ff7.html)：
 * FMS URL: 需要输入rtmp://host:port/app，例如：rtmp://demo.srs.com/live
