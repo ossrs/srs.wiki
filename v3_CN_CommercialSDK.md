@@ -1,5 +1,7 @@
 **[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Client SDK](#)**
 
+开源的客户端SDK，参考[WIKI](v3_CN_ClientSDK)。
+
 ### KSVC
 
 [KSVC(Kingsoft Video Cloud)](https://github.com/ksvc)是[金山云](https://www.ksyun.com/)提供的移动端SDK。金山云在编解码方面动作比较多，支持了h.265。
