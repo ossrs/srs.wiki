@@ -208,6 +208,10 @@ C++如何选择开发环境？建议UltimateC++，当然等[jetbrains](http://ww
 
 SRS的稳定版本是什么？如何获取SRS最新代码？GIT下载很慢怎么办？参考：[GIT](v1_CN_Git)
 
+## [客户端SDK](v3_CN_ClientSDK)
+
+移动端如何推流和播放？Android推流SDK？Android播放SDK？iOS推流SDK？iOS播放SDK？参考：[客户端SDK](v3_CN_ClientSDK)
+
 ## [Usage: RTMP](v1_CN_SampleRTMP)
 
 使用实例：如何使用SRS分发RTMP直播流？参考：[Usage: RTMP](v1_CN_SampleRTMP)
