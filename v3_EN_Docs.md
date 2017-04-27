@@ -202,6 +202,10 @@ How to choose a C++ IDE? We recommend the UltimateC++ or Clion. Please read [C++
 
 How to get the stable release of SRS? How to merge master with your branch? How to use CSDN mirror in China? Please read [GIT Usage](v1_EN_Git)
 
+## [Client SDK](v3_EN_ClientSDK)
+
+How to publish or play stream on mobile platform? What about Android encoder? What about Android player? What about iOS encoder? What about iOS player? Please read [Client SDK](v3_EN_ClientSDK)
+
 ## [Usage: RTMP](v1_EN_SampleRTMP)
 
 Usage: How to use SRS to deliver RTMP? Please read [Usage: RTMP](v1_EN_SampleRTMP)
