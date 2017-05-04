@@ -4,7 +4,7 @@
 
 如果你遇到了问题，请按照下面的步骤：
 
-1. 基本的提问要求，请参考：[How to ask questions in the smart way](https://github.com/winlinvip/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md)
+1. 基本的提问要求，请参考：[如何正确提问](https://github.com/winlinvip/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md)
 1. 首先，阅读下面的[常见问题](#faq)，大部分问题都是重复的，我会不断更新这个wiki。
 1. 然后，在[issues][issues]中搜索下你的问题，看是否出现过。我会列出每个issue详细的解决方案，以及分析过程。
 1. 再次，读一读相关的[wiki][wiki]，譬如HLS读读HLS的wiki，集群问题读读Edge的wiki。
