@@ -4,6 +4,7 @@
 
 When blocked by question, please:
 
+1. Read [How To Ask Questions The Smart Way](http://www.catb.org/~esr/faqs/smart-questions.html)
 1. First, read the bellow [FAQs](#faq).
 1. Second, search with the [issues][issues].
 1. Third, read relative [wiki][wiki].
