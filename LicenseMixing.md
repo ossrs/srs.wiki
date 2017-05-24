@@ -17,7 +17,7 @@ Uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that is ve
 
 **http-parser**
 
-Uses LICENSE of NGINX.
+Uses BSD LICENSE of NGINX.
 
 **NXJSON**
 
