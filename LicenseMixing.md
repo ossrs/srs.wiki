@@ -30,3 +30,7 @@ Uses [2-clause BSD-like license](http://nginx.org/LICENSE) of NGINX for [http-pa
 Uses LGPL LICENSE.
 
 > Remark: SRS is replacing NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which uses BSD license.
+
+## json-parser
+
+The JSON library [json-parser](https://github.com/udp/json-parser) uses [BSD 2-clause "Simplified" License](https://github.com/udp/json-parser/blob/master/LICENSE).
