@@ -13,6 +13,8 @@ SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that i
 
 [ST(State Threads)](https://github.com/ossrs/state-threads) forks from [SourceForge](https://sourceforge.net/projects/state-threads/) and SRS uses the [patched ST](https://github.com/ossrs/state-threads/tree/srs). ST uses [GPLv2](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L25) or [MPL](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L2), both are not friendly to commercial usage.
 
+> Remark: SRS is planning to replace ST, read [#907](https://github.com/ossrs/srs/issues/907).
+
 ## OpenSSL
 
 (May be used for SSL/TLS support) Uses an Original BSD-style license with an announcement clause that makes it "incompatible" with GPL. You are not allowed to ship binaries that link with OpenSSL that includes GPL code (unless that specific GPL code includes an exception for OpenSSL - a habit that is growing more and more common). If OpenSSL's licensing is a problem for you, consider using another TLS library.
