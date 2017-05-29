@@ -27,4 +27,4 @@ Uses [2-clause BSD-like license](http://nginx.org/LICENSE) of NGINX for [http-pa
 
 Uses LGPL LICENSE.
 
-> Remark: SRS is replacing NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which is BSD.
+> Remark: SRS is replacing NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which uses BSD license.
