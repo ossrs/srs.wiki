@@ -7,7 +7,7 @@ I am not a lawyer and this is not legal advice!
 
 ## SRS
 
-Uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that is very liberal.
+SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that is very liberal.
 
 ## State Threads
 
