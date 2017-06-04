@@ -1,6 +1,6 @@
 **[HOME](Home) > [CN(3.0)](#)**
 
-> 注意：SRS3还没有发布，目前还是开发版，非常不稳定。
+> <font color='red'>注意：SRS3还没有发布，目前还是开发版，非常不稳定。</font>
 
 ## SRS Overview
 
