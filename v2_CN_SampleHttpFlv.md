@@ -24,10 +24,7 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v2_CN_Build)
 
 ```bash
-./configure --disable-all \
-    --with-hls --with-ssl --with-http-server \
-    --with-http-api && 
-make
+./configure && make
 ```
 
 <strong>第三步，编写SRS配置文件。</strong>详细参考[HTTP FLV](v2_CN_DeliveryHttpStream)
