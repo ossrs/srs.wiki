@@ -24,7 +24,7 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v2_CN_Build)
 
 ```bash
-./configure --disable-all --with-ssl && make
+./configure && make
 ```
 
 <strong>第三步，编写SRS配置文件。</strong>详细参考[LowLatency](v2_CN_LowLatency)
