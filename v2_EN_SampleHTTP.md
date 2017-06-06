@@ -4,6 +4,8 @@
 
 SRS embeded HTTP server, to delivery HLS and files.
 
+> Remark: The SRS HTTP server is just a origin HTTP server, for HTTP edge server, please use NGINX, SQUID and ATS.
+
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
@@ -22,7 +24,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v2_EN_Build)
 
 ```bash
-./configure --disable-all --with-hls --with-ssl --with-http-server && make
+./configure && make
 ```
 
 <strong>Step 3, config srs.</strong> For detail, read [HLS](v2_EN_DeliveryHLS) and [HTTP Server](v2_EN_HTTPServer)
