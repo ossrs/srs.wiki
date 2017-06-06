@@ -23,7 +23,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v1_EN_Build)
 
 ```bash
-./configure --disable-all --with-ssl --with-ffmpeg --with-ingest && make
+./configure --with-ffmpeg && make
 ```
 
 <strong>Step 3, config srs.</strong> For detail, read [Ingest](v1_EN_Ingest)
