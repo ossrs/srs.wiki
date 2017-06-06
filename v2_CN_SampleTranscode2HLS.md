@@ -31,9 +31,7 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v2_CN_Build)
 
 ```bash
-./configure --disable-all \
-    --with-ssl --with-hls --with-nginx \
-    --with-ffmpeg --with-transcode && make
+./configure --with-nginx --with-ffmpeg && make
 ```
 
 <strong>第三步，启动分发hls（m3u8/ts）的nginx。详细参考[HLS分发](v2_CN_DeliveryHLS)
