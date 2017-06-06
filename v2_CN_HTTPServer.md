@@ -8,6 +8,8 @@ SRS内嵌了一个web服务器，支持api和简单的文件分发。
 
 SRS的内置HTTP服务器已经参考GO的HTTP模块重写，满足商用要求，可以当作web服务器使用。参考：[#277](https://github.com/ossrs/srs/issues/277)
 
+> 备注：SRS只支持源站HTTP分发，边缘还是需要用Web服务器比如NGINX、SQUID或ATS等。
+
 ## Use Scenario
 
 它的定位很简单：智能手机上的摄像头。
