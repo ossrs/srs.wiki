@@ -6,6 +6,8 @@ SRS内嵌了http服务器，支持分发hls流和文件。
 
 以分发HLS为例，使用SRS分发RTMP和HLS流，不依赖于外部服务器。
 
+> 备注：SRS只支持源站HTTP分发，边缘还是需要用Web服务器比如NGINX、SQUID或ATS等。
+
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
 <strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
