@@ -8,6 +8,7 @@ To deploy SRS HTTP server, read [Usage: HTTP](v2_EN_SampleHTTP)
 
 The SRS Embeded HTTP server is rewrite refer to go http module, so it's ok to use srs as http server. Read [#277](https://github.com/ossrs/srs/issues/277)
 
+> Remark: The SRS HTTP server is just a origin HTTP server, for HTTP edge server, please use NGINX, SQUID and ATS.
 
 ## Use Scenario
 
