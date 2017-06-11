@@ -11,7 +11,7 @@ SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that i
 
 ## State Threads
 
-[ST(State Threads)](https://github.com/ossrs/state-threads) forks from [SourceForge](https://sourceforge.net/projects/state-threads/) and SRS uses the [patched ST](https://github.com/ossrs/state-threads/tree/srs). ST uses [GPLv2](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L25) or [MPL](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L2), MPL is fine to used in SRS, read [#907](https://github.com/ossrs/srs/issues/907).
+[ST(State Threads)](https://github.com/ossrs/state-threads) forks from [SourceForge](https://sourceforge.net/projects/state-threads/) and SRS uses the [patched ST](https://github.com/ossrs/state-threads/tree/srs). ST uses [GPLv2](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L25) or [MPL](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L2), MPL is fine used in commercial products, read [#907](https://github.com/ossrs/srs/issues/907).
 
 ## OpenSSL
 
