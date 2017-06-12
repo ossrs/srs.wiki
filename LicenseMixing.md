@@ -29,11 +29,25 @@ Uses [2-clause BSD-like license](http://nginx.org/LICENSE) of NGINX for [http-pa
 
 [NXJSON](https://bitbucket.org/yarosla/nxjson) uses [LGPL](https://bitbucket.org/yarosla/nxjson/src/afaf7f999a95ed68620d11073291dc82df792627/nxjson.h?at=default&fileviewer=file-view-default#nxjson.h-16) LICENSE.
 
-> Remark: SRS2 depends on NXJSON. SRS3 replace NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which uses BSD license.
+SRS2 depends on NXJSON. SRS3 replace NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which uses BSD license.
 
 **SRS3+**
 
 The JSON library [json-parser](https://github.com/udp/json-parser) uses [BSD 2-clause "Simplified" License](https://github.com/udp/json-parser/blob/master/LICENSE).
 
-> Remark: SRS3+ use json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
+SRS3+ use json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
+
+## Utility
+
+SRS fork FFMPEG process to transcode or ingest, however user can use other encoder in config.
+
+**SRS2**
+
+SRS2 uses the following functions, which will be replaced in SRS3+:
+
+1. `srs_av_base64_decode`: For RTSP to parse the base64 by FFMPEG.
+1. `srs_crc32_mpegts`: For TS to build the crc32 checksum by FFMPEG.
+1. `srs_crc32_ieee`: For kafka to build the crc32 checksum.
+
+Please read [#917](https://github.com/ossrs/srs/issues/917).
 
