@@ -23,13 +23,15 @@ SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that i
 
 Uses [2-clause BSD-like license](http://nginx.org/LICENSE) of NGINX for [http-parser](https://github.com/nodejs/http-parser).
 
-## NXJSON
+## JSON
+
+** SRS2 **
 
 [NXJSON](https://bitbucket.org/yarosla/nxjson) uses [LGPL](https://bitbucket.org/yarosla/nxjson/src/afaf7f999a95ed68620d11073291dc82df792627/nxjson.h?at=default&fileviewer=file-view-default#nxjson.h-16) LICENSE.
 
 > Remark: SRS2 depends on NXJSON. SRS3 replace NXJSON with [json-parser](https://github.com/ossrs/srs/issues/904) which uses BSD license.
 
-## json-parser
+** SRS3+ **
 
 The JSON library [json-parser](https://github.com/udp/json-parser) uses [BSD 2-clause "Simplified" License](https://github.com/udp/json-parser/blob/master/LICENSE).
 
