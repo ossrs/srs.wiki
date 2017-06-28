@@ -55,7 +55,6 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 **Join Us:***
 
-* [Donation][donation]: Donate SRS.
 * [File Issue][issue]: File an issue.
 * [[Contact|v1_EN_Contact]]: Contact us.
 
@@ -74,6 +73,6 @@ Winlin 2015.7
 [releases]: https://github.com/ossrs/srs/tree/1.0release#releases
 
 [donation]: http://www.ossrs.net/srs.release/donation/index.html
-[issue]: https://github.com/ossrs/srs/issues/new
+[issue]: https://github.com/ossrs/srs/wiki/v1_CN_HowToAskQuestion
 
 [performance]: https://github.com/ossrs/srs/tree/1.0release#performance
