@@ -8,7 +8,7 @@ To ask questions or file bug, please see [HowToAskQuestion](v1_EN_HowToAskQuesti
 
 ## [SRS Product](v1_EN_Product)
 
-What's the product plan of SRS? What's the key features? Please see: [SRS Product] (v1_EN_Product)
+What's the product plan of SRS? What's the key features? Please see: [SRS Product](v1_EN_Product)
 
 ## [Product Comparision](v2_EN_Compare)
 
@@ -78,13 +78,13 @@ How to choose delivering protocol? What about RTMP? What about HTTP? What about 
 
 Can SRS support HTTP? How to delivery files over HTTP by SRS? Why SRS support embeded HTTP server? Can you use external HTTP Server? Please see: [Embeded HTTP Server](v2_EN_HTTPServer)
 
-## [DVR record live stream] (v2_EN_DVR)
+## [DVR record live stream](v2_EN_DVR)
 
-How to record live stream to flv file? How to record to pieces of files which start from keyframe with similar duration? What is the dvr plan, for example, segment and session plan? How to specify the path and filename? Please see: [DVR record live stream] (v2_EN_DVR)
+How to record live stream to flv file? How to record to pieces of files which start from keyframe with similar duration? What is the dvr plan, for example, segment and session plan? How to specify the path and filename? Please see: [DVR record live stream](v2_EN_DVR)
 
-## [DRM] (v1_EN_DRM)
+## [DRM](v1_EN_DRM)
 
-How to support hotlink denial? Does SRS support DRM? How to config refer DRM? How to implement token DRM? Does SRS support FMS token traverse? Please see: [DRM] (v1_EN_DRM)
+How to support hotlink denial? Does SRS support DRM? How to config refer DRM? How to implement token DRM? Does SRS support FMS token traverse? Please see: [DRM](v1_EN_DRM)
 
 ## [Reload](v1_EN_Reload)
 
