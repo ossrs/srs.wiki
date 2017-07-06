@@ -12,7 +12,7 @@ Welcome to the simple-rtmp-server wiki!
 
 ## [SRS产品定位](v1_CN_Product)
 
-SRS产品定位是什么？SRS亮点是什么？和其他产品对比呢？参考：[SRS产品定位] (v1_CN_Product)
+SRS产品定位是什么？SRS亮点是什么？和其他产品对比呢？参考：[SRS产品定位](v1_CN_Product)
 
 ## [产品对比](v1_CN_Compare)
 
@@ -74,13 +74,13 @@ SRS如何支持RTMP流？如何配置SRS分发RTMP流？参考：[RTMP分发](v1
 
 如何不依赖外部web服务器直接可分发HTTP流譬如HLS？SRS为何支持内置的HTTP服务器？参考：[内置HTTP服务器](v1_CN_HTTPServer)
 
-## [DVR录制] (v1_CN_DVR)
+## [DVR录制](v1_CN_DVR)
 
-如何将直播RTMP流录制为flv文件？参考：[DVR] (v1_CN_DVR)
+如何将直播RTMP流录制为flv文件？参考：[DVR](v1_CN_DVR)
 
-## [DRM防盗链] (v1_CN_DRM)
+## [DRM防盗链](v1_CN_DRM)
 
-SRS如何支持DRM？如何支持防盗链？Refer防盗链如何配置？Token防盗链如何使用？参考：[DRM] (v1_CN_DRM)
+SRS如何支持DRM？如何支持防盗链？Refer防盗链如何配置？Token防盗链如何使用？参考：[DRM](v1_CN_DRM)
 
 ## [Reload](v1_CN_Reload)
 
