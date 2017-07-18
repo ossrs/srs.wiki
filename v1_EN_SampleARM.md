@@ -12,6 +12,8 @@ this artical describes how to deploy.
 That is, we can access Ubuntu12 19350 to access the ARM 1935, while the Ubuntu 2200 for ARM 22.</strong>
 For more information, read [SrsLinuxArm](v1_EN_SrsLinuxArm)
 
+> Note: We need to patch ST, read [#1](https://github.com/ossrs/state-threads/issues/1) and [SrsLinuxArm](v1_EN_SrsLinuxArm#st-arm-bug-fix)
+
 ## Ubuntu12 cross build SRS
 
 <strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
