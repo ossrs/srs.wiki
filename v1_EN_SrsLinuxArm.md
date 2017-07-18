@@ -173,6 +173,10 @@ I fixed a bug for ARM in st, the setjmp.h layout changed:
 * x86_64 offset of sp is 6：env[0].__jmp_buf[6]=(long)sp
 * armhf(v7cpu) sp offset is 8, but st use 20.
 
+> Remark: Here is just a example to patch longjmp and setjmp, while [michaeltalyansky](https://github.com/michaeltalyansky/state-threads) and [xzh3836598](https://github.com/ossrs/state-threads/commit/9a17dec8f9c2814d93761665df7c5575a4d2d8a3) fix it, please read [ST#1](https://github.com/ossrs/state-threads/issues/1).
+
+> Remark: Merge from michaeltalyansky and xzh3836598, support ARM.
+
 Read [bug #182](https://github.com/ossrs/srs/issues/182), 
 [bug #190](https://github.com/ossrs/srs/issues/190)
 
