@@ -31,6 +31,8 @@ git pull
 ./configure --arm && make
 ```
 
+> 备注：如果直接在ARM上编译，比如在RaspberryPi上编译，用`./configure --pi`就可以，其他的编译请参考[SrsLinuxArm](v1_CN_SrsLinuxArm)。
+
 <strong>第三步，将SRS发送到ARM虚拟机。</strong>详细参考：[SrsLinuxArm](v1_CN_SrsLinuxArm)
 
 ```bash
