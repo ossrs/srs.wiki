@@ -10,7 +10,7 @@ SRS可以在SRS上作为服务器运行，播放器可以从arm设备上取流�
 <strong>假设ARM虚拟设备：1935映射到Ubuntu12的19350端口，22映射到2200端口。即访问Ubuntu的19350就是访问ARM虚拟机的1935（流媒体）；访问Ubuntu的2200就是访问ARM虚拟机的22（SSH登录）。</strong> 
 详细信息可以参考：[SrsLinuxArm](v1_CN_SrsLinuxArm)
 
-> 注意：在高版本的ARM上运行需要对ST打补丁（[#1](https://github.com/ossrs/state-threads/issues/1)），具体用法参考[SrsLinuxArm](v1_CN_SrsLinuxArm#st-arm-bug-fix)
+> 注意：在高版本的ARM上运行需要对ST打补丁（[ST#1](https://github.com/ossrs/state-threads/issues/1)），具体用法参考[SrsLinuxArm](v1_CN_SrsLinuxArm#st-arm-bug-fix)
 
 ## Ubuntu12交叉编译SRS
 
