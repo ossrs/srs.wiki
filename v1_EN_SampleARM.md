@@ -33,6 +33,8 @@ git pull
 ./configure --arm && make
 ```
 
+> Note: To directly build on ARM device, for example RaspberryPi, use `./configure --pi` instead. For others, please read [SrsLinuxArm](v1_EN_SrsLinuxArm)
+
 <strong>Step 3, send SRS to ARM virtual machine.</strong> For detail, read [SrsLinuxArm](v1_EN_SrsLinuxArm)
 
 ```bash
