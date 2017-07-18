@@ -355,6 +355,8 @@ st在arm上有个bug，原因是setjmp.h的布局变了。st在setjmp后，开�
 * x86_64的sp偏移量是6：env[0].__jmp_buf[6]=(long)sp
 * armhf(v7cpu)的sp偏移量是8，但是st写的是20，所以就崩溃了。
 
+> 注意：本文列出来的是直接支持setjmp和longjmp的方案，[michaeltalyansky](https://github.com/michaeltalyansky/state-threads)和[xzh3836598](https://github.com/ossrs/state-threads/commit/9a17dec8f9c2814d93761665df7c5575a4d2d8a3)提供了完善的解决方案，参考[ST#1](https://github.com/ossrs/state-threads/issues/1)。
+
 实际上是因为i386和x86_64的setjmp是汇编写的，st自己实现的，所以这个偏移量是有效的。
 但是对于arm，st是使用的默认的setjmp，即libc的函数，而libc的这个jmpbuf是有变更的，
 在2.4以上甚至都不是公开的了（这是为何st要自己实现的原因），具体参考：
