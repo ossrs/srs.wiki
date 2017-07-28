@@ -2,14 +2,14 @@ Welcome to SRS wiki!
 
 ## SRS 1.0 wiki
 
-SRS 1.0 was released.
+SRS 1.0 was released at 2014-12-05.
 
 * [SRS 1.0 English][en1]
 * [SRS 1.0 Chinese][cn1]
 
 ## SRS 2.0 wiki
 
-SRS 2.0 was released.
+SRS 2.0 was released at 2017.03.03.
 
 * [SRS 2.0 English][en2]
 * [SRS 2.0 Chinese][cn2]
