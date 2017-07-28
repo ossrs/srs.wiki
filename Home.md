@@ -2,15 +2,21 @@ Welcome to SRS wiki!
 
 ## SRS 1.0 wiki
 
+SRS 1.0 was released.
+
 * [SRS 1.0 English][en1]
 * [SRS 1.0 Chinese][cn1]
 
 ## SRS 2.0 wiki
 
+SRS 2.0 was released.
+
 * [SRS 2.0 English][en2]
 * [SRS 2.0 Chinese][cn2]
 
 ## SRS 3.0 wiki
+
+SRS 3.0 isn't released, we are developing it and it's unstable definitely.
 
 * [SRS 3.0 English][en3]
 * [SRS 3.0 Chinese][cn3]
