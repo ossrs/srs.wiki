@@ -1,7 +1,7 @@
 License Mixing
 
 SRS used some third party libraries, which are distributed using their own licenses.
-This wiki describe the licenses about SRS and related libraries.
+This wiki describes the licenses about SRS and related libraries.
 
 I am not a lawyer and this is not legal advice!
 
