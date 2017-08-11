@@ -65,7 +65,7 @@ vhost __defaultVhost__ {
         engine ff {
             enabled         on;
             vcodec          copy;
-            acodec          libaacplus;
+            acodec          libfdk_aac;
             abitrate        45;
             asample_rate    44100;
             achannels       2;
