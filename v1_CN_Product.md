@@ -79,9 +79,9 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 增强的DVR，支持Append/callback，参考：[#179][bug179].
 * 增强的HTTP API，支持stream/vhost查询，参考：[#316][bug316].
 * 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324][bug324].
-* [experiment]支持HDS，参考：[#328][bug328].
-* [experiment]支持Push MPEG-TS over UDP to SRS, 参考：[#250][bug250].
-* [experiment]支持Push RTSP to SRS，参考：[#133][bug133].
+* [experimental]支持HDS，参考：[#328][bug328].
+* [experimental]支持Push MPEG-TS over UDP to SRS, 参考：[#250][bug250].
+* [experimental]支持Push RTSP to SRS，参考：[#133][bug133].
 * [experimental]支持远程控制台，链接： [console][console].
 * 其他小功能的完善。
 
@@ -98,14 +98,14 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
 * 支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
 * 支持DVR 为MP4文件。参考: [#738][bug738].
-* [plan]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
-* [plan]支持截图，HttpCallback和Transcoder两种方式。参考：[#152][bug152].
+* 支持截图，HttpCallback和Transcoder两种方式。参考：[#152][bug152].
+* [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
+* [working]重写错误处理的工作流，准确定义异常情况。参考：[#913][bug913].
+* [working]学习英语，重写English WIKI。
 * [plan]支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
 * [plan]支持h.265直播，在RTMP中加入265支持，输出HLS。参考：[#465][bug465].
 * [plan]支持HLS边缘服务器。参考：[#466][bug466].
 * [plan]支持HLS低延迟模式。参考：[#468][bug468].
-* [plan]学习英语，重写English WIKI。
-* [plan]重写错误处理的工作流，准确定义异常情况。
 * [plan]其他。
 
 [SRS Release 3.0][3.0release]暂时没有发布计划。
@@ -173,6 +173,7 @@ Winlin
 [bug319]: https://github.com/ossrs/srs/issues/319
 [bug152]: https://github.com/ossrs/srs/issues/152
 [bug738]: https://github.com/ossrs/srs/issues/738
+[bug913]: https://github.com/ossrs/srs/issues/913
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
