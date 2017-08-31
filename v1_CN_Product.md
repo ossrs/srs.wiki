@@ -75,7 +75,6 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * DVR支持[自定义文件路径][bug179]和[DVR http callback][bug274].
 * 可商用的内置HTTP服务器，参考GO的http模块。参考：[#277][bug277].
 * RTMP流转封装为HTTP Live flv/aac/mp3/ts流分发。参考：[#293][bug293].
-* 支持内存HLS，无磁盘IO, 参考：[#136][bug136].
 * 增强的DVR，支持Append/callback，参考：[#179][bug179].
 * 增强的HTTP API，支持stream/vhost查询，参考：[#316][bug316].
 * 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324][bug324].
