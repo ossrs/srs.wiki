@@ -89,9 +89,9 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * Support NGINX-RTMP style EXEC, read [#367][bug367].
 * Support NGINX-RTMP style dvr control module, read [#459][bug459].
 * Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
-* Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
 * Support snapshot thumbnail by HttpCallback and Transcoder, read [#502][bug502].
 * [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
+* [experimental]Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
 * [working]Rewrite the error handling mechenism, read [#913][bug913].
 * [working]Study English and rewrite the English WIKI.
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
