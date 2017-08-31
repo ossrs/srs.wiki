@@ -96,6 +96,7 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * [working]Study English and rewrite the English WIKI, read [#967][bug967].
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
 * [plan]Support H.265, push HLS/HTTP-TS with H.265, read [#465][bug465].
+* [plan]Enhance HTTP-FLV, fix some issues, read [#288][bug288-1].
 
 [SRS Release 3.0][3.0release] no plan for release.
 
@@ -164,6 +165,7 @@ Winlin, 2014.10
 [bug913]: https://github.com/ossrs/srs/issues/913
 [bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
 [bug967]: https://github.com/ossrs/srs/issues/967
+[bug288-1]: https://github.com/ossrs/srs/issues/288#issuecomment-326446426
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
