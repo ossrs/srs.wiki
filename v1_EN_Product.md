@@ -93,9 +93,9 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
 * [experimental]Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
 * [working]Rewrite the error handling mechenism, read [#913][bug913].
-* [working]Study English and rewrite the English WIKI.
+* [working]Study English and rewrite the English WIKI, read [#967][bug967].
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
-* [plan]Support H.265, push RTMP with H.265, delivery in HLS, read [#465][bug465].
+* [plan]Support H.265, push HLS/HTTP-TS with H.265, read [#465][bug465].
 
 [SRS Release 3.0][3.0release] no plan for release.
 
@@ -163,6 +163,7 @@ Winlin, 2014.10
 [bug152]: https://github.com/ossrs/srs/issues/152
 [bug913]: https://github.com/ossrs/srs/issues/913
 [bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
+[bug967]: https://github.com/ossrs/srs/issues/967
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
