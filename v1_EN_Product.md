@@ -90,7 +90,7 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * Support NGINX-RTMP style dvr control module, read [#459][bug459].
 * Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
 * Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
-* Support snapshot thumbnail by HttpCallback and Transcoder, read [#152][bug152].
+* Support snapshot thumbnail by HttpCallback and Transcoder, read [#502][bug502].
 * [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
 * [working]Rewrite the error handling mechenism, read [#913][bug913].
 * [working]Study English and rewrite the English WIKI.
@@ -166,6 +166,7 @@ Winlin, 2014.10
 [bug319]: https://github.com/ossrs/srs/issues/319
 [bug152]: https://github.com/ossrs/srs/issues/152
 [bug913]: https://github.com/ossrs/srs/issues/913
+[bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
