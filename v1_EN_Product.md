@@ -94,12 +94,8 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
 * [working]Rewrite the error handling mechenism, read [#913][bug913].
 * [working]Study English and rewrite the English WIKI.
-* [plan]Support HLS in RAM, without writing to disk. Read [#513][bug513].
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
 * [plan]Support H.265, push RTMP with H.265, delivery in HLS, read [#465][bug465].
-* [plan]Support HLS edge server, read [#466][bug466].
-* [plan]Support HLS realtime latency mode, read [#468][bug468].
-* [plan]Others.
 
 [SRS Release 3.0][3.0release] no plan for release.
 
