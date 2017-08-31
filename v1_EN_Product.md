@@ -90,15 +90,15 @@ Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
 * Support NGINX-RTMP style dvr control module, read [#459][bug459].
 * Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
 * Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
-* [plan]Support snapshot thumbnail by HttpCallback and Transcoder, read [#152][bug152].
+* Support snapshot thumbnail by HttpCallback and Transcoder, read [#152][bug152].
+* [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
+* [working]Rewrite the error handling mechenism, read [#913][bug913].
+* [working]Study English and rewrite the English WIKI.
 * [plan]Support HLS in RAM, without writing to disk. Read [#513][bug513].
 * [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
 * [plan]Support H.265, push RTMP with H.265, delivery in HLS, read [#465][bug465].
-* [plan]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
 * [plan]Support HLS edge server, read [#466][bug466].
 * [plan]Support HLS realtime latency mode, read [#468][bug468].
-* [plan]Study English and rewrite the English WIKI.
-* [plan]Rewrite the error handling mechenism.
 * [plan]Others.
 
 [SRS Release 3.0][3.0release] no plan for release.
@@ -165,6 +165,7 @@ Winlin, 2014.10
 [bug470]: https://github.com/ossrs/srs/issues/470
 [bug319]: https://github.com/ossrs/srs/issues/319
 [bug152]: https://github.com/ossrs/srs/issues/152
+[bug913]: https://github.com/ossrs/srs/issues/913
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
