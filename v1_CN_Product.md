@@ -100,9 +100,9 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
 * [experimental]支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
 * [working]重写错误处理的工作流，准确定义异常情况。参考：[#913][bug913].
-* [working]学习英语，重写English WIKI。
+* [working]学习英语，重写English WIKI。参考：[#967][bug967].
 * [plan]支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
-* [plan]支持h.265直播，在RTMP中加入265支持，输出HLS。参考：[#465][bug465].
+* [plan]支持H.265直播，在HLS/HTTP-TS中加入265支持。参考：[#465][bug465].
 
 [SRS Release 3.0][3.0release]暂时没有发布计划。
 
@@ -171,6 +171,7 @@ Winlin
 [bug738]: https://github.com/ossrs/srs/issues/738
 [bug913]: https://github.com/ossrs/srs/issues/913
 [bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
+[bug967]: https://github.com/ossrs/srs/issues/967
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
