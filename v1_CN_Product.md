@@ -95,10 +95,10 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 支持NGINX-RTMP的EXEC功能。参考：[#367][bug367].
 * 支持NGINX-RTMP的dvr control module功能。参考：[#459][bug459].
 * 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
-* 支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
 * 支持DVR 为MP4文件。参考: [#738][bug738].
 * 支持截图，HttpCallback和Transcoder两种方式。参考：[#502][bug502].
 * [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
+* [experimental]支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
 * [working]重写错误处理的工作流，准确定义异常情况。参考：[#913][bug913].
 * [working]学习英语，重写English WIKI。
 * [plan]支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
