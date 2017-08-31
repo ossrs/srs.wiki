@@ -98,7 +98,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 * 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
 * 支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
 * 支持DVR 为MP4文件。参考: [#738][bug738].
-* 支持截图，HttpCallback和Transcoder两种方式。参考：[#152][bug152].
+* 支持截图，HttpCallback和Transcoder两种方式。参考：[#502][bug502].
 * [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
 * [working]重写错误处理的工作流，准确定义异常情况。参考：[#913][bug913].
 * [working]学习英语，重写English WIKI。
@@ -174,6 +174,7 @@ Winlin
 [bug152]: https://github.com/ossrs/srs/issues/152
 [bug738]: https://github.com/ossrs/srs/issues/738
 [bug913]: https://github.com/ossrs/srs/issues/913
+[bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
