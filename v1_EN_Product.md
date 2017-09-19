@@ -82,7 +82,7 @@ Dev code: ZhouGuowen, my teacher.
 
 ## Release3.0
 
-Dev code: OuXuli, my college teacher, the founder of [Qgzxol.com][qgzxol].
+Dev code: OuXuli, my college teacher, the founder of QGZXOL.
 
 [SRS release 3.0[3.0release] is developing now. The main goals may include:
 
@@ -183,4 +183,4 @@ Winlin, 2014.10
 
 [blog_go]: http://blog.csdn.net/win_lin/article/details/41379799
 [srs_go]: https://github.com/winlinvip/srs.go
-[qgzxol]: http://www.qgzxol.com
+
