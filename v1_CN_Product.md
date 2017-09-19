@@ -88,7 +88,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 
 ## Release3.0
 
-开发代号：OuXuli（欧旭理）。感谢我的大学老师欧旭理老师(欧工)，他创建的[Qgzxol.com][qgzxol]让我可以在大学学习软件理论时还能实践出真知。感谢中勤的同学们，陈哲、刘小婧、盛谢华、易念华、马琰以及中勤的其他同学，希望SRS能带着我们最初的梦想越行越远~
+开发代号：OuXuli（欧旭理）。感谢我的大学老师欧旭理老师(欧工)，他创建的中勤在线让我可以在大学学习软件理论时还能实践出真知。感谢中勤的同学们，陈哲、刘小婧、盛谢华、易念华、马琰以及中勤的其他同学，希望SRS能带着我们最初的梦想越行越远~
 
 [SRS release 3.0][3.0release]，研发阶段。主要的目标是：
 
@@ -191,4 +191,3 @@ Winlin
 
 [blog_go]: http://blog.csdn.net/win_lin/article/details/41379799
 [srs_go]: https://github.com/ossrs/go-oryx
-[qgzxol]: http://www.qgzxol.com
