@@ -18,8 +18,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 ***User Guides:***
 
-* [Milestones](v1_EN_Contact): The milestone and product design。
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
+* [Milestones](v1_EN_Product): The milestone and product design。
 * [[Why SRS|v1_EN_Product]]: Why you should choose SRS? What's the roadmap?
 * [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
 * [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
