@@ -49,12 +49,12 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 
 [SRS release 1.0][1.0release]，预计研发周期为1年左右。主要的目标是：
 
-* 提供互联网直播的核心业务功能，即RTMP/HLS直播。能对接任意的编码器和播放器，集群支持对接任意的源站服务器。
-* 提供丰富的外围流媒体功能，譬如Forward，Transcode，Ingest，DVR。方便开展多种源站业务。
-* 完善的运维接口，reload，HTTP API，完善和保持更新的wiki。另外，提供配套的商业监控和排错系统。
-* 完备的utest机制，还有gperf（gmc，gmp，gcp）和gprof性能以及优化机制。提供c++层次足够满意的性能和内存错误查找机制。
-* 在ARM/MIPS等嵌入式CPU设备Linux上运行。另外，提供配套的内网监控和排错，cubieboard/raspberry-pi的嵌入式服务器。
-* 高性能服务器，支持2.7k并发。
+- [x] 提供互联网直播的核心业务功能，即RTMP/HLS直播。能对接任意的编码器和播放器，集群支持对接任意的源站服务器。
+- [x] 提供丰富的外围流媒体功能，譬如Forward，Transcode，Ingest，DVR。方便开展多种源站业务。
+- [x] 完善的运维接口，reload，HTTP API，完善和保持更新的wiki。另外，提供配套的商业监控和排错系统。
+- [x] 完备的utest机制，还有gperf（gmc，gmp，gcp）和gprof性能以及优化机制。提供c++层次足够满意的性能和内存错误查找机制。
+- [x] 在ARM/MIPS等嵌入式CPU设备Linux上运行。另外，提供配套的内网监控和排错，cubieboard/raspberry-pi的嵌入式服务器。
+- [x] 高性能服务器，支持2.7k并发。
 
 [SRS Release 1.0][1.0release]已经在2014.12.5如期发布。
 
@@ -63,26 +63,27 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 开发代号：ZhouGuowen（周国文）。感谢我的高中老师周国文老师，教我成人自立，为我翻开一个新的篇章。
 
 [SRS release 2.0][2.0release]，预计研发周期为1年左右。主要的目标是：
-* 翻译中文wiki为英文。
-* 提升性能，支持10k+播放和4.5k+推流。参考：[#194][bug194]，[#237][bug237]和[#251][bug251]
-* srs-librtmp支持发送h.264和aac裸码流。参考：[#66][bug66]和[#212][bug212]
-* 学习和简化st，只保留linux/arm部分代码。参考：[#182][bug182]
-* srs-librtmp支持windows平台。参考：[bug #213][bug213], 以及[srs-librtmp][librtmp]
-* 简化握手，使用模板方法代替union。参考：[#235][bug235]
-* srs-librtmp支持劫持IO，应用于[srs-bench][load].
-* 支持实时模式，最低支持0.1秒延迟。参考：[#257][bug257]
-* 支持允许和禁止客户端推流或播放。参考：[#211][bug211]
-* DVR支持[自定义文件路径][bug179]和[DVR http callback][bug274].
-* 可商用的内置HTTP服务器，参考GO的http模块。参考：[#277][bug277].
-* RTMP流转封装为HTTP Live flv/aac/mp3/ts流分发。参考：[#293][bug293].
-* 增强的DVR，支持Append/callback，参考：[#179][bug179].
-* 增强的HTTP API，支持stream/vhost查询，参考：[#316][bug316].
-* 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324][bug324].
-* [experimental]支持HDS，参考：[#328][bug328].
-* [experimental]支持Push MPEG-TS over UDP to SRS, 参考：[#250][bug250].
-* [experimental]支持Push RTSP to SRS，参考：[#133][bug133].
-* [experimental]支持远程控制台，链接： [console][console].
-* 其他小功能的完善。
+
+- [x] 翻译中文wiki为英文。
+- [x] 提升性能，支持10k+播放和4.5k+推流。参考：[#194][bug194]，[#237][bug237]和[#251][bug251]
+- [x] srs-librtmp支持发送h.264和aac裸码流。参考：[#66][bug66]和[#212][bug212]
+- [x] 学习和简化st，只保留linux/arm部分代码。参考：[#182][bug182]
+- [x] srs-librtmp支持windows平台。参考：[bug #213][bug213], 以及[srs-librtmp][librtmp]
+- [x] 简化握手，使用模板方法代替union。参考：[#235][bug235]
+- [x] srs-librtmp支持劫持IO，应用于[srs-bench][load].
+- [x] 支持实时模式，最低支持0.1秒延迟。参考：[#257][bug257]
+- [x] 支持允许和禁止客户端推流或播放。参考：[#211][bug211]
+- [x] DVR支持[自定义文件路径][bug179]和[DVR http callback][bug274].
+- [x] 可商用的内置HTTP服务器，参考GO的http模块。参考：[#277][bug277].
+- [x] RTMP流转封装为HTTP Live flv/aac/mp3/ts流分发。参考：[#293][bug293].
+- [x] 增强的DVR，支持Append/callback，参考：[#179][bug179].
+- [x] 增强的HTTP API，支持stream/vhost查询，参考：[#316][bug316].
+- [x] 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324][bug324].
+- [x] [experimental]支持HDS，参考：[#328][bug328].
+- [x] [experimental]支持Push MPEG-TS over UDP to SRS, 参考：[#250][bug250].
+- [x] [experimental]支持Push RTSP to SRS，参考：[#133][bug133].
+- [x] [experimental]支持远程控制台，链接： [console][console].
+- [x] 其他小功能的完善。
 
 [SRS Release 2.0][2.0release]于2017.3.3正式发布。
 
@@ -92,18 +93,20 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 
 [SRS release 3.0][3.0release]，研发阶段。主要的目标是：
 
-* 支持NGINX-RTMP的EXEC功能。参考：[#367][bug367].
-* 支持NGINX-RTMP的dvr control module功能。参考：[#459][bug459].
-* 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
-* 支持DVR 为MP4文件。参考: [#738][bug738].
-* 支持截图，HttpCallback和Transcoder两种方式。参考：[#502][bug502].
-* [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
-* [experimental]支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
-* [working]重写错误处理的工作流，准确定义异常情况。参考：[#913][bug913].
-* [working]学习英语，重写English WIKI。参考：[#967][bug967].
-* [plan]支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
-* [plan]支持H.265直播，在HLS/HTTP-TS中加入265支持。参考：[#465][bug465].
-* [plan]增强FLV，解决一些遗留问题。参考：[#288][bug288-1]
+- [x] 支持NGINX-RTMP的EXEC功能。参考：[#367][bug367].
+- [x] 支持NGINX-RTMP的dvr control module功能。参考：[#459][bug459].
+- [x] 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
+- [x] 支持DVR 为MP4文件。参考: [#738][bug738].
+- [x] 支持截图，HttpCallback和Transcoder两种方式。参考：[#502][bug502].
+- [x] [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
+- [x] [experimental]支持接入Kafka/Spark大数据系统。参考：[#467][bug467].
+- [x] 重写错误和日志处理，使用复杂错误，简化日志。参考：[#913][bug913].
+- [ ] 增加UTest，覆盖核心关键逻辑代码。参考：[#1042][bug1042].
+- [ ] 重写错误处理的工作流，准确定义异常情况。参考：[#1043][bug1043].
+- [ ] 学习英语，重写English WIKI。参考：[#967][bug967].
+- [ ] 支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
+- [ ] 支持H.265直播，在HLS/HTTP-TS中加入265支持。参考：[#465][bug465].
+- [ ] 增强FLV，解决一些遗留问题。参考：[#288][bug288-1]
 
 [SRS Release 3.0][3.0release]暂时没有发布计划。
 
@@ -174,6 +177,7 @@ Winlin
 [bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
 [bug967]: https://github.com/ossrs/srs/issues/967
 [bug288-1]: https://github.com/ossrs/srs/issues/288#issuecomment-326446426
+[bug1043]: https://github.com/ossrs/srs/issues/1043
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
