@@ -18,6 +18,7 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 ***User Guides:***
 
+* [Milestones](v1_EN_Contact): The milestone and product design。
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
 * [[Why SRS|v1_EN_Product]]: Why you should choose SRS? What's the roadmap?
 * [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
@@ -84,7 +85,7 @@ For any help, [contact us](v1_EN_Contact).
 
 Winlin 2015.7
 
-[st]: https://github.com/winlinvip/state-threads
+[st]: https://github.com/ossrs/state-threads
 [website]: http://ossrs.net
 
 [sharp]: https://github.com/simple-rtmp-server/go-sharp
