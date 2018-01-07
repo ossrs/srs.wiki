@@ -178,6 +178,7 @@ Winlin
 [bug967]: https://github.com/ossrs/srs/issues/967
 [bug288-1]: https://github.com/ossrs/srs/issues/288#issuecomment-326446426
 [bug1043]: https://github.com/ossrs/srs/issues/1043
+[bug1042]: https://github.com/ossrs/srs/issues/1042
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
