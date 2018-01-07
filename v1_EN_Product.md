@@ -42,12 +42,12 @@ Dev code: HuKaiqun, my teacher.
 
 [SRS release 1.0][1.0release], developed about 1 year, with these main goals:
 
-* Live stream for internet applications: RTMP and HLS stream delivery, supporting any origin, encoder and player.
-* Dozens of features, such as Foward, Transcode, Ingest, and DVR for example, so that you can build your application very fast and stably. Compared to FMS, where the user needs a server-side DVR script and to click the DVR button on FMLE, SRS only need 3 lines of configuration to enable the DVR feature.
-* Features for CDN, for example: vhosts, HTTP API, reloading, traceable logs and a wiki. Vhost is very important for CDN to serve multiple customers specified by vhost on the same live streaming platform. Reload is necessary to make adjustments at any time. Traceability to figure out what happens when a problem occurs.
-* Full utest and benchmark mechanism: utest for core, kernel, protocol and some components of the application. Performance bechmarking by gperf and gprof.
-* For ARM and MIPS, SRS can run on raspberry-pi and cubieboard.
-* High performance: supports 2.7k clients.
+- [x] Live stream for internet applications: RTMP and HLS stream delivery, supporting any origin, encoder and player.
+- [x] Dozens of features, such as Foward, Transcode, Ingest, and DVR for example, so that you can build your application very fast and stably. Compared to FMS, where the user needs a server-side DVR script and to click the DVR button on FMLE, SRS only need 3 lines of configuration to enable the DVR feature.
+- [x] Features for CDN, for example: vhosts, HTTP API, reloading, traceable logs and a wiki. Vhost is very important for CDN to serve multiple customers specified by vhost on the same live streaming platform. Reload is necessary to make adjustments at any time. Traceability to figure out what happens when a problem occurs.
+- [x] Full utest and benchmark mechanism: utest for core, kernel, protocol and some components of the application. Performance bechmarking by gperf and gprof.
+- [x] For ARM and MIPS, SRS can run on raspberry-pi and cubieboard.
+- [x] High performance: supports 2.7k clients.
 
 [SRS Release 1.0][1.0release] already released at 2014.12.5.
 
@@ -57,26 +57,26 @@ Dev code: ZhouGuowen, my teacher.
 
 [SRS release 2.0][2.0release], developed about 1 year, with these main goals:
 
-* Support English wiki (EN+CN).
-* Enhance performance, supports playing 10k+ streams and publishing 4.5k+ streams. Read [#194][bug194], [#237][bug237] and [#251][bug251].
-* The srs-librtmp supports publishing h.264 and aac raw stream. Read [#66][bug66] and [#212][bug212].
-* Research and simplify st, remove platform code to only support linux/arm. Read [#182][bug182].
-* Support srs-librtmp compilation on windows, read [bug #213][bug213] and [srs-librtmp][librtmp].
-* Simplify the handshake, use template method to remove union. Read [#235][bug235].
-* The srs-librtmp supports hijack io for [srs-bench][load].
-* Support min-latency(realtime) mode, 0.1s+ latency. Read [#257][bug257].
-* Support security features allow/deny publish/play all/ip. Read [#211][bug211].
-* Support [custom dvr path][bug179] and [dvr http callback][bug274].
-* Rewrite the embedded HTTP server, refer to go HTTP. Read [#277][bug277].
-* Remux RTMP to HTTP flv/mp3/aac/ts live stream, read [#293][bug293].
-* Enhanced DVR, support append/callback, read [#179][bug179].
-* Enhanced HTTP API, support query stream/vhost, read [#316][bug316].
-* Support HSTRS(http stream trigger ramp source), for HTTP-FLV standby and edge server, read [#324][bug324].
-* [experimental]Support HDS, read [#328][bug328].
-* [experimental]Support push MPEG-TS over UDP to SRS, read [#250][bug250].
-* [experimental]Support push RTSP to SRS, read [#133][bug133].
-* [experimental]Support remote console management, read [console][console].
-* Other small changes.
+- [x] Support English wiki (EN+CN).
+- [x] Enhance performance, supports playing 10k+ streams and publishing 4.5k+ streams. Read [#194][bug194], [#237][bug237] and [#251][bug251].
+- [x] The srs-librtmp supports publishing h.264 and aac raw stream. Read [#66][bug66] and [#212][bug212].
+- [x] Research and simplify st, remove platform code to only support linux/arm. Read [#182][bug182].
+- [x] Support srs-librtmp compilation on windows, read [bug #213][bug213] and [srs-librtmp][librtmp].
+- [x] Simplify the handshake, use template method to remove union. Read [#235][bug235].
+- [x] The srs-librtmp supports hijack io for [srs-bench][load].
+- [x] Support min-latency(realtime) mode, 0.1s+ latency. Read [#257][bug257].
+- [x] Support security features allow/deny publish/play all/ip. Read [#211][bug211].
+- [x] Support [custom dvr path][bug179] and [dvr http callback][bug274].
+- [x] Rewrite the embedded HTTP server, refer to go HTTP. Read [#277][bug277].
+- [x] Remux RTMP to HTTP flv/mp3/aac/ts live stream, read [#293][bug293].
+- [x] Enhanced DVR, support append/callback, read [#179][bug179].
+- [x] Enhanced HTTP API, support query stream/vhost, read [#316][bug316].
+- [x] Support HSTRS(http stream trigger ramp source), for HTTP-FLV standby and edge server, read [#324][bug324].
+- [x] [experimental]Support HDS, read [#328][bug328].
+- [x] [experimental]Support push MPEG-TS over UDP to SRS, read [#250][bug250].
+- [x] [experimental]Support push RTSP to SRS, read [#133][bug133].
+- [x] [experimental]Support remote console management, read [console][console].
+- [x] Other micro changes.
 
 [SRS Release 2.0][2.0release] released at 2017.3.3.
 
@@ -86,17 +86,19 @@ Dev code: OuXuli, my college teacher, the founder of QGZXOL.
 
 [SRS release 3.0[3.0release] is developing now. The main goals may include:
 
-* Support NGINX-RTMP style EXEC, read [#367][bug367].
-* Support NGINX-RTMP style dvr control module, read [#459][bug459].
-* Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
-* Support snapshot thumbnail by HttpCallback and Transcoder, read [#502][bug502].
-* [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
-* [experimental]Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
-* [working]Rewrite the error handling mechenism, read [#913][bug913].
-* [working]Study English and rewrite the English WIKI, read [#967][bug967].
-* [plan]Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
-* [plan]Support H.265, push HLS/HTTP-TS with H.265, read [#465][bug465].
-* [plan]Enhance HTTP-FLV, fix some issues, read [#288][bug288-1].
+- [x] Support NGINX-RTMP style EXEC, read [#367][bug367].
+- [x] Support NGINX-RTMP style dvr control module, read [#459][bug459].
+- [x] Support HTTP Security Raw Api, read [#459][bug459], [#470][bug470], [#319][bug319].
+- [x] Support snapshot thumbnail by HttpCallback and Transcoder, read [#502][bug502].
+- [x] [experimental]Support MPEG-DASH, the future streaming protocol, read [#299][bug299].
+- [x] [experimental]Support Integration with Kafka/Spark Big-Data system, read [#467][bug467].
+- [x] Rewrite the error and log, use complex error, read [#913][bug913].
+- [ ] Enhance UTest, cover almost all kernel code, read [#1042][bug1042].
+- [ ] Rewrite the error handle workflow, read [#1043][bug1043].
+- [ ] Study English and rewrite the English WIKI, read [#967][bug967].
+- [ ] Support Origin Cluster for Load Balance and Fault Tolarence, read [#464][bug464], [RTMP 302][bug92].
+- [ ] Support H.265, push HLS/HTTP-TS with H.265, read [#465][bug465].
+- [ ] Enhance HTTP-FLV, fix some issues, read [#288][bug288-1].
 
 [SRS Release 3.0][3.0release] no plan for release.
 
@@ -166,6 +168,8 @@ Winlin, 2014.10
 [bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
 [bug967]: https://github.com/ossrs/srs/issues/967
 [bug288-1]: https://github.com/ossrs/srs/issues/288#issuecomment-326446426
+[bug1043]: https://github.com/ossrs/srs/issues/1043
+[bug1042]: https://github.com/ossrs/srs/issues/1042
 
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
