@@ -19,7 +19,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 ***User Guides:***
 
 * [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
-* [Milestones](v1_CN_Contact): SRS的路线图和产品计划。
+* [Milestones](v1_CN_Product): SRS的路线图和产品计划。
 * [[Why SRS|v1_CN_Product]]: 为何选择SRS？SRS的路线图？
 * [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
 * [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
