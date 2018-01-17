@@ -120,18 +120,12 @@ vhost __defaultVhost__ {
         # default: 60
         hls_window      60;
         # the error strategy. canbe:
-        #       ignore, when error ignore and disable hls.
-        #       disconnect, when error disconnect the publish connection.
-        #       continue, when error ignore and continue output hls.
+        #       ignore, disable the hls.
+        #       disconnect, require encoder republish.
+        #       continue, ignore failed try to continue output hls.
         # @see https://github.com/ossrs/srs/issues/264
-        # default: ignore
-        hls_on_error    ignore;
-        # the hls storage: disk, ram or both.
-        #       disk, to write hls m3u8/ts to disk.
-        #       ram, serve m3u8/ts in memory, which use embeded http server to delivery.
-        #       both, disk and ram.
-        # default: disk
-        hls_storage     disk;
+        # default: continue
+        hls_on_error    continue;
         # the hls output path.
         # the m3u8 file is configed by hls_path/hls_m3u8_file, the default is:
         #       ./objs/nginx/html/[app]/[stream].m3u8
@@ -161,10 +155,16 @@ vhost __defaultVhost__ {
         #       [999], repleace this const to current millisecond.
         #       [timestamp],replace this const to current UNIX timestamp in ms.
         #       [seq], the sequence number of ts.
-        # @see https://github.com/ossrs/srs/wiki/v2_EN_DVR#custom-path
-        # @see https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#hls-config
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#hls-config
         # default: [app]/[stream]-[seq].ts
         hls_ts_file     [app]/[stream]-[seq].ts;
+        # whether use floor for the hls_ts_file path generation.
+        # if on, use floor(timestamp/hls_fragment) as the variable [timestamp],
+        #       and use enahanced algorithm to calc deviation for segment.
+        # @remark when floor on, recommend the hls_segment>=2*gop.
+        # default: off
+        hls_ts_floor    off;
         # the hls entry prefix, which is base url of ts url.
         # if specified, the ts path in m3u8 will be like:
         #         http://your-server/live/livestream-0.ts
@@ -172,18 +172,11 @@ vhost __defaultVhost__ {
         #         ...
         # optional, default to empty string.
         hls_entry_prefix http://your-server;
-        # the hls mount for hls_storage ram,
-        # which use srs embeded http server to delivery HLS,
-        # where the mount specifies the HTTP url to mount.
-        # @see the mount of http_remux.
-        # @remark the hls_mount must endswith .m3u8.
-        # default: [vhost]/[app]/[stream].m3u8
-        hls_mount       [vhost]/[app]/[stream].m3u8;
         # the default audio codec of hls.
         # when codec changed, write the PAT/PMT table, but maybe ok util next ts.
         # so user can set the default codec for mp3.
         # the available audio codec: 
-        #       aac, mp3
+        #       aac, mp3, an
         # default: aac
         hls_acodec      aac;
         # the default video codec of hls.
@@ -193,13 +186,14 @@ vhost __defaultVhost__ {
         #       h264, vn
         # default: h264
         hls_vcodec      h264;
-        # whether cleanup the old ts files.
+        # whether cleanup the old expired ts files.
         # default: on
         hls_cleanup     on;
         # the timeout in seconds to dispose the hls,
         # dispose is to remove all hls files, m3u8 and ts files.
-        # when timeout or server terminate, dispose hls.
-        # @remark 0 to disable dispose.
+        # when publisher timeout dispose hls.
+        # @remark 0 to disable dispose for publisher.
+        # @remark apply for publisher timeout only, while "etc/init.d/srs stop" always dispose hls.
         # default: 0
         hls_dispose     0;
         # the max size to notify hls,
@@ -215,14 +209,16 @@ vhost __defaultVhost__ {
 
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#http-callback
         # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
         
         # on_hls_notify, never config in here, should config in http_hooks.
         # we support the variables to generate the notify url:
+        #       [app], replace with the app.
+        #       [stream], replace with the stream.
         #       [ts_url], replace with the ts url.
         # for the hls http callback, @see http_hooks.on_hls_notify of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
         # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
     }
 }
