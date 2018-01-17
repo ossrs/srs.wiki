@@ -241,7 +241,6 @@ So, the actual ts duration is max(5, 10)=10s, that is why the ts duration is lar
 ```bash
 hls_window >= sum(each ts duration in m3u8)
 ```
-* hls_storage: The storage type, can be ram (in memory only), disk (on disk only), both (in memory and on disk). The hls_path must be specified for disk or both; while the hls_mount must be specified for ram or both.
 * hls_path: The path to save m3u8 and ts files, where m3u8 and ts files are saved.
 * hls_m3u8_file: The filename of the m3u8 file, with variables [vhost], [app] and [stream] available for replacement.
 * hls_ts_file: The filename of the ts file, with some variables in [dvr variables](v3_EN_DVR#custom-path). And, variable [seq] is the ts seqence number.
@@ -264,7 +263,6 @@ For ts: live/livestream-0.ts
 When config: hls_entry_prefix http://your-server;
 The ts url generated to: http://your-server/live/livestream-0.ts
 ```
-* hls_mount: The mount of m3u8/ts ram, refer to `mount` of `http_remux` at [http_remux](v2_EN_DeliveryHttpStream#http-live-stream-config)
 * hls_acodec: the default audio codec of hls. When the codec is changed, write the PAT/PMT table, but maybe okay until the next ts. So user can set the default codec for mp3.
 * hls_vcodec: the default video codec of hls. When the codec is changed, write the PAT/PMT table, but maybe okay until next ts. So user can set the default codec for pure audio (without video) to vn.
 * hls_cleanup: whether to cleanup the expired ts files, which exceed the hls_window.
