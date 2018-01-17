@@ -236,7 +236,6 @@ gop_size：编码器配置的gop的长度，譬如ffmpeg指定fps为20帧/秒，
 ```bash
 hls_window >= sum(m3u8中每个ts的时长)
 ```
-* hls_storage：存储方式，可以是ram(内存)，disk(磁盘)，both(两者同时支持)。若指定为disk或both，则需要指定hls_path。若指定ram或both，则需要指定hls_mount。具体参考后面的描述。
 * hls_path：HLS的m3u8和ts文件保存的路径。m3u8和ts文件都保存在这个目录中。
 * hls_m3u8_file: HLS的m3u8文件名，包含可替换的[vhost],[app]和[stream]变量。
 * hls_ts_file: HLS的ts文件名，包含可替换的一系列变量，参考[dvr variables](v3_CN_DVR#custom-path)，另外，[seq]是ts的seqence number。
@@ -259,7 +258,6 @@ HLS配置路径：
 若配置为：hls_entry_prefix http://your-server;
 则最后的TS的URL是：http://your-server/live/livestream-0.ts
 ```
-* hls_mount: 内存HLS的M3u8/ts挂载点，和`http_remux`的`mount`含义一样。参考：[http_remux](v2_CN_DeliveryHttpStream#http-live-stream-config)。
 * hls_acodec: 默认的音频编码。当流的编码改变时，会更新PMT/PAT信息；默认是aac，因此默认的PMT/PAT信息是aac；如果流是mp3，那么可以配置这个参数为mp3，避免PMT/PAT改变。
 * hls_vcodec: 默认的视频编码。当流的编码改变时，会更新PMT/PAT信息；默认是h264。如果是纯音频HLS，可以配置为vn，可以减少SRS检测纯音频的时间，直接进入纯音频模式。
 * hls_cleanup: 是否删除过期的ts切片，不在hls_window中就是过期。可以关闭清除ts切片，实现时移和存储，使用自己的切片管理系统。
