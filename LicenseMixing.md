@@ -11,6 +11,12 @@ SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that i
 
 ## State Threads
 
+The State Threads library is a derivative of the Netscape Portable Runtime library (NSPR) and therefore is distributed under the Mozilla Public License (MPL) version 1.1 or the GNU General Public License (GPL) version 2 or later.
+
+You can choose which of the two licenses you want or you can continue the dual license. Commercial interests probably will choose the MPL, and free software advocates likely will prefer the GPL.
+
+For more information, please read [LICENSE](http://state-threads.sourceforge.net/license.html) of ST.
+
 [ST(State Threads)](https://github.com/ossrs/state-threads) is forked from [SourceForge](https://sourceforge.net/projects/state-threads/) and SRS uses the [patched ST](https://github.com/ossrs/state-threads/tree/srs). ST uses [GPLv2](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L25) or [MPL](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L2). Well, MPL is nice for commercial products, please read [#907](https://github.com/ossrs/srs/issues/907).
 
 ## OpenSSL
