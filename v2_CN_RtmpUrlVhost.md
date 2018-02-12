@@ -131,7 +131,10 @@ defaultVhost和其他vhost的规则一样，只是用来匹配那些没有匹配
 
 如何访问某台服务器上的Vhost？有两个方法：
 * 配置hosts：因为Vhost实际上就是DNS解析，所以可以配置客户端的hosts，将域名（Vhost）解析到指定的服务器，就可以访问这台服务器上的指定的vhost。
-* 使用app的参数：需要服务器支持。在app后面带参数指定要访问的Vhost。SRS支持?vhost=VHOST和...vhost...VHOST这两种方式，后面的方式是避免一些播放器不识别？和=等特殊字符。
+* 使用app的参数：需要服务器支持。在app后面带参数指定要访问的Vhost。SRS支持`?vhost=VHOST`和`...vhost...VHOST`这两种方式，后面的方式是避免一些播放器不识别？和=等特殊字符。
+* 使用stream的参数：目前主流CDN都支持在stream后面带参数，也就是类似http的QueryString方式。SRS支持`?vhost=VHOST`方式。
+
+> Remark: 最后一个`/`后面的内容是stream，例如，在`rtmp://ip/app0/app1/livestream`中, stream是`livestream`.
 
 普通用户不用这么麻烦，直接访问RTMP地址就好了，有时候运维需要看某台机器上的Vhost的流是否有问题，就需要这种特殊的访问方式。考虑下面的例子：
 
@@ -149,12 +152,12 @@ RTMP URL: rtmp://demo.srs.com/live/livestream
 
 各种访问方式见下表：
 
-| 用户 | RTMP URL | hosts设置 | 目标 |
+| 用户 | RTMP URL | Vhost | 目标 |
 | ---- | -------- | ------- | ------ |
-| 普通用户 | rtmp://demo.srs.com/live/livestream | 无 | 由DNS<br/>解析到指定边缘 |
-| 运维 | rtmp://demo.srs.com/live/livestream | 192.168.1.100 demo.srs.com | 查看192.168.1.100上的流 |
-| 运维 | rtmp://192.168.1.100/live?<br/>vhost=demo.srs.com/livestream | 无 | 查看192.168.1.100上的流 |
-| 运维 | rtmp://192.168.1.100/live<br/>...vhost...demo.srs.com/livestream | 无 | 查看192.168.1.100上的流|
+| 普通用户 | rtmp://demo.srs.com/live/livestream | demo.srs.com | DNS解析 |
+| 运维 | rtmp://192.168.1.100/live?<br/>vhost=demo.srs.com/livestream | demo.srs.com | Vhost在app中 |
+| 运维 | rtmp://192.168.1.100/live<br/>...vhost...demo.srs.com/livestream | demo.srs.com | Vhost在app中|
+| 运维 | rtmp://192.168.1.100/live<br/>/livestream?vhost=demo.srs.com | demo.srs.com | Vhost在stream中|
 
 访问其他服务器的流也类似。
 
@@ -214,32 +217,18 @@ stream.play("livestream");
 * NetConnection.connect(vhost+app)：这一步会完成握手，connect到vhost，切换到app。类似于登录到vhost后，cd到app这个目录。也就是vhost的验证，都可以在这一步做，也就是指定vhost也是在一步了，所以app后面跟的参数都是和vhost/app相关的。
 * NetStream.play(stream)：这一步是播放指定的直播流。所以和stream相关的事件，都可以传递参数，譬如Adobe的event。SRS是没有这些事件的，流启动时，若配置了HLS会自动开始切片。
 
-## SRS的URL规则
+## SRS URL
 
-SRS只做简化的事情，绝对不把简单的事情搞复杂。
-
-SRS的RTMP URL使用标准的RTMP URL，一般不需要对app和stream加参数，或者更改他们的意义。除了两个地方：
-* vhost支持参数访问：为了方便运维访问某台服务器的vhost，不需要设置hosts。不影响普通用户。
-* 支持token验证：为了支持token验证，在app后面带参数，这个是token验证必须的方式。
-
-另外，SRS建议用户使用一级app和一级stream，不使用多级app和多级stream。譬如：
+SRS使用HTTP URL类似的方式。
 
 ```bash
-// 不推荐使用的多级app或stream
-rtmp://demo.srs.com/show/live/livestream
-rtmp://demo.srs.com/show/live/livestream/2013
-```
-
-srs播放器(srs_player)和srs编码器(srs_publisher)不支持多级app和stream，他们认为最后一个斜杠（/）后面的就是stream，前面的是app。即：
-
-```bash
-// srs_player和srs_publisher的解析方式：
-// play or publish the following rtmp URL:
-rtmp://demo.srs.com/show/live/livestream/2013
+rtmp://demo.srs.com/live/livestream
+rtmp://192.168.1.170/live/livestream?vhost=demo.srs.com
 schema: rtmp
+ip: Resolved by DNS or 192.168.1.170
 host/vhost: demo.srs.com
-app: show/live/livestream
-stream: 2013
+app: live
+stream: livestream
 ```
 
 做此简化的好处是，srs播放器和编码器，只需要指定一个url，而且两者的url是一样的。
@@ -249,43 +238,18 @@ SRS常见的三种RTMP URL，详细见下表：
 | URL | 说明 |
 | ---- | ------ |
 | rtmp://demo.srs.com/live/livestream | 普通用户的标准访问方式，观看直播流 |
-| rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | 运维对特定服务器排错 |
-| rtmp://demo.srs.com/live?key=ER892ID839KD9D0A1D87D/livestream | token验证用户，或者带宽测试的key验证 |
+| rtmp://demo.srs.com/live/livestream?vhost=demo.srs.com | 在stream中指定vhost |
+| rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | 在app中指定vhost |
 
-## SRS的Vhost
+> Remark: 推荐使用前面两种方式，目前CDN大部分都是支持这两种方式。
 
-SRS的full.conf配置文件中，有很多Vhost，主要是为了说明各个功能，每个功能都单独列出一个vhost。所有功能都放在demo.srs.com这个vhost中。
+不要使用多级app和多级stream。譬如：
 
-| Category | Vhost | 说明 |
-| -------- | ----- | ---- |
-| RTMP | __defaultVhost__ | 默认Vhost的配置，只支持RTMP功能 |
-| RTMP | chunksize.vhost.com | 如何设置chunk size的实例。其他Vhost将此配置打开，即可设置chunk size。|
-| Forward | same.vhost.forward.vhost.com | Forward实例：将流转发到同一个vhost。|
-| HLS | with-hls.vhost.com | HLS实例：如何开启HLS，以及HLS的相关配置。|
-| HLS | no-hls.vhost.com | HLS实例：如何禁用HLS。|
-| RTMP | min.delay.com | RTMP最低延迟：如何配置最低延迟的RTMP流 |
-| RTMP | refer.anti_suck.com | Refer实例：如何配置Refer防盗链。|
-| RTMP | bandcheck.srs.com | 带宽测试用的vhost，srs测速默认连接到这个vhost。这个vhost配置了带宽测速的key，可测速间隔和最大测速带宽限制。其他Vhost也可以支持测速，只要把这个配置项打开，然后在测速播放器的参数中指明另外的vhost|
-| RTMP | removed.vhost.com | 禁用vhost实例：如何禁用vhost。|
-| Callback | hooks.callback.vhost.com | 设置http callback的实例，当这些事件发生时，SRS会调用指定的http api。其他Vhost将这些配置打开，就可以支持http callback。 |
-| Transcode | mirror.transcode.vhost.com | 转码实例：使用ffmpeg的实例filter，将视频做镜像翻转处理。其他Vhost添加这个配置，就可以对流进行转码。<br/>注：所有转码的流都需要重新推送到SRS，使用不同的流名称（vhost和app也可以不一样）。|
-| Transcode | crop.transcode.vhost.com | 转码实例：剪裁视频filter。其他vhost添加此filter，即可对视频进行剪裁。<br/>注：所有转码的流都需要重新推送到SRS，使用不同的流名称（vhost和app也可以不一样）。 |
-| Transcode | logo.transcode.vhost.com | 转码实例：添加图片/视频水印。其他vhost添加这些配置，可以加图片/视频水印。<br/>注：所有转码的流都需要重新推送到SRS，使用不同的流名称（vhost和app也可以不一样）。 |
-| Transcode | audio.transcode.vhost.com | 转码实例：只对音频转码。其他vhost添加此配置，可只对音频转码。<br/>注：所有转码的流都需要重新推送到SRS，使用不同的流名称（vhost和app也可以不一样）。|
-| Transcode | copy.transcode.vhost.com | 转码实例：只转封装。类似于forward功能。|
-| Transcode | all.transcode.vhost.com | 转码实例：对上面的实例的汇总。|
-| Transcode | ffempty.transcode.vhost.com | 调用ffempty程序转码，这个只是一个stub，打印出参数而已。用作调试用，看参数是否传递正确。|
-| Transcode | app.transcode.vhost.com | 转码实例：只对匹配的app的流进行转码。|
-| Transcode | stream.transcode.vhost.com | 转码实例：只对匹配的流进行转码。|
+```bash
+rtmp://demo.srs.com/show/live/livestream
+rtmp://demo.srs.com/show/live/livestream/2013
+```
 
-SRS的demo.conf配置文件中，包含了demo用到的一些vhost，参考[Usage: Demo](v1_CN_SampleDemo)。
-
-| Category | Vhost | 说明 |
-| -------- | ----- | ---- |
-| DEMO | players | srs_player播放的演示流，按照Readme的Step会推流到这个vhost，demo页面打开后播放的流就是这个vhost中的流 |
-| DEMO | players_pub | srs编码器推流到players这个vhost，然后转码后将流推送到这个vhost，并切片为hls，srs编码器播放的带字幕的流就是这个vhost的流 |
-| DEMO | players_pub_rtmp | srs编码器演示页面中的低延时播放器，播放的就是这个vhost的流，这个vhost关闭了gop cache，关闭了hls，让延时最低（在1秒内）|
-| DEMO | demo.srs.com | srs的演示vhost，Readme的step最后的12路流演示，以及播放器的12路流延时，都是访问的这个vhost。包含了SRS所有的功能。 |
-| Others | dev | 开发用的，可忽略 |
+srs播放器(srs_player)和srs编码器(srs_publisher)不支持多级app和stream。
 
 Winlin 2014.2
