@@ -130,7 +130,10 @@ The rule of default vhost is same to other vhost, the default is used for the vh
 
 There are two ways to access the vhost on server:
 * DNS name: When access the dns name equals to the vhost, by dns resolve or hosts file, we can access the vhost on server.
-* App parameters: When connect to tcUrl on server, that is, connect to the app, the parameter can specifies the vhost. This needs the server supports this way, for example, SRS can use parameter ?vhost=VHOST and ...vhost...VHOST to access specified vhost.
+* App parameters: When connect to tcUrl on server, that is, connect to the app, the parameter can specifies the vhost. This needs the server supports this way, for example, SRS can use parameter `?vhost=VHOST` and `...vhost...VHOST` to access specified vhost.
+* Stream parameters: We can specify the vhost in the parameters of stream, just like HTTP QueryString. SRS supports `?vhost=VHOST` in stream.
+
+> Remark: The part splited by last slash is stream, for exmaple, stream is `livestream` in `rtmp://ip/app0/app1/livestream`.
 
 For example:
 
@@ -148,12 +151,12 @@ Edge SRS config:
 
 The ways to access the url on edge servers:
 
-| 用户 | RTMP URL | hosts设置 | 目标 |
+| User | RTMP URL | Vhost | Description |
 | ---- | -------- | ------- | ------ |
-| 普通用户 | rtmp://demo.srs.com/live/livestream | 无 | 由DNS<br/>解析到指定边缘 |
-| 运维 | rtmp://demo.srs.com/live/livestream | 192.168.1.100 demo.srs.com | 查看192.168.1.100上的流 |
-| 运维 | rtmp://192.168.1.100/live?<br/>vhost=demo.srs.com/livestream | 无 | 查看192.168.1.100上的流 |
-| 运维 | rtmp://192.168.1.100/live<br/>...vhost...demo.srs.com/livestream | 无 | 查看192.168.1.100上的流|
+| General | rtmp://demo.srs.com/live/livestream | demo.srs.com | Resolved by DNS |
+| Ops | rtmp://192.168.1.100/live?<br/>vhost=demo.srs.com/livestream | demo.srs.com | Vhost in app |
+| Ops| rtmp://192.168.1.100/live<br/>...vhost...demo.srs.com/livestream | demo.srs.com | Vhost in app|
+| Ops| rtmp://192.168.1.100/live<br/>/livestream?vhost=demo.srs.com | demo.srs.com | Vhost in stream |
 
 It is sample way to access other servers.
 
@@ -214,78 +217,39 @@ From the perspective of RTMP protcol:
 * NetConnection.connect(vhost+app): Complete the handshake protocol, send the connect packet to connect at the vhost and app. The parameters, for instance, the token or vhost, must specifies in the tcUrl(vhost/app).
 * NetStream.play(stream): Send a play packet and start play the stream.
 
-## RTMP URL of SRS
+## SRS URL
 
-SRS always simplify the problem, never make it more complex.
-
-The RTMP URL of SRS use standard RTMP URL. Generally do not need to modify the url or add parameters in it, except:
-* Change vhost: Manually change vhost in RTMP URL for debuging.
-* Token authentication: To support token authentication.
-
-Furthermore, recomment user to use one level app and stream, never use multiple level app and stream. For example:
+SRS supports URL like HTTP.
 
 ```bash
-// Not recomment multiple level app and stream, which confuse people.
+rtmp://demo.srs.com/live/livestream
+rtmp://192.168.1.170/live/livestream?vhost=demo.srs.com
+schema: rtmp
+ip: Resolved by DNS or 192.168.1.170
+host/vhost: demo.srs.com
+app: live
+stream: livestream
+```
+
+Under this restrict, we could use one url to play or publish.
+
+The bellow is URLs supported by SRS:
+
+| URL | Description |
+| ---- | ------ |
+| rtmp://demo.srs.com/live/livestream | General RTMP URL |
+| rtmp://demo.srs.com/live/livestream?vhost=demo.srs.com | Vhost in stream |
+| rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | Vhost in app |
+
+> Remark: Recommend the first two URL.
+
+Never use multiple app and stream:
+
+```bash
 rtmp://demo.srs.com/show/live/livestream
 rtmp://demo.srs.com/show/live/livestream/2013
 ```
 
-The srs_player and srs_publisher donot support multiple level app and stream. Both srs_player and srs_publisher make the word behind the last / to stream, the left is tcUrl(vhost/app). For example:
-
-```bash
-// For both srs_player and srs_publisher:
-// play or publish the following rtmp URL:
-rtmp://demo.srs.com/show/live/livestream/2013
-schema: rtmp
-host/vhost: demo.srs.com
-app: show/live/livestream
-stream: 2013
-```
-
-It simplify the url, the palyer and publisher only need user to input a url, not tcUrl and stream.
-
-The RTMP URL of SRS:
-
-| URL | Description |
-| ---- | ------ |
-| rtmp://demo.srs.com/live/livestream | Standard RTMP URL |
-| rtmp://192.168.1.10/live?vhost=demo.srs.com/livestream | URL specifies vhost |
-| rtmp://demo.srs.com/live?key=ER892ID839KD9D0A1D87D/livestream | URL specifies token authentication |
-
-## Vhost of SRS config
-
-The full.conf of conf of SRS contains many vhost, which used to show each feature. All features is put into the vhost demo.srs.com:
-
-| Category | Vhost | Description |
-| -------- | ----- | ---- |
-| RTMP | __defaultVhost__ | Default Vhost, only RTMP.| 
-| RTMP | chunksize.vhost.com | Sample to set the chunk_size.| 
-| Forward | same.vhost.forward.vhost.com | Sample for Foward stream to the same vhost.| 
-| HLS | with-hls.vhost.com | Sample for HLS.| 
-| HLS | no-hls.vhost.com | Sample to disable the HLS.| 
-| RTMP | min.delay.com | Sample to config the minimum latency for RTMP.| 
-| RTMP | refer.anti_suck.com | Sample for Refer anti-suck DRM.| 
-| RTMP | bandcheck.srs.com | Sample for bandwidth check config.| 
-| RTMP | removed.vhost.com | Sample to disable vhost.| 
-| Callback | hooks.callback.vhost.com | Sample for http callback.| 
-| Transcode | mirror.transcode.vhost.com | Sample for transcode, to use the sample filter of FFMPEG.| 
-| Transcode | crop.transcode.vhost.com | Sample for transcode, to use the crop filter of FFMPEG.| 
-| Transcode | logo.transcode.vhost.com | Sample for transcode, to use the logo filter of FFMPEG.| 
-| Transcode | audio.transcode.vhost.com | Sample for transcode, to transcode audio only.| 
-| Transcode | copy.transcode.vhost.com | Sample for transcode, demux and mux.| 
-| Transcode | all.transcode.vhost.com | Sample for transcode, all transcode features.| 
-| Transcode | ffempty.transcode.vhost.com | Sample for empty transcode, display the parameters.| 
-| Transcode | app.transcode.vhost.com | Sample for transcode, transcode specified app streams.| 
-| Transcode | stream.transcode.vhost.com | Sample for transcode, transcode specified streams. |
-
-The demo.conf of conf of SRS, used for demo of SRS, see: [Usage: Demo](v1_EN_SampleDemo)。
-
-| Category | Vhost | Description |
-| -------- | ----- | ---- |
-| DEMO | players | The vhost for default stream of srs_player, ingest this stream.| 
-| DEMO | players_pub | The vhost for the srs_publisher to publish stream to.| 
-| DEMO | players_pub_rtmp | The low latency vhost for demo.| 
-| DEMO | demo.srs.com | The full features for demo.| 
-| Others | dev | The vhost for dev, ignore.|
+SRS(srs_player and srs_publisher) doesn't support multiple app and stream.
 
 Winlin 2014.10
