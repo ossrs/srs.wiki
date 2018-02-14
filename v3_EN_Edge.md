@@ -54,38 +54,39 @@ Config the edge in vhost:
 
 ```bash
 vhost __defaultVhost__ {
-    # stream RTMP/FLV cluster config.
+    # The config for cluster.
     cluster {
-        # the mode of vhost, local or remote.
-        #       local: vhost is origin vhost, which provides stream source.
-        #       remote: vhost is edge vhost, which pull/push to origin.
+        # The cluster mode. We supports local or remote.
+        #       local: It's an origin server, serve streams itself.
+        #       remote: It's an edge server, fetch or push stream to origin server.
         # default: local
         mode            remote;
-        # for edge(remote mode), user must specifies the origin server
+
+        # For edge(mode remote), user must specifies the origin server
         # format as: <server_name|ip>[:port]
         # @remark user can specifies multiple origin for error backup, by space,
         # for example, 192.168.1.100:1935 192.168.1.101:1935 192.168.1.102:1935
         origin          127.0.0.1:1935 localhost:1935;
-        
-        # for edge, whether open the token traverse mode,
+
+        # For edge(mode remote), whether open the token traverse mode,
         # if token traverse on, all connections of edge will forward to origin to check(auth),
         # it's very important for the edge to do the token auth.
         # the better way is use http callback to do the token auth by the edge,
         # but if user prefer origin check(auth), the token_traverse if better solution.
         # default: off
         token_traverse  off;
-        
-        # the vhost to transform for edge,
+
+        # For edge(mode remote), the vhost to transform for edge,
         # to fetch from the specified vhost at origin,
         # if not specified, use the current vhost of edge in origin, the variable [vhost].
         # default: [vhost]
         vhost           same.edge.srs.com;
-        
-        # when upnode(forward to, edge push to, edge pull from) is srs,
+
+        # For edge(mode remote), when upnode(forward to, edge push to, edge pull from) is srs,
         # it's strongly recommend to open the debug_srs_upnode,
-        # when connect to upnode, it will take the debug info, 
+        # when connect to upnode, it will take the debug info,
         # for example, the id, source id, pid.
-        # please see: https://github.com/ossrs/srs/wiki/v1_EN_SrsLog
+        # please see: https://github.com/ossrs/srs/wiki/v1_CN_SrsLog
         # default: on
         debug_srs_upnode    on;
     }
