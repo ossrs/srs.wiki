@@ -52,7 +52,7 @@ edge属于vhost的配置，将某个vhost配置为edge后，该vhost会回源取
 vhost __defaultVhost__ {
     # The config for cluster.
     cluster {
-        # The cluster mode. We supports local or remote.
+        # The cluster mode, local or remote.
         #       local: It's an origin server, serve streams itself.
         #       remote: It's an edge server, fetch or push stream to origin server.
         # default: local
