@@ -56,7 +56,7 @@ Config the edge in vhost:
 vhost __defaultVhost__ {
     # The config for cluster.
     cluster {
-        # The cluster mode. We supports local or remote.
+        # The cluster mode, local or remote.
         #       local: It's an origin server, serve streams itself.
         #       remote: It's an edge server, fetch or push stream to origin server.
         # default: local
