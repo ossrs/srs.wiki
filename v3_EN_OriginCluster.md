@@ -43,4 +43,8 @@ vhost __defaultVhost__ {
 
 ## Usage
 
-To use origin cluster, please read [#464](https://github.com/ossrs/srs/issues/464#issuecomment-366169487), we also recommend to use a edge server please read [here](https://github.com/ossrs/srs/issues/464#issuecomment-366169962).
+To use origin cluster, please read [#464](https://github.com/ossrs/srs/issues/464#issuecomment-366169487).
+
+We also recommend to use a edge server please read [here](https://github.com/ossrs/srs/issues/464#issuecomment-366169962). The edge server can transmux RTMP to HTTP-FLV, supports fault-tolerance.
+
+2018.02
