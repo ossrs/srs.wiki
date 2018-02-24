@@ -1,16 +1,16 @@
 **[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Build](#)**
 
-# 编译SRS
+# Install
 
 本文说明了如何编译和打包SRS，另外，可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://winlinvip.github.io/srs.release/releases/)或者[国内镜像: release](http://www.ossrs.net/srs.release/releases/)
 
-## 操作系统
+## OS
 
 * README中的Usage，在<strong>Centos6.x/Ubuntu12</strong>下面测试成功。按照Step操作后，浏览器中打开服务器地址就能观看所有的DEMO。
 * DEMO演示了所有SRS的功能，特别是ffmpeg依赖的库巨多，因此为了简化，推荐使用<strong>Centos6.x/Ubuntu12</strong>.
 * 若的确需要在其他系统下编译SRS，下面说明SRS依赖的各种库，可以关掉某些功能减少编译的依赖。
 
-## 关闭防火墙和selinux
+## IPTABLES and SELINUX
 
 有时候启动没有问题，但是就是看不了，原因是防火墙和selinux开着。
 
@@ -28,7 +28,7 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 1. 把SELINUX的值改为disabled：`SELINUX=disabled`
 1. 重启系统：`sudo init 6`
 
-## 编译和启动
+## Build
 
 确定用什么编译选项后（参考下面的说明），编译SRS其实很简单。只需要RTMP和HLS：
 
