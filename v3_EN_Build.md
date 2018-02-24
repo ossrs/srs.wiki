@@ -44,6 +44,6 @@ Also easy to start SRS:
 
 Publish RTMP, please see: [Usage: RTMP](v1_EN_SampleRTMP)
 
-More usages, please see: [Usage](https://github.com/ossrs/srs/tree/1.0release#usage)
+More usages, please see: [Usage](https://github.com/ossrs/srs/tree/3.0release#usage)
 
 Winlin 2014.11
