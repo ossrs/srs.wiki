@@ -44,6 +44,6 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 推RTMP流和观看，参考[Usage: RTMP](v1_CN_SampleRTMP)
 
-更多使用方法，参考[Usage](https://github.com/ossrs/srs/tree/1.0release#usage)
+更多使用方法，参考[Usage](https://github.com/ossrs/srs/tree/2.0release#usage)
 
 Winlin 2014.11
