@@ -58,8 +58,8 @@ vhost __defaultVhost__ {
 <strong>Step 5, start srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
 
 ```bash
-./objs/srs -c conf/origin.conf &&
-./objs/srs -c conf/edge.conf
+./objs/srs -c conf/origin.conf &
+./objs/srs -c conf/edge.conf &
 ```
 
 <strong>Step 6, start encoder.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)

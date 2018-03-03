@@ -98,9 +98,9 @@ vhost __defaultVhost__ {
 <strong>第六步，启动SRS。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 ```bash
-./objs/srs -c conf/origin.cluster.serverA.conf &&
-./objs/srs -c conf/origin.cluster.serverB.conf &&
-./objs/srs -c conf/origin.cluster.edge.conf
+./objs/srs -c conf/origin.cluster.serverA.conf &
+./objs/srs -c conf/origin.cluster.serverB.conf &
+./objs/srs -c conf/origin.cluster.edge.conf &
 ```
 
 <strong>第七步，启动推流编码器，推流到19350。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)

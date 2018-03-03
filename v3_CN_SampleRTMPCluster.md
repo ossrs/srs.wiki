@@ -60,8 +60,8 @@ vhost __defaultVhost__ {
 <strong>第五步，启动SRS。</strong>详细参考[RTMP分发](v1_CN_DeliveryRTMP)
 
 ```bash
-./objs/srs -c conf/origin.conf &&
-./objs/srs -c conf/edge.conf
+./objs/srs -c conf/origin.conf &
+./objs/srs -c conf/edge.conf &
 ```
 
 <strong>第六步，启动推流编码器。</strong>详细参考[RTMP分发](v1_CN_DeliveryRTMP)

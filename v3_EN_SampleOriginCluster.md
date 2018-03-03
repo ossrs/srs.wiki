@@ -97,9 +97,9 @@ vhost __defaultVhost__ {
 <strong>Step 6: Start SRS servers</strong>, for more information please read [here](v3_EN_OriginCluster)
 
 ```bash
-./objs/srs -c conf/origin.cluster.serverA.conf &&
-./objs/srs -c conf/origin.cluster.serverB.conf &&
-./objs/srs -c conf/origin.cluster.edge.conf
+./objs/srs -c conf/origin.cluster.serverA.conf &
+./objs/srs -c conf/origin.cluster.serverB.conf &
+./objs/srs -c conf/origin.cluster.edge.conf &
 ```
 
 <strong>Step 7: Push stream to any Origin Server</strong>, for more information please read [here](v3_EN_OriginCluster)

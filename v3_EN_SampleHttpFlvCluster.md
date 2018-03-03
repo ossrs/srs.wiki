@@ -80,9 +80,9 @@ vhost __defaultVhost__ {
 <strong>Step 5, start srs.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)
 
 ```bash
-./objs/srs -c conf/http.flv.live.conf &&
-./objs/srs -c conf/http.flv.live.edge1.conf &&
-./objs/srs -c conf/http.flv.live.edg2.conf
+./objs/srs -c conf/http.flv.live.conf &
+./objs/srs -c conf/http.flv.live.edge1.conf &
+./objs/srs -c conf/http.flv.live.edg2.conf &
 ```
 
 <strong>Step 6, start encoder.</strong> For detail, read read [HTTP FLV](v2_EN_DeliveryHttpStream)
