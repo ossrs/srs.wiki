@@ -42,9 +42,9 @@ How to get the log of SRS? How to trace log to console? How to get less log for 
 
 The architecture for all SRS developers。Please see: [SRS Architecture](v2_EN_Architecture)
 
-## [RTMP URL & Vhost](v1_EN_RtmpUrlVhost)
+## [RTMP URL & Vhost](v2_EN_RtmpUrlVhost)
 
-What is the vhost or app or stream of RTMP? How to pass the authentication params to server in RTMP url? Please see: [RTMP URL & Vhost](v1_EN_RtmpUrlVhost)
+What is the vhost or app or stream of RTMP? How to pass the authentication params to server in RTMP url? Please see: [RTMP URL & Vhost](v2_EN_RtmpUrlVhost)
 
 ## [RTMP Handshake](v1_EN_RTMPHandshake)
 

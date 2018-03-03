@@ -21,7 +21,7 @@ What's the product, roadmap, contact and performance benchmark of SRS? What abou
 
 How to build, enable or disable feature? Build on ARM? Cross build on ubuntu? Use multiple core to make? How to build FFMPEG and nginx? How to package, run and run as service? What's the format of log? What about the http api? Read [Build](v2_EN_Build)、[Service](v1_EN_LinuxService)、[Log](v1_EN_SrsLog)、[HttpApi](v2_EN_HTTPApi)
 
-What is the vhost, app and stream? What about gop? How to config in low latency mode? What is the RTMP complex handshake? Read [RTMP URL](v1_EN_RtmpUrlVhost)、[Realtime](v2_EN_LowLatency)、[Handshake](v1_EN_RTMPHandshake)
+What is the vhost, app and stream? What about gop? How to config in low latency mode? What is the RTMP complex handshake? Read [RTMP URL](v2_EN_RtmpUrlVhost)、[Realtime](v2_EN_LowLatency)、[Handshake](v1_EN_RTMPHandshake)
 
 Use RTMP or HLS? Or HDS? What about HTTP-FLV stream? What is the difference between RTMP and HTTP-FLV? Read [RTMP](v1_EN_DeliveryRTMP)、[HLS](v2_EN_DeliveryHLS)、[RTMP PK HLS](v1_EN_RTMP.PK.HTTP)、[HDS](v2_EN_DeliveryHDS)、[HTTP Stream](v2_EN_DeliveryHttpStream)
 

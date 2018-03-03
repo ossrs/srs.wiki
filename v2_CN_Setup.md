@@ -21,7 +21,7 @@
 
 如何编译SRS？开启和关闭某些功能？如何在ARM下编译？交叉编译？使用多个CPU编译SRS？如何编译SRS时编译FFMPEG和NGINX？如何打包？如何启动SRS？如何以服务启动？SRS日志格式是什么？HTTP管理接口有哪些？请读[Build](v2_CN_Build)、[Service](v1_CN_LinuxService)、[Log](v1_CN_SrsLog)、[HttpApi](v2_CN_HTTPApi)
 
-不知道vhost(域名、频道)、app(挂载点)、stream(流名称)是什么意思？GOP是什么意思？如何降低延迟？什么是RTMP的复杂握手？请读[RTMP URL](v1_CN_RtmpUrlVhost)、[Realtime](v2_CN_LowLatency)、[Handshake](v1_CN_RTMPHandshake)
+不知道vhost(域名、频道)、app(挂载点)、stream(流名称)是什么意思？GOP是什么意思？如何降低延迟？什么是RTMP的复杂握手？请读[RTMP URL](v2_CN_RtmpUrlVhost)、[Realtime](v2_CN_LowLatency)、[Handshake](v1_CN_RTMPHandshake)
 
 到底使用RTMP还是HLS？甚至是HDS？这些分发方式到底有啥区别？HTTP-FLV又是什么？HTTP-FLV和RTMP的区别在哪里？请读[RTMP](v1_CN_DeliveryRTMP)、[HLS](v2_CN_DeliveryHLS)、[RTMP PK HLS](v1_CN_RTMP.PK.HTTP)、[HDS](v2_CN_DeliveryHDS)、[HTTP Stream](v2_CN_DeliveryHttpStream)
 

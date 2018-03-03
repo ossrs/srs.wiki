@@ -1,102 +1,138 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Origin Cluster](#)**
+**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Origin Cluster](#)**
 
-# RTMP Origin cluster deploy example
+# RTMP源站集群部署实例
 
-RTMP Origin cluster is the kernel feature of SRS.
+RTMP源站集群部署的步骤，我们给出了一个例子，部署了两个源站做集群，还部署了一个边缘。
+实际使用中，可以部署多个源站和多个边缘，形成源站集群。
 
-<strong>Suppose the server ip is 192.168.1.170</strong>
+<strong>假设服务器的IP是：192.168.1.170</strong>
 
-<strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
+<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 
-Or update the exists code:
+或者使用git更新已有代码：
 
 ```bash
 git pull
 ```
 
-<strong>Step 2, build SRS.</strong> For detail, read [Build](v3_EN_Build)
+<strong>第二步，编译SRS。</strong>详细参考[Build](v3_CN_Build)
 
 ```bash
 ./configure && make
 ```
 
-<strong>Step 3, config origin srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>第三步，编写SRS源站A配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
 
-Save bellow as config, or use `conf/origin.conf`:
+将以下内容保存为文件，譬如`conf/origin.cluster.serverA.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
 ```bash
-# conf/origin.conf
+# conf/origin.cluster.serverA.conf
 listen              19350;
 max_connections     1000;
-pid                 objs/origin.pid;
-srs_log_file        ./objs/origin.log;
-vhost __defaultVhost__ {
+daemon              off;
+srs_log_tank        console;
+pid                 ./objs/origin.cluster.serverA.pid;
+http_api {
+    enabled         on;
+    listen          9090;
 }
-```
-
-<strong>Step 4, config edge srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
-
-Save bellow as config, or use `conf/edge.conf`:
-
-```bash
-# conf/edge.conf
-listen              1935;
-max_connections     1000;
-pid                 objs/edge.pid;
-srs_log_file        ./objs/edge.log;
 vhost __defaultVhost__ {
     cluster {
-        mode            remote;
-        origin          127.0.0.1:1935;
+        mode            local;
+        origin_cluster  on;
+        coworkers       127.0.0.1:9091;
     }
 }
 ```
 
-<strong>Step 5, start srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>第四步，编写SRS源站B配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+
+将以下内容保存为文件，譬如`conf/origin.cluster.serverB.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
 ```bash
-./objs/srs -c conf/origin.conf &&
-./objs/srs -c conf/edge.conf
+# conf/origin.cluster.serverB.conf
+listen              19351;
+max_connections     1000;
+daemon              off;
+srs_log_tank        console;
+pid                 ./objs/origin.cluster.serverB.pid;
+http_api {
+    enabled         on;
+    listen          9091;
+}
+vhost __defaultVhost__ {
+    cluster {
+        mode            local;
+        origin_cluster  on;
+        coworkers       127.0.0.1:9090;
+    }
+}
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>第五步，编写SRS边缘配置文件，从多个源站拉流，实现热备和负载均衡。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
 
-Use FFMPEG to publish stream:
+将以下内容保存为文件，譬如`conf/origin.cluster.edge.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
+
+```bash
+# conf/origin.cluster.edge.conf
+listen              1935;
+max_connections     1000;
+pid                 objs/edge.pid;
+daemon              off;
+srs_log_tank        console;
+vhost __defaultVhost__ {
+    cluster {
+        mode            remote;
+        origin          127.0.0.1:19351 127.0.0.1:19350;
+    }
+}
+```
+
+> Remark: 如果播放器支持RTMP302，当然可以直接播放源站的流，任意源站都能播放，如果流不在访问的源站，会返回RTMP302重定向到流所在的源站。
+
+<strong>第六步，启动SRS。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+
+```bash
+./objs/srs -c conf/origin.cluster.serverA.conf &&
+./objs/srs -c conf/origin.cluster.serverB.conf &&
+./objs/srs -c conf/origin.cluster.edge.conf
+```
+
+<strong>第七步，启动推流编码器，推流到19350。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+
+使用FFMPEG命令推流：
 
 ```bash
     for((;;)); do \
         ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
         -vcodec copy -acodec copy \
-        -f flv -y rtmp://192.168.1.170/live/livestream; \
+        -f flv -y rtmp://192.168.1.170:19350/live/livestream; \
         sleep 1; \
     done
 ```
 
-Or use FMLE to publish:
+或使用FMLE推流：
 
 ```bash
-FMS URL: rtmp://192.168.1.170/live
+FMS URL: rtmp://192.168.1.170:19350/live
 Stream: livestream
 ```
 
-<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>第八步，观看RTMP流，不管流推到哪个源站，播放边缘的流都能从正确的源站回源取流。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
 
-Origin RTMP url is: `rtmp://192.168.1.170:19350/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player-19350][srs-player-19350]
+观看集群的RTMP流地址为：`rtmp://192.168.1.170/live/livestream`，可以使用VLC观看。或者使用在线SRS播放器播放：[srs-player][srs-player]
 
-Edge RTMP url is: `rtmp://192.168.1.170:1935/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player][srs-player]
+备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
-Note: Please replace all ip 192.168.1.170 to your server ip.
-
-Winlin 2014.11
+Winlin 2018.2
 
 [nginx]: http://192.168.1.170:8080/nginx.html
 [srs-player]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
 [srs-player-19350]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
 [srs-player-ff]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
 [jwplayer]: http://winlinvip.github.io/srs.release/trunk/research/players/jwplayer6.html?vhost=__defaultVhost__&hls_autostart=true&server=192.168.1.170&app=live&stream=livestream&hls_port=8080
-[jwplayer-ff]: http://winlinvip.github.io/srs.release/trunk/research/players/jwplayer6.html?vhost=__defaultVhost__&hls_autostart=true&server=192.168.1.170&app=live&stream=livestream_ff&hls_port=8080

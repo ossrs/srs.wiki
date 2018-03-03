@@ -1,10 +1,10 @@
-**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [RTMP Url](#)**
+**[HOME](Home) > [EN(1.0)](v2_EN_Home) > [RTMP Url](#)**
 
 # RTMP URL/Vhost
 
 The url of RTMP is simple, and the vhost is not a new concept, although it's easy to confuse for the fresh. What is vhost? What is app? Why FMLE should input the app and stream?
 
-The benifit of RTMP and HLS, see: [HLS](v1_EN_DeliveryHLS)
+The benifit of RTMP and HLS, see: [HLS](v2_EN_DeliveryHLS)
 
 ## Use Scenario
 
