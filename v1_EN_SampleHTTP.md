@@ -24,7 +24,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v1_EN_Build)
 
 ```bash
-./configure --disable-all --with-hls --with-ssl --with-http-server && make
+./configure && make
 ```
 
 <strong>Step 3, config srs.</strong> For detail, read [HLS](v1_EN_DeliveryHLS)和[HTTP服务器](v1_EN_HTTPServer)

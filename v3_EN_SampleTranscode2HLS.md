@@ -24,7 +24,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v3_EN_Build)
 
 ```bash
-./configure --with-nginx --with-ffmpeg --with-transcode && make
+./configure --with-nginx --with-ffmpeg && make
 ```
 
 <strong>Step 3, start nginx to delivery hls(m3u8+ts).</strong> For detail, read [HLS](v3_EN_DeliveryHLS)

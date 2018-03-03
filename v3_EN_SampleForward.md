@@ -28,7 +28,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v3_EN_Build)
 
 ```bash
-./configure --disable-all --with-ssl && make
+./configure && make
 ```
 
 <strong>Step 3, config master SRS.</strong> For detail, read [Forward](v3_EN_Forward)
