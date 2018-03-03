@@ -1,34 +1,35 @@
-**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Origin Cluster](#)**
+**[HOME](Home) > [CN(3.0)](v3_EN_Home) > [Origin Cluster](#)**
 
-# RTMP源站集群部署实例
+# RTMP Origin Cluster
 
-RTMP源站集群部署的步骤，我们给出了一个例子，部署了两个源站做集群，还部署了一个边缘。
-实际使用中，可以部署多个源站和多个边缘，形成源站集群。
+RTMP Origin Cluster is a powerful feature for huge pushing streams,
+we could use RTMP Origin Cluster and RTMP Edge Cluster together,
+to support huge pushing and pulling streams.
 
-<strong>假设服务器的IP是：192.168.1.170</strong>
+<strong>Suppose your server is: 192.168.1.170</strong>
 
-<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
+<strong>Step 1: Get SRS</strong>, for more information please read [here](v1_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
 cd srs/trunk
 ```
 
-或者使用git更新已有代码：
+Or update your repository:
 
 ```bash
 git pull
 ```
 
-<strong>第二步，编译SRS。</strong>详细参考[Build](v3_CN_Build)
+<strong>Step 2: Build SRS</strong>, for more information please read [here](v3_EN_Build)
 
 ```bash
 ./configure && make
 ```
 
-<strong>第三步，编写SRS源站A配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 3: Config the first origin, Origin ServerA</strong>, for more information please read [here](v3_EN_OriginCluster)
 
-将以下内容保存为文件，譬如`conf/origin.cluster.serverA.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
+You can use the file `conf/origin.cluster.serverA.conf`, or write your own:
 
 ```bash
 # conf/origin.cluster.serverA.conf
@@ -50,9 +51,9 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>第四步，编写SRS源站B配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 4: Config the second origin, Origin ServerB</strong>, for more information please read [here](v3_EN_OriginCluster)
 
-将以下内容保存为文件，譬如`conf/origin.cluster.serverB.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
+You can use the file `conf/origin.cluster.serverB.conf`, or write your own:
 
 ```bash
 # conf/origin.cluster.serverB.conf
@@ -74,9 +75,9 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>第五步，编写SRS边缘配置文件，从多个源站拉流，实现热备和负载均衡。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 5: Config edge server, which pulls streams from Origin Servers</strong>, for more information please read [here](v3_EN_OriginCluster)
 
-将以下内容保存为文件，譬如`conf/origin.cluster.edge.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
+You can use the file `conf/origin.cluster.edge.conf`, or write your own:
 
 ```bash
 # conf/origin.cluster.edge.conf
@@ -93,9 +94,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-> Remark: 如果播放器支持RTMP302，当然可以直接播放源站的流，任意源站都能播放，如果流不在访问的源站，会返回RTMP302重定向到流所在的源站。
-
-<strong>第六步，启动SRS。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 6: Start SRS servers</strong>, for more information please read [here](v3_EN_OriginCluster)
 
 ```bash
 ./objs/srs -c conf/origin.cluster.serverA.conf &&
@@ -103,9 +102,9 @@ vhost __defaultVhost__ {
 ./objs/srs -c conf/origin.cluster.edge.conf
 ```
 
-<strong>第七步，启动推流编码器，推流到19350。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 7: Push stream to any Origin Server</strong>, for more information please read [here](v3_EN_OriginCluster)
 
-使用FFMPEG命令推流：
+By FFMEPG: 
 
 ```bash
     for((;;)); do \
@@ -116,18 +115,18 @@ vhost __defaultVhost__ {
     done
 ```
 
-或使用FMLE推流：
+Or FMLE:
 
 ```bash
 FMS URL: rtmp://192.168.1.170:19350/live
 Stream: livestream
 ```
 
-<strong>第八步，观看RTMP流，不管流推到哪个源站，播放边缘的流都能从正确的源站回源取流。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>Step 8: Play RTMP stream from Edge server</strong>, for more information please read [here](v3_EN_OriginCluster)
 
-观看集群的RTMP流地址为：`rtmp://192.168.1.170/live/livestream`，可以使用VLC观看。或者使用在线SRS播放器播放：[srs-player][srs-player]
+RTMP URL is: `rtmp://192.168.1.170/live/livestream`, you can choose VLC, or only player [srs-player][srs-player].
 
-备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
+> Remark: Replace the IP `192.168.1.170` to your server IP.
 
 Winlin 2018.2
 

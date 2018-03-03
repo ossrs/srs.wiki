@@ -26,7 +26,7 @@ git pull
 ./configure && make
 ```
 
-<strong>第三步，编写SRS源站A配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第三步，编写SRS源站A配置文件。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 将以下内容保存为文件，譬如`conf/origin.cluster.serverA.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -50,7 +50,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>第四步，编写SRS源站B配置文件。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第四步，编写SRS源站B配置文件。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 将以下内容保存为文件，譬如`conf/origin.cluster.serverB.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -74,7 +74,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>第五步，编写SRS边缘配置文件，从多个源站拉流，实现热备和负载均衡。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第五步，编写SRS边缘配置文件，从多个源站拉流，实现热备和负载均衡。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 将以下内容保存为文件，譬如`conf/origin.cluster.edge.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -95,7 +95,7 @@ vhost __defaultVhost__ {
 
 > Remark: 如果播放器支持RTMP302，当然可以直接播放源站的流，任意源站都能播放，如果流不在访问的源站，会返回RTMP302重定向到流所在的源站。
 
-<strong>第六步，启动SRS。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第六步，启动SRS。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 ```bash
 ./objs/srs -c conf/origin.cluster.serverA.conf &&
@@ -103,7 +103,7 @@ vhost __defaultVhost__ {
 ./objs/srs -c conf/origin.cluster.edge.conf
 ```
 
-<strong>第七步，启动推流编码器，推流到19350。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第七步，启动推流编码器，推流到19350。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 使用FFMPEG命令推流：
 
@@ -123,7 +123,7 @@ FMS URL: rtmp://192.168.1.170:19350/live
 Stream: livestream
 ```
 
-<strong>第八步，观看RTMP流，不管流推到哪个源站，播放边缘的流都能从正确的源站回源取流。</strong>详细参考[RTMP源站集群](v1_CN_OriginCluster)
+<strong>第八步，观看RTMP流，不管流推到哪个源站，播放边缘的流都能从正确的源站回源取流。</strong>详细参考[RTMP源站集群](v3_CN_OriginCluster)
 
 观看集群的RTMP流地址为：`rtmp://192.168.1.170/live/livestream`，可以使用VLC观看。或者使用在线SRS播放器播放：[srs-player][srs-player]
 
