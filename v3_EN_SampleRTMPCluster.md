@@ -1,8 +1,8 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Cluster](#)**
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Edge Cluster](#)**
 
-# RTMP cluster deploy example
+# RTMP Edge cluster deploy example
 
-RTMP cluster is the kernel feature of SRS.
+RTMP Edge cluster is the kernel feature of SRS.
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
