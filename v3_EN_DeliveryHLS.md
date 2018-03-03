@@ -155,8 +155,8 @@ vhost __defaultVhost__ {
         #       [999], replace this const to current millisecond.
         #       [timestamp],replace this const to current UNIX timestamp in ms.
         #       [seq], the sequence number of ts.
-        # @see https://github.com/ossrs/srs/wiki/v2_CN_DVR#custom-path
-        # @see https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#hls-config
+        # @see https://github.com/ossrs/srs/wiki/v2_EN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#hls-config
         # default: [app]/[stream]-[seq].ts
         hls_ts_file     [app]/[stream]-[seq].ts;
         # whether use floor for the hls_ts_file path generation.
@@ -211,7 +211,7 @@ vhost __defaultVhost__ {
 
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
         # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
 
         # on_hls_notify, never config in here, should config in http_hooks.
@@ -220,7 +220,7 @@ vhost __defaultVhost__ {
         #       [stream], replace with the stream.
         #       [ts_url], replace with the ts url.
         # for the hls http callback, @see http_hooks.on_hls_notify of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
         # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
     }
 }

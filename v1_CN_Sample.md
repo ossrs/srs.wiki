@@ -40,7 +40,7 @@ decided to give it a try. Most intereseting feature of SRS
 to me was a "forward" option. It allows to push all streams 
 you have avaliable on local server (SRS origin) to remote 
 server (SRS edge) with a single line in config file.
-https://github.com/ossrs/srs/wiki/v1_EN_SampleForward
+https://github.com/ossrs/srs/wiki/v1_CN_SampleForward
 
 SRS2 config on origin server:
 ```
