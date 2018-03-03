@@ -1,8 +1,8 @@
 **[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Edge Cluster](#)**
 
-# RTMP集群部署实例
+# RTMP边缘集群部署实例
 
-RTMP集群部署的步骤。
+RTMP边缘集群部署的步骤。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
