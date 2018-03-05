@@ -43,6 +43,8 @@ vhost __defaultVhost__ {
 
 > Remark: Say, a client, a player or edge server, starts to play a stream from a origin server. The origin server would query the coworkers and redirect client by RTMP302 when it doesn't serve the stream. If no origin is found, it responses error. The HTTP API response message includes fields for whether owns the stream, and stream information. 
 
+> Remark: Note in particular that server response error when the requested stream hasn't been publish to origin server, it's different to behavior of origin not in origin cluster.
+
 ## Usage
 
 To use origin cluster, please read [#464](https://github.com/ossrs/srs/issues/464#issuecomment-366169487).
