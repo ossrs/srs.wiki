@@ -41,7 +41,7 @@ vhost __defaultVhost__ {
 * origin_cluster: Whether enable origin cluster.
 * coworkers: The HTTP APIs of other origin servers in the cluster. 
 
-> Remark: When the origin server serves a client, a player or edge server, it would query the coworkers when it does not own the stream. The HTTP API response message includes fields for whether owns the stream, and stream information. If the stream exists in other origin, it will redirect the client to that origin by RTMP302. Server response failed when stream does not exist in all origin servers.
+> Remark: When the origin server serves a client, a player or edge server, it would query the coworkers when it does not own the stream. The HTTP API response message includes fields for whether owns the stream, and stream information. If the stream exists in other origin, it will redirect the client to that origin by RTMP302. Server response error when stream does not exist in any origin server.
 
 ## Usage
 
