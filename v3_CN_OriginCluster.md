@@ -41,7 +41,9 @@ vhost __defaultVhost__ {
 
 * mode: 集群的模式，对于源站集群，值应该是local。
 * origin_cluster: 是否开启源站集群。
-* coworkers: 源站集群中的其他源站的HTTP API地址。如果流不在本源站，会通过HTTP API查询其他源站是否有流。如果流其他源站，则返回RTMP302重定向请求到该源站。如果所有源站都没有流则返回错误。
+* coworkers: 源站集群中的其他源站的HTTP API地址。
+
+> Remark: 如果流不在本源站，会通过HTTP API查询其他源站是否有流。如果流其他源站，则返回RTMP302重定向请求到该源站。如果所有源站都没有流则返回错误。
 
 ## Usage
 
