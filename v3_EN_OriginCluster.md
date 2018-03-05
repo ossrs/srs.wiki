@@ -39,7 +39,7 @@ vhost __defaultVhost__ {
 
 * mode: The mode of cluster, it should be local for origin cluster.
 * origin_cluster: Whether enable origin cluster.
-* coworkers: Other origin servers in the cluster.
+* coworkers: The HTTP APIs of other origin servers in the cluster. The HTTP API response message includes whether owns the stream, and the stream information. Server response failed when stream does not exist in all origin servers.
 
 ## Usage
 
