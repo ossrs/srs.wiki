@@ -52,7 +52,7 @@ srs_log_file        ./objs/edge.log;
 vhost __defaultVhost__ {
     cluster {
         mode            remote;
-        origin          127.0.0.1:1935;
+        origin          127.0.0.1:19350;
     }
 }
 ```
