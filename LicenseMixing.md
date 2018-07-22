@@ -51,6 +51,7 @@ SRS forks FFMPEG process to transcode or ingest, however user can use other enco
 
 SRS2 uses the following functions, which have license problems and will be replaced in SRS3+:
 
+1. `ff_hex_to_data`: For RTSP to parse the hex string.
 1. `srs_av_base64_decode`: For RTSP to parse the base64 by FFMPEG.
 1. `srs_crc32_mpegts`: For TS to build the crc32 checksum by FFMPEG. SRS3 replaced by pycrc at [0a63448](https://github.com/ossrs/srs/commit/0a63448b86bfa2998f14055402896406a33de109) and [#917](https://github.com/ossrs/srs/issues/917#issuecomment-406839996).
 1. `srs_crc32_ieee`: For kafka to build the crc32 checksum. SRS3 replaced by pycrc code at [0a63448](https://github.com/ossrs/srs/commit/0a63448b86bfa2998f14055402896406a33de109) and [#917](https://github.com/ossrs/srs/issues/917#issuecomment-406795463).
