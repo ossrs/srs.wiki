@@ -20,14 +20,11 @@ The config for HTTP hooks is:
 ```
 vhost your_vhost {
     http_hooks {
-        # Whether http hooks are enabled.
-        # Default: off
+        # whether the http hooks enable.
+        # default off.
         enabled         on;
-
-        # on_connect Hook
-        #
-        # When clients connect to the vhost/app, call this hook, with
-        # the request's POST data containing a JSON-encoded object like this:
+        # when client connect to vhost/app, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_connect",
         #           "client_id": 1985,
@@ -35,114 +32,126 @@ vhost your_vhost {
         #           "tcUrl": "rtmp://video.test.com/live?key=d2fa801d08e3f90ed1e1670e6e52651a",
         #           "pageUrl": "http://www.test.com/live.html"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported in this format:
+        # support multiple api hooks, format:
         #       on_connect http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_connect      http://127.0.0.1:8085/api/v1/clients http://localhost:8085/api/v1/clients;
-
-        # on_close Hook
-        #
-        # When clients close/disconnect from the vhost/app/stream, call this hook.
-        # The request's POST data will be a JSON object like the following:
+        # when client close/disconnect to vhost/app/stream, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_close",
         #           "client_id": 1985,
-        #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live"
+        #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
+        #           "send_bytes": 10240, "recv_bytes": 10240
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) with its response,
-        # an int value, specifying the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported in this format:
+        # support multiple api hooks, format:
         #       on_close http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_close        http://127.0.0.1:8085/api/v1/clients http://localhost:8085/api/v1/clients;
-
-        # on_publish Hook
-        #
-        # When a client (encoder) publishes to the vhost/app/stream, call this hook.
-        # The request's POST data will be a JSON object similar to the following:
+        # when client(encoder) publish to vhost/app/stream, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_publish",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
         #           "stream": "livestream"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported in this format:
+        # support multiple api hooks, format:
         #       on_publish http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_publish      http://127.0.0.1:8085/api/v1/streams http://localhost:8085/api/v1/streams;
-
-        # on_unpublish Hook
-        #
-        # When a client (encoder) stops publishing to the vhost/app/stream, call this hook.
-        # The request's POST data will be a JSON object like this:
+        # when client(encoder) stop publish to vhost/app/stream, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_unpublish",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
-        #           "stream": "livestream"
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported with this format:
+        # support multiple api hooks, format:
         #       on_unpublish http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_unpublish    http://127.0.0.1:8085/api/v1/streams http://localhost:8085/api/v1/streams;
-
-        # on_play Hook
-        #
-        # When client start to play the vhost/app/stream, call this hook,
-        # with the request's POST data a JSON object similar to:
+        # when client start to play vhost/app/stream, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_play",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
-        #           "stream": "livestream",
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy",
         #           "pageUrl": "http://www.test.com/live.html"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported with this format:
+        # support multiple api hooks, format:
         #       on_play http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_play         http://127.0.0.1:8085/api/v1/sessions http://localhost:8085/api/v1/sessions;
-
-        # on_stop
-        #
-        # When a client stops playing the vhost/app/stream, call this hook,
-        # with the request's POST data a JSON object as follows:
+        # when client stop to play vhost/app/stream, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_stop",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
-        #           "stream": "livestream"
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
-        # Multiple API hooks are supported with this format:
+        # support multiple api hooks, format:
         #       on_stop http://xxx/api0 http://xxx/api1 http://xxx/apiN
         on_stop         http://127.0.0.1:8085/api/v1/sessions http://localhost:8085/api/v1/sessions;
-
-        # on_dvr Hook
-        #
-        # When SRS reap a DVR file, call this hook,
-        # with the request's POST data a JSON object like this:
+        # when srs reap a dvr file, call the hook,
+        # the request in the POST data string is a object encode by json:
         #       {
         #           "action": "on_dvr",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
-        #           "stream": "livestream",
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy",
         #           "cwd": "/usr/local/srs",
         #           "file": "./objs/nginx/html/live/livestream.1420254068776.flv"
         #       }
-        # If valid, the hook must return HTTP code 200 (Status OK) and its response,
-        # an int value, specifies the error code (0 corresponding to success):
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
         #       0
         on_dvr          http://127.0.0.1:8085/api/v1/dvrs http://localhost:8085/api/v1/dvrs;
+        # when srs reap a ts file of hls, call the hook,
+        # the request in the POST data string is a object encode by json:
+        #       {
+        #           "action": "on_hls",
+        #           "client_id": 1985,
+        #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy",
+        #           "duration": 9.36, // in seconds
+        #           "cwd": "/usr/local/srs",
+        #           "file": "./objs/nginx/html/live/livestream/2015-04-23/01/476584165.ts",
+        #           "url": "live/livestream/2015-04-23/01/476584165.ts",
+        #           "m3u8": "./objs/nginx/html/live/livestream/live.m3u8",
+        #           "m3u8_url": "live/livestream/live.m3u8",
+        #           "seq_no": 100
+        #       }
+        # if valid, the hook must return HTTP code 200(Status OK) and response
+        # an int value specifies the error code(0 corresponding to success):
+        #       0
+        on_hls          http://127.0.0.1:8085/api/v1/hls http://localhost:8085/api/v1/hls;
+        # when srs reap a ts file of hls, call this hook,
+        # used to push file to cdn network, by get the ts file from cdn network.
+        # so we use HTTP GET and use the variable following:
+        #       [app], replace with the app.
+        #       [stream], replace with the stream.
+        #       [param], replace with the param.
+        #       [ts_url], replace with the ts url.
+        # ignore any return data of server.
+        # @remark random select a url to report, not report all.
+        on_hls_notify   http://127.0.0.1:8085/api/v1/hls/[app]/[stream]/[ts_url][param];
     }
 }
 ```
