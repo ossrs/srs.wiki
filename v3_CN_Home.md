@@ -16,6 +16,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ## Where to Go from Here
 
+<a name="user-guides"></a>
+
 ***User Guides:***
 
 * [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
@@ -25,6 +27,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
 * [Releases][releases]: SRS目前已经发布的版本。
 * [[Docs|v3_CN_Docs]]: SRS的详细文档。
+
+<a name="deployment-guides"></a>
 
 ***Deployment Guides:***
 
@@ -42,6 +46,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[Projects|v1_CN_Sample]]: 都有谁在使用SRS。
 * [[Setup|v1_CN_Setup]]: SRS安装和部署摘要。
 
+<a name="cluster-guides"></a>
+
 ***Cluster Guides:***
 
 * [[RTMP Cluster|v3_CN_SampleRTMPCluster]]: 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
@@ -53,6 +59,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[Log Rotate|v3_CN_LogRotate]]: 如何切割服务器的日志，然后压缩或者清理。
 * [[Kafka|v3_CN_Kafka]]: SRS如何对接到Kafka/Spark大数据系统。
 
+<a name="integration-guides"></a>
+
 ***Integration Guides:***
 
 * [[HTTP Callback | v3_CN_HTTPCallback]]: 使用HTTP回调侦听SRS的事件。
@@ -60,20 +68,28 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[RTMP Bandwidth | v1_CN_BandwidthTestTool]]: 使用SRS测速接口获取带宽数据。
 * [[Special Control | v3_CN_SpecialControl]]: 一些特殊的控制配置。
 
+<a name="migrate-from-nginx-rtmp"></a>
+
 ***Migrate From NGINX-RTMP:***
 
 * [[NG EXEC | v3_CN_NgExec]]: 为特殊的事件执行外部程序，譬如exec_publish，当发布流时exec外部程序。
+
+<a name="benchmarks"></a>
 
 ***Benchmarks:***
 
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
 
+<a name="join-us"></a>
+
 ***Join Us:***
 
 * [如何向SRS提交ISSUE？](v1_CN_HowToAskQuestion)
 * [File Issue][issue]: 提交需求、Bug和反馈。
 * [[Contact|v1_CN_Contact]]: 用QQ、邮箱、微信联系我们。
+
+<a name="client-sdk-guide"></a>
 
 ***Client SDK Guide***
 
