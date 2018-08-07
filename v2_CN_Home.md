@@ -14,6 +14,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ## Where to Go from Here
 
+<a name="user-guides"></a>
+
 ***User Guides:***
 
 * [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
@@ -22,6 +24,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
 * [Releases][releases]: SRS目前已经发布的版本。
 * [[Docs|v2_CN_Docs]]: SRS的详细文档。
+
+<a name="deployment-guides"></a>
 
 ***Deployment Guides:***
 
@@ -38,6 +42,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[Projects|v1_CN_Sample]]: 都有谁在使用SRS。
 * [[Setup|v2_CN_Setup]]: SRS安装和部署摘要。
 
+<a name="cluster-guides"></a>
+
 ***Cluster Guides:***
 
 * [[RTMP Cluster|v1_CN_SampleRTMPCluster]]: 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
@@ -46,6 +52,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[Reload|v1_CN_Reload]]: 如何不中断服务的前提下应用新的配置，即Reload。
 * [[Tracable Log|v1_CN_SrsLog]]: 如何在集群中追溯错误和日志，基于连接的日志，排错日志。
 
+<a name="integration-guides"></a>
+
 ***Integration Guides:***
 
 * [[HTTP Callback | v2_CN_HTTPCallback]]: 使用HTTP回调侦听SRS的事件。
@@ -53,10 +61,14 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [[RTMP Bandwidth | v1_CN_BandwidthTestTool]]: 使用SRS测速接口获取带宽数据。
 * [[Special Control | v2_CN_SpecialControl]]: 一些特殊的控制配置。
 
+<a name="benchmarks"></a>
+
 ***Benchmarks:***
 
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
+
+<a name="join-us"></a>
 
 ***Join Us:***
 
