@@ -15,6 +15,7 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 ## Where to Go from Here
 
 ***User Guides:***
+<a name="user-guides"></a>
 
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
 * [[Why SRS|v1_EN_Product]]: Why you should choose SRS? What's the roadmap?
