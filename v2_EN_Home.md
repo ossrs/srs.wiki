@@ -14,8 +14,9 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 ## Where to Go from Here
 
-***User Guides:***
 <a name="user-guides"></a>
+
+***User Guides:***
 
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
 * [[Why SRS|v1_EN_Product]]: Why you should choose SRS? What's the roadmap?
@@ -23,6 +24,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
 * [Releases][releases]: The released versions of SRS.
 * [[Docs|v2_EN_Docs]]: The detail tech docs of SRS.
+
+<a name="deployment-guides"></a>
 
 **Deployment Guides:***
 
@@ -39,6 +42,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[Projects|v1_EN_Sample]]: Who are using SRS.
 * [[Setup|v2_EN_Setup]]: How to setup SRS.
 
+<a name="cluster-guides"></a>
+
 ***Cluster Guides:***
 
 * [[RTMP Cluster|v1_EN_SampleRTMPCluster]]: Deploy the RTMP cluster for CDN.
@@ -47,6 +52,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[Reload|v1_EN_Reload]]: Apply changed config by reload.
 * [[Tracable Log|v1_EN_SrsLog]]: Debug and trace user in cluster log.
 
+<a name="integration-guides"></a>
+
 ***Integration Guides:***
 
 * [[HTTP Callback | v2_EN_HTTPCallback]]: Use HTTP callback to hook the events of SRS.
@@ -54,10 +61,14 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[RTMP Bandwidth | v1_EN_BandwidthTestTool]]: Use bandwidth api to test the available bandwidth for SRS.
 * [[Special Control | v2_EN_SpecialControl]]: Some special control config for expert.
 
+<a name="benchmarks"></a>
+
 **Benchmarks:***
 
 * [Compare][compare]: The comparation of SRS to other servers.
 * [Performance][performance]: The performance benchmark.
+
+<a name="join-us"></a>
 
 **Join Us:***
 
