@@ -16,6 +16,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 ## Where to Go from Here
 
+<a name="user-guides"></a>
+
 ***User Guides:***
 
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
@@ -25,6 +27,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
 * [Releases][releases]: The released versions of SRS.
 * [[Docs|v3_EN_Docs]]: The detail tech docs of SRS.
+
+<a name="deployment-guides"></a>
 
 **Deployment Guides:***
 
@@ -42,6 +46,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[Projects|v1_EN_Sample]]: Who are using SRS.
 * [[Setup|v1_EN_Setup]]: How to setup SRS.
 
+<a name="cluster-guides"></a>
+
 ***Cluster Guides:***
 
 * [[RTMP Cluster|v3_EN_SampleRTMPCluster]]: Edge Cluster for CDN.
@@ -53,6 +59,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[Log Rotate|v3_EN_LogRotate]]: How to rotate the log.
 * [[Kafka|v3_EN_Kafka]]: SRS report to Kafka/Spark big-data system.
 
+<a name="integration-guides"></a>
+
 ***Integration Guides:***
 
 * [[HTTP Callback | v3_EN_HTTPCallback]]: Use HTTP callback to hook the events of SRS.
@@ -60,20 +68,28 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 * [[RTMP Bandwidth | v1_EN_BandwidthTestTool]]: Use bandwidth api to test the available bandwidth for SRS.
 * [[Special Control | v3_EN_SpecialControl]]: Some special control config for expert.
 
+<a name="migrate-from-nginx-rtmp"></a>
+
 ***Migrate From NGINX-RTMP:***
 
 * [[NG EXEC | v3_EN_NgExec]]: Fork/Exec external program when got some event.
+
+<a name="benchmarks"></a>
 
 **Benchmarks:***
 
 * [Compare][compare]: The comparation of SRS to other servers.
 * [Performance][performance]: The performance benchmark.
 
+<a name="join-us"></a>
+
 **Join Us:***
 
 * [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
 * [[Contact|v1_EN_Contact]]: Contact us by Skype.
+
+<a name="client-sdk-guide"></a>
 
 ***Client SDK Guide***
 
