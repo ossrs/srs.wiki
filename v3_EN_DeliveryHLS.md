@@ -209,6 +209,27 @@ vhost __defaultVhost__ {
         # default: on
         hls_wait_keyframe       on;
 
+        # whether using AES encryption.
+        # default: off
+        hls_keys        on; 
+        # the number of clear ts which one key can encrypt.
+        # default: 5
+        hls_fragments_per_key 5;
+        # the hls key file name.
+        # we supports some variables to generate the filename.
+        #       [vhost], the vhost of stream.
+        #       [app], the app of stream.
+        #       [stream], the stream name of stream.
+        #       [seq], the sequence number of key corresponding to the ts.
+        hls_key_file     [app]/[stream]-[seq].key;
+        # the key output path.
+        # the key file is configed by hls_path/hls_key_file, the default is:
+        # ./objs/nginx/html/[app]/[stream]-[seq].key
+        hls_key_file_path    ./objs/nginx/html;
+        # the key root URL, use this can support https.
+        # @remark It's optional.
+        hls_key_url       https://localhost:8080;
+
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
         # @read https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#http-callback
@@ -441,5 +462,9 @@ SRS supports HLS delivery from RAM, without writing m3u8/ts to disk. Read [513](
 The HLS of SRS1 refers to nginx-rtmp.
 
 SRS2 already rewrites the HLS strictly following the HLS specification.
+
+## HLS Encryption
+
+You could use HLS with encryption from [#1093](https://github.com/ossrs/srs/issues/1093#issuecomment-415971022).
 
 Winlin 2015.2
