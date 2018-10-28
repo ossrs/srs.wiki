@@ -97,7 +97,7 @@ export SrsArmRANDLIB="arm-linux-gnueabi-ranlib" &&
 ## RaspberryPi
 
 SRS can be build on ARM os, for example, raspbian:
-* Install the lsb_release, which is used by package: `sudo aptitude install -y lsb_release`
+* Install the lsb_release, which is used by package: `sudo aptitude install -y lsb-release`
 * Install zip, for package: `sudo aptitude install -y zip`
 * Build SRS: `./configure --pi && make`
 * Package SRS: `./scripts/package.sh --pi`
