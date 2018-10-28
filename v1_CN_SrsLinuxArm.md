@@ -149,7 +149,7 @@ sudo apt-get update
 ```
 
 若需要在RaspberryPi下编译srs，需要：
-* 安装lsb_release，package打包需要：`sudo aptitude install -y lsb_release`
+* 安装lsb_release，package打包需要：`sudo aptitude install -y lsb-release`
 * 安装zip，打包需要：`sudo aptitude install -y zip`
 * 编译srs：`./configure --pi && make`
 * 打包srs：`./scripts/package.sh --pi`
