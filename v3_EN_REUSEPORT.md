@@ -8,7 +8,7 @@ First, we start a edge server which listen at 1935:
 ./objs/srs -c conf/edge.conf
 ```
 
-Then, start another edge server which also listen at 1935:
+Then, at the same server, start another edge server which also listen at 1935:
 
 ```
 ./objs/srs -c conf/edge2.conf
