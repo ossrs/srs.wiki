@@ -14,7 +14,7 @@ Then, at the same server, start another edge server which also listen at 1935:
 ./objs/srs -c conf/edge2.conf
 ```
 
-> Note: They should use different pid file.
+> Note: They should use different pid file, or it will fail to start the second edge server.
 
 There are two SRS edge servers:
 
@@ -29,7 +29,7 @@ srs     381 root    7u     IPv6  18835      0t0        TCP *:macromedia-fcs (LIS
 srs     383 root    7u     IPv6  17831      0t0        TCP *:macromedia-fcs (LISTEN)
 ```
 
-After that, we start the origin server:
+After that, we start the origin server, from which these edge server to pull streams:
 
 ```
 ./objs/srs -c conf/origin.conf 
