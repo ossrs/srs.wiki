@@ -3,12 +3,17 @@
 # Contact
 
 <a name="weixin"/>
+<a name="dingtalk"/>
 
 ## Wechat
 
-Join us by wechat:
+Join us by [DingTalk](https://www.dingtalk.com):
 
-[[/images/srs_weixin_430.jpg]]
+[[/images/DingTalk.png]]
+
+Join us by [WeChat](https://weixin.qq.com/):
+
+[[/images/wechat.png]]
 
 or join by account srs-server
 
