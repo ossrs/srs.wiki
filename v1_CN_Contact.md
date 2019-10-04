@@ -7,7 +7,7 @@
 
 ## Wechat
 
-扫描下面的二维码加[钉钉](https://www.dingtalk.com)群，推荐加钉钉群有直播分享和回看：
+扫描下面的二维码加[钉钉](https://www.dingtalk.com)群，推荐加钉钉群，有直播分享最佳实践和回看：
 
 [[/images/DingTalk.png]]
 
