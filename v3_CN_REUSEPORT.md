@@ -2,6 +2,8 @@
 
 SRS2的性能有大幅的提升，参考[SRS2性能](https://github.com/ossrs/srs/tree/2.0release#performance)。SRS3我们支持了源站集群，解决了源站的性能瓶颈，参考[OriginCluster](v3_CN_SampleOriginCluster)；对于边缘服务器，我们提供了TCP代理方案，参考[go-oryx](https://github.com/ossrs/go-oryx)；对于边缘服务器，我们还可以支持SO_REUSEPORT，可以在服务器上启动多个Edge进程。
 
+> 注意：SO_REUSEPORT功能需要Linux Kernel 3.9+，所以如果使用CentOS6你可能需要升级你的内核，推荐使用CentOS7。
+
 首先，我们启动一个边缘服务器，侦听在1935：
 
 ```
