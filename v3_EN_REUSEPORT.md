@@ -2,6 +2,8 @@
 
 The [performance of SRS2](https://github.com/ossrs/srs/tree/2.0release#performance) is improved huge, but is it enough? Absolutely NOT! In SRS3, we provide [OriginCluster](v3_EN_SampleOriginCluster) for multiple origin servers to work together, and [go-oryx](https://github.com/ossrs/go-oryx) as a tcp proxy for edge server, and these are not good enough, so we support SO_REUSEPORT feature for multiple processes edge server.
 
+> Remark: The SO_REUSEPORT requires Linux Kernel 3.9+, so you should upgrade your kernel for CentOS6, or you could choose CentOS7.
+
 First, we start a edge server which listen at 1935:
 
 ```
