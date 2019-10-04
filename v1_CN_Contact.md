@@ -7,11 +7,11 @@
 
 ## Wechat
 
-扫描下面的二维码加钉钉群，推荐加钉钉群有直播分享和回看：
+扫描下面的二维码加[钉钉](https://www.dingtalk.com)群，推荐加钉钉群有直播分享和回看：
 
 [[/images/DingTalk.png]]
 
-扫描下面的二维码加SRS微信号：
+扫描下面的二维码加SRS[微信](https://weixin.qq.com/)号：
 
 [[/images/wechat.png]]
 
