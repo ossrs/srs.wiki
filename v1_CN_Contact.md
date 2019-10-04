@@ -3,8 +3,13 @@
 # Contact
 
 <a name="weixin"/>
+<a name="dingtalk"/>
 
 ## Wechat
+
+扫描下面的二维码加钉钉群，推荐加钉钉群有直播分享和回看：
+
+[[/images/DingTalk.jpeg]]
 
 扫描下面的二维码加SRS微信号：
 
