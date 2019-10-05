@@ -99,9 +99,11 @@ CentOS7使用systemctl管理服务，我们在init.d的基础上新增了systemc
 ```
 ./configure && make && sudo make install &&
 sudo ln -sf /usr/local/srs/etc/init.d/srs /etc/init.d/srs &&
-sudo ln -sf /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
-sudo systemctl daemon-reload
+sudo cp -f /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
+sudo systemctl daemon-reload && sudo systemctl enable srs
 ```
+
+> Remark: 必须拷贝srs.service，否则在enable srs时会出错。
 
 使用systemctl启动SRS服务：
 
