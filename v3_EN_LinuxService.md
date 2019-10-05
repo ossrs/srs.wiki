@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [System Service](#)**
+**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [System Service](#)**
 
 # SRS Linux Service
 
@@ -93,6 +93,23 @@ Reload SRS：
 
 ```bash
 /etc/init.d/srs reload
+```
+
+## systemctl
+
+CentOS7 use systemctl to manage services, we also need to install init.d service, then add to systemctl:
+
+```
+./configure && make && sudo make install &&
+sudo ln -sf /usr/local/srs/etc/init.d/srs /etc/init.d/srs &&
+sudo ln -sf /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
+sudo systemctl daemon-reload
+```
+
+Use systemctl to start SRS:
+
+```
+sudo systemctl start srs
 ```
 
 Winlin 2019.10
