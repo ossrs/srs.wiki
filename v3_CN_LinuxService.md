@@ -8,7 +8,7 @@ SRS提供多种启动的方式，包括：
 
 可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://winlinvip.github.io/srs.release)或者[国内镜像: release](http://ossrs.net/)
 
-## 直接启动
+## Manual
 
 若不需要添加到系统服务，每次重启后需要手动启动SRS，可以直接在srs的trunk目录执行脚本：
 
@@ -17,7 +17,7 @@ cd srs/trunk &&
 ./etc/init.d/srs start
 ```
 
-## LinuxService
+## init.d
 
 SRS作为系统服务启动，需要以下几步：
 * 安装srs：安装脚本会自动修改init.d脚本，将`ROOT="./"`改为安装目录。
@@ -60,7 +60,7 @@ sudo /sbin/chkconfig --add srs
 sudo update-rc.d srs defaults
 ```
 
-## 使用init.d脚本管理SRS
+使用init.d脚本管理SRS
 
 查看SRS状态：
 
