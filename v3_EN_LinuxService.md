@@ -8,7 +8,7 @@ There are many ways to startup SRS:
 
 The SRS release binary can be downloaded from release site, we can install as system service, see: [Github: release](http://winlinvip.github.io/srs.release) or [Mirror for China: release](http://www.ossrs.net)
 
-## Directly startup SRS
+## Manual
 
 We donot need to add to linux service to directly start SRS:
 
@@ -24,7 +24,7 @@ cd srs/trunk &&
 ./objs/srs -c conf/srs.conf
 ```
 
-## LinuxService
+## init.d
 
 Install and startup SRS as linux system service:
 * Build SRS: the install script will modify the INSTALL ROOT of init.d script.
@@ -63,7 +63,7 @@ or
 sudo update-rc.d srs defaults
 ```
 
-## Use init.d script
+Use init.d script
 
 Get the status of SRS:
 
