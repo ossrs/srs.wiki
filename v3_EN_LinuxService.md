@@ -102,9 +102,11 @@ CentOS7 use systemctl to manage services, we also need to install init.d service
 ```
 ./configure && make && sudo make install &&
 sudo ln -sf /usr/local/srs/etc/init.d/srs /etc/init.d/srs &&
-sudo ln -sf /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
-sudo systemctl daemon-reload
+sudo cp -f /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
+sudo systemctl daemon-reload && sudo systemctl enable srs
 ```
+
+> Remark: We MUST copy the srs.service, or we couldn't enable the service by systemctl.
 
 Use systemctl to start SRS:
 
