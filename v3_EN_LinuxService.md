@@ -1,0 +1,98 @@
+**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [System Service](#)**
+
+# SRS Linux Service
+
+There are many ways to startup SRS:
+* Directly run srs at the trunk/objs, and need start again when system restart.
+* Linux service, the init.d scirpt at `simple-rtmp-server/trunk/etc/init.d/srs`, and user can add to linux service when linked to the /etc/init.d/srs then add as service `/sbin/chkconfig --add srs`.
+
+The SRS release binary can be downloaded from release site, we can install as system service, see: [Github: release](http://winlinvip.github.io/srs.release) or [Mirror for China: release](http://www.ossrs.net)
+
+## Directly startup SRS
+
+We donot need to add to linux service to directly start SRS:
+
+```bash
+cd srs/trunk &&
+./etc/init.d/srs start
+```
+
+or
+
+```bash
+cd srs/trunk &&
+./objs/srs -c conf/srs.conf
+```
+
+## LinuxService
+
+Install and startup SRS as linux system service:
+* Build SRS: the install script will modify the INSTALL ROOT of init.d script.
+* Link to init.d: link the `trunk/etc/init.d/srs` to `/etc/init.d/srs`
+* Add to linux service: use /sbin/chkconfig for Centos.
+
+<strong>Step1:</strong> Build and Install SRS
+
+Intall SRS when build ok:
+
+```bash
+make && sudo make install
+```
+
+the install of make will install srs to the prefix dir, default to `/usr/local/srs`, which is specified by configure, for instance, ```./configure --prefix=`pwd`/_release``` set the install dir to _release of current dir to use `make install` without sudo.
+
+<strong>Step2:</strong> Link script to init.d:
+
+```bash
+sudo ln -sf \
+    /usr/local/srs/etc/init.d/srs \
+    /etc/init.d/srs
+```
+
+<strong>Step3:</strong>Add as linux service:
+
+```bash
+#centos 6
+sudo /sbin/chkconfig --add srs
+```
+
+or
+
+```bash
+#ubuntu12
+sudo update-rc.d srs defaults
+```
+
+## Use init.d script
+
+Get the status of SRS:
+
+```bash
+/etc/init.d/srs status
+```
+
+Start SRS：
+
+```bash
+/etc/init.d/srs start
+```
+
+Stop SRS：
+
+```bash
+/etc/init.d/srs stop
+```
+
+Restart SRS：
+
+```bash
+/etc/init.d/srs restart
+```
+
+Reload SRS：
+
+```bash
+/etc/init.d/srs reload
+```
+
+Winlin 2019.10
