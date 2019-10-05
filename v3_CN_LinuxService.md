@@ -92,4 +92,21 @@ Reload SRS：
 /etc/init.d/srs reload
 ```
 
+## systemctl
+
+CentOS7使用systemctl管理服务，我们在init.d的基础上新增了systemctl的配置：
+
+```
+./configure && make && sudo make install &&
+sudo ln -sf /usr/local/srs/etc/init.d/srs /etc/init.d/srs &&
+sudo ln -sf /usr/local/srs/usr/lib/systemd/system/srs.service /usr/lib/systemd/system/srs.service &&
+sudo systemctl daemon-reload
+```
+
+使用systemctl启动SRS服务：
+
+```
+sudo systemctl start srs
+```
+
 Winlin 2019.10
