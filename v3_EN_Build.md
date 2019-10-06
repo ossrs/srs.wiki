@@ -42,8 +42,10 @@ Also easy to start SRS:
 ./objs/srs -c conf/srs.conf
 ```
 
-Publish RTMP, please see: [Usage: RTMP](v1_EN_SampleRTMP)
+Publish RTMP, please read: [Usage: RTMP](v1_EN_SampleRTMP)
 
-More usages, please see: [Usage](https://github.com/ossrs/srs/tree/3.0release#usage)
+More usages, please read: [Usage](https://github.com/ossrs/srs/tree/3.0release#usage)
+
+For service management, please read [Service](v3_EN_LinuxService).
 
 Winlin 2014.11
