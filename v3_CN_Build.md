@@ -46,4 +46,6 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 更多使用方法，参考[Usage](https://github.com/ossrs/srs/tree/3.0release#usage)
 
+服务管理，参考[Service](v3_CN_LinuxService)
+
 Winlin 2014.11
