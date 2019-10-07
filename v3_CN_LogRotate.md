@@ -36,6 +36,6 @@ cat << END > /etc/logrotate.d/srs
 END
 ```
 
-> 备注：可以手动执行命令触发日志切割 `logrotate -d -f /etc/logrotate.d/srs`
+> 备注：可以手动执行命令触发日志切割 `logrotate -f /etc/logrotate.d/srs`
 
 Winlin 2016.12
