@@ -33,6 +33,7 @@ cat << END > /etc/logrotate.d/srs
     dateext
     compress
     rotate 7
+    size 1024M
     sharedscripts
     postrotate
         kill -USR1 `cat /usr/local/srs/objs/srs.pid`
