@@ -11,4 +11,33 @@ mv objs/srs.log /tmp/srs.`date +%s`.log
 1. 然后，发送信号给SRS，SRS重新打开日志文件，譬如 `killall -s SIGUSR1`，SRS会关闭之前的fd，重新打开日志文件并写入。
 1. 对挪动后的日志文件处理，可以压缩存储，传输，或者删除。
 
+## Use logrotate
+
+推荐使用程序[logrotate](https://www.jianshu.com/p/ec7f1626a3d3)管理日志文件，支持压缩和删除过期的文件。
+
+1. 安装logrotate:
+
+```
+sudo yum install -y logrotate
+```
+
+1. 配置logrotate管理SRS的日志文件：
+
+```
+cat << END > /etc/logrotate.d/srs
+/usr/local/srs/objs/srs.log {
+    daily
+    dateext
+    compress
+    rotate 7
+    sharedscripts
+    postrotate
+        kill -USR1 `cat /usr/local/srs/objs/srs.pid`
+    endscript
+}
+END
+```
+
+> 备注：可以手动执行命令触发日志切割 `logrotate -d -f /etc/logrotate.d/srs`
+
 Winlin 2016.12
