@@ -14,4 +14,33 @@ killall -s SIGUSR1
 ```
 1. Finally, zip or remove the tmp log file.
 
+## Use logrotate
+
+Recommend to use [logrotate](https://www.jianshu.com/p/ec7f1626a3d3) to manage log files.
+
+1. Install logrotate:
+
+```
+sudo yum install -y logrotate
+```
+
+1. Config logrotate to manage SRS log file:
+
+```
+cat << END > /etc/logrotate.d/srs
+/usr/local/srs/objs/srs.log {
+    daily
+    dateext
+    compress
+    rotate 7
+    sharedscripts
+    postrotate
+        kill -USR1 `cat /usr/local/srs/objs/srs.pid`
+    endscript
+}
+END
+```
+
+> Note: Run logrotate manually by `logrotate -f /etc/logrotate.d/srs`
+
 Winlin 2016.12
