@@ -198,6 +198,12 @@ The config sample, read https://github.com/ossrs/srs/issues/293#issuecomment-704
 
 To config HTTP FLV, read [Sample](v2_EN_SampleHttpFlv)
 
+## Websocket FLV
+
+After transmuxing HTTP-FLV to WebSocket-FLV, we could use [MSE(flv.js)](https://github.com/Bilibili/flv.js#features), please read [videojs-flow](https://github.com/winlinvip/videojs-flow). 
+
+About transmuxing HTTP to WebSocket, please read [mse.go](https://github.com/winlinvip/videojs-flow/blob/master/demo/mse.go).
+
 Winlin 2015.1
 
 [go-sharp]: https://github.com/simple-rtmp-server/go-sharp
