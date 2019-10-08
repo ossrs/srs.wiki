@@ -200,7 +200,9 @@ SRS的HTTP FLV容易和下面的几种分发方式混淆：
 
 ## Websocket FLV
 
-可以将HTTP-FLV转成WebSocket-FLV流，这样就可以使用MSE(flv.js)播放了，参考[videojs-flow](https://github.com/winlinvip/videojs-flow)，HTTP转WebSocket参考[mse.go](https://github.com/winlinvip/videojs-flow/blob/master/demo/mse.go)。
+可以将HTTP-FLV转成WebSocket-FLV流，这样就可以使用[MSE(flv.js)](https://github.com/Bilibili/flv.js#features)播放了，参考[videojs-flow](https://github.com/winlinvip/videojs-flow)。
+
+关于HTTP转WebSocket参考[mse.go](https://github.com/winlinvip/videojs-flow/blob/master/demo/mse.go)。
 
 Winlin 2015.1
 
