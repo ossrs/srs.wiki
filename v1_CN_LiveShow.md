@@ -6,7 +6,7 @@
 
 ## SRS Website
 
-感谢JOHNNY贡献了[ossrs.net](http://www.ossrs.net)域名
+感谢JOHNNY贡献了[ossrs.net](http://www.ossrs.net:8000)域名
 
 ## Virtual Live Stream
 
@@ -14,8 +14,8 @@
 
 主要流程：
 * 上传： `ftp://ftpuser:srs@www.ossrs.net` 推荐使用ftp工具上传，编码使用utf-8。
-* 系统自动转码：[SRS使用的转码集群](http://www.ossrs.net:1971/) SRS官方服务器的虚拟直播流的转码集群，由[chnvideo.com](http://chnvideo.com)供应。
-* 人工审查：[SRS官方视频审查](http://www.ossrs.net/srs-preview/) SRS官方服务器的虚拟直播流的审查地址
+* 系统自动转码：[SRS使用的转码集群](http://www.ossrs.net:8000:1971/) SRS官方服务器的虚拟直播流的转码集群，由[chnvideo.com](http://chnvideo.com)供应。
+* 人工审查：[SRS官方视频审查](http://www.ossrs.net:8000/srs-preview/) SRS官方服务器的虚拟直播流的审查地址
 * 发布：审查通过后通知我将视频发布到虚拟直播流。
 * 观看：默认直播流在顺序播放完后，会将新的文件加入轮播列表。
 

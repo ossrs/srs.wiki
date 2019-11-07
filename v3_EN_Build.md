@@ -2,7 +2,7 @@
 
 # Build SRS
 
-You can directly use the release binaries, or build SRS step by step. See: [Github: release](http://winlinvip.github.io/srs.release/releases/) or [Mirror of China: release](http://www.ossrs.net/srs.release/releases/)
+You can directly use the release binaries, or build SRS step by step. See: [Github: release](http://winlinvip.github.io/srs.release/releases/) or [Mirror of China: release](http://www.ossrs.net:8000/srs.release/releases/)
 
 ## OS
 

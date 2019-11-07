@@ -6,7 +6,7 @@ SRS provdies a server with public ip for all to test.
 
 ## SRS Website
 
-Thanks JOHNNY who contribute the dns name [ossrs.net](http://www.ossrs.net).
+Thanks JOHNNY who contribute the dns name [ossrs.net](http://www.ossrs.net:8000).
 
 ## Virtual Live Stream
 
@@ -15,7 +15,7 @@ There is 100GB data on the public server, anyone can upload movies and I will ch
 You can:
 * Upload by ftp: `ftp://ftpuser:srs@www.ossrs.net`, recomment to use ftp tools, using utf-8 encoding.
 * System auto transcode: SRS use [transcoding cluster](http://www.ossrs.net:1971/) to transcode the uploaded movies to h.264+aac in mp4 format. The cluster is provided by [chnvideo.com](http://chnvideo.com).
-* Check: I will check the movie at [SRS preview](http://www.ossrs.net/srs-preview/)
+* Check: I will check the movie at [SRS preview](http://www.ossrs.net:8000/srs-preview/)
 * Publish: When check ok, I will add to the playlist of virtual live stream of SRS.
 * Play: User can play the virtual live stream of SRS.
 

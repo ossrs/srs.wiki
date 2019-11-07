@@ -6,7 +6,7 @@ SRS提供多种启动的方式，包括：
 * 在git目录直接启动，简单直接，但系统重启后需要手动启动。
 * 系统服务，init.d脚本：SRS提供`simple-rtmp-server/trunk/etc/init.d/srs`脚本，可以作为CentOS或者Ubuntu的系统服务自动启动。
 
-可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://winlinvip.github.io/srs.release)或者[国内镜像: release](http://ossrs.net/)
+可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://winlinvip.github.io/srs.release)或者[国内镜像: release](http://ossrs.net:8000/)
 
 ## Manual
 

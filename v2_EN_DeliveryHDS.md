@@ -16,7 +16,7 @@ We can disable or enable HDS when build SRS, read [Build](v2_EN_Build)
 
 # Player
 
-The OSMF player can play HDS. For example, use [OSMF player](http://www.ossrs.net/players/osmf.html) to play the following HDS:
+The OSMF player can play HDS. For example, use [OSMF player](http://www.ossrs.net:8000/players/osmf.html) to play the following HDS:
 
 ```
 http://ossrs.net:8081/live/livestream.f4m

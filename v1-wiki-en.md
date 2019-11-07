@@ -66,14 +66,14 @@ For any help, [contact us](v1_EN_Contact).
 Winlin 2015.7
 
 [st]: https://github.com/winlinvip/state-threads
-[website]: http://ossrs.net
+[website]: http://ossrs.net:8000
 
 [qstart]: https://github.com/ossrs/srs/tree/1.0release#usage
 [mirrors]: https://github.com/ossrs/srs/tree/1.0release#mirrors
 [features]: https://github.com/ossrs/srs/tree/1.0release#summary
 [releases]: https://github.com/ossrs/srs/tree/1.0release#releases
 
-[donation]: http://www.ossrs.net/srs.release/donation/index.html
+[donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
 [performance]: https://github.com/ossrs/srs/tree/1.0release#performance

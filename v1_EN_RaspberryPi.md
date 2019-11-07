@@ -8,7 +8,7 @@ The bellow data show the performance benchmark.
 ## Install SRS
 
 Download the binary for armv6 from [Github](http://winlinvip.github.io/simple-rtmp-server/releases/) 
-or [SRS Server](http://ossrs.net/srs/releases/)
+or [SRS Server](http://ossrs.net:8000/srs/releases/)
 
 ## RaspberryPi
 

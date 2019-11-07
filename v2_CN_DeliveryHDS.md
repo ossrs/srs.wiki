@@ -16,7 +16,7 @@ HDS规范参考：http://www.adobe.com/devnet/hds.html
 
 # Player
 
-Adobe的HDS可以在Flash播放器中，使用[OSMF播放器](http://www.ossrs.net/players/osmf.html)打开。
+Adobe的HDS可以在Flash播放器中，使用[OSMF播放器](http://www.ossrs.net:8000/players/osmf.html)打开。
 
 输入地址：`http://ossrs.net:8081/live/livestream.f4m`
 

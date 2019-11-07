@@ -71,7 +71,7 @@ For any help, [contact us](v1_EN_Contact).
 Winlin 2015.7
 
 [st]: https://github.com/winlinvip/state-threads
-[website]: http://ossrs.net
+[website]: http://ossrs.net:8000
 
 [sharp]: https://github.com/simple-rtmp-server/go-sharp
 [dolphin]: https://github.com/ossrs/srs-dolphin
@@ -81,7 +81,7 @@ Winlin 2015.7
 [features]: https://github.com/ossrs/srs/tree/2.0release#features
 [releases]: https://github.com/ossrs/srs/tree/2.0release#releases
 
-[donation]: http://www.ossrs.net/srs.release/donation/index.html
+[donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
 [compare]: https://github.com/ossrs/srs/tree/2.0release#compare
