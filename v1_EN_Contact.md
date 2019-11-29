@@ -9,7 +9,7 @@
 
 Join us by [DingTalk](https://www.dingtalk.com):
 
-[[/images/DingTalk.png]]
+[[/images/AliDingTalk.png]]
 
 Join us by [WeChat](https://weixin.qq.com/):
 
