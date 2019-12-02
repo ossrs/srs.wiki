@@ -49,7 +49,7 @@ SRS forks FFMPEG process to transcode or ingest, however user can use other enco
 
 **SRS2**
 
-SRS2 uses the following functions, which have license problems and will be replaced in SRS3+:
+SRS2 uses the following functions, which have license problems and have been replaced in SRS3+:
 
 1. `ff_hex_to_data`: For RTSP to parse the hex string. SRS3 replaced by golang hex at [41c6e833](https://github.com/ossrs/srs/commit/41c6e833b99829be4929f5bc90f83a237ccf7c33) and [#917](https://github.com/ossrs/srs/issues/917#issuecomment-406856975).
 1. `srs_av_base64_decode`: For RTSP to parse the base64 by FFMPEG. SRS3 replaced by golang base64 at [84f81983](https://github.com/ossrs/srs/commit/84f81983aa609d2027e290c808280428a4e69f0e) and [#917](https://github.com/ossrs/srs/issues/917#issuecomment-406854293).
