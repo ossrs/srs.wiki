@@ -26,9 +26,9 @@ SRS 3.0 isn't released, we are developing it and it's unstable definitely.
 
 Winlin 2014.5
 
-[en1]: https://github.com/ossrs/srs/wiki/v1_EN_Home
-[cn1]: https://github.com/ossrs/srs/wiki/v1_CN_Home
-[en2]: https://github.com/ossrs/srs/wiki/v2_EN_Home
-[cn2]: https://github.com/ossrs/srs/wiki/v2_CN_Home
-[en3]: https://github.com/ossrs/srs/wiki/v3_EN_Home
-[cn3]: https://github.com/ossrs/srs/wiki/v3_CN_Home
+[en1]: v1_EN_Home
+[cn1]: v1_CN_Home
+[en2]: v2_EN_Home
+[cn2]: v2_CN_Home
+[en3]: v3_EN_Home
+[cn3]: v3_CN_Home
