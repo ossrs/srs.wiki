@@ -2,6 +2,9 @@
 
 # Forward For Small Cluster
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 srs定位为直播服务器，其中一项重要的功能是forward，即将服务器的流转发到其他服务器。
 
 备注：SRS的边缘RTMP参考[Edge](v1_CN_Edge)，支持访问时回源，为大规模并发提供最佳解决方案。
