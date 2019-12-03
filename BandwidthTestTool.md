@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_BandwidthTestTool
+See: [v1_CN_BandwidthTestTool](v1_CN_BandwidthTestTool)

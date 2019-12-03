@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_DeliveryRTMP
+See: [v1_CN_DeliveryRTMP](v1_CN_DeliveryRTMP)

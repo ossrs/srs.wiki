@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Architecture
+See: [v1_CN_Architecture](v1_CN_Architecture)

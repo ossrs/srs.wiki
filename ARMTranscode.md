@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_ARMTranscode
+See: [v1_CN_ARMTranscode](v1_CN_ARMTranscode)

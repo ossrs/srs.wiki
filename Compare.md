@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Compare
+See: [v1_CN_Compare](v1_CN_Compare)

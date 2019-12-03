@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_DRM
+See: [v1_CN_DRM](v1_CN_DRM)

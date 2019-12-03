@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_DVR
+See: [v1_CN_DVR](v1_CN_DVR)

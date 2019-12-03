@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Build
+See: [v1_CN_Build](v1_CN_Build)
