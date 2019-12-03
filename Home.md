@@ -2,7 +2,7 @@ Welcome to SRS wiki!
 
 ## SRS 1.0 wiki
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/docker/v3)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS 1.0 was released at 2014-12-05.
