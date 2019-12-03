@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SampleForward
+Please read [v1_CN_SampleForward](v1_CN_SampleForward)

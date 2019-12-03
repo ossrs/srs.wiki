@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_FFMPEG
+See: [v1_CN_FFMPEG](v1_CN_FFMPEG)

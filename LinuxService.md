@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_LinuxService
+See: [v1_CN_LinuxService](v1_CN_LinuxService)

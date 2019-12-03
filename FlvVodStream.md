@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_FlvVodStream
+See: [v1_CN_FlvVodStream](v1_CN_FlvVodStream)

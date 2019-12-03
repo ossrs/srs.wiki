@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SampleFFMPEG
+Please read [v1_CN_SampleFFMPEG](v1_CN_SampleFFMPEG)

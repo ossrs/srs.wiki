@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_WindowsSRS
+Please read [v1_CN_WindowsSRS](v1_CN_WindowsSRS).

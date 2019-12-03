@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_LiveShow
+See: [v1_CN_LiveShow](v1_CN_LiveShow)

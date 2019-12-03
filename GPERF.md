@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_GPERF
+See: [v1_CN_GPERF](v1_CN_GPERF)

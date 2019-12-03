@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_RTMP.PK.HTTP
+See: [v1_CN_RTMP.PK.HTTP](v1_CN_RTMP.PK.HTTP)

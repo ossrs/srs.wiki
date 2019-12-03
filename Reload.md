@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Reload
+See: [v1_CN_Reload](v1_CN_Reload)

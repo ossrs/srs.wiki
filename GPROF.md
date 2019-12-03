@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_GPROF
+See: [v1_CN_GPROF](v1_CN_GPROF)

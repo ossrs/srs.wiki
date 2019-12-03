@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_HowToAskQuestion
+See: [v1_CN_HowToAskQuestion](v1_CN_HowToAskQuestion)

@@ -1,1 +1,1 @@
-https://github.com/ossrs/srs/wiki/v1_CN_RTMPHandshake
+Read [v1_CN_RTMPHandshake](v1_CN_RTMPHandshake)

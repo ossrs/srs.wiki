@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Heartbeat
+See: [v1_CN_Heartbeat](v1_CN_Heartbeat)

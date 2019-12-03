@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_RTMP-ATC
+See: [v1_CN_RTMP-ATC](v1_CN_RTMP-ATC)

@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_RtmpUrlVhost
+Please read [v1_CN_RtmpUrlVhost](v1_CN_RtmpUrlVhost)

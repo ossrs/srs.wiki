@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Performance
+See: [v1_CN_Performance](v1_CN_Performance)

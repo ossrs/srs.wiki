@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Forward
+See: [v1_CN_Forward](v1_CN_Forward)

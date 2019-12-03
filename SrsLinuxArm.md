@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SrsLinuxArm
+Please read [v1_CN_SrsLinuxArm](v1_CN_SrsLinuxArm).

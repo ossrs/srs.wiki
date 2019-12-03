@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SampleHLS
+Please read [v1_CN_SampleHLS](v1_CN_SampleHLS)

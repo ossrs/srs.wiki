@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SampleHTTP
+Please read [v1_CN_SampleHTTP](v1_CN_SampleHTTP)

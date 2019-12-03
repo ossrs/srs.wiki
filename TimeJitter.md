@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_TimeJitter
+Please read [v1_CN_TimeJitter](v1_CN_TimeJitter).

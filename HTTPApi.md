@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_HTTPApi
+See: [v1_CN_HTTPApi](v1_CN_HTTPApi)

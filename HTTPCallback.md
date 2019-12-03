@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_HTTPCallback
+See: [v1_CN_HTTPCallback](v1_CN_HTTPCallback)

@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SrsLibrtmp
+Please read [v1_CN_SrsLibrtmp](v1_CN_SrsLibrtmp).

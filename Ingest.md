@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Ingest
+See: [v1_CN_Ingest](v1_CN_Ingest)

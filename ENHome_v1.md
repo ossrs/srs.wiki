@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_EN_Home
+See: [v1_EN_Home](v1_EN_Home)

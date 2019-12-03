@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Git
+See: [v1_CN_Git](v1_CN_Git)

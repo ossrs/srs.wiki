@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_HTTPServer
+See: [v1_CN_HTTPServer](v1_CN_HTTPServer)

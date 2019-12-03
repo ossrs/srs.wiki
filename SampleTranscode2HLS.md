@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_SampleTranscode2HLS
+Please read [v1_CN_SampleTranscode2HLS](v1_CN_SampleTranscode2HLS)

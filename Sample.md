@@ -1,1 +1,1 @@
-See: https://github.com/ossrs/srs/wiki/v1_CN_Sample
+Please read [v1_CN_Sample](v1_CN_Sample)
