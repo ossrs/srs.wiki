@@ -2,7 +2,7 @@
 
 # DVR
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_DVR)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS支持将RTMP流录制成FLV或MP4文件。下面的描述以FLV为例，但是对MP4也是一样的。

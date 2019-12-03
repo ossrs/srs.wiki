@@ -2,7 +2,7 @@
 
 # Edge Server
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_Edge)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS的Edge提供访问时回源机制，在CDN/VDN等流众多的应用场景中有重大意义，

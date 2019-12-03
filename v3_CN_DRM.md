@@ -2,7 +2,7 @@
 
 # DRM
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_DRM)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 DRM重要的功能就是防盗链，只有允许的用户，才能访问服务器的流。有多种DRM的方式：

@@ -2,7 +2,7 @@
 
 ## SRS Overview
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation. SRS provides variety of inputs, for example, [[Push RTMP to SRS | v1_EN_SampleRTMP ]], [[Pull Stream to SRS | v1_EN_Ingest]]. SRS can transform the RTMP to other protocols or deliveries, for example, [[RTMP Transcode | v1_EN_SampleFFMPEG]], [[Forward to Other Servers | v1_EN_SampleForward]], [[Remux to HLS | v1_EN_SampleHLS]], [[DVR to FLV | v1_EN_DVR]]. SRS canbe used in CDN for large stream clusters, for example, [[RTMP Cluster | v1_EN_SampleRTMPCluster]], [[VHOST | v1_EN_RtmpUrlVhost]], [[Reload | v1_EN_Reload]]. Futhermore, SRS provides apis, for example, [[HTTP Callback | v1_EN_HTTPCallback]], [[HTTP API | v1_EN_HTTPApi]], [[RTMP Bandwidth Test | v1_EN_BandwidthTestTool]]. There're lots of [Applications](v1_EN_Sample) in both CDN and origin servers.

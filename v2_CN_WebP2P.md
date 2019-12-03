@@ -1,6 +1,6 @@
 **[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Web P2P](#)**
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_WebP2P)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 很多朋友关心SRS是否有计划支持RTMFP，是否计划支持P2P，这篇文章详细介绍了SRS和P2P的关系。

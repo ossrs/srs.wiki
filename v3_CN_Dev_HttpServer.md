@@ -2,7 +2,7 @@
 
 # HttpServer
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_Dev_HttpServer)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 本文描述了SRS的HTTP模块的结构和原理，侧重介绍了如何使用和定制SRS的HTTP模块。
