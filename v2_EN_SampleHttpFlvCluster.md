@@ -2,6 +2,9 @@
 
 # SRS HTTP FLV cluster deploy example
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 About the HTTP FLV cluster of SRS, read [HTTP FLV](v2_EN_DeliveryHttpStream#about-http-flv)
 
 How to use multiple process for HTTP FLV? You can use HTTP reverse proxy, and SRS start the go-sharp project, which can proxy in load balance mode and detect the status of SRS. For go-sharp, read [go-sharp][go-sharp]
