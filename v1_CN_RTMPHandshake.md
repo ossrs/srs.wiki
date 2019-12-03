@@ -2,6 +2,9 @@
 
 # RTMP Handshake
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 rtmp 1.0规范中，指定了RTMP的握手协议：
 * c0/s0：一个字节，说明是明文还是加密。
 * c1/s1: 1536字节，4字节时间，4字节0x00，1528字节随机数

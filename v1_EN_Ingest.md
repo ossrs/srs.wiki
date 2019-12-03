@@ -2,6 +2,9 @@
 
 # Ingest
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 Ingest is used to ingest file(flv, mp4, mkv, avi, rmvb...), 
 stream(RTMP, RTMPT, RTMPS, RTSP, HTTP, HLS...) and device,
 encode or passthrough then publish as RTMP to SRS.

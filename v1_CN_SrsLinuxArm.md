@@ -1,5 +1,8 @@
 **[HOME](Home) > [CN(1.0)](v1_CN_Home) > [ARM](#)**
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 # SRS for linux-arm
 
 arm芯片上，如何使用SRS？一般arm上的硬件可以获取到h.264裸码流。有几个方案：

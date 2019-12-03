@@ -2,6 +2,9 @@
 
 # DRM
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 DRM use to protect the content, can use many strategys:
 * Refer Autisuck: Check the refer(PageUrl) of RTMP connect params, which is set by flash player.
 * Token Authentication: Check the token of RTMP connect params, SRS can use http-callback to verify the token.

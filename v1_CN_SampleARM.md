@@ -2,6 +2,9 @@
 
 # ARM上部署SRS实例
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 SRS可以在SRS上作为服务器运行，播放器可以从arm设备上取流播放；arm也可以作为客户端推流到外部srs服务器，使用srs-librtmp库。
 
 编译和搭建ARM环境，详细信息可以参考：[SrsLinuxArm](v1_CN_SrsLinuxArm)，本文举例说明部署的实例步骤。

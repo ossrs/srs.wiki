@@ -2,6 +2,9 @@
 
 # IDE
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 About IDE for SRS on windows, read
 [http://blog.csdn.net/win_lin/article/details/39579799](http://blog.csdn.net/win_lin/article/details/39579799
 I also compared other IDEs, read [About IDE](http://blog.csdn.net/win_lin/article/details/8142981)

@@ -2,6 +2,9 @@
 
 # RTMP Handshake
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 The rtmp specification 1.0 defines the RTMP handshake:
 * c0/s0: 1 bytes, specifies the protocol is RTMP or RTMPE/RTMPS.
 * c1/s1: 1536 bytes, first 4 bytes is time, next 4 bytes is 0x00, 1528 random bytes.

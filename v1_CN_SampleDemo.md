@@ -2,6 +2,9 @@
 
 # Demo的部署
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 SRS的DEMO的部署，提供网页演示播放/推送RTMP到SRS，播放HLS，转码，视频会议等。
 
 <strong>注意：强烈建议初学者不要动demo，只要看demo就好；建议学完[Usage](https://github.com/ossrs/srs/tree/1.0release#usage)的每个单独的使用，然后再动demo。</strong>
