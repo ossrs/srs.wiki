@@ -2,6 +2,9 @@
 
 # HTTP API
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可以直接控制和获取服务器的各种信息）。
 
 下面是ossrs.net一台演示SRS的二维码，使用微信扫描即可看到这台服务器的版本：

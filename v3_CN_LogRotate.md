@@ -2,6 +2,9 @@
 
 # LogRotate
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 Log Rotate就是日志切割，服务器日志越来越大，如何压缩日志，或者丢弃古老的日志？SRS讲日志管理交给外部系统，提供了接口可以切割日志。
 
 1. 首先，将日志文件挪走，譬如：```mv objs/srs.log /tmp/srs.`date +%s`.log```

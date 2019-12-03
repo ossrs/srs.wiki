@@ -2,6 +2,9 @@
 
 # LogRotate
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 SRS always writes log to a single log file `srs.log`, so it will become very larger. We can use rotate the log to zip or remove it.
 
 1. First, move the log file to another tmp log file:```mv objs/srs.log /tmp/srs.`date +%s`.log```

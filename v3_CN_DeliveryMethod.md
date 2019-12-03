@@ -1,5 +1,8 @@
 **[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Delivery Method](#)**
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 目前用到的分发有三类：
 
 1. LIVE streaming: RTMP/HTTP-FLV/HTTP-TS/HTTP-MP3，这种都是内存直接把内容给客户端了，通过TCP传输。对接CDN一般是用RTMP，譬如用RTMP推送流到CDN。

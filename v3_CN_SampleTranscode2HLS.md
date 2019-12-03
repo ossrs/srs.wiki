@@ -2,6 +2,9 @@
 
 # 转码后分发HLS部署实例
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 HLS需要h.264+aac，若符合这个要求可以按照[Usage: HLS](v3_CN_DeliveryHLS)部署，若不符合这个要求则需要转码。
 
 如何知道流是否是h264+aac编码：

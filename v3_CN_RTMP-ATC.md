@@ -2,6 +2,9 @@
 
 # ATC支持HLS/HDS热备
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 RTMP的热备怎么做？当边缘回源时，上层出现故障，可以切换到另外一个上层，所以RTMP热备只需要指定多个上层/源站就可以。边缘在故障切换时，会重新连接新服务器，客户端连接还没有断开，所以看起来就像是编码器重新推流了，画面最多抖动一下或者卡一下。
 
 HLS热备怎么做？边缘从某个源站拿不到ts切片时，会去另外一个服务器拿。所以就要求两个上层的ts切片一样，当然如果上层服务器都从一个源站取片，是没有问题的。

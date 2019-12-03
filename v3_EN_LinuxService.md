@@ -2,6 +2,9 @@
 
 # SRS Linux Service
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 There are many ways to startup SRS:
 * Directly run srs at the trunk/objs, and need start again when system restart.
 * Linux service, the init.d scirpt at `simple-rtmp-server/trunk/etc/init.d/srs`, and user can add to linux service when linked to the /etc/init.d/srs then add as service `/sbin/chkconfig --add srs`.

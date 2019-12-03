@@ -2,6 +2,9 @@
 
 # Snapshot
 
+![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/datatemplate)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+
 截图有以下几种方式可以实现：
 
 1. HttpCallback：使用HTTP回调，收到`on_publish`事件后开启ffmpeg进程截图，收到`on_unpublish`事件后停止ffmpeg进程。SRS提供了实例，具体参考下面的内容。
