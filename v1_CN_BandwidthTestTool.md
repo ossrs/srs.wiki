@@ -45,7 +45,7 @@ vhost bandcheck.srs.com {
 
 ```bash
 检测结束: 192.168.1.170 上行: 1965 kbps 下行: 3631 kbps 测试时间: 6.0 秒
-server:SRS 0.9.156 (github.com/winlinvip/simple-rtmp-server), 
+server:SRS 0.9.156 (github.com/ossrs/srs), 
 authors:winlin,wenjie.zhao, srs_id:123, srs_pid:32057, ip:192.168.1.170
 ```
 
@@ -91,7 +91,7 @@ simple handshake success
 connect vhost/app success
 bandwidth check/test success
 
-SRS 0.9.158 (github.com/winlinvip/simple-rtmp-server), winlin,wenjie.zhao
+SRS 0.9.158 (github.com/ossrs/srs), winlin,wenjie.zhao
 127.0.0.1, 0.9.158, srs_pid=15264, srs_id=107
 duration: 6395ms(3165+3148)
 play: 3578kbps
@@ -100,7 +100,7 @@ publish: 4035kbps
 terminate with ret=0
 
 {"code":0,
-"srs_server":"SRS 0.9.158 (github.com/winlinvip/simple-rtmp-server)", 
+"srs_server":"SRS 0.9.158 (github.com/ossrs/srs)", 
 "srs_primary_authors":"winlin,wenjie.zhao", 
 "srs_server_ip":"127.0.0.1", 
 "srs_version":"0.9.158", 
@@ -116,7 +116,7 @@ terminate with ret=0
 ```
 [winlin@dev6 librtmp]$ ./srs_bandwidth_check rtmp://127.0.0.1:1935/app?key=35c9b402c12a7246868752e2878f7e0e,vhost=bandcheck.srs.com>/dev/null 
 {"code":0,
-"srs_server":"SRS 0.9.158 (github.com/winlinvip/simple-rtmp-server)", 
+"srs_server":"SRS 0.9.158 (github.com/ossrs/srs)", 
 "srs_primary_authors":"winlin,wenjie.zhao", 
 "srs_server_ip":"127.0.0.1", 
 "srs_version":"0.9.158", 

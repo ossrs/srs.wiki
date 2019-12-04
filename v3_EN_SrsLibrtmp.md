@@ -103,7 +103,7 @@ The api about data:
 * Write RTMP packet to server: int srs_write_packet(int type, u_int32_t timestamp, char* data, int size)
 * Write h.264 raw data to server, read [publish-h264-raw-data](v3_EN_SrsLibrtmp#publish-h264-raw-data)
 
-The RTMP packet(char* data) for api, is format in flv Video/Audio, read the trunk/doc [video_file_format_spec_v10_1.pdf](https://raw.github.com/winlinvip/simple-rtmp-server/master/trunk/doc/video_file_format_spec_v10_1.pdf)
+The RTMP packet(char* data) for api, is format in flv Video/Audio, read the trunk/doc [video_file_format_spec_v10_1.pdf](https://raw.github.com/ossrs/srs/master/trunk/doc/video_file_format_spec_v10_1.pdf)
 * Audio data, read `E.4.2.1 AUDIODATA`，p76, for example, the aac codec audio data.
 * Video data, read  `E.4.3.1 VIDEODATA`，p78, for example, the h.264 video data.
 * Script data, read `E.4.4.1 SCRIPTDATA`，p80, for example, onMetadata call.
