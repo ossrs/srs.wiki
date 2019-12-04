@@ -10,7 +10,7 @@ The bellow data show the performance benchmark.
 
 ## Install SRS
 
-Download the binary for armv6 from [Github](http://winlinvip.github.io/simple-rtmp-server/releases/) 
+Download the binary for armv6 from [Github](http://winlinvip.github.io/srs.release/releases/) 
 or [SRS Server](http://ossrs.net:8000/srs/releases/)
 
 ## RaspberryPi
@@ -81,7 +81,7 @@ done
 ```
 
 * Play RTMP: `rtmp://192.168.1.105:1935/live/livestream`
-* Online Play: [Online Player](http://winlinvip.github.io/simple-rtmp-server/trunk/research/players/srs_player.html?server=192.168.1.105&port=1935&app=live&stream=livestream&vhost=192.168.1.105&autostart=true)
+* Online Play: [Online Player](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.1.105&port=1935&app=live&stream=livestream&vhost=192.168.1.105&autostart=true)
 
 ## Client
 

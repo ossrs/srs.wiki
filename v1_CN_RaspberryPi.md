@@ -11,7 +11,7 @@ SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能�
 
 树莓派下安装和运行SRS，有以下方式：
 * 编译源站和运行：SRS在arm/raspberrypi下的编译，参考[Build: RaspberryPi](v1_CN_SrsLinuxArm#raspberrypi)
-* 直接下载binary文件，然后安装运行，下载RespberryPi的安装包：[Github站点](http://winlinvip.github.io/simple-rtmp-server/releases/) 或者 [国内镜像站点](http://ossrs.net:8000/srs/releases/)。安装方法见页面。
+* 直接下载binary文件，然后安装运行，下载RespberryPi的安装包：[Github站点](http://winlinvip.github.io/srs.release/releases/) 或者 [国内镜像站点](http://ossrs.net:8000/srs/releases/)。安装方法见页面。
 
 查看SRS是否启动：`/etc/init.d/srs status`
 
@@ -97,7 +97,7 @@ eth0      Link encap:Ethernet  HWaddr 08:00:27:8A:EC:94
 ```
 
 * SRS的流地址：`rtmp://192.168.1.105:1935/live/livestream`
-* 通过srs-players播放SRS流：[播放SRS的流](http://winlinvip.github.io/simple-rtmp-server/trunk/research/players/srs_player.html?server=192.168.1.105&port=1935&app=live&stream=livestream&vhost=192.168.1.105&autostart=true)
+* 通过srs-players播放SRS流：[播放SRS的流](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.1.105&port=1935&app=live&stream=livestream&vhost=192.168.1.105&autostart=true)
 
 ## Client
 
