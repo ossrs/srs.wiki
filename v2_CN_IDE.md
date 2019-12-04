@@ -13,7 +13,7 @@ windows/linux下开发srs的IDE：[http://blog.csdn.net/win_lin/article/details/
 
 ## QtCreator
 
-SRS添加了QT的配置文件，使用QT打开`simple-rtmp-server/trunk/src/qt/srs/srs-qt.pro`即可。
+SRS添加了QT的配置文件，使用QT打开`srs/trunk/src/qt/srs/srs-qt.pro`即可。
 
 ## JetBrains
 

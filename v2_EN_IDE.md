@@ -14,7 +14,7 @@ I also compared other IDEs, read [About IDE](http://blog.csdn.net/win_lin/articl
 
 ## QtCreator
 
-The project file for QT is `simple-rtmp-server/trunk/src/qt/srs/srs-qt.pro`
+The project file for QT is `srs/trunk/src/qt/srs/srs-qt.pro`
 
 ## JetBrains
 

@@ -75,7 +75,7 @@ SRS自带了一个默认的处理HTTP Callback的服务器，启动时需要指�
 
 ```bash
 [winlin@dev6 srs]$ python research/api-server/server.py 8085
-[2014-02-27 09:42:25][trace] api server listen at port: 8085, static_dir: /home/winlin/git/simple-rtmp-server/trunk/research/api-server/static-dir
+[2014-02-27 09:42:25][trace] api server listen at port: 8085, static_dir: /home/winlin/git/srs/trunk/research/api-server/static-dir
 [2014-02-27 09:42:25][trace] start cherrypy server
 [27/Feb/2014:09:42:25] ENGINE Listening for SIGHUP.
 [27/Feb/2014:09:42:25] ENGINE Listening for SIGTERM.
