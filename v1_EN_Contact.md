@@ -12,11 +12,11 @@
 
 Join us by [DingTalk](https://www.dingtalk.com):
 
-[[/images/AliDingTalk.png]]
+![](/images/AliDingTalk2.png)
 
 Join us by [WeChat](https://weixin.qq.com/):
 
-[[/images/wechat.png]]
+![](/images/wechat.png)
 
 or join by account srs-server
 
