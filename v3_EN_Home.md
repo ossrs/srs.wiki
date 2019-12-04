@@ -7,11 +7,21 @@
 
 ## SRS Overview
 
-SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation. SRS provides variety of inputs, for example, [[Push RTMP to SRS | v1_EN_SampleRTMP ]], [[Push RTSP/UDP/FLV to SRS | v2_EN_Streamer]], [[Pull Stream to SRS | v1_EN_Ingest]]. SRS can transform the RTMP to other protocols or deliveries, for example, [[RTMP Transcode | v1_EN_SampleFFMPEG]], [[Snapshot| v3_EN_Snapshot]], [[Forward to Other Servers | v3_EN_SampleForward]], [[Remux to HTTP-FLV | v3_EN_SampleHttpFlv]], [[Remux to HLS | v3_EN_SampleHLS]], [[Remux to HDS | v2_EN_DeliveryHDS]], [[DVR to FLV | v3_EN_DVR]]. SRS canbe used in CDN for large stream clusters, for example, [[RTMP Cluster | v3_EN_SampleRTMPCluster]]、[[OriginCluster | v3_EN_OriginCluster]], [[VHOST | v3_EN_RtmpUrlVhost]], [[Reload | v1_EN_Reload]], [[HTTP-FLV Cluster | v3_EN_SampleHttpFlvCluster]]. Futhermore, SRS provides apis, for example, [[HTTP Callback | v3_EN_HTTPCallback]], [[Security | v2_EN_Security]], [[HTTP API | v3_EN_HTTPApi]], [[RTMP Bandwidth Test | v1_EN_BandwidthTestTool]]. There're lots of [Applications](v1_EN_Sample) in both CDN and origin servers.
+SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation.
+SRS provides variety of inputs, for example, [Push RTMP to SRS](v1_EN_SampleRTMP ), [Push RTSP/UDP/FLV to SRS](v2_EN_Streamer),
+[Pull Stream to SRS](v1_EN_Ingest). SRS can transform the RTMP to other protocols or deliveries, for example,
+[RTMP Transcode](v1_EN_SampleFFMPEG), [Snapshot]( v3_EN_Snapshot), [Forward to Other Servers](v3_EN_SampleForward),
+[Remux to HTTP-FLV](v3_EN_SampleHttpFlv), [Remux to HLS](v3_EN_SampleHLS), [Remux to HDS](v2_EN_DeliveryHDS),
+[DVR to FLV](v3_EN_DVR). SRS canbe used in CDN for large stream clusters, for example, [RTMP Cluster](v3_EN_SampleRTMPCluster)、
+[OriginCluster](v3_EN_OriginCluster), [VHOST](v3_EN_RtmpUrlVhost), [Reload](v1_EN_Reload),
+[HTTP-FLV Cluster](v3_EN_SampleHttpFlvCluster). Futhermore, SRS provides apis, for example,
+[HTTP Callback](v3_EN_HTTPCallback), [Security](v2_EN_Security), [HTTP API](v3_EN_HTTPApi),
+[RTMP Bandwidth Test](v1_EN_BandwidthTestTool). There're lots of [Applications](v1_EN_Sample)
+in both CDN and origin servers.
 
 ## Downloading
 
-Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [[Build SRS | v3_EN_Build]].
+Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
 
 SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. MacOS only supports code edit and build. SRS does not support other Unix-like system, neither windows. SRS build on the coroutine library [state-threads][st], which simplify the complex protocol imlementations.
 
@@ -25,56 +35,56 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
 * [Milestones](v1_EN_Product): The milestone and product design。
-* [[Why SRS|v1_EN_Product]]: Why you should choose SRS? What's the roadmap?
+* [Why SRS](v1_EN_Product): Why you should choose SRS? What's the roadmap?
 * [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
 * [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
 * [Releases][releases]: The released versions of SRS.
-* [[Docs|v3_EN_Docs]]: The detail tech docs of SRS.
+* [Docs](v3_EN_Docs): The detail tech docs of SRS.
 
 <a name="deployment-guides"></a>
 
 **Deployment Guides:***
 
-* [[Delivery RTMP|v1_EN_SampleRTMP]]: How to delivery RTMP using SRS.
-* [[Delivery HLS|v3_EN_SampleHLS]]: How to delivery RTMP and HLS using SRS.
-* [[Delivery HTTP FLV|v3_EN_SampleHttpFlv]]: How to remux RTMP to HTTP FLV stream.
-* [[Delivery HDS|v2_EN_DeliveryHDS]]: How to delivery HDS using SRS.
-* [[Transcode|v1_EN_SampleFFMPEG]]: How to transcode the RTMP stream.
-* [[Snapshot| v3_EN_Snapshot]]: How to snapshot thumbnail of RTMP stream.
-* [[Forward|v3_EN_SampleForward]]: How to forward RTMP to other servers.
-* [[Low latency|v3_EN_SampleRealtime]]: How to deploy the low latency SRS.
-* [[Ingest|v1_EN_SampleIngest]]: How to ingest other streams to SRS.
-* [[HTTP Server|v3_EN_SampleHTTP]]: How to deploy SRS as HTTP server.
-* [[SRS DEMO|v1_EN_SampleDemo]]: How to deploy the demo of SRS.
-* [[Projects|v1_EN_Sample]]: Who are using SRS.
-* [[Setup|v1_EN_Setup]]: How to setup SRS.
+* [Delivery RTMP](v1_EN_SampleRTMP): How to delivery RTMP using SRS.
+* [Delivery HLS](v3_EN_SampleHLS): How to delivery RTMP and HLS using SRS.
+* [Delivery HTTP FLV](v3_EN_SampleHttpFlv): How to remux RTMP to HTTP FLV stream.
+* [Delivery HDS](v2_EN_DeliveryHDS): How to delivery HDS using SRS.
+* [Transcode](v1_EN_SampleFFMPEG): How to transcode the RTMP stream.
+* [Snapshot]( v3_EN_Snapshot): How to snapshot thumbnail of RTMP stream.
+* [Forward](v3_EN_SampleForward): How to forward RTMP to other servers.
+* [Low latency](v3_EN_SampleRealtime): How to deploy the low latency SRS.
+* [Ingest](v1_EN_SampleIngest): How to ingest other streams to SRS.
+* [HTTP Server](v3_EN_SampleHTTP): How to deploy SRS as HTTP server.
+* [SRS DEMO](v1_EN_SampleDemo): How to deploy the demo of SRS.
+* [Projects](v1_EN_Sample): Who are using SRS.
+* [Setup](v1_EN_Setup): How to setup SRS.
 
 <a name="cluster-guides"></a>
 
 ***Cluster Guides:***
 
-* [[RTMP Cluster|v3_EN_SampleRTMPCluster]]: Edge Cluster for CDN.
-* [[OriginCluster | v3_EN_OriginCluster]]: Origin Cluster for CDN.
-* [[FLV Cluster|v3_EN_SampleHttpFlvCluster]]: Deploy the HTTP-FLV cluser for CDN.
-* [[VHOST|v3_EN_RtmpUrlVhost]]: Support multiple customers in the same cluster by vhost.
-* [[Reload|v1_EN_Reload]]: Apply changed config by reload.
-* [[Tracable Log|v1_EN_SrsLog]]: Debug and trace user in cluster log.
-* [[Log Rotate|v3_EN_LogRotate]]: How to rotate the log.
+* [RTMP Cluster](v3_EN_SampleRTMPCluster): Edge Cluster for CDN.
+* [OriginCluster](v3_EN_OriginCluster): Origin Cluster for CDN.
+* [FLV Cluster](v3_EN_SampleHttpFlvCluster): Deploy the HTTP-FLV cluser for CDN.
+* [VHOST](v3_EN_RtmpUrlVhost): Support multiple customers in the same cluster by vhost.
+* [Reload](v1_EN_Reload): Apply changed config by reload.
+* [Tracable Log](v1_EN_SrsLog): Debug and trace user in cluster log.
+* [Log Rotate](v3_EN_LogRotate): How to rotate the log.
 
 <a name="integration-guides"></a>
 
 ***Integration Guides:***
 
-* [[HTTP Callback | v3_EN_HTTPCallback]]: Use HTTP callback to hook the events of SRS.
-* [[HTTP API | v3_EN_HTTPApi]]: Get system data from HTTP API of SRS.
-* [[RTMP Bandwidth | v1_EN_BandwidthTestTool]]: Use bandwidth api to test the available bandwidth for SRS.
-* [[Special Control | v3_EN_SpecialControl]]: Some special control config for expert.
+* [HTTP Callback](v3_EN_HTTPCallback): Use HTTP callback to hook the events of SRS.
+* [HTTP API](v3_EN_HTTPApi): Get system data from HTTP API of SRS.
+* [RTMP Bandwidth](v1_EN_BandwidthTestTool): Use bandwidth api to test the available bandwidth for SRS.
+* [Special Control](v3_EN_SpecialControl): Some special control config for expert.
 
 <a name="migrate-from-nginx-rtmp"></a>
 
 ***Migrate From NGINX-RTMP:***
 
-* [[NG EXEC | v3_EN_NgExec]]: Fork/Exec external program when got some event.
+* [NG EXEC](v3_EN_NgExec): Fork/Exec external program when got some event.
 
 <a name="benchmarks"></a>
 
@@ -89,14 +99,14 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 * [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
-* [[Contact|v1_EN_Contact]]: Contact us by Skype.
+* [Contact](v1_EN_Contact): Contact us by Skype.
 
 <a name="client-sdk-guide"></a>
 
 ***Client SDK Guide***
 
-* [[SRS Librtmp|v3_EN_SrsLibrtmp]]: Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
-* [[Third-party Client SDK|v3_EN_ClientSDK]]: For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
+* [SRS Librtmp](v3_EN_SrsLibrtmp): Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
+* [Third-party Client SDK](v3_EN_ClientSDK): For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
 
 ## Questions or need help?
 
