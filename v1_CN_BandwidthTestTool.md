@@ -84,7 +84,7 @@ For example:
 ```
 [winlin@dev6 librtmp]$ ./srs_bandwidth_check rtmp://127.0.0.1:1935/app?key=35c9b402c12a7246868752e2878f7e0e,vhost=bandcheck.srs.com
 RTMP bandwidth check/test with server.
-srs(simple-rtmp-server) client librtmp library.
+srs client librtmp library.
 version: 0.9.158
 bandwidth check/test url: rtmp://127.0.0.1:1935/app?key=35c9b402c12a7246868752e2878f7e0e,vhost=bandcheck.srs.com
 simple handshake success

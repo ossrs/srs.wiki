@@ -336,7 +336,7 @@ The system info and port listen at:
 [winlin@dev6 srs]$ cat objs/srs.log 
 [2014-04-04 11:39:24.176][trace][0][0] config parsed EOF
 [2014-04-04 11:39:24.176][trace][0][0] log file is ./objs/srs.log
-[2014-04-04 11:39:24.177][trace][0][0] srs(simple-rtmp-server) 0.9.46
+[2014-04-04 11:39:24.177][trace][0][0] srs 0.9.46
 [2014-04-04 11:39:24.177][trace][0][0] uname: Linux dev6 2.6.32-71.el6.x86_64 
 #1 SMP Fri May 20 03:51:51 BST 2011 x86_64 x86_64 x86_64 GNU/Linux
 [2014-04-04 11:39:24.177][trace][0][0] build: 2014-04-03 18:38:23, little-endian
@@ -358,7 +358,7 @@ The system info and port listen at:
 
 It means:
 * <strong>The log file path</strong>：[2014-04-04 11:39:24.176][trace][0][0] log file is ./objs/srs.log
-* <strong>SRS version</strong>：[2014-04-04 11:39:24.177][trace][0][0] srs(simple-rtmp-server) 0.9.46
+* <strong>SRS version</strong>：[2014-04-04 11:39:24.177][trace][0][0] srs 0.9.46
 * <strong>Compile info</strong>：[2014-04-04 11:39:24.177][trace][0][0] uname: Linux dev6 2.6.32-71.el6.x86_64 
 #1 SMP Fri May 20 03:51:51 BST 2011 x86_64 x86_64 x86_64 GNU/Linux
 * <strong>Compile date</strong>：[2014-04-04 11:39:24.177][trace][0][0] build: 2014-04-03 18:38:23, little-endian
