@@ -12,7 +12,7 @@
 
 扫描下面的二维码加[钉钉](https://www.dingtalk.com)群，推荐加钉钉群，有直播分享最佳实践和回看：
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/AliDingTalk2.png)
+![](./images/AliDingTalk2.png)
 
 扫描下面的二维码加SRS[微信](https://weixin.qq.com/)号：
 
