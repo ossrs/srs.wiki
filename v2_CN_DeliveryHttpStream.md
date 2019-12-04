@@ -209,4 +209,4 @@ SRS的HTTP FLV容易和下面的几种分发方式混淆：
 
 Winlin 2015.1
 
-[go-sharp]: https://github.com/simple-rtmp-server/go-sharp
+[go-sharp]: https://github.com/ossrs/go-sharp

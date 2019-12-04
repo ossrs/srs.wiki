@@ -209,4 +209,4 @@ About transmuxing HTTP to WebSocket, please read [mse.go](https://github.com/win
 
 Winlin 2015.1
 
-[go-sharp]: https://github.com/simple-rtmp-server/go-sharp
+[go-sharp]: https://github.com/ossrs/go-sharp

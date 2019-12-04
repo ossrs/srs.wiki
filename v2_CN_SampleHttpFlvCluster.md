@@ -153,4 +153,4 @@ Winlin 2014.4
 [jwplayer-flv]: http://www.ossrs.net:8000/players/jwplayer6.html?vhost=192.168.1.170&stream=livestream.flv&server=192.168.1.170&port=1935&hls_autostart=true
 [jwplayer-flv-8081]: http://www.ossrs.net:8000/players/jwplayer6.html?vhost=192.168.1.170&stream=livestream.flv&server=192.168.1.170&port=1935&hls_port=8081&hls_autostart=true
 [jwplayer-flv-8082]: http://www.ossrs.net:8000/players/jwplayer6.html?vhost=192.168.1.170&stream=livestream.flv&server=192.168.1.170&port=1935&hls_port=8082&hls_autostart=true
-[go-sharp]: https://github.com/simple-rtmp-server/go-sharp
+[go-sharp]: https://github.com/ossrs/go-sharp

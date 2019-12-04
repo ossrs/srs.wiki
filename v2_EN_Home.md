@@ -88,7 +88,7 @@ Winlin 2015.7
 [st]: https://github.com/winlinvip/state-threads
 [website]: http://ossrs.net:8000
 
-[sharp]: https://github.com/simple-rtmp-server/go-sharp
+[sharp]: https://github.com/ossrs/go-sharp
 [dolphin]: https://github.com/ossrs/srs-dolphin
 
 [qstart]: https://github.com/ossrs/srs/tree/2.0release#usage

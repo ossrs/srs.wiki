@@ -140,4 +140,4 @@ Remark: User should enable the HTTP server and HLS, read `conf/push.flv.conf`
 
 2015.1
 
-[ap]: https://github.com/simple-rtmp-server/android-publisher
+[ap]: https://github.com/ossrs/android-publisher

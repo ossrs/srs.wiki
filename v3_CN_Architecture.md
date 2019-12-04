@@ -83,4 +83,4 @@ Winlin 2015.5
 
 [hls]: https://github.com/ossrs/srs/issues/351
 [srs-dolphin]: https://github.com/ossrs/srs-dolphin
-[go-sharp]: https://github.com/simple-rtmp-server/go-sharp
+[go-sharp]: https://github.com/ossrs/go-sharp
