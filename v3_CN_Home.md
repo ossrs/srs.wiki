@@ -97,7 +97,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 * [如何向SRS提交ISSUE？](v1_CN_HowToAskQuestion)
 * [File Issue][issue]: 提交需求、Bug和反馈。
-* [Contact](v1_CN_Contact): 用QQ、邮箱、微信联系我们。
+* [Contact](v1_CN_Contact): 用钉钉、微信、邮箱联系我们。
 
 <a name="client-sdk-guide"></a>
 
