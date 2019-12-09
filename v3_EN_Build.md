@@ -51,4 +51,6 @@ More usages, please read: [Usage](https://github.com/ossrs/srs/tree/3.0release#u
 
 For service management, please read [Service](v3_EN_LinuxService).
 
+Run SRS in docker, please read [srs-docker](https://github.com/ossrs/srs-docker#usage)
+
 Winlin 2014.11
