@@ -72,7 +72,7 @@ HLS的主要劣势是：
 
 ## MPEG-DASH
 
-SRS3计划支持DASH。
+SRS3支持了DASH，参考：[#299](https://github.com/ossrs/srs/issues/299)。
 
 ## 应用方式
 
