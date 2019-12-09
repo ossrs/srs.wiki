@@ -51,4 +51,6 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 服务管理，参考[Service](v3_CN_LinuxService)
 
+Docker启动SRS，参考[srs-docker](https://github.com/ossrs/srs-docker#usage)
+
 Winlin 2014.11
