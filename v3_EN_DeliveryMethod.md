@@ -74,7 +74,7 @@ HLS is bad for:
 
 ## MPEG-DASH
 
-SRS3 will support DASH.
+SRS3 supports DASH, please read [#299](https://github.com/ossrs/srs/issues/299).
 
 ## Use Scenario
 
