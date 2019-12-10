@@ -308,6 +308,12 @@ Remark: The HLS fault backup can base on this callback, read [#351](https://gith
 
 To configure the `on_hls_notify` for pushing ts files to can network, you should configure them in the `http_hooks` section, not in the hls section.
 
+## HLS Audio Corrupt
+
+When turning timestamp from FLV(tbn=1000) to TS(tbn=90000), the audio may corrupt and introduce noise, it's because the audio sample-rate problem described in [#547](https://github.com/ossrs/srs/issues/547#issuecomment-294350544).
+
+SRS3 fixed it by using the number of AAC samples to calculate the TS DTS, it works quit well except when the stream itself has some timestamp problem. So there is a config `hls_dts_directly` to force use the original timestamp, please read [#547](https://github.com/ossrs/srs/issues/547#issuecomment-563942711).
+
 ## HLSAudioOnly
 
 SRS support delivering pure audio stream by HLS. The audio codec requires AAC, user must transcode other codecs to AAC, read [Usage: Transcode2HLS](v3_EN_SampleTranscode2HLS)

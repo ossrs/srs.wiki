@@ -11,7 +11,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 包括[推送RTMP到SRS](v1_CN_SampleRTMP )、[推送RTSP/UDP/FLV到SRS](v2_CN_Streamer)、[拉取流到SRS](v1_CN_Ingest)。
 SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_CN_SampleFFMPEG)、[流截图]( v3_CN_Snapshot)、
 [转发给其他服务器](v3_CN_SampleForward)、[转封装成HTTP-FLV流](v3_CN_SampleHttpFlv)、[转封装成HLS](v3_CN_SampleHLS)、
-[转封装成HDS](v2_CN_DeliveryHDS)、[录制成FLV](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
+[转封装成HDS](v2_CN_DeliveryHDS)、[录制成FLV/MP4](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
 譬如[RTMP多级集群](v3_CN_SampleRTMPCluster)、[源站集群](v3_CN_OriginCluster)、[VHOST虚拟服务器 ](v3_CN_RtmpUrlVhost)、
 [无中断服务Reload](v1_CN_Reload)、[HTTP-FLV集群](v3_CN_SampleHttpFlvCluster)。此外，SRS还提供丰富的应用接口，
 包括[HTTP回调](v3_CN_HTTPCallback)、[安全策略Security](v2_CN_Security)、[HTTP API接口](v3_CN_HTTPApi)、
@@ -119,13 +119,13 @@ Winlin 2015.7
 [dolphin]: https://github.com/ossrs/srs-dolphin
 [oryx]: https://github.com/ossrs/go-oryx
 
-[qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
-[mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
-[features]: https://github.com/ossrs/srs/tree/2.0release#features
-[releases]: https://github.com/ossrs/srs/tree/2.0release#releases
+[qstart]: https://github.com/ossrs/srs/tree/3.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/3.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/3.0release#features
+[releases]: https://github.com/ossrs/srs/tree/3.0release#releases
 
 [donation]: http://www.ossrs.net/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
-[compare]: https://github.com/ossrs/srs/tree/2.0release#compare
-[performance]: https://github.com/ossrs/srs/tree/2.0release#performance
+[compare]: https://github.com/ossrs/srs/tree/3.0release#compare
+[performance]: https://github.com/ossrs/srs/tree/3.0release#performance
