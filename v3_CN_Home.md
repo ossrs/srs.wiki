@@ -119,13 +119,13 @@ Winlin 2015.7
 [dolphin]: https://github.com/ossrs/srs-dolphin
 [oryx]: https://github.com/ossrs/go-oryx
 
-[qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
-[mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
-[features]: https://github.com/ossrs/srs/tree/2.0release#features
-[releases]: https://github.com/ossrs/srs/tree/2.0release#releases
+[qstart]: https://github.com/ossrs/srs/tree/3.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/3.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/3.0release#features
+[releases]: https://github.com/ossrs/srs/tree/3.0release#releases
 
 [donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
-[compare]: https://github.com/ossrs/srs/tree/2.0release#compare
-[performance]: https://github.com/ossrs/srs/tree/2.0release#performance
+[compare]: https://github.com/ossrs/srs/tree/3.0release#compare
+[performance]: https://github.com/ossrs/srs/tree/3.0release#performance
