@@ -2,7 +2,7 @@
 
 ## SRS Overview
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_Home)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS定位是运营级的互联网直播服务器集群，追求更好的概念完整性和最简单实现的代码。SRS提供了丰富的接入方案将RTMP流接入SRS，
@@ -74,14 +74,14 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 Winlin 2015.7
 
 [st]: https://github.com/winlinvip/state-threads
-[website]: http://ossrs.net:8000
+[website]: http://ossrs.net
 
 [qstart]: https://github.com/ossrs/srs/tree/1.0release#usage
 [mirrors]: https://github.com/ossrs/srs/tree/1.0release#mirrors
 [features]: https://github.com/ossrs/srs/tree/1.0release#summary
 [releases]: https://github.com/ossrs/srs/tree/1.0release#releases
 
-[donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
+[donation]: http://www.ossrs.net/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/wiki/v1_CN_HowToAskQuestion
 
 [performance]: https://github.com/ossrs/srs/tree/1.0release#performance

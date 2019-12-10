@@ -1,6 +1,6 @@
 **[HOME](Home) > [EN(3.0)](v3_EN_Home) > [REUSE PORT](#)**
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_REUSEPORT)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_REUSEPORT)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 The [performance of SRS2](https://github.com/ossrs/srs/tree/2.0release#performance) is improved huge, but is it enough? Absolutely NOT! In SRS3, we provide [OriginCluster](v3_EN_SampleOriginCluster) for multiple origin servers to work together, and [go-oryx](https://github.com/ossrs/go-oryx) as a tcp proxy for edge server, and these are not good enough, so we support SO_REUSEPORT feature for multiple processes edge server.

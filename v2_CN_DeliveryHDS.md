@@ -2,7 +2,7 @@
 
 # DeliveryHDS
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_DeliveryHDS)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_DeliveryHDS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 HDS指Adobe的Http Dynamic Stream，和Apple的[HLS](v2_CN_DeliveryHLS)类似。
@@ -19,7 +19,7 @@ HDS规范参考：http://www.adobe.com/devnet/hds.html
 
 # Player
 
-Adobe的HDS可以在Flash播放器中，使用[OSMF播放器](http://www.ossrs.net:8000/players/osmf.html)打开。
+Adobe的HDS可以在Flash播放器中，使用[OSMF播放器](http://www.ossrs.net/players/osmf.html)打开。
 
 输入地址：`http://ossrs.net:8081/live/livestream.f4m`
 

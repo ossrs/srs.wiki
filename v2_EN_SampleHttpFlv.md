@@ -2,7 +2,7 @@
 
 # SRS HTTP FLV deploy example
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_SampleHttpFlv)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_SampleHttpFlv)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 About the HTTP FLV of SRS, read [HTTP FLV](v2_EN_DeliveryHttpStream#about-http-flv)
@@ -102,5 +102,5 @@ Winlin 2014.11
 [srs-player-ff]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
 [jwplayer]: http://winlinvip.github.io/srs.release/trunk/research/players/jwplayer6.html?vhost=__defaultVhost__&hls_autostart=true&server=192.168.1.170&app=live&stream=livestream&hls_port=8080
 [jwplayer-ff]: http://winlinvip.github.io/srs.release/trunk/research/players/jwplayer6.html?vhost=__defaultVhost__&hls_autostart=true&server=192.168.1.170&app=live&stream=livestream_ff&hls_port=8080
-[jwplayer-flv]: http://www.ossrs.net:8000/players/jwplayer6.html?vhost=192.168.1.170&stream=livestream.flv&server=192.168.1.170&port=1935&hls_autostart=true
+[jwplayer-flv]: http://www.ossrs.net/players/jwplayer6.html?vhost=192.168.1.170&stream=livestream.flv&server=192.168.1.170&port=1935&hls_autostart=true
 [go-sharp]: https://github.com/ossrs/go-sharp

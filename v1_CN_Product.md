@@ -2,7 +2,7 @@
 
 # SRS产品规划
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_Product)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_Product)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 关于SRS的来源，定位，愿景和计划。

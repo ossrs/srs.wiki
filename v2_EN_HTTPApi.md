@@ -2,7 +2,7 @@
 
 # HTTP API
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_HTTPApi)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_HTTPApi)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS provides HTTP api, to external application to manage SRS, and support crossdomain for js.
@@ -281,7 +281,7 @@ stream: {
 3. DELETE http://192.168.1.170:1985/api/v1/clients/107
 ```
 
-Remark: User can use [HTTP REST Tool](http://ossrs.net:8000/srs.release/http-rest/index.html) to send a request.
+Remark: User can use [HTTP REST Tool](http://ossrs.net/srs.release/http-rest/index.html) to send a request.
 
 Remark: User can use linux tool `curl` to start HTTP request. For example:
 

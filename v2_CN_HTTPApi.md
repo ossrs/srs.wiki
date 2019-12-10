@@ -2,7 +2,7 @@
 
 # HTTP API
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_HTTPApi)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_HTTPApi)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可以直接控制和获取服务器的各种信息）。
@@ -309,7 +309,7 @@ stream: {
 3. DELETE http://192.168.1.170:1985/api/v1/clients/107
 ```
 
-备注：HTTP请求可以使用[HTTP REST Tool](http://ossrs.net:8000/srs.release/http-rest/index.html)
+备注：HTTP请求可以使用[HTTP REST Tool](http://ossrs.net/srs.release/http-rest/index.html)
 
 备注：HTTP请求还可以使用Linux的工具`curl`，常见的请求如下：
 

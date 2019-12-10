@@ -1,6 +1,6 @@
 **[HOME](Home) > [EN(3.0)](#)**
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_Home)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 > Remark: SRS3 hasn't been released, it's unstable.
@@ -115,7 +115,7 @@ For any help, [contact us](v1_EN_Contact).
 Winlin 2015.7
 
 [st]: https://github.com/ossrs/state-threads
-[website]: http://ossrs.net:8000
+[website]: http://ossrs.net
 
 [sharp]: https://github.com/ossrs/go-sharp
 [dolphin]: https://github.com/ossrs/srs-dolphin
@@ -126,7 +126,7 @@ Winlin 2015.7
 [features]: https://github.com/ossrs/srs/tree/2.0release#features
 [releases]: https://github.com/ossrs/srs/tree/2.0release#releases
 
-[donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
+[donation]: http://www.ossrs.net/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/issues/new
 
 [compare]: https://github.com/ossrs/srs/tree/2.0release#compare

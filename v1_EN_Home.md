@@ -2,7 +2,7 @@
 
 ## SRS Overview
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_Home)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation.
@@ -75,14 +75,14 @@ For any help, [contact us](v1_EN_Contact).
 Winlin 2015.7
 
 [st]: https://github.com/winlinvip/state-threads
-[website]: http://ossrs.net:8000
+[website]: http://ossrs.net
 
 [qstart]: https://github.com/ossrs/srs/tree/1.0release#usage
 [mirrors]: https://github.com/ossrs/srs/tree/1.0release#mirrors
 [features]: https://github.com/ossrs/srs/tree/1.0release#summary
 [releases]: https://github.com/ossrs/srs/tree/1.0release#releases
 
-[donation]: http://www.ossrs.net:8000/srs.release/donation/index.html
+[donation]: http://www.ossrs.net/srs.release/donation/index.html
 [issue]: https://github.com/ossrs/srs/wiki/v1_EN_HowToAskQuestion
 
 [performance]: https://github.com/ossrs/srs/tree/1.0release#performance

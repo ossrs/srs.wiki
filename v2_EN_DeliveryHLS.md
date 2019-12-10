@@ -2,7 +2,7 @@
 
 # HLS Delivery
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_DeliveryHLS)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_DeliveryHLS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS supports RTMP and HLS, the most popular delivery protocols for the Internet.
@@ -343,7 +343,7 @@ SRS does not support HLS multiple bitrates.
 
 ### live.m3u8
 
-http://ossrs.net:8000/hls/live.m3u8
+http://ossrs.net/hls/live.m3u8
 
 ```
 #EXTM3U
@@ -361,7 +361,7 @@ news-432.ts
 
 ### event.m3u8
 
-http://ossrs.net:8000/hls/event.m3u8
+http://ossrs.net/hls/event.m3u8
 
 ```
 #EXTM3U
@@ -380,7 +380,7 @@ news-432.ts
 
 ### vod.m3u8
 
-http://ossrs.net:8000/hls/vod.m3u8
+http://ossrs.net/hls/vod.m3u8
 
 ```
 #EXTM3U

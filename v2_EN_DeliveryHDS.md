@@ -2,7 +2,7 @@
 
 # DeliveryHDS
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_DeliveryHDS)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_DeliveryHDS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 HDS is the Http Dynamic Stream of Adobe，similar to Apple [HLS](v2_EN_DeliveryHLS).
@@ -19,7 +19,7 @@ We can disable or enable HDS when build SRS, read [Build](v2_EN_Build)
 
 # Player
 
-The OSMF player can play HDS. For example, use [OSMF player](http://www.ossrs.net:8000/players/osmf.html) to play the following HDS:
+The OSMF player can play HDS. For example, use [OSMF player](http://www.ossrs.net/players/osmf.html) to play the following HDS:
 
 ```
 http://ossrs.net:8081/live/livestream.f4m

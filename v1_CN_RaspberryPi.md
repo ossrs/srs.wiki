@@ -2,7 +2,7 @@
 
 # Performance benchmark for SRS on RaspberryPi
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_RaspberryPi)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_RaspberryPi)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能指标。
@@ -11,7 +11,7 @@ SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能�
 
 树莓派下安装和运行SRS，有以下方式：
 * 编译源站和运行：SRS在arm/raspberrypi下的编译，参考[Build: RaspberryPi](v1_CN_SrsLinuxArm#raspberrypi)
-* 直接下载binary文件，然后安装运行，下载RespberryPi的安装包：[Github站点](http://winlinvip.github.io/srs.release/releases/) 或者 [国内镜像站点](http://ossrs.net:8000/srs/releases/)。安装方法见页面。
+* 直接下载binary文件，然后安装运行，下载RespberryPi的安装包：[Github站点](http://winlinvip.github.io/srs.release/releases/) 或者 [国内镜像站点](http://ossrs.net/srs/releases/)。安装方法见页面。
 
 查看SRS是否启动：`/etc/init.d/srs status`
 

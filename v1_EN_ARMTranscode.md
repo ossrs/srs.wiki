@@ -2,7 +2,7 @@
 
 # ARM Transcoding
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_ARMTranscode)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_ARMTranscode)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 It's ok to transcode the audio only on ARM. FFMPEG consumes about 50% to transcode audio.

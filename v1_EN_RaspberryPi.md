@@ -2,7 +2,7 @@
 
 # Performance benchmark for SRS on RaspberryPi
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_RaspberryPi)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_RaspberryPi)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS can running on armv6(RaspberryPi) or armv7(Android). 
@@ -11,7 +11,7 @@ The bellow data show the performance benchmark.
 ## Install SRS
 
 Download the binary for armv6 from [Github](http://winlinvip.github.io/srs.release/releases/) 
-or [SRS Server](http://ossrs.net:8000/srs/releases/)
+or [SRS Server](http://ossrs.net/srs/releases/)
 
 ## RaspberryPi
 

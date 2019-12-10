@@ -2,7 +2,7 @@
 
 # SRS librtmp
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_SrsLibrtmp)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_SrsLibrtmp)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 librtmp is a client side library, seems from rtmpdump.

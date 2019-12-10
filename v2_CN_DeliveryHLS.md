@@ -2,7 +2,7 @@
 
 # Delivery HLS
 
-![](http://ossrs.net:8000/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_DeliveryHLS)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_DeliveryHLS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 SRS支持HLS/RTMP两种成熟而且广泛应用的流媒体分发方式。
@@ -344,7 +344,7 @@ SRS目前不支持HLS自适应码流，需要调研这个功能。
 
 ### live.m3u8
 
-http://ossrs.net:8000/hls/live.m3u8
+http://ossrs.net/hls/live.m3u8
 
 ```
 #EXTM3U
@@ -362,7 +362,7 @@ news-432.ts
 
 ### event.m3u8
 
-http://ossrs.net:8000/hls/event.m3u8
+http://ossrs.net/hls/event.m3u8
 
 ```
 #EXTM3U
@@ -381,7 +381,7 @@ news-432.ts
 
 ### vod.m3u8
 
-http://ossrs.net:8000/hls/vod.m3u8
+http://ossrs.net/hls/vod.m3u8
 
 ```
 #EXTM3U
