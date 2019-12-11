@@ -2,8 +2,8 @@
 
 ## Step
 
-Please search your question in [Issues][issues] and [Wikis][wiki] first,
-feel free to feedback to us by [DingTalk/Wechat](v1_EN_Contact) or filing an [Issue][new].
+Please search your question in [Issues][issues] and [Wikis][wiki]. 
+If not find, please feedback to us by [DingTalk/Wechat](v1_EN_Contact) or opening an [Issue][new].
 
 Winlin 2014.10
 
