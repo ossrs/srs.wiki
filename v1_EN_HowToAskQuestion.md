@@ -3,7 +3,7 @@
 ## Step
 
 Please search your question in [Issues][issues] and [Wikis][wiki]. 
-If not find, please feedback to us by [DingTalk/Wechat](v1_EN_Contact) or opening an [Issue][new].
+If not found, please feedback to us by [DingTalk/Wechat](v1_EN_Contact) or opening an [Issue][new].
 
 Winlin 2014.10
 
