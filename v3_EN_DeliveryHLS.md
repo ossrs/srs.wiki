@@ -158,8 +158,9 @@ vhost __defaultVhost__ {
         #       [999], replace this const to current millisecond.
         #       [timestamp],replace this const to current UNIX timestamp in ms.
         #       [seq], the sequence number of ts.
-        # @see https://github.com/ossrs/srs/wiki/v3_EN_DVR#custom-path
-        # @see https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#hls-config
+        #       [duration], replace this const to current ts duration.
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DVR#custom-path
+        # @see https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#hls-config
         # default: [app]/[stream]-[seq].ts
         hls_ts_file     [app]/[stream]-[seq].ts;
         # whether use floor for the hls_ts_file path generation.
@@ -194,9 +195,8 @@ vhost __defaultVhost__ {
         # whether cleanup the old expired ts files.
         # default: on
         hls_cleanup     on;
-        # the timeout in seconds to dispose the hls,
-        # dispose is to remove all hls files, m3u8 and ts files.
-        # when publisher timeout dispose hls.
+        # If there is no incoming packets, dispose HLS in this timeout in seconds,
+        # which removes all HLS files including m3u8 and ts files.
         # @remark 0 to disable dispose for publisher.
         # @remark apply for publisher timeout only, while "etc/init.d/srs stop" always dispose hls.
         # default: 0
@@ -233,19 +233,29 @@ vhost __defaultVhost__ {
         # @remark It's optional.
         hls_key_url       https://localhost:8080;
 
+        # Special control controls.
+        ###########################################
+        # Whether calculate the DTS of audio frame directly.
+        # If on, guess the specific DTS by AAC samples, please read https://github.com/ossrs/srs/issues/547#issuecomment-294350544
+        # If off, directly turn the FLV timestamp to DTS, which might cause corrupt audio stream.
+        # @remark Recommend to set to off, unless your audio stream sample-rate and timestamp is not correct.
+        # Default: on
+        hls_dts_directly on;
+
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#http-callback
-        # @read https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#http-callback
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#http-callback
 
         # on_hls_notify, never config in here, should config in http_hooks.
         # we support the variables to generate the notify url:
         #       [app], replace with the app.
         #       [stream], replace with the stream.
+        #       [param], replace with the param.
         #       [ts_url], replace with the ts url.
         # for the hls http callback, @see http_hooks.on_hls_notify of vhost hooks.callback.srs.com
-        # @read https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#on-hls-notify
-        # @read https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_CN_DeliveryHLS#on-hls-notify
+        # @read https://github.com/ossrs/srs/wiki/v2_EN_DeliveryHLS#on-hls-notify
     }
 }
 ```
@@ -311,6 +321,8 @@ To configure the `on_hls_notify` for pushing ts files to can network, you should
 ## HLS Audio Corrupt
 
 When turning timestamp from FLV(tbn=1000) to TS(tbn=90000), the audio may corrupt and introduce noise, it's because the audio sample-rate problem described in [#547](https://github.com/ossrs/srs/issues/547#issuecomment-294350544).
+
+> Remark: If you want to fix the HLS audio corrupt issue, please disable `hls_dts_directly` to off.
 
 SRS3 fixed it by using the number of AAC samples to calculate the TS DTS, it works quit well except when the stream itself has some timestamp problem. So there is a config `hls_dts_directly` to force use the original timestamp, please read [#547](https://github.com/ossrs/srs/issues/547#issuecomment-563942711).
 
