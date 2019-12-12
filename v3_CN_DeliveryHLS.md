@@ -92,6 +92,7 @@ HLS的主要流程是：
 ## HLS Config
 
 conf/full.conf中的hls.srs.com是HLS配置的实例，可以拷贝到默认的Vhost，例如：
+
 ```bash
 vhost __defaultVhost__ {
     hls {
@@ -234,8 +235,8 @@ vhost __defaultVhost__ {
         # If on, guess the specific DTS by AAC samples, please read https://github.com/ossrs/srs/issues/547#issuecomment-294350544
         # If off, directly turn the FLV timestamp to DTS, which might cause corrupt audio stream.
         # @remark Recommend to set to off, unless your audio stream sample-rate and timestamp is not correct.
-        # Default: off
-        hls_dts_directly off;
+        # Default: on
+        hls_dts_directly on;
 
         # on_hls, never config in here, should config in http_hooks.
         # for the hls http callback, @see http_hooks.on_hls of vhost hooks.callback.srs.com
@@ -318,6 +319,8 @@ HLS配置路径：
 ## HLS Audio Corrupt
 
 HLS可能会有爆音的问题，这是因为AAC的采样率导致在FLV(tbn=1000)和TS(tbn=90000)之间变换时，引入了微小的误差导致的。SRS3使用采样个数来计算精确的时间戳，详细参考[HLS爆音](https://github.com/ossrs/srs/issues/547#issuecomment-294350544)。
+
+> 注意：如果需要解决HLS爆音问题，需要手动禁用`hls_dts_directly`(设为off)。
 
 燃鹅，SRS3修正后，发现有些音频流本身的时间戳是有问题，导致从AAC采样个数计算出来的时间戳不对，所以提供了配置项`hls_dts_directly`强制使用原始时间戳，参考[HLS强制使用原始时间戳](https://github.com/ossrs/srs/issues/547#issuecomment-563942711)。
 
