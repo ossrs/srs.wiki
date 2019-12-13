@@ -9,10 +9,6 @@ SRS provides HTTP api, to external application to manage SRS, and support crossd
 
 Once HTTP API enabled, you can use [srs-console](http://ossrs.net:1985/console) to connect to your SRS server.
 
-The following is a SRS server api of ossrs.net:
-
-![SRS](http://winlinvip.github.io/srs.release/wiki/images/demo.api.png?v1)
-
 ## Design Priciple
 
 The HTTP API of SRS follows the simple priciple:
