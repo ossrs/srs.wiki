@@ -1,5 +1,6 @@
 # Go开发指南
 
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/go-guide)
 ![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/go-guide.png)
 
 原图链接地址：[https://www.processon.com/view/link/5df22829e4b010171a411e7d#map](https://www.processon.com/view/link/5df22829e4b010171a411e7d#map)
