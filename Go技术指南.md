@@ -2932,7 +2932,13 @@ PRET signal(int a, PFP b);
 
 欢迎加入SRS流媒体服务器钉钉群：
 
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs004.png)
+![dingtalk.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs004.png)
+
+或者用微信扫二维码加公众号，然后在公众号中点加微信群：
+
+![wechat.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat.png)
+
+> 推荐加钉钉群哦，有各种实时消息，有直播和回看，还有机器人等你撩~
 
 <<大结局-END>>
 
