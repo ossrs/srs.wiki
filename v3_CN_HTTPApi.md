@@ -7,9 +7,7 @@
 
 SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可以直接控制和获取服务器的各种信息）。
 
-下面是ossrs.net一台演示SRS的二维码，使用微信扫描即可看到这台服务器的版本：
-
-![SRS](http://winlinvip.github.io/srs.release/wiki/images/demo.api.png?v1)
+通过HTTP API，可以使用[srs-console](http://ossrs.net:1985/console)连接到你的服务器。
 
 ## 设计原则
 
