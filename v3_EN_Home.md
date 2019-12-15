@@ -3,7 +3,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-> Remark: SRS3 hasn't been released, it's unstable.
+> Remark: SRS3 is neither unreleased nor unstable. Now, we are try our best to improve the stability, add more unit tests and fix bugs.
 
 ## SRS Overview
 
@@ -45,6 +45,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 **Deployment Guides:***
 
+We illustrate and explain how to deploy SRS for typical use scenarios.
+
 * [Delivery RTMP](v1_EN_SampleRTMP): How to delivery RTMP using SRS.
 * [Delivery HLS](v3_EN_SampleHLS): How to delivery RTMP and HLS using SRS.
 * [Delivery HTTP FLV](v3_EN_SampleHttpFlv): How to remux RTMP to HTTP FLV stream.
@@ -62,6 +64,8 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 <a name="cluster-guides"></a>
 
 ***Cluster Guides:***
+
+The examples here are aimed for deploying and maintaining origin/edge cluster.
 
 * [RTMP Cluster](v3_EN_SampleRTMPCluster): Edge Cluster for CDN.
 * [OriginCluster](v3_EN_OriginCluster): Origin Cluster for CDN.
@@ -83,6 +87,9 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 <a name="migrate-from-nginx-rtmp"></a>
 
 ***Migrate From NGINX-RTMP:***
+
+If you are a user of nginx-rtmp, there is a tendency to use SRS as nginx-rtmp that you already know.
+Be aware of this bias and try to avoid it.
 
 * [NG EXEC](v3_EN_NgExec): Fork/Exec external program when got some event.
 
