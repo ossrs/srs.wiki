@@ -300,7 +300,7 @@ The ts url generated to: http://your-server/live/livestream-0.ts
 * hls_acodec: the default audio codec of hls. When the codec is changed, write the PAT/PMT table, but maybe okay until the next ts. So user can set the default codec for mp3.
 * hls_vcodec: the default video codec of hls. When the codec is changed, write the PAT/PMT table, but maybe okay until next ts. So user can set the default codec for pure audio (without video) to vn.
 * hls_cleanup: whether to cleanup the expired ts files, which exceed the hls_window.
-* hls_dispose: If no stream publishing, the timeout in seconds to remove all hls files, the m3u8 and ts files. When the server restarts or exceeds this timeout, it removes all the hls files. Defaults to 0, which never cleans up the timeout pieces.
+* hls_dispose: When no stream is publishing, the timeout in seconds to remove all hls files, the m3u8 and ts files. When the server restarts or exceeds this timeout, it removes all the hls files. Defaults to 0, which never cleans up the timeout pieces.
 * hls_wait_keyframe: whether reap the ts base on top, that is, reap when got keyframe.
 * hls_nb_notify: the maximum number of bytes to read from the notify server.
 * on_hls: callback when ts generated.
