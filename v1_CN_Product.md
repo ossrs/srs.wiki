@@ -10,7 +10,7 @@
 * Release1.0, 2013~2014，开发代号：HuKaiqun（胡开群）。
 * Release2.0, 2014~2017，开发代号：ZhouGuowen（周国文）。
 * Release3.0, 2017至今，开发代号：OuXuli（欧旭理）。
-* Release4.0, 2019至今，开发代号：Leo（付亮）。
+* Release4.0, 预计2020开始，开发代号：Leo（付亮）。
 * Release5.0, 开发代号（待定）。
 
 ## BigThanks
