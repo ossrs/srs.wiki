@@ -9,7 +9,7 @@ Although you can't directly run SRS on windows, but there's a workaround to use 
 [ossrs/srs:dev](https://github.com/ossrs/srs-docker/tree/dev#usage) to build and debug SRS and
 [ossrs/srs:3](https://github.com/ossrs/srs-docker#windows) to run SRS.
 
-![SRS for windows](http://winlinvip.github.io/srs.release/wiki/images/srs-docker-windows.jpg)
+![SRS for windows](./images/srs-docker-windows.jpg)
 
 For srs-librtmp on windows, read [v1_EN_SrsLibrtmp](v1_EN_SrsLibrtmp).
 
