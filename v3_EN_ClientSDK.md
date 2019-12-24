@@ -84,7 +84,15 @@ The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, plea
 
 ## PC
 
+<a name="obs"></a>
+
 Although the number of PC users are smaller, there are still some use scenarios for [OBS](https://github.com/jp9000/OBS) or [OBS Studio](https://github.com/jp9000/obs-studio).
+
+> Remark: For publishing by OBS, the **Stream Key** should be filled by stream name.
+
+![OBS](./images/obs.png)
+
+![OBS](./images/obs02.png)
 
 The players for PC platform, either Flash(RTMP, FLV, HLS) or MSE(H5, DASH, videojs, FLV).
 
