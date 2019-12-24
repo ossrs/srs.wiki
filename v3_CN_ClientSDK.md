@@ -92,6 +92,8 @@ PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
 
 ![OBS](./images/obs.png)
 
+![OBS](./images/obs02.png)
+
 PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
 
 ## Low Latency
