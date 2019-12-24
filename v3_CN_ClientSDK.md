@@ -85,7 +85,12 @@ YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/
 
 PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。
 
-不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://github.com/jp9000/OBS)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
+<a name="obs"></a>
+不过对于有些应用场景，还是会用PC端推流，当然是用[OBS](https://obsproject.com/)或者[OBS Studio](https://github.com/jp9000/obs-studio)。
+
+> 注意：OBS推流时，流名称的翻译有问题，**流名称**是要写在**流密钥**这里的，如下图所示。
+
+![OBS](./images/obs.png)
 
 PC的播放器，要么是Flash(RTMP, FLV, HLS)，要么是MSE(H5, DASH, videojs, FLV)。
 
