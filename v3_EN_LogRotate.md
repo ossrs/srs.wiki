@@ -41,4 +41,27 @@ END
 
 > Note: Run logrotate manually by `logrotate -f /etc/logrotate.d/srs`
 
+## CopyTruncate
+
+For SRS2, we could use [copytruncate](https://unix.stackexchange.com/questions/475524/how-copytruncate-actually-works),
+**but it's strongly not recommended** because the logs maybe dropped, so it's only a workaround for server not supported
+SIGUSR1 such as SRS2.
+
+> Yes, SRS3 surely supports copytruncate and it's not recommended.
+
+The config is bellow, from [PR#1561](https://github.com/ossrs/srs/pull/1561#issuecomment-571408173) by [wnpllrzodiac](https://github.com/wnpllrzodiac):
+
+```
+cat << END > /etc/logrotate.d/srs
+/usr/local/srs/objs/srs.log {
+    daily
+    dateext
+    compress
+    rotate 7
+    size 1024M
+    copytruncate
+}
+END
+```
+
 Winlin 2016.12

@@ -41,4 +41,26 @@ END
 
 > 备注：可以手动执行命令触发日志切割 `logrotate -f /etc/logrotate.d/srs`
 
+## CopyTruncate
+
+logrotate还有一种方式是[copytruncate](https://unix.stackexchange.com/questions/475524/how-copytruncate-actually-works)，
+**墙裂不推荐这种方式**因为会丢日志，但是它适用于不支持SIGUSR1信号的SRS2。
+
+> 当然SRS3也是可以用这种方式，如果能接受丢日志的话；但是强烈建议不要用这种方式，仅仅作为SRS2的workaround方案。
+
+配置如下，感谢[wnpllrzodiac](https://github.com/wnpllrzodiac)提交的[PR#1561](https://github.com/ossrs/srs/pull/1561#issuecomment-571408173)：
+
+```
+cat << END > /etc/logrotate.d/srs
+/usr/local/srs/objs/srs.log {
+    daily
+    dateext
+    compress
+    rotate 7
+    size 1024M
+    copytruncate
+}
+END
+```
+
 Winlin 2016.12
