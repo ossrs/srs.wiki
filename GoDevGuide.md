@@ -1,5 +1,7 @@
 # Go开发关键技术指南
 
+本文讨论了服务器领域常见的并发等问题，也涉及到了工程化相关的问题，也整理了C背景程序员对于Go的GC以及性能的疑问，探讨了Go的错误处理和类型系统最佳实践，以及依赖管理的难处，接口设计的正交性，当然也包含我们在服务器开发中对于Go实践的总结，有时候也对一些有趣的问题做深度的挖掘，也列出了Go重要的事件和资料集合，还有Go2的进展和思考。我更想从问题本身出发，不局限于Go语言，探讨服务器中常常遇到的问题，最后回到Go如何解决这些问题，提供Go开发的关键技术指南。
+
 本文最初发布于[GoDevGuide](https://github.com/ossrs/srs/wiki/GoDevGuide)，欢迎来github阅读原文。
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/go-guide)
@@ -27,9 +29,7 @@
 * [About the Name](#about-the-name) 为何Go有时候也叫Golang?
 * [Why Go?](#why-go) 为何要选择Go作为服务器开发的语言？是冲动？还是骚动？
 * [Milestones](#milestones) Go的重要里程碑和事件，当年吹的那些牛逼，都实现了哪些？
-* [GC](#gc) Go的GC靠谱吗？Twitter说相当的靠谱，有图有真相
 * [Could Not Recover](#could-not-recover) 君可知，有什么panic是无法recover的？包括超过系统线程限制，以及map的竞争写。当然一般都能recover，比如Slice越界、nil指针、除零、写关闭的chan等。
-* [Declaration Syntax](#declaration-syntax) 为何Go的声明语法是那样？C的又是怎样？是拍的大腿，还是拍的脑袋？
 * [Errors](#errors) 为什么Go2的草稿3个有2个是关于错误处理的？好的错误处理应该怎么做？错误和异常机制的差别是什么？错误处理和日志如何配合？
 * [Logger](#logger) 为什么标准库的Logger是完全不够用的？怎么做日志切割和轮转？怎么在混成一坨的服务器日志中找到某个连接的日志？甚至连接中的流的日志？怎么做到简洁又够用？
 * [Type System](#type-system) 什么是面向对象的SOLID原则？为何Go更符合SOLID？为何接口组合比继承多态更具有正交性？Go类型系统如何做到looser, organic, decoupled, independent, and therefore scalable？
@@ -39,6 +39,8 @@
 * [Context](#context) 如何管理goroutine的取消、超时和关联取消？为何Go1.7专门将context放到了标准库？context如何使用，以及问题在哪里？
 * [Engineering](#engineering) Go在工程化上的优势是什么？为什么说Go是一门面向工程的语言？覆盖率要到多少比较合适？什么叫代码可测性？为什么良好的库必须先写Example？
 * [Go2 Transition](#go2-transition) Go2会像Python3不兼容Python2那样作吗？C和C++的语言演进可以有什么不同的收获？Go2怎么思考语言升级的问题？
+* [GC](#gc) Go的GC靠谱吗？Twitter说相当的靠谱，有图有真相
+* [Declaration Syntax](#declaration-syntax) 为何Go的声明语法是那样？C的又是怎样？是拍的大腿，还是拍的脑袋？
 * [Documents](#documents) Go官网的重要文档分类，本屌丝读了四遍了，推荐阅读
 * [SRS](#srs) Go在流媒体服务器中的使用。
 
