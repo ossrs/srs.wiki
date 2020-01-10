@@ -1,9 +1,16 @@
-# Go开发指南
+# Go开发关键技术指南
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/go-guide)
 ![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/go-guide.png)
 
 原图链接地址：[https://www.processon.com/view/link/5df22829e4b010171a411e7d#map](https://www.processon.com/view/link/5df22829e4b010171a411e7d#map)
+
+感谢阿里巴巴云原生微信公众号转载了这篇文章，给了很重要的改进建议，从Markdown转微信公众号也做了大量工作，配图和排版让阅读变成一种享受。如果你更习惯微信阅读，可以读下面四章：
+
+* [Go 开发关键技术指南 | 为什么你要选择 Go？](https://mp.weixin.qq.com/s/tXL_vXqIvHqafuwyGMofVw)
+* [Go 开发关键技术指南 | Go 面向失败编程](https://mp.weixin.qq.com/s/aMKhU9rG_Al-sA5DAFji_g)
+* [Go 开发关键技术指南 | 带着服务器编程金刚经走进 2020 年](https://mp.weixin.qq.com/s/IUHmESSojeHl5I-o7d_hAw)
+* [Go 开发关键技术指南 | 敢问路在何方？](https://mp.weixin.qq.com/s/s4t2PD-3bRV92MpGqGfq9w)
 
 <a name="overview"></a>
 
