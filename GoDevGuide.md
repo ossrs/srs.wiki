@@ -172,6 +172,7 @@ Go是面向软件工程的语言，Go在工程上的思考可以读[Go at Google
 
 毕竟，用一些CPU换得快速迭代中的不Crash，怎么算都是划得来的。
 
+<a name="could-recover"></a>
 ### 哪些可以Recover
 
 Go有[Defer, Panic, and Recover](https://blog.golang.org/defer-panic-and-recover)。其中defer一般用在资源释放或者捕获panic。而panic是中止正常的执行流程，执行所有的defer，返回调用函数继续panic；主动调用panic函数，还有些运行时错误都会进入panic过程。最后recover是在panic时获取控制权，进入正常的执行逻辑。
@@ -298,6 +299,7 @@ func main() {
 }
 ```
 
+<a name="recover-best-practice"></a>
 ### Recover最佳实践
 
 一般recover后会判断是否为err，有可能需要处理特殊的error，一般也需要打印日志或者告警，给一个recover的例子：
@@ -402,6 +404,7 @@ func main() {
 * 如果完全不知道如何处理recover，比如一个cache库，丢弃数据可能会造成问题，那么就应该由用户来启动goroutine，返回异常数据和错误，用户决定如何recover如何重试。
 * 如果完全知道如何recover，比如忽略panic继续跑，或者能使用logger打印日志，那就按照正常的panic-recover逻辑处理。
 
+<a name="never-recover"></a>
 ### 哪些不能Recover
 
 下面看看一些情况是无法捕获的，包括（不限于）：
@@ -1917,6 +1920,7 @@ Go最初是使用GOPATH存放依赖的包（项目和代码），这个GOPATH是
 
 > 备注：标准库也有遇到接口变更的风险，比如[Context](#context)是Go1.7才引入标准库的，控制程序生命周期，后续有很多接口的第一个参数都是`ctx context.Context`，比如`net.DialContext`就是后面加的一个函数，而`net.Dial`也是调用它。再比如`http.Request.WithContext`则提供了一个函数，将context放在结构体中传递，这是因为要再为每个Request的函数新增一个参数不太合适。从context对于标准库的接口的变更，可以看得到这里有些不一致性，有很多批评的声音比如[Context should go away for Go 2](https://faiface.github.io/post/context-should-go-away-go2/)，就是觉得在标准库中加context作为第一个参数不能理解，比如`Read(ctx context.Context`等。
 
+<a name="gopath-vendor"></a>
 ### GOPATH & Vendor
 
 咱们先看GOPATH的方式。Go引入外部的包，是URL方式的，先在环境变量`$GOROOT`中搜索，然后在`$GOPATH`中搜索，比如我们使用Errors，依赖包`github.com/ossrs/go-oryx-lib/errors`，代码如下所示：
@@ -1987,9 +1991,9 @@ dep init && dep ensure
 
 > Remark: Vendor也会选择版本，也有版本管理，但每个包它只会选择一个版本，也就是本质上是本地化的GOPATH，如果出现钻石依赖和冲突还是无解，下面会详细说明。
 
+<a name="modules-diamon-deps"></a>
 ### 何为版本冲突？
 
-<a name="modules-diamon-deps"></a>
 我们来看GOPATH和Vencor无法解决的一个问题，版本依赖问题的一个例子[Semantic Import Versioning](https://research.swtch.com/vgo-import)，考虑钻石依赖的情况，用户依赖于两个云服务商的SDK，而他们可能都依赖于公共的库，形成一个钻石形状的依赖，用户依赖AWS和Azure而它们都依赖OAuth：
 
 ![image.png](https://ata2-img.cn-hangzhou.oss-pub.aliyun-inc.com/59bdab1d46243ebb4fa0f530d0e14972.png)
@@ -2008,9 +2012,9 @@ dep init && dep ensure
 
 ![image.png](https://ata2-img.cn-hangzhou.oss-pub.aliyun-inc.com/fc1844090a77a7ef3a1ef74cebe11c24.png)
 
+<a name="modules-tutorial"></a>
 ### vgo全面实践
 
-<a name="modules-tutorial"></a>
 还是先跟着官网的三部曲，先了解下modules的基本用法，后面补充下特别要注意的问题就差不多齐了。首先是[Using Go Modules](https://blog.golang.org/using-go-modules)，如何使用modules，还是用上面的例子，代码不用改变，只需要执行命令：
 
 ```bash
@@ -2190,9 +2194,8 @@ Go Modules特别需要注意的问题：
 * vendor，vendor缓存依赖在项目本地，能解决很多问题了，比GOPATH更好的是对于依赖可以定期更新，一般的项目中，对于依赖都是有需要了去更新，而不是每次编译都去取最新的代码。所以vendor还是非常实用的，如果能保持比较克制，不要因为要用一个函数就要依赖一个包，结果这个包依赖了十个，这十个又依赖了百个。
 * vgo/modules，代码使用上没有差异；在版本更新时比如明确需要导入v2的包，才会在导入url上有差异；代码缓存上使用proxy来下载，缓存在GOPATH的pkg中，由于有版本信息所以不会有冲突；会更安全，因为有sum在；会更灵活，因为有index和proxy在。
 
-### 如何无缝迁移？
-
 <a name="modules-migrate"></a>
+### 如何无缝迁移？
 
 现有GOPATH和vendor的项目，如何迁移到modules呢？官方的迁移指南[Migrating to Go Modules](https://blog.golang.org/migrating-to-go-modules)，说明了项目会有三种状态：
 
@@ -2270,9 +2273,9 @@ func main() {
 
 > Note: 对于私有项目，可能无法使用三大件来索引校验，那么可以设置GOPRIVATE来禁用校验，参考[Module configuration for non public modules](https://golang.org/cmd/go/#hdr-Module_configuration_for_non_public_modules)。
 
+<a name="modules-with-vendor"></a>
 ### vgo with vendor
 
-<a name="modules-with-vendor"></a>
 Vendor并非不能用，可以用modules同时用vendor，参考[How do I use vendoring with modules? Is vendoring going away?](https://github.com/golang/go/wiki/Modules#how-do-i-use-vendoring-with-modules-is-vendoring-going-away)，其实vendor并不会消亡，Go社区有过详细的讨论[vgo & vendoring](https://groups.google.com/forum/#!msg/golang-dev/FTMScX1fsYk/uEUSjBAHAwAJ)决定在modules中支持vendor，有人觉得，把vendor作为modules的存储目录挺好的啊。在modules中开启vendor有几个步骤：
 
 1. 先转成modules，参考前面的步骤，也可以新建一个modules例如`go mod init xxx`，然后把代码写好，就是一个标准的module，不过文件是存在`$GOPATH/pkg`的，参考[github.com/winlinvip/mod_vgo_with_vendor@v1.0.0](https://github.com/winlinvip/mod_vgo_with_vendor/tree/v1.0.0)。
