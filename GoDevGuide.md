@@ -1,5 +1,7 @@
 # Go开发关键技术指南
 
+本文最初发布于[GoDevGuide](https://github.com/ossrs/srs/wiki/GoDevGuide)，欢迎来github阅读原文。
+
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/go-guide)
 ![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/go-guide.png)
 
