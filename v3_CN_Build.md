@@ -9,9 +9,9 @@
 
 ## OS
 
-* README中的Usage，在<strong>Centos6.x/Ubuntu12</strong>下面测试成功。按照Step操作后，浏览器中打开服务器地址就能观看所有的DEMO。
-* DEMO演示了所有SRS的功能，特别是ffmpeg依赖的库巨多，因此为了简化，推荐使用<strong>Centos6.x/Ubuntu12</strong>.
-* 若的确需要在其他系统下编译SRS，下面说明SRS依赖的各种库，可以关掉某些功能减少编译的依赖。
+* 推荐使用<strong>CentOS6/CentOS7</strong>.
+* 若需要开发和编译SRS，建议用[srs-docker](https://github.com/ossrs/srs-docker/tree/dev).
+* 建议直接使用[srs-docker](https://github.com/ossrs/srs-docker)运行SRS.
 
 ## IPTABLES and SELINUX
 
