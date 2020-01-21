@@ -18,7 +18,7 @@ The use scenarios of librtmp:
 
 Note: About the openssl, complex and simple handshake, read [RTMP protocol](v1_EN_RTMPHandshake)
 
-Note: To cross build srs-librtmp for ARM cpu, read [srs-arm](v1_EN_SrsLinuxArm)
+Note: To cross build srs-librtmp for ARM cpu, read [srs-arm](v3_EN_SrsLinuxArm)
 
 ## librtmp For Server
 

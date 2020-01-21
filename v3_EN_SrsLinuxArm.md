@@ -1,13 +1,13 @@
-**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [ARM](#)**
+**[HOME](Home) > [EN(1.0)](v3_EN_Home) > [ARM](#)**
 
 # SRS for linux-arm
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_SrsLinuxArm)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SrsLinuxArm)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
 
 How to run SRS on ARM pcu?
 
-* Application on ARM to publish stream to SRS, use [srs-librtmp](v1_EN_SrsLibrtmp).
+* Application on ARM to publish stream to SRS, use [srs-librtmp](v3_EN_SrsLibrtmp).
 * ARM directly publish h.264 stream to SRS(Not support yet).
 * Run SRS on ARM: Client can play strema on ARm.
 
@@ -50,7 +50,7 @@ The bellow features can used for ARM-SRS:
 * --with-ssl: To support complex handshake, read [Handshake](v1_EN_RTMPHandshake)
 * --with-hls: To support HLS.
 * --with-http-server: To support embeded server to delivery HLS, read [SRS HTTP SERVER](v1_EN_HTTPServer)。
-* --with-http-api: To support http api, read [http api](v1_EN_HTTPApi)。
+* --with-http-api: To support http api, read [http api](v3_EN_HTTPApi)。
 * --with-librtmp: The client library.
 
 Copy the binary to ARM and run:

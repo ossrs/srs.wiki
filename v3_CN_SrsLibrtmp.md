@@ -18,7 +18,7 @@ librtmp的主要应用场景包括：
 
 备注：关于链接ssl，握手协议，简单握手和复杂握手，参考[RTMP握手协议](v1_CN_RTMPHandshake)
 
-备注：ARM上使用srs-librtmp需要交叉编译，参考[srs-arm](v1_CN_SrsLinuxArm)，即使用交叉编译环境编译srs-librtmp（可以不依赖于其他库，ssl/st都不需要）
+备注：ARM上使用srs-librtmp需要交叉编译，参考[srs-arm](v3_CN_SrsLinuxArm)，即使用交叉编译环境编译srs-librtmp（可以不依赖于其他库，ssl/st都不需要）
 
 ## librtmp做Server
 

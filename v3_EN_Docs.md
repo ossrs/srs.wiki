@@ -33,9 +33,9 @@ Who is using SRS? What can you use SRS for, for your project and customers? Plea
 
 How to build SRS? How to enable or disable the feature of SRS? How to build and start the demo pages of SRS? Please read [Build SRS](v3_EN_Build)
 
-## [SRS Init.d Script](v1_EN_LinuxService)
+## [SRS Init.d Script](v3_EN_LinuxService)
 
-How to use init.d script to start SRS as a system service? How to run SRS as a daemon? How to auto start SRS when the system restarts? How to start SRS demo pages (including the players, encoders and video meeting demo)? Please read [SRS Init.d Script](v1_EN_LinuxService)
+How to use init.d script to start SRS as a system service? How to run SRS as a daemon? How to auto start SRS when the system restarts? How to start SRS demo pages (including the players, encoders and video meeting demo)? Please read [SRS Init.d Script](v3_EN_LinuxService)
 
 ## [SRS Log](v1_EN_SrsLog)
 
@@ -157,9 +157,9 @@ How does SRS support Flash/Android/IOS P2P? Please read [Flash/Android/IOS P2P](
 
 Why does SRS provide a client RTMP library? How to use srs-librtmp? How to modify the amf0 metadata to use srs-librtmp? How to get server debug info from srs-librtmp? Please read [SRS-librtmp](v3_EN_SrsLibrtmp)
 
-## [SRS for linux-arm](v1_EN_SrsLinuxArm)
+## [SRS for linux-arm](v3_EN_SrsLinuxArm)
 
-How to use SRS on linux-arm devices to deliver RTMP? What is the performance of SRS on linux-arm? Please read [SRS for linux-arm](v1_EN_SrsLinuxArm)
+How to use SRS on linux-arm devices to deliver RTMP? What is the performance of SRS on linux-arm? Please read [SRS for linux-arm](v3_EN_SrsLinuxArm)
 
 ## [SRS Windows Branch](v1_EN_WindowsSRS)
 

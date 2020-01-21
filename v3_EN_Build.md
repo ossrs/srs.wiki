@@ -55,6 +55,6 @@ Run SRS in docker, please read [srs-docker](https://github.com/ossrs/srs-docker#
 
 ## ARM
 
-For ARM/MIPS or crossbuild, please read [here](v1_EN_SrsLinuxArm).
+For ARM/MIPS or crossbuild, please read [here](v3_EN_SrsLinuxArm).
 
 Winlin 2014.11

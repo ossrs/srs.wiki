@@ -37,9 +37,9 @@ SRS的实际应用，可以用SRS实际做点什么？参考：[Examples/Samples
 
 编译SRS的常见选项，SRS的功能，以及应用场景，编译和启动，DEMO的查看方法。链接：[Build](v3_CN_Build)
 
-## [SRS启动](v1_CN_LinuxService)
+## [SRS启动](v3_CN_LinuxService)
 
-如何以系统服务启动SRS？如何后台启动SRS？如何linux启动时自动启动SRS？如何启动SRS和DEMO的api，播放器/编码器/视频会议，但不用观看那些演示流？参考：[Linux Service](v1_CN_LinuxService)
+如何以系统服务启动SRS？如何后台启动SRS？如何linux启动时自动启动SRS？如何启动SRS和DEMO的api，播放器/编码器/视频会议，但不用观看那些演示流？参考：[Linux Service](v3_CN_LinuxService)
 
 ## [SRS日志](v1_CN_SrsLog)
 
@@ -163,9 +163,9 @@ SRS支持Flash/Android/IOS P2P吗？如何支持？参考：[Web P2P](v2_CN_WebP
 
 如何使用SRS提供的客户端rtmp库？为何要提供？结构是什么？主要流程是什么？实例如何使用？参考：[srs-librtmp](v3_CN_SrsLibrtmp)
 
-## [SRS应用于linux-arm](v1_CN_SrsLinuxArm)
+## [SRS应用于linux-arm](v3_CN_SrsLinuxArm)
 
-linux-arm设备如何使用SRS分发RTMP流？linux-arm上SRS的性能如何？参考：[Linux ARM](v1_CN_SrsLinuxArm)
+linux-arm设备如何使用SRS分发RTMP流？linux-arm上SRS的性能如何？参考：[Linux ARM](v3_CN_SrsLinuxArm)
 
 ## [SRS的windows分支](v1_CN_WindowsSRS)
 

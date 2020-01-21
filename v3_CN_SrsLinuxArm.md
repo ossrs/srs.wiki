@@ -1,12 +1,12 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [ARM](#)**
+**[HOME](Home) > [CN(1.0)](v3_CN_Home) > [ARM](#)**
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_SrsLinuxArm)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SrsLinuxArm)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 # SRS for linux-arm
 
 arm芯片上，如何使用SRS？一般arm上的硬件可以获取到h.264裸码流。有几个方案：
-* arm推送RTMP到SRS：从arm上将h.264裸码流包装成flv流，使用[srs-librtmp](v1_CN_SrsLibrtmp)，或者librtmp，将flv格式的包以RTMP发送到SRS。
+* arm推送RTMP到SRS：从arm上将h.264裸码流包装成flv流，使用[srs-librtmp](v3_CN_SrsLibrtmp)，或者librtmp，将flv格式的包以RTMP发送到SRS。
 * arm推送h.264裸码流到SRS（目前还不支持）：可以使用自定义协议，可以不必使用RTMP这么复杂的协议，使用socket将h.264裸码流发送到SRS，SRS服务器端将裸码流打包成RTMP分发。
 * arm上运行SRS：在arm上运行SRS，使用上面两个方案将h.264裸码流推送到arm上的SRS。客户端或者RTMP边缘直接从arm上的SRS源站取RTMP流。
 
@@ -57,7 +57,7 @@ sudo aptitude install -y gcc-arm-linux-gnueabi g++-arm-linux-gnueabi
 * --with-ssl：默认开启，可关闭。支持复杂握手。参考：[握手协议](v1_CN_RTMPHandshake)
 * --with-hls：默认开启，可关闭。支持将RTMP流切成HLS片。注意不会编译nginx，在i386/x86_64平台上srs会编译nginx用于分发。
 * --with-http-server: 默认开启，可关闭。开启[内嵌的http服务器分发hls](v1_CN_HTTPServer)。
-* --with-http-api: 默认开启，可关闭。支持[http api](v1_CN_HTTPApi)。
+* --with-http-api: 默认开启，可关闭。支持[http api](v3_CN_HTTPApi)。
 * --with-librtmp：默认关闭，可开启。编译客户端库，arm客户端可以调用这个库将流推送到srs。
 
 编译成功后，srs即为arm上可运行：
