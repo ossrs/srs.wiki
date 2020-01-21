@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Forward](#)**
+**[HOME](Home) > [CN](v3_CN_Home) > [Forward](#)**
 
 # Forward For Small Cluster
 

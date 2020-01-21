@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v3_CN_Home) > [Origin Cluster](#)**
+**[HOME](Home) > [CN](v3_CN_Home) > [Origin Cluster](#)**
 
 # RTMP源站集群部署实例
 

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(3.0)](v3_EN_Home) > [Origin Cluster](#)**
+**[HOME](Home) > [CN](v3_EN_Home) > [Origin Cluster](#)**
 
 # RTMP Origin Cluster
 
