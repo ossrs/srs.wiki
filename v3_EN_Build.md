@@ -9,9 +9,9 @@ You can directly use the release binaries, or build SRS step by step. See: [Gith
 
 ## OS
 
-* <strong>Centos6.x/Ubuntu12</strong> is proved for Usage of README.
-* Recomment to use <strong>Centos6.x/Ubuntu12</strong> for demo of SRS, because it's complex to compile FFMPEG.
-* Turn some features off when you need to compile SRS on other OS.
+* <strong>CentOS6/CentOS7</strong> is recommended.
+* Use [srs-docker](https://github.com/ossrs/srs-docker/tree/dev) to build SRS.
+* Use [srs-docker](https://github.com/ossrs/srs-docker) to run SRS.
 
 ## Iptables and Selinux
 
