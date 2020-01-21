@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Exec](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [Exec](#)**
 
 ## Exec
 

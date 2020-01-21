@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Edge Cluster](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [Edge Cluster](#)**
 
 # RTMP Edge cluster deploy example
 

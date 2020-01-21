@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(3.0)](v3_EN_Home) > [Client SDK](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [Client SDK](#)**
 
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_ClientSDK)
