@@ -53,4 +53,8 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 Docker启动SRS，参考[srs-docker](https://github.com/ossrs/srs-docker#usage)
 
+## ARM
+
+对于ARM或MIPS等平台，或者需要交叉编译SRS，请参考[这里](v1_EN_SrsLinuxArm).
+
 Winlin 2014.11
