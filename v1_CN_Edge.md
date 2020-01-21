@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Cluster Edge](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Cluster Edge](#)**
 
 # Edge边缘服务器
 

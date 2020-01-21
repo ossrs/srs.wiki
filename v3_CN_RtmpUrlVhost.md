@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v3_CN_Home) > [RTMP URL](#)**
+**[HOME](Home) > [CN](v3_CN_Home) > [RTMP URL](#)**
 
 # URL Specification
 

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Realtime](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Realtime](#)**
 
 # RTMP低延时配置
 

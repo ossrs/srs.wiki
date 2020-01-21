@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [RTMP](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [RTMP](#)**
 
 # 分发RTMP流
 

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Build](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Build](#)**
 
 # 编译SRS
 

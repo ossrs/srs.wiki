@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Product](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Product](#)**
 
 # SRS产品规划
 

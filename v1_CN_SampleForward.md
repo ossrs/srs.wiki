@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Forward](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Forward](#)**
 
 # RTMP流转发（Forward）部署实例
 

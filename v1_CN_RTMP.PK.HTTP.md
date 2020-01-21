@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Delivery Method](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Delivery Method](#)**
 
 # 分发方式比较
 

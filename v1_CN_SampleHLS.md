@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HLS](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [HLS](#)**
 
 # HLS部署实例
 

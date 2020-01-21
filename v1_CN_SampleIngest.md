@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [Ingest](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [Ingest](#)**
 
 # Ingest采集实例
 

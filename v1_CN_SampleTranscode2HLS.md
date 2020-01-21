@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HLS](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [HLS](#)**
 
 # 转码后分发HLS部署实例
 

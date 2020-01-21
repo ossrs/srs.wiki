@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v3_CN_Home) > [System Service](#)**
+**[HOME](Home) > [CN](v3_CN_Home) > [System Service](#)**
 
 # SRS系统服务
 

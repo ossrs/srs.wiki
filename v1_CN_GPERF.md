@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [GPERF Performance](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [GPERF Performance](#)**
 
 # GPERF内存和性能分析
 

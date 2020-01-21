@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HTTP Callback](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [HTTP Callback](#)**
 
 # HTTP回调和服务器定制
 

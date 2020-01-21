@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(1.0)](v1_CN_Home) > [HTTP](#)**
+**[HOME](Home) > [CN](v1_CN_Home) > [HTTP](#)**
 
 # SRS-HTTP服务部署实例
 
