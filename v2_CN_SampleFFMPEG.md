@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Transcode](#)**
+**[HOME](Home) > [CN](v2_CN_Home) > [Transcode](#)**
 
 # FFMPEG转码部署实例
 

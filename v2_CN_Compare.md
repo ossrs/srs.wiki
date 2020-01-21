@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Product Compare](#)**
+**[HOME](Home) > [CN](v2_CN_Home) > [Product Compare](#)**
 
 ## Compare
 

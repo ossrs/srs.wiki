@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(2.0)](v3_CN_Home) > [HTTP FLV](#)**
+**[HOME](Home) > [CN](v3_CN_Home) > [HTTP FLV](#)**
 
 # SRS-HTTP-FLV部署实例
 

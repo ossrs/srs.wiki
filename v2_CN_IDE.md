@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [IDE](#)**
+**[HOME](Home) > [CN](v2_CN_Home) > [IDE](#)**
 
 # 集成开发环境
 

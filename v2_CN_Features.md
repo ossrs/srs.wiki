@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN(2.0)](v2_CN_Home) > [Feature](#)**
+**[HOME](Home) > [CN](v2_CN_Home) > [Feature](#)**
 
 # 功能列表
 
