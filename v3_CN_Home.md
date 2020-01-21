@@ -21,7 +21,7 @@ SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_
 
 SRS发布版本提供安装包下载，请访问[**ossrs.net**][website]。若您需要自己编译SRS，请参考[编译SRS](v3_CN_Build)。
 
-SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、ARM和MIPS。MacOS支持代码编辑和编译。其他Unix-like系统不支持，SRS也不支持Windows系统。SRS的系统偏好主要是由于[state-threads][st]导致的，它极大的简化了服务器在复杂协议的处理。
+SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、ARM和MIPS。其他的OS可以使用[srs-docker](https://github.com/ossrs/srs-docker)开发和运行，比如macOS、Windows等。SRS的系统偏好主要是由于[state-threads][st]导致的，它极大的简化了服务器在复杂协议的处理。
 
 SRS可以在一台服务器上运行集群，或者在多台服务器上也可以运行集群。SRS是单进程模型，不支持多进程；您可以使用[go-oryx][oryx]支持多进程。
 
