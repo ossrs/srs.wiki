@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [HLS](#)**
+**[HOME](Home) > [EN](v2_EN_Home) > [HLS](#)**
 
 # HLS deploy example
 

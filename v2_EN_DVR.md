@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [DVR](#)**
+**[HOME](Home) > [EN](v2_EN_Home) > [DVR](#)**
 
 # DVR
 

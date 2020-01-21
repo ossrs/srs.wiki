@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [HTTP](#)**
+**[HOME](Home) > [EN](v2_EN_Home) > [HTTP](#)**
 
 # SRS HTTP server deploy example
 

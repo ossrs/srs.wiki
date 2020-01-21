@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(2.0)](v2_EN_Home) > [HTTP Server](#)**
+**[HOME](Home) > [EN](v2_EN_Home) > [HTTP Server](#)**
 
 # SRS Embeded HTTP Server
 

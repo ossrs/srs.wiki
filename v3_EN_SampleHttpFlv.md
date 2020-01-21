@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(2.0)](v3_EN_Home) > [HTTP FLV](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [HTTP FLV](#)**
 
 # SRS HTTP FLV deploy example
 
