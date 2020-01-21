@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [System Service](#)**
+**[HOME](Home) > [EN](v1_EN_Home) > [System Service](#)**
 
 # SRS Linux Service
 

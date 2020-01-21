@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(1.0)](v3_EN_Home) > [RTMP Url](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [RTMP Url](#)**
 
 # RTMP URL/Vhost
 

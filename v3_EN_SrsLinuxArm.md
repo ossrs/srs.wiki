@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(1.0)](v3_EN_Home) > [ARM](#)**
+**[HOME](Home) > [EN](v3_EN_Home) > [ARM](#)**
 
 # SRS for linux-arm
 

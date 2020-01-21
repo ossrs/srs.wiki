@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN(1.0)](v1_EN_Home) > [Build](#)**
+**[HOME](Home) > [EN](v1_EN_Home) > [Build](#)**
 
 # Build SRS
 
