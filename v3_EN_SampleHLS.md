@@ -86,7 +86,7 @@ The stream in SRS:
 * RTMP url：`rtmp://192.168.1.170/live/livestream`
 * HLS url： `http://192.168.1.170:8080/live/livestream.m3u8`
 
-<strong>Step 7, play RTMP stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 6, play RTMP stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
 RTMP url is: `rtmp://192.168.1.170:1935/live/livestream`
 
@@ -96,7 +96,7 @@ Or, use online SRS player: [srs-player][srs-player]
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 
-<strong>Step 8, play HLS stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 7, play HLS stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
 HLS url： `http://192.168.1.170:8080/live/livestream.m3u8`
 
