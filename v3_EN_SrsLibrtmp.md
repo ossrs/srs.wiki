@@ -165,7 +165,7 @@ extern int srs_h264_write_raw_frames(srs_rtmp_t rtmp,
 );
 ```
 
-For the sample h.264 file: http://winlinvip.github.io/srs.release/3rdparty/720p.h264.raw
+For the sample h.264 file: http://ossrs.net/srs.release/3rdparty/720p.h264.raw
 
 The data is:
 

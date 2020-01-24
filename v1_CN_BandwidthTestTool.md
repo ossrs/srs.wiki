@@ -37,7 +37,7 @@ vhost bandcheck.srs.com {
 
 ## Flash测速工具
 
-启动后用带宽测试客户端就可以查看：[http://winlinvip.github.io/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170](http://winlinvip.github.io/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170)
+启动后用带宽测试客户端就可以查看：[http://ossrs.net/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170](http://ossrs.net/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170)
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 

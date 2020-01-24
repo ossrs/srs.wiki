@@ -175,7 +175,7 @@ extern int srs_h264_write_raw_frames(srs_rtmp_t rtmp,
 );
 ```
 
-对于例子中的h264流文件：http://winlinvip.github.io/srs.release/3rdparty/720p.h264.raw
+对于例子中的h264流文件：http://ossrs.net/srs.release/3rdparty/720p.h264.raw
 
 里面的数据是：
 

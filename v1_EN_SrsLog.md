@@ -89,7 +89,7 @@ Event for the cluster, SRS can find the session oriented directly. We can get th
 The client also can get the pid and session-id of the connection on server. For example:
 
 A client play stream: rtmp://dev:1935/live/livestream
-![All id for client](http://winlinvip.github.io/srs.release/wiki/images/client.log.png)
+![All id for client](http://ossrs.net/srs.release/wiki/images/client.log.png)
 We can get the server ip `192.168.1.107`, the pid `9131` and session id `117`. We can grep on this server directly by keyword "\[9131\]\[117\]":
 ```bash
 [winlin@dev6 srs]$ grep -ina "\[12665\]\[114\]" objs/edge.log

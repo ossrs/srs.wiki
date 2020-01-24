@@ -9,7 +9,7 @@ SRS provides HTTP api, to external application to manage SRS, and support crossd
 
 The following is a SRS server api of ossrs.net:
 
-![SRS](http://winlinvip.github.io/srs.release/wiki/images/demo.api.png?v1)
+![SRS](http://ossrs.net/srs.release/wiki/images/demo.api.png?v1)
 
 ## Design Priciple
 

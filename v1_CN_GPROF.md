@@ -48,7 +48,7 @@ gprof还能图形化，可以将结果绘制成调用图：
 * 将报表转换为图片：`./3rdparty/gprof/gprof2dot.py gprof.srs.log | dot -Tpng -o winlin.png`
 
 图片中一眼就能看出性能有问题的函数([raspberry-pi下30个连接的性能数据](v1_CN_RaspberryPi)），参考下图：
-![SRS-gprof性能分析图片](http://winlinvip.github.io/srs.release/wiki/images/gprof-raspberry-pi.png)
+![SRS-gprof性能分析图片](http://ossrs.net/srs.release/wiki/images/gprof-raspberry-pi.png)
 
 备注：有时候dot会占用N多内存，而且还出不了图片，这个应该是dot的bug。这时候赶快`killall -9 dot`，不要等了。有可能是因为性能数据太少，一般让SRS的CPU跑高点（5%以上），gprof的数据较多时，不会出现这种情况；若出现了，就重新gprof采样就好了。
 

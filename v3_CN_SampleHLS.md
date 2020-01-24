@@ -5,7 +5,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SampleHLS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-SRS支持HLS的详细步骤；本文介绍的是使用NGINX作为HTTP服务器，可以使用SRS作为HTTP服务器，参考[v3_CN_SampleHTTP](v3_CN_SampleHTTP)。
+SRS支持HLS的详细步骤。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
@@ -28,17 +28,7 @@ git pull
 ./configure && make
 ```
 
-<strong>第三步，启动分发hls（m3u8/ts）的nginx。详细参考[HLS分发](v3_CN_DeliveryHLS)
-
-```bash
-sudo ./objs/nginx/sbin/nginx
-```
-
-备注：为了突出HLS的配置，我们在HLS的实例中没有使用SRS内置的HTTP Server，可以配置几行就可以不用nginx。参考：[Usage: HTTP](v3_CN_SampleHTTP)
-
-备注：请确定nginx已经启动，可以访问[nginx][nginx]，若能看到`nginx is ok`则没有问题。
-
-<strong>第四步，编写SRS配置文件。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+<strong>第三步，编写SRS配置文件。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
 将以下内容保存为文件，譬如`conf/hls.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -46,6 +36,11 @@ sudo ./objs/nginx/sbin/nginx
 # conf/hls.conf
 listen              1935;
 max_connections     1000;
+http_server {
+    enabled         on;
+    listen          8080;
+    dir             ./objs/nginx/html;
+}
 vhost __defaultVhost__ {
     hls {
         enabled         on;
@@ -56,15 +51,17 @@ vhost __defaultVhost__ {
 }
 ```
 
-备注：hls_path必须存在，srs只会自动创建${hls_path}下的app的目录。参考：[HLS分发: HLS流程](v3_CN_DeliveryHLS)
+> 我们使用SRS内置的HTTP服务器分发HLS切片，也可以使用Nginx等Web服务器分发。
 
-<strong>第五步，启动SRS。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+> 备注：hls_path必须存在，srs只会自动创建${hls_path}下的app的目录。参考：[HLS分发: HLS流程](v3_CN_DeliveryHLS)
+
+<strong>第四步，启动SRS。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
 ```bash
 ./objs/srs -c conf/hls.conf
 ```
 
-<strong>第六步，启动推流编码器。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+<strong>第五步，启动推流编码器。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
 使用FFMPEG命令推流：
 
@@ -88,7 +85,7 @@ Stream: livestream
 * RTMP流地址为：`rtmp://192.168.1.170/live/livestream`
 * HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
 
-<strong>第七步，观看RTMP流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+<strong>第六步，观看RTMP流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
 RTMP流地址为：`rtmp://192.168.1.170/live/livestream`
 
@@ -98,13 +95,13 @@ RTMP流地址为：`rtmp://192.168.1.170/live/livestream`
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
-<strong>第八步，观看HLS流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+<strong>第七步，观看HLS流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
-HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
+HLS流地址为： `http://192.168.1.170:8080/live/livestream.m3u8`
 
 可以使用VLC观看。
 
-或者使用在线SRS播放器播放：[jwplayer][jwplayer]
+或者使用在线SRS播放器播放：[srs-player][jwplayer]
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
@@ -128,8 +125,8 @@ HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
 Winlin 2014.3
 
 [nginx]: http://192.168.1.170:8080/nginx.html
-[srs-player]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
-[srs-player-19350]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
-[srs-player-ff]: http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
-[jwplayer]: http://winlinvip.github.io/srs.release/trunk/research/players/jwplayer6.html?vhost=__defaultVhost__&hls_autostart=true&server=192.168.1.170&app=live&stream=livestream&hls_port=8080
+[srs-player]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
+[srs-player-19350]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
+[srs-player-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
+[jwplayer]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
 [HLS-Audio-Only]: https://github.com/ossrs/srs/wiki/v3_CN_DeliveryHLS#hlsaudioonly

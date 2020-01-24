@@ -62,17 +62,17 @@ http://sourceforge.net/project/downloading.php?group_id=93970&filename=upp-win32
 
 <strong>第二步，打开UPP后，新建assembly</strong>
 
-![新建assembly](http://winlinvip.github.io/srs.release/wiki/images/upp/001.new.assembly.png)
+![新建assembly](http://ossrs.net/srs.release/wiki/images/upp/001.new.assembly.png)
 
 <strong>第三步，导入srs</strong>
 
-![导入srs](http://winlinvip.github.io/srs.release/wiki/images/upp/002.setup.assembly.png)
+![导入srs](http://ossrs.net/srs.release/wiki/images/upp/002.setup.assembly.png)
 
-![导入srs](http://winlinvip.github.io/srs.release/wiki/images/upp/003.open.assembly.png)
+![导入srs](http://ossrs.net/srs.release/wiki/images/upp/003.open.assembly.png)
 
 <strong>OK</strong>
 
-![导入srs](http://winlinvip.github.io/srs.release/wiki/images/upp/004.ok.png)
+![导入srs](http://ossrs.net/srs.release/wiki/images/upp/004.ok.png)
 
 <strong>设置智能补全键，按CTRL+J出现说明</strong>4
 
@@ -80,7 +80,7 @@ http://sourceforge.net/project/downloading.php?group_id=93970&filename=upp-win32
 
 打开 Setup=>Keyboard shortcuts=>Ide，找到Assist并设置（在最后），设置如下图：
 
-![智能补全键](http://winlinvip.github.io/srs.release/wiki/images/upp/005.assist.shortcuts.png)
+![智能补全键](http://ossrs.net/srs.release/wiki/images/upp/005.assist.shortcuts.png)
 
 注意：记得把Navigate的快件键改为CTRL+F1（CTRL+J，在前面点位置），否则Assist的新快捷键不会生效。
 

@@ -39,7 +39,7 @@ Where:
 
 ## Flash Bandwidth Test
 
-When SRS started, open the url in web browser: [http://winlinvip.github.io/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170](http://winlinvip.github.io/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170)
+When SRS started, open the url in web browser: [http://ossrs.net/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170](http://ossrs.net/srs.release/trunk/research/players/srs_bwt.html?server=192.168.1.170)
 
 Note: Replace the ip 192.168.1.170 to your server.
 

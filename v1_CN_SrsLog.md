@@ -90,7 +90,7 @@ SRS的日志可以定位到某个连接，可以在混杂了成千上万个连�
 客户端或者边缘能拿到自己在上层服务器的ID，就是可追溯日志。我举个例子：
 
 播放流：rtmp://dev:1935/live/livestream
-![客户端显示id](http://winlinvip.github.io/srs.release/wiki/images/client.log.png)
+![客户端显示id](http://ossrs.net/srs.release/wiki/images/client.log.png)
 能看到SrsIp，即服务器ip为192.168.1.107，对于DNS解析而言，这个很重要，知道是哪个边缘节点。SrsPid为9131，SrsId为117，所以去这个服务器上grep关键字"\[9131\]\[117\]"就可以。
 ```bash
 [winlin@dev6 srs]$ grep -ina "\[12665\]\[114\]" objs/edge.log

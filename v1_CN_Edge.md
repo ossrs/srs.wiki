@@ -153,7 +153,7 @@ HTTP多进程是不考虑支持的，用NGINX是最好选择，SRS的HTTP服务�
 
 边缘的状态图分析如下：
 
-![RTMP-HLS-latency](http://winlinvip.github.io/srs.release/wiki/images/edge-state.jpg)
+![RTMP-HLS-latency](http://ossrs.net/srs.release/wiki/images/edge-state.jpg)
 
 注意：这种细节的文档很难保持不变，以代码为准。
 

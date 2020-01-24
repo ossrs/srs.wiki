@@ -2651,7 +2651,7 @@ func run(ctx context.Context) error {
 			}
 ```
 
-代码参考[go-oryx: Extract and test URL proxy](https://github.com/ossrs/go-oryx/blob/23196f72f28997262e98d15531e241af145b2cfc/httpx-static/main.go#L228)，覆盖率请看[gocover: For go-oryx coverage](https://winlinvip.github.io/gocover/go-oryx-proxy.html#file0)，这样的代码可测性就会比较好，也能在有限的精力下尽量让覆盖率有效。
+代码参考[go-oryx: Extract and test URL proxy](https://github.com/ossrs/go-oryx/blob/23196f72f28997262e98d15531e241af145b2cfc/httpx-static/main.go#L228)，覆盖率请看[gocover: For go-oryx coverage](https://ossrs.net/gocover/go-oryx-proxy.html#file0)，这样的代码可测性就会比较好，也能在有限的精力下尽量让覆盖率有效。
 
 > Note: 可见，单元测试和覆盖率，并不是测试的事情，而是代码本身应该提高的代码“可测试性”。
 

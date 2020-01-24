@@ -50,6 +50,6 @@ The result of gprof can draw to call graphics:
 * Convert the text data to picture: `./3rdparty/gprof/gprof2dot.py gprof.srs.log | dot -Tpng -o winlin.png`
 
 It is obviously to finger the low performance functions:
-![SRS-gprof](http://winlinvip.github.io/srs.release/wiki/images/gprof-raspberry-pi.png)
+![SRS-gprof](http://ossrs.net/srs.release/wiki/images/gprof-raspberry-pi.png)
 
 Winlin 2014.11

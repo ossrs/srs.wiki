@@ -9,7 +9,7 @@ SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可�
 
 下面是ossrs.net一台演示SRS的二维码，使用微信扫描即可看到这台服务器的版本：
 
-![SRS](http://winlinvip.github.io/srs.release/wiki/images/demo.api.png?v1)
+![SRS](http://ossrs.net/srs.release/wiki/images/demo.api.png?v1)
 
 ## 设计原则
 

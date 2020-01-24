@@ -144,9 +144,9 @@ eth0      Link encap:Ethernet  HWaddr 08:00:27:8A:EC:94
 ```
 
 * SRS的流地址：`rtmp://192.168.2.101:1935/live/livestream`
-* 通过srs-players播放SRS流：[播放SRS的流](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* 通过srs-players播放SRS流：[播放SRS的流](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 * nginx-rtmp的流地址：`rtmp://192.168.2.101:19350/live/livestream`
-* 通过srs-players播放nginx-rtmp流：[播放nginx-rtmp的流](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* 通过srs-players播放nginx-rtmp流：[播放nginx-rtmp的流](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 
 ## Client
 
@@ -210,11 +210,11 @@ srs-bench(srs-bench/sb)：指模拟500客户端的srs-bench的平均CPU。一般
 其中，srs的三个连接是：
 * FFMPEG推流连接。
 * Forward给nginx RTMP流的一个连接。
-* 观看连接：[播放地址](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* 观看连接：[播放地址](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 
 其中，nginx-rtmp的两个连接是：
 * SRS forward RTMP的一个连接。
-* 观看连接：[播放地址](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* 观看连接：[播放地址](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 
 ## Benchmark SRS
 
@@ -368,7 +368,7 @@ usr sys idl wai hiq siq| read  writ| recv  send|  in   out | int   csw
  34  18  32   0   0  16|   0    30k| 104M  104M|   0     0 |4456  5718 
 ```
 
-![SRS监控4k并发](http://winlinvip.github.io/srs.release/wiki/images/srs.4k.png)
+![SRS监控4k并发](http://ossrs.net/srs.release/wiki/images/srs.4k.png)
 
 不过我是在虚拟机测试，物理机的实际情况还有待数据观察。
 

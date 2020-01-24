@@ -68,7 +68,7 @@ The RTMP url, see: [RTMP URL&Vhost](v1_EN_RtmpUrlVhost)
 The deploy sample, see: [Usage: RTMP](v1_EN_SampleRTMP)
 
 The FMLE publish example:
-![FMLE publish RTMP to SRS](http://winlinvip.github.io/srs.release/wiki/images/FMLE.png)
+![FMLE publish RTMP to SRS](http://ossrs.net/srs.release/wiki/images/FMLE.png)
 
 ## Play RTMP Stream
 

@@ -32,7 +32,7 @@ The keyword we using:
 
 The history of media stream industry.
 
-![Media Stream Servers History](http://winlinvip.github.io/srs.release/wiki/images/compare/100.release.png)
+![Media Stream Servers History](http://ossrs.net/srs.release/wiki/images/compare/100.release.png)
 
 ## Protocol
 
@@ -42,19 +42,19 @@ There is no simple or good tech, and a tech is simple or good only when huge use
 
 For internet, a "open" protocol is very important, so the RTSP never use in internet for most of company are using RTSP as private protocol. HTTP is "open" enough, and HTTP/HLS can be used in internet streaming protocol. RTMP is private but supported by flash which running almost on all PC, and RTMP can be "open" protocol for internet(PC only), and mobile platform can use RTMP by FFMPEG or AVFormat library. So, RTMP on PC(flash) is very simple for client, but complex for mobile to support RTMP.
 
-![Media Stream Servers Protocol](http://winlinvip.github.io/srs.release/wiki/images/compare/200.protocol.png)
+![Media Stream Servers Protocol](http://ossrs.net/srs.release/wiki/images/compare/200.protocol.png)
 
 ## Feature
 
 It's not good enough for a streaming system to provides delivery feature, especially for public or private CDN. For example, nginx-rtmp can transcode by exec external FFMPEG, and SRS support FFMPEG by specifies the path and video/audio params and SRS will auto restart FFMPEG when quit. It's very important for user to simple the problem domain, for instance, user can modify the config item fps from 20 to 25, but it's very complex for user to modify the FFMPEG param -v:f which maybe changed for different version.
 
-![Media Stream Servers Feature](http://winlinvip.github.io/srs.release/wiki/images/compare/300.feature.png)
+![Media Stream Servers Feature](http://ossrs.net/srs.release/wiki/images/compare/300.feature.png)
 
 ## Deploy
 
 SRS support all linux, including x86/x64/arm/mips cpu.
 
-![Media Stream Servers Deploy](http://winlinvip.github.io/srs.release/wiki/images/compare/400.deploy.png)
+![Media Stream Servers Deploy](http://ossrs.net/srs.release/wiki/images/compare/400.deploy.png)
 
 ## Arch
 
@@ -64,25 +64,25 @@ Second generation server arch: nginx/crtmpd, single thread, single/multiple proc
 
 Third generation server arch: go/eventlet/srs, single thread, single/multiple process, async and none-blocking io.
 
-![Media Stream Servers Architecture](http://winlinvip.github.io/srs.release/wiki/images/compare/500.arch.png)
+![Media Stream Servers Architecture](http://ossrs.net/srs.release/wiki/images/compare/500.arch.png)
 
 ## CDN/VDN
 
 Special key features for cdn(content delivery network) or vdn(video delivery network).
 
-![Media Stream Servers CDN/VDN](http://winlinvip.github.io/srs.release/wiki/images/compare/600.cdn.png?version=1.0)
+![Media Stream Servers CDN/VDN](http://ossrs.net/srs.release/wiki/images/compare/600.cdn.png?version=1.0)
 
 ## Code
 
 Code lines and comments lines, maybe means nothing, whatever, it just a data of server comparation.
 
-![Media Stream Servers Code](http://winlinvip.github.io/srs.release/wiki/images/compare/700.code.png?v=3)
+![Media Stream Servers Code](http://ossrs.net/srs.release/wiki/images/compare/700.code.png?v=3)
 
 ## SRS history
 
 Cook needs time, the server development also needs long long time to code, refine and evolve. The releases and milestone makes the Marathon easier.
 
-![Media Stream Servers SRS History](http://winlinvip.github.io/srs.release/wiki/images/compare/800.srs.higtory.png?v=1)
+![Media Stream Servers SRS History](http://ossrs.net/srs.release/wiki/images/compare/800.srs.higtory.png?v=1)
 
 ## FMS PK SRS
 
@@ -151,11 +151,11 @@ SRS better than nginx-rtmp for:
 
 I also forked NginxRTMP, it's a greate project and I study a lot from NginxRTMP. The complex is a challenge using async none-blocking socket and state space of RTMP protocol. The complex also introduce some bug to crash NginxRTMP, the following is some bug fix for keywork "crash":
 
-![nginx-rtmp crash](http://winlinvip.github.io/srs.release/wiki/images/nginx-rtmp-1.1.4-crash.png)
+![nginx-rtmp crash](http://ossrs.net/srs.release/wiki/images/nginx-rtmp-1.1.4-crash.png)
 
 Comparing the code to send the ConnectApp response, SRS is more readable to NginxRTMP:
 
-![nginx-pk-srs.send-conn-response](http://winlinvip.github.io/srs.release/wiki/images/nginx-pk-srs.send-conn-response.png)
+![nginx-pk-srs.send-conn-response](http://ossrs.net/srs.release/wiki/images/nginx-pk-srs.send-conn-response.png)
 
 SRS focus on high level packets and objects, while nginx confused by set high level data, change global config, invoke low level async send methods.
 

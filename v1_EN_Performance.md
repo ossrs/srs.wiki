@@ -131,9 +131,9 @@ done
 ```
 
 * SRS RTMP stream URL: `rtmp://192.168.2.101:1935/live/livestream`
-* Online play SRS RTMP: [Online Player](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* Online play SRS RTMP: [Online Player](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=1935&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 * Nginx-RTMP stream URL: `rtmp://192.168.2.101:19350/live/livestream`
-* Online play nginx-rtmp RTMP: [Online Player](http://winlinvip.github.io/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
+* Online play nginx-rtmp RTMP: [Online Player](http://ossrs.net/srs.release/trunk/research/players/srs_player.html?server=192.168.2.101&port=19350&app=live&stream=livestream&vhost=192.168.2.101&autostart=true)
 
 ## Client
 
@@ -334,7 +334,7 @@ usr sys idl wai hiq siq| read  writ| recv  send|  in   out | int   csw
  34  18  32   0   0  16|   0    30k| 104M  104M|   0     0 |4456  5718 
 ```
 
-![SRS 4k](http://winlinvip.github.io/srs.release/wiki/images/srs.4k.png)
+![SRS 4k](http://ossrs.net/srs.release/wiki/images/srs.4k.png)
 
 ## Performance Banchmark 6k
 

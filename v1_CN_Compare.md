@@ -32,7 +32,7 @@ SRS优势的基础在于基础架构，采用ST轻量线程，SRS和其他流媒
 
 国家没有历史就没有文化，产品没有历史就没有品牌。开源软件也需要历史，只有不断更新和完善的产品才是好产品，尤其是资源紧缺的开源产品。
 
-![Media Stream Servers History](http://winlinvip.github.io/srs.release/wiki/images/compare/100.release.png)
+![Media Stream Servers History](http://ossrs.net/srs.release/wiki/images/compare/100.release.png)
 
 ## Protocol
 
@@ -42,43 +42,43 @@ SRS优势的基础在于基础架构，采用ST轻量线程，SRS和其他流媒
 
 所以什么协议都支持的服务器往往失去了重要的方向和定位，互联网上最重要的莫过于HTTP，即HLS协议，因此目前HLS大行其道。而实际PC平台浏览器中的的重要协议，是RTMP。
 
-![Media Stream Servers Protocol](http://winlinvip.github.io/srs.release/wiki/images/compare/200.protocol.png)
+![Media Stream Servers Protocol](http://ossrs.net/srs.release/wiki/images/compare/200.protocol.png)
 
 ## Feature
 
 流媒体不仅仅是能播放就可以，特别对于流媒体业务运营。配置几个参数就能转码，和写复杂的FFMPEG参数完全不一样，技术上容易1倍，到最终用户使用时会方便千百倍。
 
-![Media Stream Servers Feature](http://winlinvip.github.io/srs.release/wiki/images/compare/300.feature.png)
+![Media Stream Servers Feature](http://ossrs.net/srs.release/wiki/images/compare/300.feature.png)
 
 ## Deploy
 
 部署不重要么？如果你有老旧的机器，运行着老系统，就不会那么认为了，不是所有系统都能更新到CENTOS6的，程序员往往喜欢写不能碰的软件，特别是系统，特别是早期的程序员。如果加上现在广泛应用的ARM呢？能在ARM上运行，不仅仅是很酷吧!
 
-![Media Stream Servers Deploy](http://winlinvip.github.io/srs.release/wiki/images/compare/400.deploy.png)
+![Media Stream Servers Deploy](http://ossrs.net/srs.release/wiki/images/compare/400.deploy.png)
 
 ## Arch
 
 体系结构其实是时代特征，FMS/Helix/Wowza一看就是一个时代的，nginx/rtmpd/srs是这个时代的架构。
 
-![Media Stream Servers Architecture](http://winlinvip.github.io/srs.release/wiki/images/compare/500.arch.png)
+![Media Stream Servers Architecture](http://ossrs.net/srs.release/wiki/images/compare/500.arch.png)
 
 ## CDN/VDN
 
 对于CDN/VDN，往往有很多特殊的要求，这些只有在CDN里面的运维最清楚。CDN的软件系统，应该做到不需要运维半夜三更职守升级，这个很容易？你没有在CDN混过吧。
 
-![Media Stream Servers CDN/VDN](http://winlinvip.github.io/srs.release/wiki/images/compare/600.cdn.png?version=1.0)
+![Media Stream Servers CDN/VDN](http://ossrs.net/srs.release/wiki/images/compare/600.cdn.png?version=1.0)
 
 ## Code
 
 代码行数往往没有什么意义，软件的基础是代码，所以比较下代码行数也没有关系。如果代码行数相差不大，功能也差不多，那没有什么奇怪的；如果功能少一倍，代码行数差不多，我会选择行数少的；如果功能少一倍，代码却多一倍，只有脑袋有问题的才会选择前者吧。
 
-![Media Stream Servers Code](http://winlinvip.github.io/srs.release/wiki/images/compare/700.code.png?v=3)
+![Media Stream Servers Code](http://ossrs.net/srs.release/wiki/images/compare/700.code.png?v=3)
 
 ## SRS history
 
 SRS的里程碑，服务器开发不是百米冲刺，而是马拉松，绝对的马拉松。
 
-![Media Stream Servers SRS History](http://winlinvip.github.io/srs.release/wiki/images/compare/800.srs.higtory.png?v=1)
+![Media Stream Servers SRS History](http://ossrs.net/srs.release/wiki/images/compare/800.srs.higtory.png?v=1)
 
 ## FMS PK SRS
 
@@ -149,11 +149,11 @@ SRS比nginx-rtmp优点
 
 我也fork了nginx-rtmp代码，RTMP和HLS部分都是参考了nginx-rtmp，大牛还是大牛啊。nginx-rtmp 1.1.4的一些提交，还是在fix crash，直接异步的方式做RTMP还是比较难的：
 
-![nginx-rtmp crash](http://winlinvip.github.io/srs.release/wiki/images/nginx-rtmp-1.1.4-crash.png)
+![nginx-rtmp crash](http://ossrs.net/srs.release/wiki/images/nginx-rtmp-1.1.4-crash.png)
 
 对比下代码，响应connect-app这个包的发送的代码：
 
-![nginx-pk-srs.send-conn-response](http://winlinvip.github.io/srs.release/wiki/images/nginx-pk-srs.send-conn-response.png)
+![nginx-pk-srs.send-conn-response](http://ossrs.net/srs.release/wiki/images/nginx-pk-srs.send-conn-response.png)
 
 这个就是同步和异步socket的区别，以及问题的分解导致的一致性（组包和发包两个层次，而不是nginx那样设置数据，更改全局配置，调用发送函数），对象层次的互动和数据操作（或者说数据隐藏和层次化，和数据结构）这两个编程方法的区别。
 

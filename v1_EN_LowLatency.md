@@ -118,12 +118,12 @@ vhost __defaultVhost__ {
 
 Latency: RTMP 2s, HLS 24s.
 
-Read: ![RTMP-HLS-latency](http://winlinvip.github.io/srs.release/wiki/images/rtmp-hls-latency.png)
+Read: ![RTMP-HLS-latency](http://ossrs.net/srs.release/wiki/images/rtmp-hls-latency.png)
 
 ## Edge benchmark
 
 SRS RTMP cluster almost not add more latency.
 
-Read ![Edge-latency](http://winlinvip.github.io/srs.release/wiki/images/edge-latency.png)
+Read ![Edge-latency](http://ossrs.net/srs.release/wiki/images/edge-latency.png)
 
 Winlin 2014.11
