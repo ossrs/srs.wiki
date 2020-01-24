@@ -11,7 +11,7 @@ SRS定位是运营级的互联网直播服务器集群，追求更好的概念�
 包括[推送RTMP到SRS](v1_CN_SampleRTMP )、[推送RTSP/UDP/FLV到SRS](v2_CN_Streamer)、[拉取流到SRS](v1_CN_Ingest)。
 SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_CN_SampleFFMPEG)、[流截图]( v3_CN_Snapshot)、
 [转发给其他服务器](v3_CN_SampleForward)、[转封装成HTTP-FLV流](v3_CN_SampleHttpFlv)、[转封装成HLS](v3_CN_SampleHLS)、
-[转封装成HDS](v2_CN_DeliveryHDS)、[录制成FLV/MP4](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
+[转封装成HDS](v2_CN_DeliveryHDS)、[转封装成DASH](v3_CN_SampleDASH)、[录制成FLV/MP4](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
 譬如[RTMP多级集群](v3_CN_SampleRTMPCluster)、[源站集群](v3_CN_OriginCluster)、[VHOST虚拟服务器 ](v3_CN_RtmpUrlVhost)、
 [无中断服务Reload](v1_CN_Reload)、[HTTP-FLV集群](v3_CN_SampleHttpFlvCluster)。此外，SRS还提供丰富的应用接口，
 包括[HTTP回调](v3_CN_HTTPCallback)、[安全策略Security](v2_CN_Security)、[HTTP API接口](v3_CN_HTTPApi)、
@@ -47,6 +47,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Delivery HLS](v3_CN_SampleHLS): 如何部署SRS提供RTMP和HLS服务。
 * [Delivery HTTP FLV](v3_CN_SampleHttpFlv): 如何部署SRS分发FLV流。
 * [Delivery HDS](v2_CN_DeliveryHDS): 如何部署SRS分发HDS流。
+* [Delivery DASH](v3_CN_SampleDASH): 如何部署SRS分发DASH流。
 * [Transcode](v1_CN_SampleFFMPEG): 如何部署SRS对直播流转码。
 * [Snapshot]( v3_CN_Snapshot): 如何对直播流截图。
 * [Forward](v3_CN_SampleForward): 如何部署SRS转发RTMP流到其他服务器。
