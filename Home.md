@@ -19,10 +19,17 @@ SRS 2.0 was released at 2017.03.03.
 
 ## SRS 3.0 wiki
 
-SRS 3.0 isn't released, we are developing it and it's unstable definitely.
+SRS 3.0 will be released soon, it's beta now.
 
 * [SRS 3.0 English][en3]
 * [SRS 3.0 Chinese][cn3]
+
+## SRS 4.0 wiki
+
+SRS 4.0 is developing.
+
+* [SRS 4.0 English][en4]
+* [SRS 4.0 Chinese][cn4]
 
 Winlin 2014.5
 
@@ -32,3 +39,5 @@ Winlin 2014.5
 [cn2]: v2_CN_Home
 [en3]: v3_EN_Home
 [cn3]: v3_CN_Home
+[en4]: v4_EN_Home
+[cn4]: v4_CN_Home
