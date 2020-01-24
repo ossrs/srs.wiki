@@ -5,9 +5,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleHLS)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
 
-This article use NGINX to delivery HLS files, user can use SRS to delivery, please read [v3_EN_SampleHTTP](v3_EN_SampleHTTP).
-
-To deploy HLS on SRS:
+We show how to delivery HLS by SRS.
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
@@ -30,15 +28,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, start nginx to delivery hls(m3u8+ts).</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
-
-```bash
-sudo ./objs/nginx/sbin/nginx
-```
-
-Note: Ensure nginx is ok, to access [nginx][nginx].
-
-<strong>Step 4, config srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 3, config srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
 Save bellow as config, or use `conf/hls.conf`:
 
@@ -46,6 +36,11 @@ Save bellow as config, or use `conf/hls.conf`:
 # conf/hls.conf
 listen              1935;
 max_connections     1000;
+http_server {
+    enabled         on;
+    listen          8080;
+    dir             ./objs/nginx/html;
+}
 vhost __defaultVhost__ {
     hls {
         enabled         on;
@@ -56,16 +51,17 @@ vhost __defaultVhost__ {
 }
 ```
 
-Note: The hls_path must exists, srs never create it. For detail, 
-read [HLS](v3_EN_DeliveryHLS)
+> Note: You can also use other web server, such as NGINX, to delivery files of HLS.
 
-<strong>Step 5, start srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+> Note: The hls_path must exists, srs never create it. For detail, read [HLS](v3_EN_DeliveryHLS)
+
+<strong>Step 4, start srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
 ```bash
 ./objs/srs -c conf/hls.conf
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 5, start publisher.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
 Use FFMPEG to publish stream:
 
@@ -88,7 +84,7 @@ Stream: livestream
 
 The stream in SRS:
 * RTMP url：`rtmp://192.168.1.170/live/livestream`
-* HLS url： `http://192.168.1.170/live/livestream.m3u8`
+* HLS url： `http://192.168.1.170:8080/live/livestream.m3u8`
 
 <strong>Step 7, play RTMP stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
@@ -102,11 +98,11 @@ Note: Please replace all ip 192.168.1.170 to your server ip.
 
 <strong>Step 8, play HLS stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
 
-HLS url： `http://192.168.1.170/live/livestream.m3u8`
+HLS url： `http://192.168.1.170:8080/live/livestream.m3u8`
 
 User can use vlc to play the HLS stream.
 
-Or, use online SRS player：[jwplayer][jwplayer]
+Or, use online SRS player：[srs-player][jwplayer]
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 

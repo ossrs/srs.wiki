@@ -104,7 +104,7 @@ HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
 
 可以使用VLC观看。
 
-或者使用在线SRS播放器播放：[jwplayer][jwplayer]
+或者使用在线SRS播放器播放：[srs-player][jwplayer]
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
@@ -117,8 +117,8 @@ HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
 <strong>RTMP流能看，HLS看不了</strong>
 * 确认nginx启动并且可以访问：`nginx is ok`页面能访问。
 * 确认m3u8文件能下载：浏览器打开`http://192.168.1.170/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
-* 若m3u8能下载，可能是jwplayer的问题，使用vlc播放地址：`http://192.168.1.170/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
-* 若VLC不能播放，将m3u8下载后，用文本编辑器打开，将m3u8文件内容发到QQ群中，或者贴到issue中。寻求帮助。
+* 若m3u8能下载，可能是srs-player的问题，使用vlc播放地址：`http://192.168.1.170/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
+* 若VLC不能播放，将m3u8下载后，用文本编辑器打开，将m3u8文件内容发到群中，或者贴到issue中。寻求帮助。
 * 还有可能是编码问题，参考下面的“RTMP流和HLS流内容不一致”
 
 <strong>RTMP流内容和HLS流内容不一致</strong>

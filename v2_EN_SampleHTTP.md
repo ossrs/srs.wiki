@@ -101,7 +101,7 @@ HLS url: `http://192.168.1.170:8080/live/livestream.m3u8`
 
 User can use vlc to play the HLS stream.
 
-Or, use online SRS player: [jwplayer][jwplayer]
+Or, use online SRS player: [srs-player][jwplayer]
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 

@@ -51,7 +51,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-> 我们使用SRS内置的HTTP服务器分发HLS切片，也可以使用Nginx等Web服务器分发。
+> 备注：我们使用SRS内置的HTTP服务器分发HLS切片，也可以使用Nginx等Web服务器分发。
 
 > 备注：hls_path必须存在，srs只会自动创建${hls_path}下的app的目录。参考：[HLS分发: HLS流程](v3_CN_DeliveryHLS)
 
@@ -61,7 +61,7 @@ vhost __defaultVhost__ {
 ./objs/srs -c conf/hls.conf
 ```
 
-<strong>第五步，启动推流编码器。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
+<strong>第五步，用FFMPEG或FMLE推流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
 使用FFMPEG命令推流：
 
@@ -83,7 +83,7 @@ Stream: livestream
 
 生成的流地址为：
 * RTMP流地址为：`rtmp://192.168.1.170/live/livestream`
-* HLS流地址为： `http://192.168.1.170/live/livestream.m3u8`
+* HLS流地址为： `http://192.168.1.170:8080/live/livestream.m3u8`
 
 <strong>第六步，观看RTMP流。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)
 
@@ -113,9 +113,9 @@ HLS流地址为： `http://192.168.1.170:8080/live/livestream.m3u8`
 
 <strong>RTMP流能看，HLS看不了</strong>
 * 确认nginx启动并且可以访问：`nginx is ok`页面能访问。
-* 确认m3u8文件能下载：浏览器打开`http://192.168.1.170/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
-* 若m3u8能下载，可能是jwplayer的问题，使用vlc播放地址：`http://192.168.1.170/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
-* 若VLC不能播放，将m3u8下载后，用文本编辑器打开，将m3u8文件内容发到QQ群中，或者贴到issue中。寻求帮助。
+* 确认m3u8文件能下载：浏览器打开`http://192.168.1.170:8080/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
+* 若m3u8能下载，可能是srs-player的问题，使用vlc播放地址：`http://192.168.1.170:8080/live/livestream.m3u8`，ip地址换成你服务器的IP地址。
+* 若VLC不能播放，将m3u8下载后，用文本编辑器打开，将m3u8文件内容发到群中，或者贴到issue中。寻求帮助。
 * 还有可能是编码问题，参考下面的“RTMP流和HLS流内容不一致”
 
 <strong>RTMP流内容和HLS流内容不一致</strong>
