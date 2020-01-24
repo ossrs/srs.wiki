@@ -1,13 +1,11 @@
 **[HOME](Home) > [EN](v3_EN_Home) > [DASH](#)**
 
-# HLS deploy example
+# DASH deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleDASH)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
 
-This article use NGINX to delivery HLS files, user can use SRS to delivery, please read [v3_EN_SampleHTTP](v3_EN_SampleHTTP).
-
-To deploy HLS on SRS:
+Delivery DASH by SRS:
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
@@ -30,42 +28,42 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, start nginx to delivery hls(m3u8+ts).</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 3, config srs.</strong> Please read [DASH](https://github.com/ossrs/srs/issues/299#issuecomment-306022840)
+
+Save bellow as config, or use `conf/dash.conf`:
 
 ```bash
-sudo ./objs/nginx/sbin/nginx
-```
-
-Note: Ensure nginx is ok, to access [nginx][nginx].
-
-<strong>Step 4, config srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
-
-Save bellow as config, or use `conf/hls.conf`:
-
-```bash
-# conf/hls.conf
+# conf/dash.conf
 listen              1935;
 max_connections     1000;
+daemon              off;
+srs_log_tank        console;
+http_server {
+    enabled         on;
+    listen          8080;
+    dir             ./objs/nginx/html;
+}
 vhost __defaultVhost__ {
-    hls {
+    dash {
         enabled         on;
-        hls_path        ./objs/nginx/html;
-        hls_fragment    10;
-        hls_window      60;
+        dash_fragment       30;
+        dash_update_period  150;
+        dash_timeshift      300;
+        dash_path           ./objs/nginx/html;
+        dash_mpd_file       [app]/[stream].mpd;
     }
 }
 ```
 
-Note: The hls_path must exists, srs never create it. For detail,
-read [HLS](v3_EN_DeliveryHLS)
-
-<strong>Step 5, start srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 4, start srs.</strong>
 
 ```bash
-./objs/srs -c conf/hls.conf
+./objs/srs -c conf/dash.conf
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+> Note: You can also use other web server, such as NGINX, to delivery files of DASH.
+
+<strong>Step 5, start encoder.</strong>
 
 Use FFMPEG to publish stream:
 
@@ -78,19 +76,11 @@ Use FFMPEG to publish stream:
     done
 ```
 
-Or use FMLE(which support h.264+aac) to publish, read
-[Transcode2HLS](v3_EN_SampleTranscode2HLS)：
-
-```bash
-FMS URL: rtmp://192.168.1.170/live
-Stream: livestream
-```
-
 The stream in SRS:
 * RTMP url：`rtmp://192.168.1.170/live/livestream`
-* HLS url： `http://192.168.1.170/live/livestream.m3u8`
+* DASH url： `http://192.168.1.170:8080/live/livestream.mpd`
 
-<strong>Step 7, play RTMP stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 6, play RTMP stream.</strong>
 
 RTMP url is: `rtmp://192.168.1.170:1935/live/livestream`
 
@@ -100,21 +90,13 @@ Or, use online SRS player: [srs-player][srs-player]
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 
-<strong>Step 8, play HLS stream.</strong> For detail, read [HLS](v3_EN_DeliveryHLS)
+<strong>Step 7, play DASH stream.</strong>
 
-HLS url： `http://192.168.1.170/live/livestream.m3u8`
+DASH url： `http://192.168.1.170:8080/live/livestream.mpd`
 
-User can use vlc to play the HLS stream.
+Please use VLC or [dash.js](http://ossrs.net/dash.js/samples/dash-if-reference-player/) to play.
 
-Or, use online SRS player：[srs-player][jwplayer]
-
-Note: Please replace all ip 192.168.1.170 to your server ip.
-
-Note: VLC can not play the pure audio stream, while jwplayer can.
-
-For detail about pure audio HLS, read [HLS audio only][HLS-Audio-Only]
-
-Winlin 2014.11
+Winlin 2020.01
 
 [nginx]: http://192.168.1.170:8080/nginx.html
 [srs-player]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
