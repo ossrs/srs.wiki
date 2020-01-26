@@ -30,7 +30,7 @@ git pull
 
 > Remark: Recommend [srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899) to run SRS and FFMPEG.
 
-<strong>Step 3, config srs.</strong> Please read [SRT](https://github.com/ossrs/srs/issues/299#issuecomment-306022840)
+<strong>Step 3, config srs.</strong> Please read [SRT](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)
 
 Save bellow as config, or use `conf/srt.conf`:
 
