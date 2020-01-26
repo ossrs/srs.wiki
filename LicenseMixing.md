@@ -50,7 +50,7 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 ## SRT
 
-** SRS4 **
+**SRS4**
 
 [libsrt](https://github.com/Haivision/srt/blob/master/LICENSE) use MPL 2.0, please read [#1147](https://github.com/ossrs/srs/issues/1147).
 
