@@ -48,6 +48,12 @@ The JSON library [json-parser](https://github.com/udp/json-parser) uses [BSD 2-c
 
 SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
+## SRT
+
+[libsrt](https://github.com/Haivision/srt/blob/master/LICENSE) use MPL 2.0.
+
+> For SRS to use shared library libsrt.so, please use `./configure --with-srt --use-shared-srt`.
+
 ## Utility
 
 SRS forks FFMPEG process to transcode or ingest, however user can use other encoders.
