@@ -3,7 +3,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_Home)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-> 注意：SRS3很快将发布，已经进入Beta版本，可以在生产环境灰度部署。
+> 注意：SRS4属于开发版，不稳定。
 
 ## SRS Overview
 
