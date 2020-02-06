@@ -17,3 +17,9 @@ Please select your language:
 Please select your language:
 * [SRS 3.0 English](v3_EN_Home)
 * [SRS 3.0 Chinese](v3_CN_Home)
+
+## SRS 4.0 wiki
+
+Please select your language:
+* [SRS 4.0 English](v4_EN_Home)
+* [SRS 4.0 Chinese](v4_CN_Home)
