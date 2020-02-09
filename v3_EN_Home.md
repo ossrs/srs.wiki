@@ -48,7 +48,7 @@ SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS i
 
 <a name="deployment-guides"></a>
 
-**Deployment Guides:***
+***Deployment Guides:***
 
 We illustrate and explain how to deploy SRS for typical use scenarios.
 
@@ -101,14 +101,14 @@ Be aware of this bias and try to avoid it.
 
 <a name="benchmarks"></a>
 
-**Benchmarks:***
+***Benchmarks:***
 
 * [Compare][compare]: The comparation of SRS to other servers.
 * [Performance][performance]: The performance benchmark.
 
 <a name="join-us"></a>
 
-**Join Us:***
+***Join Us:***
 
 * [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
