@@ -20,6 +20,10 @@ SRS provides variety of inputs, for example, [Push RTMP to SRS](v1_EN_SampleRTMP
 [RTMP Bandwidth Test](v1_EN_BandwidthTestTool). There're lots of [Applications](v1_EN_Sample)
 in both CDN and origin servers.
 
+![](./images/srs-arch2.png)
+
+> Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
+
 ## Downloading
 
 Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
