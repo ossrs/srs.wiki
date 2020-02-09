@@ -66,9 +66,9 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Cluster Guides:***
 
-* [RTMP Cluster](v3_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
-* [源站集群](v3_CN_OriginCluster): 如何支持源站集群，扩展源站能力。
-* [FLV Cluster](v3_CN_SampleHttpFlvCluster): 如何部署HTTP-FLV分发集群，譬如CDN支持HTTP-FLV分发。
+* [Origin Cluster](v3_CN_OriginCluster): 如何支持源站集群，扩展源站能力。
+* [Edge Cluster: RTMP](v3_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
+* [Edge Cluster: FLV](v3_CN_SampleHttpFlvCluster): 如何部署HTTP-FLV分发集群，譬如CDN支持HTTP-FLV分发。
 * [VHOST](v3_CN_RtmpUrlVhost): 如何一个集群支持多个用户，即Vhost。
 * [Reload](v1_CN_Reload): 如何不中断服务的前提下应用新的配置，即Reload。
 * [Tracable Log](v1_CN_SrsLog): 如何在集群中追溯错误和日志，基于连接的日志，排错日志。

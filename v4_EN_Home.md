@@ -74,9 +74,9 @@ We illustrate and explain how to deploy SRS for typical use scenarios.
 
 The examples here are aimed for deploying and maintaining origin/edge cluster.
 
-* [RTMP Cluster](v3_EN_SampleRTMPCluster): Edge Cluster for CDN.
-* [OriginCluster](v3_EN_OriginCluster): Origin Cluster for CDN.
-* [FLV Cluster](v3_EN_SampleHttpFlvCluster): Deploy the HTTP-FLV cluser for CDN.
+* [Origin Cluster](v3_EN_OriginCluster): Origin Cluster for huge streams or fault tolerance.
+* [Edge Cluster: RTMP](v3_EN_SampleRTMPCluster): Edge Cluster for RTMP streaming.
+* [Edge Cluster: FLV](v3_EN_SampleHttpFlvCluster): Edge Cluster for HTTP-FLV streaming.
 * [VHOST](v3_EN_RtmpUrlVhost): Support multiple customers in the same cluster by vhost.
 * [Reload](v1_EN_Reload): Apply changed config by reload.
 * [Tracable Log](v1_EN_SrsLog): Debug and trace user in cluster log.
