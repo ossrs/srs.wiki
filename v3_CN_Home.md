@@ -17,6 +17,10 @@ SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_
 包括[HTTP回调](v3_CN_HTTPCallback)、[安全策略Security](v2_CN_Security)、[HTTP API接口](v3_CN_HTTPApi)、
 [RTMP测速](v1_CN_BandwidthTestTool)。SRS在源站和CDN集群中都得到了广泛的[应用Applications](v1_CN_Sample)。
 
+![](./images/srs-arch.png)
+
+> Note: 高清图请看 https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef
+
 ## Downloading
 
 SRS发布版本提供安装包下载，请访问[**ossrs.net**][website]。若您需要自己编译SRS，请参考[编译SRS](v3_CN_Build)。
