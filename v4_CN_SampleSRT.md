@@ -62,7 +62,7 @@ vhost __defaultVhost__ {
     for((;;)); do \
         ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
         -vcodec copy -acodec copy \
-        -f mpegts "srt://192.168.1.170:10080?streamid=live/livestream?m=push"; \
+        -f mpegts "srt://127.0.0.1:10080?streamid=#!::h=live/livestream,m=publish"; \
         sleep 1; \
     done
 ```
