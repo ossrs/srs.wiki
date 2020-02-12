@@ -100,4 +100,34 @@ EOF
 
 ## Create K8s in ACK
 
+**Step 1:** 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
+
+* 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
+* 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
+
+![ACK: Create Cluster VPC and Switch](./images/ack-create-vpc.png)
+
+**Step 2:** 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
+
+* 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
+
+![ACK: Create Security Pair](./images/ack-security-pair.png)
+
+**Step 2:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
+
+* 集群名称：`srs`
+* 地域：`华北3（张家口）`
+
+![ACK: Create Cluster in Zone](./images/ack-create-zone.png)
+
+选择专有网络和Node(ECS)的交换机，也可以点新建创建。
+
+![ACK: Apply Cluster VPC and Switch](./images/ack-apply-vpc.png)
+
+选择Worker实例的类型和规格、创建的台数（默认3台）、镜像、密钥对。把相关组件都选择上，尤其是ApiServer公网访问。
+
+![ACK: Create Cluster Components](./images/ack-components.png)
+
+点`创建集群`，就可以成功创建K8s集群了。
+
 Comming soon...
