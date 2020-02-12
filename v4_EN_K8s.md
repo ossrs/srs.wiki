@@ -8,6 +8,100 @@
 Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-is-kubernetes) to build your SRS cluster?
 
 * Simple: It's really simple and convenient, let's figure it out by [QuickStart](v4_EN_K8s#quick-start).
+* XXX: Comming soon...
 
 ## Quick Start
 
+Assumes you have access to a k8s cluster, you can easily create one in [Aliyun](v4_EN_K8s#create-k8s-in-ack), say the following command should succeed:
+
+```bash
+kubectl cluster-info
+```
+
+And you should get an IP(always SLB with EIP) from [AlibabaCloud](https://www.alibabacloud.com) to provide service:
+
+* [SLB](https://www.alibabacloud.com/product/server-load-balancer) ID: `lb-2zetmjpao868s9yzvr5ld`
+* [EIP](https://www.alibabacloud.com/product/eip): `39.107.238.185`
+
+> Note: Please use your SLB ID and EIP in following examples.
+
+**Step 1:** Create a [k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment) for SRS origin server:
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-deployment
+  labels:
+    app: srs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs
+  template:
+    metadata:
+      labels:
+        app: srs
+    spec:
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+EOF
+```
+
+**Step 2:** Create a [k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service) which exposing live video streaming service by [SLB](https://www.alibabacloud.com/product/server-load-balancer):
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
+    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
+  name: srs-service
+  namespace: default
+spec:
+  type: LoadBalancer
+  selector:
+    app: srs
+  ports:
+  - name: srs-service-1935-1935
+    nodePort: 32559
+    port: 1935
+    protocol: TCP
+    targetPort: 1935
+  - name: srs-service-1985-1985
+    nodePort: 31026
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
+  - name: srs-service-8080-8080
+    nodePort: 31994
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+EOF
+```
+
+> Note: Please use your SLB ID to replace `lb-2zetmjpao868s9yzvr5ld`.
+
+**Step 3:** Done, you could play with SRS now:
+
+* Publish RTMP to `rtmp://39.107.238.185/live/livestream`
+* Play RTMP from [rtmp://39.107.238.185/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=39.107.238.185&port=1935&autostart=true&vhost=39.107.238.185)
+* Play HTTP-FLV from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
+* Play HLS from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
+
+> Note: Please use your IP to replace `39.107.238.185`.
+
+## Create K8s in ACK
+
+Comming soon...
