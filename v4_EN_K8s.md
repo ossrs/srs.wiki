@@ -67,24 +67,20 @@ metadata:
     service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
     service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
   name: srs-service
-  namespace: default
 spec:
   type: LoadBalancer
   selector:
     app: srs
   ports:
   - name: srs-service-1935-1935
-    nodePort: 32559
     port: 1935
     protocol: TCP
     targetPort: 1935
   - name: srs-service-1985-1985
-    nodePort: 31026
     port: 1985
     protocol: TCP
     targetPort: 1985
   - name: srs-service-8080-8080
-    nodePort: 31994
     port: 8080
     protocol: TCP
     targetPort: 8080
