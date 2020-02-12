@@ -142,4 +142,4 @@ EOF
 kubectl cluster-info
 ```
 
-Comming soon...
+Winlin 2020.02

@@ -117,7 +117,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 其他联系方式，参考[联系我们](v1_CN_Contact)
 
-Winlin 2015.7
+Winlin 2020.01
 
 [st]: https://github.com/ossrs/state-threads
 [website]: http://ossrs.net

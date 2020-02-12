@@ -127,7 +127,7 @@ Be aware of this bias and try to avoid it.
 
 For any help, [contact us](v1_EN_Contact).
 
-Winlin 2015.7
+Winlin 2020.01
 
 [st]: https://github.com/ossrs/state-threads
 [website]: http://ossrs.net
