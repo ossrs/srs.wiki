@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [K8s](#)**
+**[HOME](Home) > [EN](v4_EN_Home) > [K8s](#)**
 
 # K8s
 
