@@ -18,12 +18,12 @@
 kubectl cluster-info
 ```
 
-你还需要一个公网IP（一般是SLB绑定EIP），可以从[Aliyun](https://www.aliyun.com)购买，下面是例子中用到的：
+你还需要一个公网IP（一般是SLB绑定EIP），可以从[Aliyun](https://package-buy.aliyun.com/?planId=1018110001137801)组合购买，下面是例子中用到的：
 
 * [SLB](https://www.aliyun.com/product/slb) ID: `lb-2xxyfvpao868wzfvcmx7b`
 * [EIP](https://www.aliyun.com/product/eip): `28.170.32.118`
 
-> 说明：下面的例子中，请换成你自己的SLB ID和EIP。
+> 说明：购买时注意选择SLB的VPC。下面的例子中，请换成你自己的SLB ID和EIP。
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS源站服务器：
 
@@ -98,6 +98,8 @@ EOF
 
 > 注意：请将上面例子中的EIP，换成你自己的。
 
+![ACK: SRS Done](./images/ack-srs-done.png)
+
 ## Create K8s in ACK
 
 **Step 1:** 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
@@ -113,7 +115,7 @@ EOF
 
 ![ACK: Create Security Pair](./images/ack-security-pair.png)
 
-**Step 2:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
+**Step 3:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
 
 * 集群名称：`srs`
 * 地域：`华北3（张家口）`
@@ -129,5 +131,15 @@ EOF
 ![ACK: Create Cluster Components](./images/ack-components.png)
 
 点`创建集群`，就可以成功创建K8s集群了。
+
+**Step 4:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
+
+![ACK: Setup Tool kubectl](./images/ack-kubectl.png)
+
+执行下面的命令应该是成功的：
+
+```bash
+kubectl cluster-info
+```
 
 Comming soon...
