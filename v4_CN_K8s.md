@@ -136,7 +136,7 @@ EOF
 
 ![ACK: Setup Tool kubectl](./images/ack-kubectl.png)
 
-执行下面的命令应该是成功的：
+配置好kubectl后，执行下面的命令应该是成功的：
 
 ```bash
 kubectl cluster-info
