@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [K8s](#)**
+**[HOME](Home) > [CN](v4_CN_Home) > [SRT Parameters](#)**
 
 # SRT参数配置
 

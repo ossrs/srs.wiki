@@ -1,4 +1,4 @@
-**[HOME](Home) > [EN](v4_EN_Home) > [K8s](#)**
+**[HOME](Home) > [EN](v4_EN_Home) > [SRT Parameters](#)**
 
 # SRT Parameters
 
