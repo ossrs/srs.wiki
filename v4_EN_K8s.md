@@ -18,7 +18,7 @@ Assumes you have access to a k8s cluster, you can easily create one in [Aliyun](
 kubectl cluster-info
 ```
 
-And you should get an IP(always SLB with EIP) from [AlibabaCloud](https://www.alibabacloud.com) to provide service:
+And you should get an IP(always SLB with EIP) from [AlibabaCloud](https://www.alibabacloud.com) to provide service, bellow is mine:
 
 * [SLB](https://www.alibabacloud.com/product/server-load-balancer) ID: `lb-2zetmjpao868s9yzvr5ld`
 * [EIP](https://www.alibabacloud.com/product/eip): `39.107.238.185`
@@ -55,7 +55,7 @@ spec:
 EOF
 ```
 
-**Step 2:** Create a [k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service) which exposing live video streaming service by [SLB](https://www.alibabacloud.com/product/server-load-balancer):
+**Step 2:** Create a [k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service) which exposing live video streaming service by [SLB](https://www.alibabacloud.com/product/server-load-balancer) with [EIP](https://www.alibabacloud.com/product/eip):
 
 ```bash
 cat <<EOF | kubectl apply -f -
