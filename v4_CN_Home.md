@@ -67,7 +67,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Cluster Guides:***
 
-* [K8s](v4_CN_K8s): 如何使用[Kuberneters](https://www.aliyun.com/product/kubernetes)部署SRS集群。
+* [K8s](v4_CN_K8s): 如何使用[ACK(阿里云容器服务Kubernetes版)](https://www.aliyun.com/product/kubernetes)部署SRS集群。
 * [Origin Cluster](v3_CN_OriginCluster): 如何支持源站集群，扩展源站能力。
 * [Edge Cluster: RTMP](v3_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
 * [Edge Cluster: FLV](v3_CN_SampleHttpFlvCluster): 如何部署HTTP-FLV分发集群，譬如CDN支持HTTP-FLV分发。
