@@ -20,8 +20,8 @@ kubectl cluster-info
 
 你还需要一个公网IP（一般是SLB绑定EIP），可以从[Aliyun](https://www.aliyun.com)购买，下面是例子中用到的：
 
-* [SLB](https://www.aliyun.com/product/slb) ID: `lb-2zetmjpao868s9yzvr5ld`
-* [EIP](https://www.aliyun.com/product/eip): `39.107.238.185`
+* [SLB](https://www.aliyun.com/product/slb) ID: `lb-2xxyfvpao868wzfvcmx7b`
+* [EIP](https://www.aliyun.com/product/eip): `28.170.32.118`
 
 > 说明：下面的例子中，请换成你自己的SLB ID和EIP。
 
@@ -65,7 +65,7 @@ metadata:
   annotations:
     service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
     service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
-    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2xxyfvpao868wzfvcmx7b
   name: srs-service
 spec:
   type: LoadBalancer
@@ -91,10 +91,10 @@ EOF
 
 **Step 3:** 完成，你可以推拉流了：
 
-* Publish RTMP to `rtmp://39.107.238.185/live/livestream`
-* Play RTMP from [rtmp://39.107.238.185/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=39.107.238.185&port=1935&autostart=true&vhost=39.107.238.185)
-* Play HTTP-FLV from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
-* Play HLS from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream`
+* Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
+* Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
+* Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
 > 注意：请将上面例子中的EIP，换成你自己的。
 

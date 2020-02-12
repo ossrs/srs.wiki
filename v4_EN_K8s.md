@@ -20,8 +20,8 @@ kubectl cluster-info
 
 And you should get an IP(always SLB with EIP) from [AlibabaCloud](https://www.alibabacloud.com) to provide service, bellow is mine:
 
-* [SLB](https://www.alibabacloud.com/product/server-load-balancer) ID: `lb-2zetmjpao868s9yzvr5ld`
-* [EIP](https://www.alibabacloud.com/product/eip): `39.107.238.185`
+* [SLB](https://www.alibabacloud.com/product/server-load-balancer) ID: `lb-2xxyfvpao868wzfvcmx7b`
+* [EIP](https://www.alibabacloud.com/product/eip): `28.170.32.118`
 
 > Note: Please use your SLB ID and EIP in following examples.
 
@@ -65,7 +65,7 @@ metadata:
   annotations:
     service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
     service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
-    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2xxyfvpao868wzfvcmx7b
   name: srs-service
 spec:
   type: LoadBalancer
@@ -87,16 +87,16 @@ spec:
 EOF
 ```
 
-> Note: Please use your SLB ID to replace `lb-2zetmjpao868s9yzvr5ld`.
+> Note: Please use your SLB ID to replace `lb-2xxyfvpao868wzfvcmx7b`.
 
 **Step 3:** Done, you could play with SRS now:
 
-* Publish RTMP to `rtmp://39.107.238.185/live/livestream`
-* Play RTMP from [rtmp://39.107.238.185/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=39.107.238.185&port=1935&autostart=true&vhost=39.107.238.185)
-* Play HTTP-FLV from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
-* Play HLS from [http://39.107.238.185:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=39.107.238.185&port=8080&autostart=true&vhost=39.107.238.185&schema=http)
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream`
+* Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
+* Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
+* Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
-> Note: Please use your IP to replace `39.107.238.185`.
+> Note: Please use your IP to replace `28.170.32.118`.
 
 ## Create K8s in ACK
 
