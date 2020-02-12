@@ -142,4 +142,6 @@ EOF
 kubectl cluster-info
 ```
 
+接下来，就可以创建SRS集群了，参考[QuickStart](v4_CN_K8s#quick-start).
+
 Winlin 2020.02
