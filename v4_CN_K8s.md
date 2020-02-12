@@ -12,7 +12,7 @@
 
 ## Quick Start
 
-假设你有一个k8s集群，如果没有可以从[阿里云ACK](v4_EN_K8s#create-k8s-in-ack)轻松创建，执行下面的命令应该是成功的：
+假设你有一个k8s集群，如果没有可以从[阿里云ACK](v4_CN_K8s#create-k8s-in-ack)轻松创建，执行下面的命令应该是成功的：
 
 ```bash
 kubectl cluster-info
