@@ -102,14 +102,14 @@ EOF
 
 ## Create K8s in ACK
 
-**Step 1:** 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
+**Step 1:** [可选] 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
 
 * 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
 * 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
 
 ![ACK: Create Cluster VPC and Switch](./images/ack-create-vpc.png)
 
-**Step 2:** 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
+**Step 2:** [可选] 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
 
 * 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
 
