@@ -2,7 +2,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SampleSRT)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-SRS支持SRT的详细步骤。
+SRS支持SRT的详细步骤。更多[srt wiki](v4_CN_SRTWiki)
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
@@ -27,7 +27,7 @@ git pull
 
 > 备注：推荐使用[srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899)启动SRS和运行FFMPEG。
 
-<strong>第三步，编写SRS配置文件。</strong>详细参考[SRT](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)，更多的[SRT Wiki](../v4_CN_SRTWiki)
+<strong>第三步，编写SRS配置文件。</strong>详细参考[SRT](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)，更多的[SRT Wiki](v4_CN_SRTWiki)
 
 将以下内容保存为文件，譬如`conf/srt.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
