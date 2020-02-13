@@ -49,6 +49,7 @@ vhost __defaultVhost__ {
 ```
 
 > Note: About more parameters, please see [SRT Parameters](v4_CN_SRTParams).
+
 > Note: More discussion about SRT, please read [#1147](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119).
 
 <strong>Step 4, start srs.</strong>

@@ -50,6 +50,7 @@ vhost __defaultVhost__ {
 ```
 
 > Note: 关于SRT更多的详细配置参数，参考[SRT Parameters](v4_CN_SRTParams)。
+
 > Note: 关于SRT的讨论可以参考[#1147](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)。
 
 <strong>第四步，启动SRS。</strong>
