@@ -14,6 +14,7 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 This tutorial shows how to build SRS cluster for various scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
 1. [Quick Start](v4_EN_K8s#quick-start): Deployment a SRS origin server in ACK.
+1. [SRS Shares Volume with Nginx](v4_EN_K8s#srs-shares-volume-with-nginx): SRS delivers RTMP/HTTP-FLV and transmuxes HLS to a volume, which sharing with Nginx to deliver HLS.
 1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): Create your own k8s cluster in ACK.
 
 ## Quick Start
@@ -107,6 +108,10 @@ EOF
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
 > Note: Please use your IP to replace `28.170.32.118`.
+
+## SRS Shares Volume with Nginx
+
+Coming soon...
 
 ## Create K8s in ACK
 
