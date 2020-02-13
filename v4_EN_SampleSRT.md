@@ -30,7 +30,7 @@ git pull
 
 > Remark: Recommend [srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899) to run SRS and FFMPEG.
 
-<strong>Step 3, config srs.</strong> Please read [SRT](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)
+<strong>Step 3, config srs.</strong> Please read [SRT](v4_CN_SRTWiki).
 
 Save bellow as config, or use `conf/srt.conf`:
 
@@ -47,6 +47,9 @@ srt_server {
 vhost __defaultVhost__ {
 }
 ```
+
+> Note: About more parameters, please see [SRT Parameters](v4_CN_SRTParams).
+> Note: More discussion about SRT, please read [#1147](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119).
 
 <strong>Step 4, start srs.</strong>
 

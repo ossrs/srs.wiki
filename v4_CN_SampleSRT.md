@@ -31,7 +31,7 @@ git pull
 
 > 备注：推荐使用[srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899)启动SRS和运行FFMPEG。
 
-<strong>第三步，编写SRS配置文件。</strong>详细参考[SRT](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)，更多的[SRT Wiki](v4_CN_SRTWiki)
+<strong>第三步，编写SRS配置文件。</strong>详细参考[SRT](v4_CN_SRTWiki)。
 
 将以下内容保存为文件，譬如`conf/srt.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -48,6 +48,9 @@ srt_server {
 vhost __defaultVhost__ {
 }
 ```
+
+> Note: 关于SRT更多的详细配置参数，参考[SRT Parameters](v4_CN_SRTParams)。
+> Note: 关于SRT的讨论可以参考[#1147](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119)。
 
 <strong>第四步，启动SRS。</strong>
 
