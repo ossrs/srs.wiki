@@ -11,7 +11,7 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 * Declarative deployment: We need a SRS cluster and it's always there, without starting and migrating service and watchdog.
 * XXX: Coming soon...
 
-This tutorial shows how to build SRS cluster in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
+This tutorial shows how to build SRS cluster for various scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
 1. [Quick Start](v4_EN_K8s#quick-start): Deployment a SRS origin server in ACK.
 1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): Create your own k8s cluster in ACK.
