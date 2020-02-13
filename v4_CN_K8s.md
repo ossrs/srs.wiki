@@ -11,6 +11,11 @@
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
 * XXX: Coming soon...
 
+本文介绍了如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
+
+1. [Quick Start](v4_EN_K8s#quick-start): 在ACK中部署单节点SRS源站服务。
+1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
+
 ## Quick Start
 
 假设你有一个k8s集群，如果没有可以从[阿里云ACK](v4_CN_K8s#create-k8s-in-ack)轻松创建，执行下面的命令应该是成功的：
