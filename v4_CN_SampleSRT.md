@@ -1,13 +1,4 @@
 **[HOME](Home) > [CN](v4_CN_Home) > [SRT](#)**
-
-# SRT部署实例
-相关SRT wiki：<br/>
-* SRT Url格式：
-[https://github.com/ossrs/srs/wiki/v4_CN_SRTURL](https://github.com/ossrs/srs/wiki/v4_CN_SRTURL)
-* SRT参数配置：
-[https://github.com/ossrs/srs/wiki/v4_CN_SRTParams](https://github.com/ossrs/srs/wiki/v4_CN_SRTParams)
-<br/>
-
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SampleSRT)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
