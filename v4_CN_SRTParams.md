@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [SRT Parameters](#)**
+**[HOME](Home) > [CN](v4_CN_Home) > [SRT](v4_CN_SRTWiki) > [SRT Parameters](#)**
 
 # SRT参数配置
 

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [SRT](#)**
+**[HOME](Home) > [CN](v4_CN_Home) > [SRT](v4_CN_SRTWiki) > [SRT Sample](#)**
 
 # SRT deploy example
 

@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [SRT URL](#)**
+**[HOME](Home) > [CN](v4_CN_Home) > [SRT](v4_CN_SRTWiki) > [SRT URL](#)**
 
 # SRT直播地址格式简介
 
