@@ -4,7 +4,8 @@
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
 # SRT直播地址格式简介
-介绍srt在live模式下如何构造推/拉流地址。
+介绍srt在live模式下如何构造推/拉流地址。<br/>
+了解更多的srt，请访问[srt wiki](v4_CN_SRTWiki)。
 ## rtmp常规地址格式
 rtmp地址格式简介
 * 常规rtmp格式(无vhost) <br/>
