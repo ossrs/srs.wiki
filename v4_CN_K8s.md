@@ -13,7 +13,7 @@
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
 
-1. [Quick Start](v4_EN_K8s#quick-start): 在ACK中部署单节点SRS源站服务。
+1. [Quick Start](v4_EN_K8s#quick-start): 在ACK中部署单SRS源站服务。
 1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
 
 ## Quick Start
