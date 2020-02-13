@@ -25,6 +25,10 @@ kubectl cluster-info
 
 > 说明：购买时注意选择SLB的VPC。下面的例子中，请换成你自己的SLB ID和EIP。
 
+我们可以快速构建一个流媒体服务，尽管只有一个SRS源站，如下图所示。
+
+![SRS: Single Origin Server](./images/ack-srs-single-origin.png)
+
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS源站服务器：
 
 ```bash

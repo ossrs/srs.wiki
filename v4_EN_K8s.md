@@ -25,6 +25,10 @@ And you should get an IP(always SLB with EIP) from [AlibabaCloud](https://www.al
 
 > Note: Please use your SLB ID and EIP in following examples.
 
+Let's take a look at a single SRS origin server in k8s.
+
+![SRS: Single Origin Server](./images/ack-srs-single-origin.png)
+
 **Step 1:** Create a [k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment) for SRS origin server:
 
 ```bash
