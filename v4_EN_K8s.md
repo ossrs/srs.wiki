@@ -8,7 +8,7 @@
 Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-is-kubernetes) to build your SRS cluster?
 
 * Simple: It's really simple and convenient, let's figure it out by [QuickStart](v4_EN_K8s#quick-start).
-* XXX: Comming soon...
+* XXX: Coming soon...
 
 ## Quick Start
 
@@ -104,6 +104,6 @@ EOF
 
 ## Create K8s in ACK
 
-Comming soon...
+Coming soon...
 
 Winlin 2020.02

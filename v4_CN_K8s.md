@@ -8,7 +8,7 @@
 为何要用[k8s](https://docs.kubernetes.io/zh/docs/concepts/overview/what-is-kubernetes)部署SRS集群？
 
 * Simple: 这玩意儿真的非常简单便捷，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
-* XXX: Comming soon...
+* XXX: Coming soon...
 
 ## Quick Start
 
