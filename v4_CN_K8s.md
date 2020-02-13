@@ -8,7 +8,7 @@
 为何要用[k8s](https://docs.kubernetes.io/zh/docs/concepts/overview/what-is-kubernetes)部署SRS集群？
 
 * Simple: 这玩意儿真的非常简单便捷，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
-* Declarative deployment(声明式部署)：只需要声明需要个集群以及多少个服务，不用启动服务和看门狗，也不用出现问题时一顿操作猛如虎的迁移和更新。
+* Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
 * XXX: Coming soon...
 
 ## Quick Start
