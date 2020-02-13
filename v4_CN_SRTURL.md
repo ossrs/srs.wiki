@@ -1,9 +1,10 @@
 **[HOME](Home) > [CN](v4_CN_Home) > [SRT URL](#)**
 
+# SRT直播地址格式简介
+
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SRTURL)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-# SRT直播地址格式简介
 介绍srt在live模式下如何构造推/拉流地址。<br/>
 了解更多的srt，请访问[srt wiki](v4_CN_SRTWiki)。
 ## rtmp常规地址格式
@@ -64,4 +65,4 @@ request表示拉流。<br/>
 上面srt对应的rtmp拉流地址为：rtmp://127.0.0.1/srs.srt.com.cn/live/livestream <br/>
 或rtmp://127.0.0.1/live/livestream?vhost=srs.srt.com.cn。
 
-
+Runner365 2020.02

@@ -97,3 +97,5 @@ srt接收buffer大小；
 
 单位：byte，默认值是1316=188x7 <br/>
 因为srt承载的媒体数据是mpegts封装，而每个mpegts的最小包是188bytes，所以payloadsize是188的倍数，默认是1316bytes(188x7)
+
+Runner365 2020.02
