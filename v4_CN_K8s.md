@@ -39,7 +39,7 @@ kubectl cluster-info
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
 | 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动修改SLB，配置监听和保活等 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS源站服务器：
 
@@ -202,7 +202,7 @@ kubectl cluster-info
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
 | 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动修改SLB，配置监听和保活等 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
 
@@ -320,7 +320,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
 | 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动修改SLB，配置监听和保活等 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
 | 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
 | 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可，也可自动扩容 |
 | 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s自动通知边缘和自动发现 |
