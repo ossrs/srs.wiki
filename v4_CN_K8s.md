@@ -148,18 +148,18 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-demo-deployment
+  name: srs-livestream-deployment
   labels:
-    app: srs-demo
+    app: srs-livestream
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: srs-demo
+      app: srs-livestream
   template:
     metadata:
       labels:
-        app: srs-demo
+        app: srs-livestream
     spec:
       containers:
       - name: encoder
@@ -171,7 +171,8 @@ spec:
         - >
           while true; do
             ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
-              -c copy -f flv rtmp://srs-origin-service/live/livestream
+              -c copy -f flv rtmp://srs-origin-service/live/livestream;
+            sleep 3;
           done
 EOF
 ```
