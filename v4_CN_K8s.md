@@ -165,9 +165,14 @@ spec:
       - name: encoder
         image: ossrs/srs:encoder
         imagePullPolicy: IfNotPresent
-        command: ["ffmpeg"]
-        args: ["-re", "-i", "./doc/source.200kbps.768x320.flv", "-c", "copy",
-          "-f", "flv", "rtmp://srs-origin-service/live/livestream"]
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
+              -c copy -f flv rtmp://srs-origin-service/live/livestream
+          done
 EOF
 ```
 
@@ -281,6 +286,15 @@ spec:
         - name: cache-volume
           mountPath: /usr/share/nginx/html
           readOnly: true
+      - name: srs-cp-files
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /tmp/html
+          readOnly: false
+        command: ["/bin/sh"]
+        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
 EOF
 ```
 
@@ -403,6 +417,15 @@ spec:
         - name: cache-volume
           mountPath: /usr/share/nginx/html
           readOnly: true
+      - name: srs-cp-files
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /tmp/html
+          readOnly: false
+        command: ["/bin/sh"]
+        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
 EOF
 ```
 
