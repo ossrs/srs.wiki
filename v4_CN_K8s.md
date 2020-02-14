@@ -251,7 +251,7 @@ spec:
 EOF
 ```
 
-> 注意：Nginx的默认目录是`/usr/share/nginx/html`，若不是请改成你自己的目录。
+> Note: Nginx的默认目录是`/usr/share/nginx/html`，若不是请改成你自己的目录。
 
 **Step 2:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，使用SLB对外提供流媒体服务：
 
@@ -295,7 +295,7 @@ EOF
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
-> 注意：请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
+> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
@@ -395,7 +395,7 @@ EOF
 
 > Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-internal-origin-service`，Edge Server会通过该域名连接到Origin Server。
 
-**Step 3:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，对外提供互联网服务：
+**Step 3:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务：
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -529,6 +529,8 @@ EOF
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
-> 注意：请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
+> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
+
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
 Winlin 2020.02
