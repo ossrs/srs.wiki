@@ -166,7 +166,8 @@ spec:
         image: ossrs/srs:encoder
         imagePullPolicy: IfNotPresent
         command: ["ffmpeg"]
-        args: ["-re", "-i", "./doc/source.200kbps.768x320.flv", "-c", "copy", "-f", "flv", "rtmp://srs-origin-service/live/livestream"]
+        args: ["-re", "-i", "./doc/source.200kbps.768x320.flv", "-c", "copy",
+          "-f", "flv", "rtmp://srs-origin-service/live/livestream"]
 EOF
 ```
 
