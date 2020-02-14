@@ -101,12 +101,12 @@ EOF
 
 <a name="ack-srs-buy-slb-eip"></a>
 
-这里我们配置的是自动创建SLB和EIP，也可以从[Aliyun](https://package-buy.aliyun.com/?planId=1018110001137801)组合购买，比如：
+这里我们配置的是自动创建SLB和EIP，你也可以选择从[Aliyun](https://package-buy.aliyun.com/?planId=1018110001137801)组合购买，比如：
 
 * [SLB](https://www.aliyun.com/product/slb) ID: `lb-2zetmjpao868s9yzvr5ld`
 * [EIP](https://www.aliyun.com/product/eip): `28.170.32.118`
 
-然后可以在创建服务时指定你自己购买的内网SLB：
+然后可以在创建服务时，指定你自己购买的内网SLB：
 
 ```
 metadata:
@@ -120,7 +120,7 @@ metadata:
 
 > Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8s Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
 
-**Step 3:** 完成，查询服务的EIP地址，你就可以推拉流了。
+**Step 3:** 大功告成。查询服务的EIP地址，你就可以推拉流了。
 
 执行命令`kubectl get svc/srs-service`，可以查看服务的ExternalIP，也就是公网IP：
 
@@ -129,7 +129,7 @@ NAME          TYPE           CLUSTER-IP      EXTERNAL-IP
 srs-service   LoadBalancer   172.21.12.131   28.170.32.118
 ```
 
-这样就可以推流到公网IP地址`28.170.32.118`，也可以从这个地址播放：
+例子中的IP是`28.170.32.118`，就可以推流到这个公网IP地址，也可以从这个地址播放：
 
 * Publish RTMP to `rtmp://28.170.32.118/live/livestream`
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
@@ -186,7 +186,7 @@ kubectl cluster-info
 
 本章描述了SRS如何和Nginx配合提供更丰富的HTTP服务。
 
-我们可以用SRS分发RTMP和HTTP-FLV等流媒体，并生成HLS切片到共享Volume，然后Nginx读取Volume并分发HLS。当然SRS也可以直接分发HLS切片，这个场景可以用在：
+我们可以用SRS分发RTMP和HTTP-FLV等流媒体，并生成HLS切片到共享Volume，然后Nginx读取Volume并分发HLS。当然SRS也可以直接分发HLS切片，之所以用Nginx，这个场景可以用在：
 
 * 已经有Nginx和Web服务，SRS无法使用80端口，可以选择共享Volume方式给Nginx，当然也可以配置Nginx代理特定的URL。
 * SRS不支持HTTPS。Nginx可以支持HTTPS，配置Nginx支持证书后，可以将SRS生成的HLS，通过HTTPS分发。
@@ -287,7 +287,7 @@ EOF
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
-**Step 3:** 完成，你可以推拉流了，其中HLS流可以从SRS(8080)播放，也可以从Nginx(80)播放：
+**Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从SRS(8080)播放，也可以从Nginx(80)播放：
 
 * Publish RTMP to `rtmp://28.170.32.118/live/livestream`
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
@@ -295,7 +295,7 @@ EOF
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
-> 注意：请将上面例子中的EIP，换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
+> 注意：请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
@@ -305,10 +305,10 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 
 > Note: Edge Cluster根据客户端播放的协议不同，可以分为[RTMP Edge Cluster](https://github.com/ossrs/srs/wiki/v3_CN_SampleRTMPCluster)或[HTTP-FLV Edge Cluster](https://github.com/ossrs/srs/wiki/v3_CN_SampleHttpFlvCluster)，详细请参考相关Wiki。
 
-为何不使用[SRS单源站](v4_CN_K8s#quick-start)直接提供服务，而要用Edge Cluster，主要场景如下：
+对于自建源站，没有那么多播放量，为何不建议使用[SRS单源站](v4_CN_K8s#quick-start)直接提供服务，而要用Edge Cluster呢？主要场景分析如下：
 
-* 防止Origin过载，即使流非常少而且播放的流也非常少，比如自建源站使用CDN回源，在多家CDN时也可能会有多个回源连接，使用Edge能保护Origin不因为回源造成问题。
-* 可以使用多个Edge Cluster（只需要再加srs-edge-service就可以），对外用不同的SLB暴露，可以针对每个SLB限流，防止CDN之间互相干扰。
+* 防止Origin过载，即使推流非常少而且播放的流也不多，比如自建源站后使用CDN回源，在多家CDN回源时，也可能一个CDN一条流会有多个回源连接。使用Edge能保护Origin不因为回源造成Origin问题，最多就是某些Edge被回源打挂。
+* 可以使用多个Edge Cluster（只需要再加srs-edge-service就可以），对外用不同的SLB暴露，可以针对每个SLB限流，防止CDN之间互相干扰。这样能保证某些CDN是可用的，而不是Origin挂了后所有CDN都不可用。
 * 分离Origin关键业务，将下行流媒体分发业务交给Edge Cluster，Origin可以做切片、DVR、鉴权等关键业务，避免业务之间互相干扰。
 
 ![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming.png)
@@ -322,7 +322,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 | 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
 | 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
 | 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
-| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可，也可自动扩容 |
+| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可(也可自动扩容) |
 | 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s自动通知边缘和自动发现 |
 | SLB | 手动 | 自动 | 新增Edge时，ECS需要手动更新SLB配置，<br/>K8s自动更新SLB配置 |
 
@@ -522,13 +522,13 @@ EOF
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
-**Step 7:** 完成，你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
+**Step 7:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
 * Publish RTMP to `rtmp://28.170.32.118/live/livestream`
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
-> 注意：请将上面例子中的EIP，换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
+> 注意：请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
 Winlin 2020.02
