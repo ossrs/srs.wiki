@@ -64,6 +64,7 @@ spec:
       containers:
       - name: srs
         image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 1935
         - containerPort: 1985
@@ -78,21 +79,21 @@ cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Service
 metadata:
-  name: srs-service
+  name: srs-origin-service
 spec:
   type: LoadBalancer
   selector:
     app: srs
   ports:
-  - name: srs-service-1935-1935
+  - name: srs-origin-service-1935-1935
     port: 1935
     protocol: TCP
     targetPort: 1935
-  - name: srs-service-1985-1985
+  - name: srs-origin-service-1985-1985
     port: 1985
     protocol: TCP
     targetPort: 1985
-  - name: srs-service-8080-8080
+  - name: srs-origin-service-8080-8080
     port: 8080
     protocol: TCP
     targetPort: 8080
@@ -122,21 +123,52 @@ metadata:
 
 **Step 3:** 大功告成。查询服务的EIP地址，你就可以推拉流了。
 
-执行命令`kubectl get svc/srs-service`，可以查看服务的ExternalIP，也就是公网IP：
+执行命令`kubectl get svc/srs-origin-service`，可以查看服务的ExternalIP，也就是公网IP：
 
 ```
 NAME          TYPE           CLUSTER-IP      EXTERNAL-IP
-srs-service   LoadBalancer   172.21.12.131   28.170.32.118
+srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 ```
 
 例子中的IP是`28.170.32.118`，就可以推流到这个公网IP地址，也可以从这个地址播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream`
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
 ![ACK: SRS Done](./images/ack-srs-done.png)
+
+<a name="ack-srs-publish-demo-stream"></a>
+
+为了演示用，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-demo-deployment
+  labels:
+    app: srs-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-demo
+  template:
+    metadata:
+      labels:
+        app: srs-demo
+    spec:
+      containers:
+      - name: encoder
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["ffmpeg"]
+        args: ["-re", "-i", "./doc/source.200kbps.768x320.flv", "-c", "copy", "-f", "flv", "rtmp://srs-origin-service/live/livestream"]
+EOF
+```
 
 ## Create K8s in ACK
 
@@ -260,25 +292,25 @@ cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Service
 metadata:
-  name: srs-service
+  name: srs-origin-service
 spec:
   type: LoadBalancer
   selector:
     app: srs
   ports:
-  - name: srs-service-80-80
+  - name: srs-origin-service-80-80
     port: 80
     protocol: TCP
     targetPort: 80
-  - name: srs-service-1935-1935
+  - name: srs-origin-service-1935-1935
     port: 1935
     protocol: TCP
     targetPort: 1935
-  - name: srs-service-1985-1985
+  - name: srs-origin-service-1985-1985
     port: 1985
     protocol: TCP
     targetPort: 1985
-  - name: srs-service-8080-8080
+  - name: srs-origin-service-8080-8080
     port: 8080
     protocol: TCP
     targetPort: 8080
@@ -289,13 +321,13 @@ EOF
 
 **Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从SRS(8080)播放，也可以从Nginx(80)播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream`
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
-> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
+> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-origin-service`查看你的EIP。
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
@@ -380,20 +412,20 @@ cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Service
 metadata:
-  name: srs-internal-origin-service
+  name: srs-origin-service
 spec:
   type: ClusterIP
   selector:
     app: srs-origin
   ports:
-  - name: srs-internal-origin-service-1935-1935
+  - name: srs-origin-service-1935-1935
     port: 1935
     protocol: TCP
     targetPort: 1935
 EOF
 ```
 
-> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-internal-origin-service`，Edge Server会通过该域名连接到Origin Server。
+> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
 
 **Step 3:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务：
 
@@ -443,7 +475,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             mode            remote;
-            origin          srs-internal-origin-service;
+            origin          srs-origin-service;
         }
         http_remux {
             enabled     on;
@@ -452,7 +484,7 @@ data:
 EOF
 ```
 
-> Note: Edge Server的配置中，通过Service注册的内部域名`srs-internal-origin-service`，连接到Origin Server。
+> Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
 
 **Step 5:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server：
 
@@ -524,7 +556,7 @@ EOF
 
 **Step 7:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream`
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
