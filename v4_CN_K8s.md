@@ -32,6 +32,15 @@ kubectl cluster-info
 
 ![SRS: Single Origin Server](./images/ack-srs-single-origin2.png)
 
+在这个场景下，对比K8s和传统使用方式的差异：
+
+| 对比 | ECS | K8s | 说明 |
+| --- |  ---    |   ---   |  ---  |
+| 申请ECS | 手动 | 自动 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
+| 安装包 | 脚本 | 镜像 | 镜像可回滚，可Cache，Docker方式更优 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
+
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS源站服务器：
 
 ```bash
@@ -303,6 +312,19 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 * 分离Origin关键业务，将下行流媒体分发业务交给Edge Cluster，Origin可以做切片、DVR、鉴权等关键业务，避免业务之间互相干扰。
 
 ![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming.png)
+
+在这个场景下，对比K8s和传统使用方式的差异：
+
+| 对比 | ECS | K8s | 说明 |
+| --- |  ---    |   ---   |  ---  |
+| 申请ECS | 手动 | 自动 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
+| 安装包 | 脚本 | 镜像 | 镜像可回滚，可Cache，Docker方式更优 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
+| 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
+| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可，也可自动扩容 |
+| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s自动通知边缘和自动发现 |
+| SLB | 手动 | 自动 | 新增Edge时，ECS需要手动更新SLB配置，<br/>K8s自动更新SLB配置 |
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS Origin Server和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
 
