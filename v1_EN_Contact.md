@@ -22,9 +22,7 @@ or join by account srs-server
 
 ## Github
 
-[SRS Issues]:[issues]
-
-If you spot a bug, then please raise an issue in ou GitHub project (`ossrs/srs`); likewise if you have developed a cool new feature or improvement in your SRS fork, then send us a pull request!
+This is a living open-source project, if you spot a new bug(please search in [issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+) first), please don't hesitate to [file an issue](https://github.com/ossrs/srs/issues/new) or submit a PR.
 
 ## Email
 

@@ -22,9 +22,7 @@
 
 ## Github
 
-[SRS Issues]:[issues]
-
-若你发现了bug，请提交到SRS的主项目(`ossrs/srs`)；若你在你的分支完成了牛逼的功能，请提交pull request!
+SRS是一个活跃的开源项目，如果你发现有新的Bug（请先在[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+)中搜索），欢迎提交[issue](https://github.com/ossrs/srs/issues/new)或者PR。
 
 ## Email
 
