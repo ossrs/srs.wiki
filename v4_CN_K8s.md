@@ -9,6 +9,7 @@
 
 * Simple(简单有效): 这玩意儿真的非常简单便捷，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
+* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如[Aliyun ESS](https://essnew.console.aliyun.com/)可以设置扩容策略，而业务集群(比如SRS Edge Cluster)也可以很容易通过修改Pod数量实现扩容。
 * XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。

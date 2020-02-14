@@ -9,6 +9,7 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 
 * Simple: It's really simple and convenient, let's figure it out by [QuickStart](v4_EN_K8s#quick-start).
 * Declarative deployment: We declare a desired SRS cluster and it's always there, without starting and migrating service and watchdog, automatically configured SLB.
+* Expand easily: K8s allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
 * XXX: Coming soon...
 
 This tutorial highlights how to build SRS cluster for various scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
