@@ -301,6 +301,8 @@ EOF
 
 > Note: Nginx的默认目录是`/usr/share/nginx/html`，若不是请改成你自己的目录。
 
+> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+
 **Step 2:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，使用SLB对外提供流媒体服务：
 
 ```bash
@@ -429,6 +431,8 @@ spec:
         args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
 EOF
 ```
+
+> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
 
 **Step 2:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于ClusterIP提供Origin服务，供Edge Server调用：
 
