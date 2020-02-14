@@ -282,7 +282,7 @@ EOF
 | 对比 | ECS | K8s | 说明 |
 | --- |  ---    |   ---   |  ---  |
 | 申请ECS | 手动 | 自动 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，K8s具备该功能 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装 |
 | 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
 
 ## SRS Edge Cluster for High Concurrency Streaming
