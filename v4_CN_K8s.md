@@ -9,7 +9,7 @@
 
 * Simple(简单有效): 这玩意儿真的非常简单便捷，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
-* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如[Aliyun ESS](https://essnew.console.aliyun.com/)可以设置扩容策略，而业务集群(比如SRS Edge Cluster)也可以很容易通过修改Pod数量实现扩容。
+* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如[Aliyun ESS](https://essnew.console.aliyun.com/)可以设置扩容策略，而业务集群(比如SRS Edge Cluster)也可以很容易通过修改Pod数量(或设置扩容策略)实现扩容。
 * XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
@@ -18,6 +18,7 @@
 1. [Create K8s Cluster in ACK](v4_CN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
 1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS分发RTMP/HTTP-FLV等流协议，并生成HLS切片到共享Volume，Nginx读取并分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，在SLB下自动扩容和更新。
+1. XXX: Coming soon...
 
 ## Quick Start
 
@@ -277,6 +278,12 @@ EOF
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
 > 注意：请将上面例子中的EIP，换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
+
+| 对比 | 云服务器部署 | K8s部署 | 说明 |
+| --- |     ---    |   ---   |  ---  |
+| 申请ECS | 手动申请 | 自动扩容 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
+| 看门狗 | 手动部署 | 自动管理 | SRS进程异常时，需要看门狗拉起服务，K8s会自动创建服务 |
+| 更换ECS | 手动修改 | 自动迁移 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
