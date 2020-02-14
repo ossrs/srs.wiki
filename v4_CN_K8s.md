@@ -186,6 +186,15 @@ kubectl cluster-info
 
 ![ACK: SRS Shares Volume with Nginx](./images/ack-srs-shares-volume-with-nginx.png)
 
+在这个场景下，对比K8s和传统使用方式的差异：
+
+| 对比 | ECS | K8s | 说明 |
+| --- |  ---    |   ---   |  ---  |
+| 申请ECS | 手动 | 自动 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
+| 安装包 | 脚本 | 镜像 | 镜像可回滚，可Cache，Docker方式更优 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
+
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
 
 ```bash
@@ -278,12 +287,6 @@ EOF
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
 > 注意：请将上面例子中的EIP，换成你自己的，可用命令`kubectl get svc/srs-service`查看你的EIP。
-
-| 对比 | ECS | K8s | 说明 |
-| --- |  ---    |   ---   |  ---  |
-| 申请ECS | 手动 | 自动 | 部署时，云服务器(ECS)的申请方式，K8s更便捷 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装 |
-| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务 |
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
