@@ -445,6 +445,10 @@ spec:
     port: 80
     protocol: TCP
     targetPort: 80
+  - name: srs-http-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
 EOF
 ```
 
@@ -542,10 +546,6 @@ spec:
     port: 1935
     protocol: TCP
     targetPort: 1935
-  - name: srs-edge-service-1985-1985
-    port: 1985
-    protocol: TCP
-    targetPort: 1985
   - name: srs-edge-service-8080-8080
     port: 8080
     protocol: TCP
