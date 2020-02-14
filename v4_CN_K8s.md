@@ -184,7 +184,7 @@ kubectl cluster-info
 
 ## SRS Shares Volume with Nginx
 
-本章描述了SRS如何和Nginx配合提供更丰富的HTTP服务。
+本章描述了基于K8s，SRS如何和Nginx配合提供更丰富的HTTP服务。
 
 我们可以用SRS分发RTMP和HTTP-FLV等流媒体，并生成HLS切片到共享Volume，然后Nginx读取Volume并分发HLS。当然SRS也可以直接分发HLS切片，之所以用Nginx，这个场景可以用在：
 
@@ -299,7 +299,7 @@ EOF
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
-本章描述了如何使用Edge Cluster实现高并发流媒体播放。
+本章描述了基于K8s，如何构建Edge Cluster实现高并发流媒体播放。
 
 Edge Cluster实现了合并回源，对于某一路流，不管有多少客户端播放，Edge Server都只会从Origin Server取一路流，这样可以通过扩展Edge Cluster来增加支持的播放能力，也就是CDN网络具备的重要能力：高并发。
 
