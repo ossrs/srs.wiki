@@ -14,10 +14,10 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 * Expand easily: K8s allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
 * XXX: Coming soon...
 
-This tutorial highlights how to build SRS cluster for various scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
+This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
 1. [Quick Start](v4_EN_K8s#quick-start): Deployment a SRS origin server in ACK.
-1. [SRS Shares Volume with Nginx](v4_EN_K8s#srs-shares-volume-with-nginx): SRS delivers RTMP/HTTP-FLV and transmuxes HLS to a volume, which sharing with Nginx to deliver HLS.
+1. [SRS Shares Volume with Nginx](v4_EN_K8s#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
 1. [SRS Edge Cluster for High Concurrency Streaming](v4_EN_K8s#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
 1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): Create your own k8s cluster in ACK.
 
