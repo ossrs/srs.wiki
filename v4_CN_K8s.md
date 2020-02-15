@@ -762,7 +762,7 @@ EOF
 **Step 2:** 创建SRS源站集群和Nginx源站应用和服务。
 
 * `srs-origin-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Origin Server使用的配置文件。
-* `srs-origin-service`: 创建一个Headless服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service/#headless-services)，基于Headless Service提供Origin服务，每个Origin都有自己的服务地址，例如`srs-origin-0.srs-origin-service`，供内部Edge Server调用。
+* `socs`: 创建一个Headless服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service/#headless-services)，基于Headless Service提供Origin服务，每个Origin都有自己的服务地址，例如`srs-origin-0.socs`，供内部Edge Server调用。
 * `srs-origin`: 创建一个有状态应用[k8s StatefulSet](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，运行SRS Origin Cluster，HLS写入共享存储PV。
 * `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
 * `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
@@ -790,7 +790,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             origin_cluster  on;
-            coworkers       srs-origin-0.srs-origin-service srs-origin-1.srs-origin-service;
+            coworkers       srs-origin-0.socs srs-origin-1.socs srs-origin-2.socs;
         }
         http_remux {
             enabled     on;
@@ -805,13 +805,13 @@ data:
 apiVersion: v1
 kind: Service
 metadata:
-  name: srs-origin-service
+  name: socs
 spec:
   clusterIP: None
   selector:
     app: srs-origin
   ports:
-  - name: srs-origin-service-1935-1935
+  - name: socs-1935-1935
     port: 1935
     protocol: TCP
     targetPort: 1935
@@ -825,8 +825,8 @@ metadata:
   labels:
     app: srs-origin
 spec:
-  serviceName: "srs-origin-service"
-  replicas: 2
+  serviceName: "socs"
+  replicas: 3
   selector:
     matchLabels:
       app: srs-origin
@@ -933,11 +933,11 @@ spec:
 EOF
 ```
 
-> Remark: SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.srs-origin-service`。
+> Remark: 假设SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.socs`和`srs-origin-1.socs`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.socs`。
 
 > Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
 
-> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
+> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-0.socs`和`srs-origin-1.socs`，Edge Server会通过该域名连接到Origin Server。
 
 > Note: Nginx通过Shared Volume(PV)读取SRS Origin生成的切片，对外提供HLS服务。
 
@@ -971,7 +971,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             mode            remote;
-            origin          srs-origin-0.srs-origin-service srs-origin-1.srs-origin-service;
+            origin          srs-origin-0.socs srs-origin-1.socs srs-origin2.socs;
         }
         http_remux {
             enabled     on;
