@@ -378,7 +378,11 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 | 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s自动通知边缘和自动发现 |
 | SLB | 手动 | 自动 | 新增Edge时，ECS需要手动更新SLB配置，<br/>K8s自动更新SLB配置 |
 
-**Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS Origin Server和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
+**Step 1:** 创建SRS和Nginx源站应用和服务。
+
+* `srs-origin-deployment`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS Origin Server和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
+* `srs-origin-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于ClusterIP提供Origin服务，供内部Edge Server调用。
+* `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -431,15 +435,7 @@ spec:
           readOnly: false
         command: ["/bin/sh"]
         args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
-EOF
-```
-
-> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
-
-**Step 2:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于ClusterIP提供Origin服务，供Edge Server调用：
-
-```bash
-cat <<EOF | kubectl apply -f -
+---
 apiVersion: v1
 kind: Service
 metadata:
@@ -453,18 +449,14 @@ spec:
     port: 1935
     protocol: TCP
     targetPort: 1935
-EOF
-```
-
-> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
-
-**Step 3:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务：
-
-```bash
-cat <<EOF | kubectl apply -f -
+---
 apiVersion: v1
 kind: Service
 metadata:
+  annotations:
+    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
+    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
   name: srs-http-service
 spec:
   type: LoadBalancer
@@ -482,11 +474,21 @@ spec:
 EOF
 ```
 
+> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+
+> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
+
 > Note: Nginx通过Shared Volume读取SRS Origin生成的切片，对外提供HLS服务。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
-**Step 4:** 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Edge Server使用的配置文件：
+<a name="ack-srs-config-map-mount-as-file"></a>
+
+**Step 2:** 创建SRS边缘配置、应用和服务。
+
+* `srs-edge-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Edge Server使用的配置文件。
+* `srs-edge-deployment`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server。
+* `srs-edge-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)基于SLB对外提供流媒体服务。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -516,17 +518,7 @@ data:
             enabled     on;
         }
     }
-EOF
-```
-
-> Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
-
-<a name="ack-srs-config-map-mount-as-file"></a>
-
-**Step 5:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server：
-
-```bash
-cat <<EOF | kubectl apply -f -
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -558,13 +550,7 @@ spec:
         volumeMounts:
         - name: config-volume
           mountPath: /usr/local/srs/conf
-EOF
-```
-
-**Step 6:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，Edge Cluster基于SLB对外提供流媒体服务：
-
-```bash
-cat <<EOF | kubectl apply -f -
+---
 apiVersion: v1
 kind: Service
 metadata:
@@ -585,9 +571,11 @@ spec:
 EOF
 ```
 
+> Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
+
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
-**Step 7:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
+**Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
 * Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin) or [to edge](v4_CN_K8s#ack-srs-publish-demo-stream).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
@@ -600,7 +588,7 @@ EOF
 
 <a name="ack-srs-publish-demo-stream-to-edge"></a>
 
-集群中，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
+集群中若有Edge(边缘)服务器，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
 
 ```bash
 cat <<EOF | kubectl apply -f -
