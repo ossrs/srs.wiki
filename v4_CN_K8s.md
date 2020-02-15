@@ -1034,9 +1034,9 @@ spec:
 EOF
 ```
 
-> Remark: SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.srs-origin-service`。
+> Remark: 假设SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.socs`和`srs-origin-1.socs`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.socs`。
 
-> Note: Edge Server的配置中，通过源站在Headless Service注册的内部域名`srs-origin-0.srs-origin-service`等等，连接到Origin Server。
+> Note: Edge Server的配置中，通过源站在Headless Service注册的内部域名`srs-origin-0.socs`等等，连接到Origin Server。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
