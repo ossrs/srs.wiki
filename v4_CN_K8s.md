@@ -766,7 +766,7 @@ EOF
 * `srs-origin`: 创建一个有状态应用[k8s StatefulSet](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，运行SRS Origin Cluster，HLS写入共享存储PV。
 * `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
 * `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
-* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务。
+* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`statefulset.kubernetes.io/pod-name: srs-origin-0`。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -939,7 +939,7 @@ EOF
 
 > Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
 
-> Note: Nginx通过Shared Volume读取SRS Origin生成的切片，对外提供HLS服务。
+> Note: Nginx通过Shared Volume(PV)读取SRS Origin生成的切片，对外提供HLS服务。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
