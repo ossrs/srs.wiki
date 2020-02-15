@@ -7,7 +7,7 @@
 
 为何要用[k8s](https://docs.kubernetes.io/zh/docs/concepts/overview/what-is-kubernetes)部署SRS集群？
 
-* Simple(简单有效): 这玩意儿真的非常简单便捷，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
+* Simple(简单有效): 这玩意儿真的非常简单便捷，羽扇纶巾，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
 * Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如[Aliyun ESS](https://essnew.console.aliyun.com/)可以设置扩容策略，而业务集群(比如SRS Edge Cluster)也可以很容易通过修改Pod数量(或设置扩容策略)实现扩容。
 * XXX: Coming soon...
@@ -132,14 +132,14 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 
 例子中的IP是`28.170.32.118`，就可以推流到这个公网IP地址，也可以从这个地址播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
 ![ACK: SRS Done](./images/ack-srs-done.png)
 
-<a name="ack-srs-publish-demo-stream"></a>
+<a name="ack-srs-publish-demo-stream-to-origin"></a>
 
 为了演示用，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
 
@@ -339,7 +339,7 @@ EOF
 
 **Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从SRS(8080)播放，也可以从Nginx(80)播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
@@ -519,6 +519,8 @@ EOF
 
 > Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
 
+<a name="ack-srs-config-map-mount-as-file"></a>
+
 **Step 5:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server：
 
 ```bash
@@ -585,7 +587,7 @@ EOF
 
 **Step 7:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [publish demo stream](v4_CN_K8s#ack-srs-publish-demo-stream).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin) or [to edge](v4_CN_K8s#ack-srs-publish-demo-stream).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
@@ -593,5 +595,43 @@ EOF
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
 > Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
+
+<a name="ack-srs-publish-demo-stream-to-edge"></a>
+
+集群中，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-livestream-deployment
+  labels:
+    app: srs-livestream
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-livestream
+  template:
+    metadata:
+      labels:
+        app: srs-livestream
+    spec:
+      containers:
+      - name: encoder
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
+              -c copy -f flv rtmp://srs-edge-service/live/livestream;
+            sleep 3;
+          done
+EOF
+```
 
 Winlin 2020.02
