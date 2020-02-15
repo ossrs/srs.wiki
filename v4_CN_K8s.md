@@ -687,7 +687,7 @@ EOF
 * 海量推流：单源站可以支持1000到3000路流，高码率的流支持的路数更少，有DVR和HLS时支持的路更少，源站集群有多个源站同时接收推流，可以支持10k~100k推流，参考[规格](https://github.com/ossrs/srs/issues/464#issuecomment-586550917)。
 * 复杂源站业务：源站除了支持推流和拉流，还有重要的功能是DVR、转码、转HLS，DVR和HLS涉及磁盘，转码涉及CPU，都是容易发生瓶颈的资源依赖，源站集群扩展能力更强。
 
-![ACK: SRS Origin Cluster for a Large Number of Streams](./images/ack-srs-origin-cluster-for-a-large-number-of-streams.png)
+![ACK: SRS Origin Cluster for a Large Number of Streams](./images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
 
 在这个场景下，对比K8s和传统使用方式的差异：
 
