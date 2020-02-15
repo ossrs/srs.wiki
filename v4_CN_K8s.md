@@ -20,6 +20,7 @@
 1. [Create K8s Cluster in ACK](v4_CN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
 1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作，比如：SRS分发RTMP/HTTP-FLV等流协议，并生成HLS切片到共享Volume，Nginx读取并分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，在SLB下自动扩容和更新。
+1. [SRS Origin Cluster for a Large Number of Streams](v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，以及流的灾备。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -50,7 +51,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-deployment
+  name: srs-deploy
   labels:
     app: srs
 spec:
@@ -150,7 +151,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-livestream-deployment
+  name: srs-livestream-deploy
   labels:
     app: srs-livestream
 spec:
@@ -196,7 +197,19 @@ EOF
 
 ![ACK: Create Security Pair](./images/ack-security-pair.png)
 
-**Step 3:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
+<a name="ack-create-cluster-pv-nas"></a>
+
+**Step 3:** [可选] 创建源站集群使用的PV(Persistent Volume)持久化卷，可在[NAS](https://nasnext.console.aliyun.com/cn-zhangjiakou/filesystem)控制台`创建文件系统`。
+
+* 文件系统类型：可选择`通用型`，或者要求更快的速度可选择`极速型`。
+* 区域：请选择`华北3(张家口)`，千万注意别选错了，要和ACK集群在同一VPC中。
+* 协议类型：选择`NFS`。
+* VPC网络：请选择`srs-k8s-vpc`。
+* 交换机：请选择`srs-k8s-node`。
+
+![ACK: Create Cluster PV NAS Storage](./images/ack-create-cluster-pv-nas.png)
+
+**Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
 
 * 集群名称：`srs`
 * 地域：`华北3（张家口）`
@@ -213,7 +226,7 @@ EOF
 
 点`创建集群`，就可以成功创建K8s集群了。
 
-**Step 4:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
+**Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
 
 ![ACK: Setup Tool kubectl](./images/ack-kubectl.png)
 
@@ -254,7 +267,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-deployment
+  name: srs-deploy
   labels:
     app: srs
 spec:
@@ -365,7 +378,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 * 可以使用多个Edge Cluster（只需要再加srs-edge-service就可以），对外用不同的SLB暴露，可以针对每个SLB限流，防止CDN之间互相干扰。这样能保证某些CDN是可用的，而不是Origin挂了后所有CDN都不可用。
 * 分离Origin关键业务，将下行流媒体分发业务交给Edge Cluster，Origin可以做切片、DVR、鉴权等关键业务，避免业务之间互相干扰。
 
-![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming.png)
+![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming2.png)
 
 在这个场景下，对比K8s和传统使用方式的差异：
 
@@ -382,7 +395,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 
 **Step 1:** 创建SRS和Nginx源站应用和服务。
 
-* `srs-origin-deployment`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS Origin Server和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
+* `srs-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS Origin Server和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
 * `srs-origin-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于ClusterIP提供Origin服务，供内部Edge Server调用。
 * `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
 
@@ -391,7 +404,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-origin-deployment
+  name: srs-origin-deploy
   labels:
     app: srs-origin
 spec:
@@ -489,7 +502,7 @@ EOF
 **Step 2:** 创建SRS边缘配置、应用和服务。
 
 * `srs-edge-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Edge Server使用的配置文件。
-* `srs-edge-deployment`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server。
+* `srs-edge-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server。
 * `srs-edge-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)基于SLB对外提供流媒体服务。
 
 ```bash
@@ -526,7 +539,7 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-edge-deployment
+  name: srs-edge-deploy
   labels:
     app: srs-edge
 spec:
@@ -601,7 +614,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-livestream-deployment
+  name: srs-livestream-deploy
   labels:
     app: srs-livestream
 spec:
@@ -633,7 +646,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-avatar-deployment
+  name: srs-avatar-deploy
   labels:
     app: srs-avatar
 spec:
@@ -663,5 +676,379 @@ EOF
 ```
 
 > Note: 若存在源站服务，可以直接推源站，参考[to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin)。
+
+## SRS Origin Cluster for a Large Number of Streams
+
+本章描述了基于K8s，如何构建Origin Cluster支持超多推流场景。
+
+[Origin Cluster](v3_CN_OriginCluster)通过配置其他源站的信息，在本源站没有流时查询到流的位置，通过RTMP 302定向到指定源站，具体原理可以参考[#464](https://github.com/ossrs/srs/issues/464)。主要应用场景如下：
+
+* 源站灾备：即使流比较少，也可以用两个源站，这样可以将流分散到不同的源站，避免源站出现问题时影响所有的流。
+* 海量推流：单源站可以支持1000到3000路流，高码率的流支持的路数更少，有DVR和HLS时支持的路更少，源站集群有多个源站同时接收推流，可以支持10k~100k推流，参考[规格](https://github.com/ossrs/srs/issues/464#issuecomment-586550917)。
+* 复杂源站业务：源站除了支持推流和拉流，还有重要的功能是DVR、转码、转HLS，DVR和HLS涉及磁盘，转码涉及CPU，都是容易发生瓶颈的资源依赖，源站集群扩展能力更强。
+
+![ACK: SRS Origin Cluster for a Large Number of Streams](./images/ack-srs-origin-cluster-for-a-large-number-of-streams.png)
+
+在这个场景下，对比K8s和传统使用方式的差异：
+
+| 对比 | ECS | K8s | 说明 |
+| --- |  ---    |   ---   |  ---  |
+| 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
+| 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
+| 更换ECS | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
+| 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
+| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可(也可自动扩容) |
+| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s在迁移源站Pod时会保持，或自动更新 |
+| SLB | 手动 | 自动 | 新增Origin时，ECS需要手动安装和更新配置，<br/>K8s自动安装，手动更新但自动推送配置 |
+| 存储 | 手动 | 自动 | 扩容存储时，ECS需要手动安装和更新，<br/>K8s会自动更新，不影响业务 |
+
+**Step 1:** 由于SRS和Nginx不在一个Pod可能也不在一个Node，需要创建依赖的PV(Persistent Volume)持久化卷，可[购买NAS](v4_CN_K8s#ack-create-cluster-pv-nas)例如：
+
+* 驱动类型(PV driver)：`alicloud/nas`
+* 挂载点(PV server)，可在控制台创建、查看和复制：`1abb5492f7-ubq80.cn-beijing.nas.aliyuncs.com`
+* NFS版本(PV vers)：`3`
+
+在NAS基础上可以创建PV，以及PVC：
+
+* `pv-nas`，从NAS存储创建的PV，支持多写和多读，Pod不使用存储后会回收，也就是删除这些数据。
+* `pvc-nas`，SRS和Nginx源站使用的PVC，具有读写权限。读取SRS的静态文件和HLS并分发。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-nas
+  labels:
+    pv: nfs-pv
+spec:
+  capacity:
+    storage: 100Gi
+  storageClassName: nas
+  accessModes:
+    - ReadWriteMany
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  flexVolume:
+    driver: "alicloud/nas"
+    options:
+      server: "1abb5492f7-ubq80.cn-beijing.nas.aliyuncs.com"
+      path: "/k8s"
+      vers: "3"
+      options: "nolock,tcp,noresvport"
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-nas
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nas
+  resources:
+    requests:
+      storage: 100Gi
+  selector:
+    matchLabels:
+      pv: nfs-pv
+EOF
+```
+
+> Note: 请将上面的挂载点(PV server)替换成你的。
+
+**Step 2:** 创建SRS源站集群和Nginx源站应用和服务。
+
+* `srs-origin-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Origin Server使用的配置文件。
+* `srs-origin-service`: 创建一个Headless服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service/#headless-services)，基于Headless Service提供Origin服务，每个Origin都有自己的服务地址，例如`srs-origin-0.srs-origin-service`，供内部Edge Server调用。
+* `srs-origin`: 创建一个有状态应用[k8s StatefulSet](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，运行SRS Origin Cluster，HLS写入共享存储PV。
+* `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
+* `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
+* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-origin-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        cluster {
+            origin_cluster  on;
+            coworkers       srs-origin-0.srs-origin-service srs-origin-1.srs-origin-service;
+        }
+        http_remux {
+            enabled     on;
+        }
+        hls {
+            enabled         on;
+        }
+    }
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-origin-service
+spec:
+  clusterIP: None
+  selector:
+    app: srs-origin
+  ports:
+  - name: srs-origin-service-1935-1935
+    port: 1935
+    protocol: TCP
+    targetPort: 1935
+
+---
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: srs-origin
+  labels:
+    app: srs-origin
+spec:
+  serviceName: "srs-origin-service"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: srs-origin
+  template:
+    metadata:
+      labels:
+        app: srs-origin
+    spec:
+      volumes:
+      - name: cache-volume
+        persistentVolumeClaim:
+          claimName: pvc-nas
+      - name: config-volume
+        configMap:
+          name: srs-origin-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /usr/local/srs/objs/nginx/html
+          readOnly: false
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-origin-deploy
+  labels:
+    app: nginx-origin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-origin
+  template:
+    metadata:
+      labels:
+        app: nginx-origin
+    spec:
+      volumes:
+      - name: cache-volume
+        persistentVolumeClaim:
+          claimName: pvc-nas
+      containers:
+      - name: nginx
+        image: nginx
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /usr/share/nginx/html
+          readOnly: true
+      - name: srs-cp-files
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /tmp/html
+          readOnly: false
+        command: ["/bin/sh"]
+        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-http-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: nginx-origin
+  ports:
+  - name: nginx-origin-service-80-80
+    port: 80
+    protocol: TCP
+    targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-api-service
+spec:
+  type: LoadBalancer
+  selector:
+    statefulset.kubernetes.io/pod-name: srs-origin-0
+  ports:
+  - name: srs-api-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
+EOF
+```
+
+> Remark: SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.srs-origin-service`。
+
+> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+
+> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
+
+> Note: Nginx通过Shared Volume读取SRS Origin生成的切片，对外提供HLS服务。
+
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
+
+**Step 3:** 创建SRS边缘配置、应用和服务。
+
+* `srs-edge-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Edge Server使用的配置文件。
+* `srs-edge-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行多个SRS Edge Server。
+* `srs-edge-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)基于SLB对外提供流媒体服务。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-edge-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        cluster {
+            mode            remote;
+            origin          srs-origin-0.srs-origin-service srs-origin-1.srs-origin-service;
+        }
+        http_remux {
+            enabled     on;
+        }
+    }
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-edge-deploy
+  labels:
+    app: srs-edge
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: srs-edge
+  template:
+    metadata:
+      labels:
+        app: srs-edge
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-edge-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-edge-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: srs-edge
+  ports:
+  - name: srs-edge-service-1935-1935
+    port: 1935
+    protocol: TCP
+    targetPort: 1935
+  - name: srs-edge-service-8080-8080
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+EOF
+```
+
+> Remark: SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.srs-origin-service`和`srs-origin-1.srs-origin-service`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.srs-origin-service`。
+
+> Note: Edge Server的配置中，通过源站在Headless Service注册的内部域名`srs-origin-0.srs-origin-service`等等，连接到Origin Server。
+
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
+
+**Step 4:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
+
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin) or [to edge](v4_CN_K8s#ack-srs-publish-demo-stream).
+* Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
+* Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
+* Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
+
+> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
+
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
 
 Winlin 2020.02
