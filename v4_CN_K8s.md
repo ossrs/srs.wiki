@@ -151,18 +151,18 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-livestream-deploy
+  name: srs-demo-deploy
   labels:
-    app: srs-livestream
+    app: srs-demo
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: srs-livestream
+      app: srs-demo
   template:
     metadata:
       labels:
-        app: srs-livestream
+        app: srs-demo
     spec:
       containers:
       - name: encoder
@@ -614,21 +614,21 @@ cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: srs-livestream-deploy
+  name: srs-demo-deploy
   labels:
-    app: srs-livestream
+    app: srs-demo
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: srs-livestream
+      app: srs-demo
   template:
     metadata:
       labels:
-        app: srs-livestream
+        app: srs-demo
     spec:
       containers:
-      - name: encoder
+      - name: livestream
         image: ossrs/srs:encoder
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh"]
@@ -640,27 +640,7 @@ spec:
               -f flv rtmp://srs-edge-service/live/livestream && continue;
             sleep 3;
           done
-
----
-
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: srs-avatar-deploy
-  labels:
-    app: srs-avatar
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: srs-avatar
-  template:
-    metadata:
-      labels:
-        app: srs-avatar
-    spec:
-      containers:
-      - name: encoder
+      - name: avatar
         image: ossrs/srs:encoder
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh"]
@@ -987,7 +967,7 @@ metadata:
   labels:
     app: srs-edge
 spec:
-  replicas: 3
+  replicas: 4
   selector:
     matchLabels:
       app: srs-edge
@@ -1050,5 +1030,13 @@ EOF
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
 > Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](v4_CN_K8s#ack-srs-buy-slb-eip)。
+
+这里我们选择的是有状态集群方式，也可以选择以无状态应用(Deployment)方式部署源站，区别在于每个源站都需要创建一个Deployment和Service，参考[源站集群部署方式](https://github.com/ossrs/srs/issues/464#issuecomment-586550787)，例如：
+
+* 第0个源站，Deployment命名为`srs-origin-0-deploy`，ClusterIP服务命名为`srs-origin-0`。
+* 第1个源站，Deployment命名为`srs-origin-1-deploy`，ClusterIP服务命名为`srs-origin-1`。
+* 第2个源站，Deployment命名为`srs-origin-2-deploy`，ClusterIP服务命名为`srs-origin-2`。
+* 源站配置改成`coworkers srs-origin-0 srs-origin-1 srs-origin-2;`。
+* 边缘配置改成`origin srs-origin-0 srs-origin-1 srs-origin-2;`。
 
 Winlin 2020.02
