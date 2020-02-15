@@ -435,7 +435,9 @@ spec:
           readOnly: false
         command: ["/bin/sh"]
         args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -449,14 +451,12 @@ spec:
     port: 1935
     protocol: TCP
     targetPort: 1935
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
-  annotations:
-    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
-    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
-    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
   name: srs-http-service
 spec:
   type: LoadBalancer
@@ -518,7 +518,9 @@ data:
             enabled     on;
         }
     }
+
 ---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -550,7 +552,9 @@ spec:
         volumeMounts:
         - name: config-volume
           mountPath: /usr/local/srs/conf
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
