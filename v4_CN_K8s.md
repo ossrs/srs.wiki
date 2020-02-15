@@ -143,7 +143,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 
 <a name="ack-srs-publish-demo-stream-to-origin"></a>
 
-为了演示用，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
+为了演示用，若存在源站服务`srs-origin-service`，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -178,6 +178,8 @@ spec:
           done
 EOF
 ```
+
+> Note: 可以创建多个应用推多个流，记得将推流域名改成你的嗯源站服务的名称。
 
 ## Create K8s in ACK
 
@@ -592,7 +594,7 @@ EOF
 
 <a name="ack-srs-publish-demo-stream-to-edge"></a>
 
-集群中若有Edge(边缘)服务器，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
+集群中若已经有Edge(边缘)服务`srs-edge-service`，也可以创建无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -621,11 +623,45 @@ spec:
         - "-c"
         - >
           while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
-              -c copy -f flv rtmp://srs-edge-service/live/livestream;
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+              -f flv rtmp://srs-edge-service/live/livestream && continue;
+            sleep 3;
+          done
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-avatar-deployment
+  labels:
+    app: srs-avatar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-avatar
+  template:
+    metadata:
+      labels:
+        app: srs-avatar
+    spec:
+      containers:
+      - name: encoder
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+              -f flv rtmp://srs-edge-service/live/avatar && continue;
             sleep 3;
           done
 EOF
 ```
+
+> Note: 若存在源站服务，可以直接推源站，参考[to origin](v4_CN_K8s#ack-srs-publish-demo-stream-to-origin)。
 
 Winlin 2020.02
