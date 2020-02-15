@@ -20,7 +20,7 @@ for example, [RTMP Cluster](v3_EN_SampleRTMPCluster)、
 [RTMP Bandwidth Test](v1_EN_BandwidthTestTool). There're lots of [Applications](v1_EN_Sample)
 in both CDN and origin servers.
 
-![](./images/srs-arch2.png)
+![](./images/srs-arch3.png)
 
 > Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
 
