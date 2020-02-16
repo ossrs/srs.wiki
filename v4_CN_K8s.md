@@ -23,7 +23,7 @@
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
     1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
-    1. [Cleanup Temporary Files for DVR/HLS](#cleanup-temporary-files-for-dvr-hls): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
+    1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -926,7 +926,7 @@ EOF
 
 1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
-1. [Cleanup Temporary Files for DVR/HLS](#cleanup-temporary-files-for-dvr-hls): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
+1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 
 ### Create K8s Cluster in ACK
 
@@ -1078,7 +1078,7 @@ EOF
 
 > Note: 若存在源站服务，可以直接推源站，参考[to origin](#ack-srs-publish-demo-stream-to-origin)。
 
-### Cleanup Temporary Files for DVR/HLS
+### Cleanup For DVR/HLS Temporary Files
 
 可以开启一个[K8s CronJob](https://v1-14.docs.kubernetes.io/docs/tasks/job/automated-tasks-with-cron-jobs/)定期清理存储的临时文件：
 

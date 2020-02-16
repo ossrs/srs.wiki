@@ -23,6 +23,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 1. [Useful Tips](#useful-tips)
     1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
+    1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): Remove the temporary files for DVR/HLS.
 1. XXX: Coming soon...
 
 ## Quick Start
