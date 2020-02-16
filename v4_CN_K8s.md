@@ -11,14 +11,14 @@
 
 * Simple(简单有效): 这玩意儿真的非常简单、高效便捷、直击服务部署和维护的痛点。羽扇纶巾，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](v4_CN_K8s#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
-* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如[Aliyun ESS](https://essnew.console.aliyun.com/)可以设置扩容策略，而业务集群(比如SRS Edge Cluster)也可以很容易通过修改Pod数量(或设置扩容策略)实现扩容。
+* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如可通过[ESS](https://essnew.console.aliyun.com/)自动，而业务集群(如SRS Edge)通过修改Pod数量(或根据策略)实现扩容。
 * XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
 
-1. [Quick Start](v4_CN_K8s#quick-start): 在ACK中部署单SRS源站服务。
-1. [Create K8s Cluster in ACK](v4_CN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
-1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，并生成HLS切片到共享Volume，Nginx读取并分发HLS。
+1. [Quick Start](v4_CN_K8s#quick-start): 快速入门，在ACK中部署单SRS源站服务。
+1. [Create K8s Cluster in ACK](v4_CN_K8s#create-k8s-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，Nginx分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. XXX: Coming soon...
