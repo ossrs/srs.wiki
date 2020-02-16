@@ -23,6 +23,7 @@
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
     1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
+    1. [Cleanup Temporary Files for DVR/HLS](#cleanup-temporary-files-for-dvr-hls): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -222,7 +223,13 @@ spec:
           mountPath: /tmp/html
           readOnly: false
         command: ["/bin/sh"]
-        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
+        args:
+        - "-c"
+        - >
+          if [[ ! -f /tmp/html/index.html ]]; then
+            cp -R ./objs/nginx/html/* /tmp/html
+          fi &&
+          sleep infinity
 EOF
 ```
 
@@ -361,7 +368,13 @@ spec:
           mountPath: /tmp/html
           readOnly: false
         command: ["/bin/sh"]
-        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
+        args:
+        - "-c"
+        - >
+          if [[ ! -f /tmp/html/index.html ]]; then
+            cp -R ./objs/nginx/html/* /tmp/html
+          fi &&
+          sleep infinity
 
 ---
 
@@ -739,7 +752,13 @@ spec:
           mountPath: /tmp/html
           readOnly: false
         command: ["/bin/sh"]
-        args: ["-c", "cp -R ./objs/nginx/html/* /tmp/html/; sleep infinity"]
+        args:
+        - "-c"
+        - >
+          if [[ ! -f /tmp/html/index.html ]]; then
+            cp -R ./objs/nginx/html/* /tmp/html
+          fi &&
+          sleep infinity
 
 ---
 
@@ -907,6 +926,7 @@ EOF
 
 1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
+1. [Cleanup Temporary Files for DVR/HLS](#cleanup-temporary-files-for-dvr-hls): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 
 ### Create K8s Cluster in ACK
 
@@ -1057,5 +1077,62 @@ EOF
 ```
 
 > Note: 若存在源站服务，可以直接推源站，参考[to origin](#ack-srs-publish-demo-stream-to-origin)。
+
+### Cleanup Temporary Files for DVR/HLS
+
+可以开启一个[K8s CronJob](https://v1-14.docs.kubernetes.io/docs/tasks/job/automated-tasks-with-cron-jobs/)定期清理存储的临时文件：
+
+1. 若开启了HLS，推流结束后最后几个切片还会继续存在，当然也可以开启`hls_dispose`清理。
+1. SRS重启或Crash后，可能有临时文件不会被清理，会不断累积。
+1. 清理时注意不要删除有用的文件，比如DVR正式文件，或console等静态文件。
+
+建议将清理的目标设置为：
+
+1. 只清理3天前的，3天之内的文件可以暂时不用管。
+1. 扩展名为`*.ts*`或`*.m3u8*`或`*.flv.tmp`或`*.mp4.tmp`文件。
+1. 清理空目录，空目录一般不影响正常功能，清理不会出现问题。
+1. 每天凌晨1点运行清理任务，注意UTC时间是16:00。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: cleanup
+spec:
+  schedule: "15 1 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          volumes:
+          - name: cache-volume
+            persistentVolumeClaim:
+              claimName: pvc-nas
+          containers:
+          - name: cleanup
+            image: centos:7
+            imagePullPolicy: IfNotPresent
+            volumeMounts:
+            - name: cache-volume
+              mountPath: /tmp/html
+              readOnly: false
+            args:
+            - /bin/sh
+            - -c
+            - >
+              find /tmp/html -mtime +3 -name *.ts* -print -delete &&
+              find /tmp/html -mtime +3 -name *.m3u8* -print -delete &&
+              find /tmp/html -mtime +3 -name *.flv.tmp -print -delete &&
+              find /tmp/html -mtime +3 -name *.mp4.tmp -print -delete &&
+              find /tmp/html -type d -empty -print -delete &&
+              echo "Done"
+          restartPolicy: Never
+EOF
+```
+
+> Remark: K8s的Cron表达式没有秒，格式是`分 时 日 月 星期`，比如`15 1 * * *`表示每天`01:15`执行。另外，一般
+
+> Remark: 注意find命令的`-nmin`和`-mtime`时间限制，是和`-name`绑定在一起的，所以每种文件用一个命令删除。
 
 Winlin 2020.02
