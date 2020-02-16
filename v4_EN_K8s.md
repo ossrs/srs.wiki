@@ -9,23 +9,23 @@
 
 Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-is-kubernetes) to build your SRS cluster?
 
-* Simple: It's really simple and convenient, let's figure it out by [QuickStart](v4_EN_K8s#quick-start).
+* Simple: It's really simple and convenient, let's figure it out by [QuickStart](#quick-start).
 * Declarative deployment: We declare a desired SRS cluster and it'll always be there, without starting and migrating service, watchdog and SLB configuration.
 * Expand easily: K8s allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
 * XXX: Coming soon...
 
 This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
-1. [Quick Start](v4_EN_K8s#quick-start): Deployment a SRS origin server in ACK.
-1. [Create K8s Cluster in ACK](v4_EN_K8s#create-k8s-in-ack): Create your own k8s cluster in ACK.
-1. [SRS Shares Volume with Nginx](v4_EN_K8s#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
-1. [SRS Edge Cluster for High Concurrency Streaming](v4_EN_K8s#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
-1. [SRS Origin Cluster for a Large Number of Streams](v4_EN_K8s#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
+1. [Quick Start](#quick-start): Deployment a SRS origin server in ACK.
+1. [Create K8s Cluster in ACK](#create-k8s-in-ack): Create your own k8s cluster in ACK.
+1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
+1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
+1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
 1. XXX: Coming soon...
 
 ## Quick Start
 
-Assumes you have access to a k8s cluster, you can easily create one in [Aliyun](v4_EN_K8s#create-k8s-in-ack), say the following command should succeed:
+Assumes you have access to a k8s cluster, you can easily create one in [Aliyun](#create-k8s-in-ack), say the following command should succeed:
 
 ```bash
 kubectl cluster-info
