@@ -21,8 +21,8 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
 1. [Useful Tips](#useful-tips)
-  1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
-  1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
+    1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
+    1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
 1. XXX: Coming soon...
 
 ## Quick Start

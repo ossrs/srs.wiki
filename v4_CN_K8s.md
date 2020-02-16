@@ -21,8 +21,8 @@
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
-  1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
-  1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
+    1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+    1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
 1. XXX: Coming soon...
 
 ## Quick Start
