@@ -25,19 +25,19 @@
 
 ## Quick Start
 
-假设你有一个k8s集群，如果没有可以从[阿里云ACK](v4_CN_K8s#create-k8s-in-ack)轻松创建，执行下面的命令应该是成功的：
+假设你有一个k8s集群（如果没有可以从[阿里云ACK](v4_CN_K8s#create-k8s-in-ack)轻松创建），执行下面的命令应该是成功的：
 
 ```bash
 kubectl cluster-info
 ```
 
-我们可以快速构建一个流媒体服务，尽管只有一个SRS源站，如下图所示。
+我们可以快速构建一个流媒体服务，尽管只有一个SRS源站。架构如下图所示。
 
 ![SRS: Single Origin Server](./images/ack-srs-single-origin2.png)
 
-在这个场景下，对比K8s和传统使用方式的差异：
+在这个场景下，对比K8s和传统部署方式的差异：
 
-| 对比 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8s | 说明 |
 | --- |  ---    |   ---   |  ---  |
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
@@ -251,9 +251,9 @@ kubectl cluster-info
 
 ![ACK: SRS Shares Volume with Nginx](./images/ack-srs-shares-volume-with-nginx.png)
 
-在这个场景下，对比K8s和传统使用方式的差异：
+在这个场景下，对比K8s和传统部署方式的差异：
 
-| 对比 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8s | 说明 |
 | --- |  ---    |   ---   |  ---  |
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
@@ -380,9 +380,9 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 
 ![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming2.png)
 
-在这个场景下，对比K8s和传统使用方式的差异：
+在这个场景下，对比K8s和传统部署方式的差异：
 
-| 对比 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8s | 说明 |
 | --- |  ---    |   ---   |  ---  |
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
@@ -669,9 +669,9 @@ EOF
 
 ![ACK: SRS Origin Cluster for a Large Number of Streams](./images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
 
-在这个场景下，对比K8s和传统使用方式的差异：
+在这个场景下，对比K8s和传统部署方式的差异：
 
-| 对比 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8s | 说明 |
 | --- |  ---    |   ---   |  ---  |
 | 申请ECS | 手动 | 自动 | 部署时，ECS需要手动申请，K8s自动申请 |
 | 安装包 | 脚本 | 镜像 | Docker方式更优，版本管理，可Cache |
