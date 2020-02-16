@@ -1135,4 +1135,55 @@ EOF
 
 > Remark: 注意find命令的`-nmin`和`-mtime`时间限制，是和`-name`绑定在一起的，所以每种文件用一个命令删除。
 
+目前ACK还不支持Job完成后自动清理，[ttlSecondsAfterFinished](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#clean-up-finished-jobs-automatically)，完成后的Pod还会留在系统。
+一个可选的办法，是启动一个Deployment后，用脚本循环执行，执行一次后等待1天：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cleanup
+  labels:
+    app: cleanup
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cleanup
+  template:
+    metadata:
+      labels:
+        app: cleanup
+    spec:
+      volumes:
+      - name: cache-volume
+        persistentVolumeClaim:
+          claimName: pvc-nas
+      containers:
+      - name: cleanup
+        image: centos:7
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /tmp/html
+          readOnly: false
+        args:
+        - /bin/sh
+        - -c
+        - >
+          while true; do
+            find /tmp/html -mtime +3 -name *.ts* -print -delete &&
+            find /tmp/html -mtime +3 -name *.m3u8* -print -delete &&
+            find /tmp/html -mtime +3 -name *.flv.tmp -print -delete &&
+            find /tmp/html -mtime +3 -name *.mp4.tmp -print -delete &&
+            find /tmp/html -type d -empty -print -delete &&
+            echo "[`date`] Cleanup done";
+            sleep 86400;
+          done
+EOF
+```
+
+> Note: 一天就是86400秒，注意避开业务高峰期执行。
+
 Winlin 2020.02
