@@ -33,7 +33,7 @@ kubectl cluster-info
 
 我们可以快速构建一个流媒体服务，尽管只有一个SRS源站。架构如下图所示。
 
-![SRS: Single Origin Server](./images/ack-srs-single-origin2.png)
+![SRS: Single Origin Server](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-single-origin2.png)
 
 在这个场景下，对比K8s和传统部署方式的差异：
 
@@ -140,7 +140,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
-![ACK: SRS Done](./images/ack-srs-done.png)
+![ACK: SRS Done](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-done.png)
 
 <a name="ack-srs-publish-demo-stream-to-origin"></a>
 
@@ -189,13 +189,13 @@ EOF
 * 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
 * 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
 
-![ACK: Create Cluster VPC and Switch](./images/ack-create-vpc.png)
+![ACK: Create Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-vpc.png)
 
 **Step 2:** [可选] 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
 
 * 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
 
-![ACK: Create Security Pair](./images/ack-security-pair.png)
+![ACK: Create Security Pair](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-security-pair.png)
 
 <a name="ack-create-cluster-pv-nas"></a>
 
@@ -207,28 +207,28 @@ EOF
 * VPC网络：请选择`srs-k8s-vpc`。
 * 交换机：请选择`srs-k8s-node`。
 
-![ACK: Create Cluster PV NAS Storage](./images/ack-create-cluster-pv-nas.png)
+![ACK: Create Cluster PV NAS Storage](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-cluster-pv-nas.png)
 
 **Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
 
 * 集群名称：`srs`
 * 地域：`华北3（张家口）`
 
-![ACK: Create Cluster in Zone](./images/ack-create-zone.png)
+![ACK: Create Cluster in Zone](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-zone.png)
 
 选择专有网络和Node(ECS)的交换机，也可以点新建创建。
 
-![ACK: Apply Cluster VPC and Switch](./images/ack-apply-vpc.png)
+![ACK: Apply Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-apply-vpc.png)
 
 选择Worker实例的类型和规格、创建的台数（默认3台）、镜像、密钥对。把相关组件都选择上，尤其是ApiServer公网访问。
 
-![ACK: Create Cluster Components](./images/ack-components.png)
+![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
 
 点`创建集群`，就可以成功创建K8s集群了。
 
 **Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
 
-![ACK: Setup Tool kubectl](./images/ack-kubectl.png)
+![ACK: Setup Tool kubectl](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-kubectl.png)
 
 配置好kubectl后，执行下面的命令应该是成功的：
 
@@ -249,7 +249,7 @@ kubectl cluster-info
 * SRS不支持HLS的鉴权。Nginx或其他Web框架，可以在用户访问HLS文件时，实现鉴权的逻辑。
 * SRS只支持HTTP/1.1部分协议。Nginx有更完善的HTTP功能，比如HTTP/2，完整的HTTP协议支持。
 
-![ACK: SRS Shares Volume with Nginx](./images/ack-srs-shares-volume-with-nginx.png)
+![ACK: SRS Shares Volume with Nginx](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-shares-volume-with-nginx.png)
 
 在这个场景下，对比K8s和传统部署方式的差异：
 
@@ -378,7 +378,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 * 可以使用多个Edge Cluster（只需要再加srs-edge-service就可以），对外用不同的SLB暴露，可以针对每个SLB限流，防止CDN之间互相干扰。这样能保证某些CDN是可用的，而不是Origin挂了后所有CDN都不可用。
 * 分离Origin关键业务，将下行流媒体分发业务交给Edge Cluster，Origin可以做切片、DVR、鉴权等关键业务，避免业务之间互相干扰。
 
-![ACK: SRS Edge Cluster for High Concurrency Streaming](./images/ack-srs-edge-cluster-for-high-concurrency-streaming2.png)
+![ACK: SRS Edge Cluster for High Concurrency Streaming](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-edge-cluster-for-high-concurrency-streaming2.png)
 
 在这个场景下，对比K8s和传统部署方式的差异：
 
@@ -667,7 +667,7 @@ EOF
 * 海量推流：单源站可以支持1000到3000路流，高码率的流支持的路数更少，有DVR和HLS时支持的路更少，源站集群有多个源站同时接收推流，可以支持10k~100k推流，参考[规格](https://github.com/ossrs/srs/issues/464#issuecomment-586550917)。
 * 复杂源站业务：源站除了支持推流和拉流，还有重要的功能是DVR、转码、转HLS，DVR和HLS涉及磁盘，转码涉及CPU，都是容易发生瓶颈的资源依赖，源站集群扩展能力更强。
 
-![ACK: SRS Origin Cluster for a Large Number of Streams](./images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
+![ACK: SRS Origin Cluster for a Large Number of Streams](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
 
 在这个场景下，对比K8s和传统部署方式的差异：
 
