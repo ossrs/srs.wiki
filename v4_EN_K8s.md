@@ -17,10 +17,12 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
 1. [Quick Start](#quick-start): Deployment a SRS origin server in ACK.
-1. [Create K8s Cluster in ACK](#create-k8s-in-ack): Create your own k8s cluster in ACK.
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
+1. [Useful Tips](#useful-tips)
+  1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
+  1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -136,11 +138,22 @@ Coming soon...
 
 Coming soon...
 
-## Create K8s in ACK
+## SRS Origin Cluster for a Large Number of Streams
 
 Coming soon...
 
-## SRS Origin Cluster for a Large Number of Streams
+## Useful Tips
+
+There are some useful tips for you.
+
+1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
+1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
+
+### Create K8s Cluster in ACK
+
+Coming soon...
+
+### Publish Demo Streams to SRS
 
 Coming soon...
 

@@ -17,10 +17,12 @@
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
 
 1. [Quick Start](#quick-start): 快速入门，在ACK中部署单SRS源站服务。
-1. [Create K8s Cluster in ACK](#create-k8s-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，Nginx分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
+1. [Useful Tips](#useful-tips): 补充的实用话题和场景
+  1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+  1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -141,102 +143,6 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
 ![ACK: SRS Done](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-done.png)
-
-<a name="ack-srs-publish-demo-stream-to-origin"></a>
-
-为了演示用，若存在源站服务`srs-origin-service`，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
-
-```bash
-cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: srs-demo-deploy
-  labels:
-    app: srs-demo
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: srs-demo
-  template:
-    metadata:
-      labels:
-        app: srs-demo
-    spec:
-      containers:
-      - name: encoder
-        image: ossrs/srs:encoder
-        imagePullPolicy: IfNotPresent
-        command: ["/bin/sh"]
-        args:
-        - "-c"
-        - >
-          while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
-              -c copy -f flv rtmp://srs-origin-service/live/livestream;
-            sleep 3;
-          done
-EOF
-```
-
-> Note: 可以创建多个应用推多个流，记得将推流域名改成你的嗯源站服务的名称。
-
-## Create K8s in ACK
-
-**Step 1:** [可选] 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
-
-* 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
-* 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
-
-![ACK: Create Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-vpc.png)
-
-**Step 2:** [可选] 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
-
-* 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
-
-![ACK: Create Security Pair](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-security-pair.png)
-
-<a name="ack-create-cluster-pv-nas"></a>
-
-**Step 3:** [可选] 创建源站集群使用的PV(Persistent Volume)持久化卷，可在[NAS](https://nasnext.console.aliyun.com/cn-zhangjiakou/filesystem)控制台`创建文件系统`。
-
-* 文件系统类型：可选择`通用型`，或者要求更快的速度可选择`极速型`。
-* 区域：请选择`华北3(张家口)`，千万注意别选错了，要和ACK集群在同一VPC中。
-* 协议类型：选择`NFS`。
-* VPC网络：请选择`srs-k8s-vpc`。
-* 交换机：请选择`srs-k8s-node`。
-
-![ACK: Create Cluster PV NAS Storage](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-cluster-pv-nas.png)
-
-**Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
-
-* 集群名称：`srs`
-* 地域：`华北3（张家口）`
-
-![ACK: Create Cluster in Zone](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-zone.png)
-
-选择专有网络和Node(ECS)的交换机，也可以点新建创建。
-
-![ACK: Apply Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-apply-vpc.png)
-
-选择Worker实例的类型和规格、创建的台数（默认3台）、镜像、密钥对。把相关组件都选择上，尤其是ApiServer公网访问。
-
-![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
-
-点`创建集群`，就可以成功创建K8s集群了。
-
-**Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
-
-![ACK: Setup Tool kubectl](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-kubectl.png)
-
-配置好kubectl后，执行下面的命令应该是成功的：
-
-```bash
-kubectl cluster-info
-```
-
-接下来，就可以创建SRS集群了，参考[QuickStart](#quick-start).
 
 ## SRS Shares Volume with Nginx
 
@@ -604,58 +510,6 @@ EOF
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
 > Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
-
-<a name="ack-srs-publish-demo-stream-to-edge"></a>
-
-集群中若已经有Edge(边缘)服务`srs-edge-service`，也可以创建无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
-
-```bash
-cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: srs-demo-deploy
-  labels:
-    app: srs-demo
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: srs-demo
-  template:
-    metadata:
-      labels:
-        app: srs-demo
-    spec:
-      containers:
-      - name: livestream
-        image: ossrs/srs:encoder
-        imagePullPolicy: IfNotPresent
-        command: ["/bin/sh"]
-        args:
-        - "-c"
-        - >
-          while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
-              -f flv rtmp://srs-edge-service/live/livestream && continue;
-            sleep 3;
-          done
-      - name: avatar
-        image: ossrs/srs:encoder
-        imagePullPolicy: IfNotPresent
-        command: ["/bin/sh"]
-        args:
-        - "-c"
-        - >
-          while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
-              -f flv rtmp://srs-edge-service/live/avatar && continue;
-            sleep 3;
-          done
-EOF
-```
-
-> Note: 若存在源站服务，可以直接推源站，参考[to origin](#ack-srs-publish-demo-stream-to-origin)。
 
 ## SRS Origin Cluster for a Large Number of Streams
 
@@ -1038,5 +892,162 @@ EOF
 * 第2个源站，Deployment命名为`srs-origin-2-deploy`，ClusterIP服务命名为`srs-origin-2`。
 * 源站配置改成`coworkers srs-origin-0 srs-origin-1 srs-origin-2;`。
 * 边缘配置改成`origin srs-origin-0 srs-origin-1 srs-origin-2;`。
+
+## Useful Tips
+
+本章补充了一些比较实用的话题，以及前面章节用到的一些工具和场景。
+
+1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
+
+### Create K8s Cluster in ACK
+
+**Step 1:** [可选] 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
+
+* 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
+* 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
+
+![ACK: Create Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-vpc.png)
+
+**Step 2:** [可选] 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
+
+* 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
+
+![ACK: Create Security Pair](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-security-pair.png)
+
+<a name="ack-create-cluster-pv-nas"></a>
+
+**Step 3:** [可选] 创建源站集群使用的PV(Persistent Volume)持久化卷，可在[NAS](https://nasnext.console.aliyun.com/cn-zhangjiakou/filesystem)控制台`创建文件系统`。
+
+* 文件系统类型：可选择`通用型`，或者要求更快的速度可选择`极速型`。
+* 区域：请选择`华北3(张家口)`，千万注意别选错了，要和ACK集群在同一VPC中。
+* 协议类型：选择`NFS`。
+* VPC网络：请选择`srs-k8s-vpc`。
+* 交换机：请选择`srs-k8s-node`。
+
+![ACK: Create Cluster PV NAS Storage](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-cluster-pv-nas.png)
+
+**Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
+
+* 集群名称：`srs`
+* 地域：`华北3（张家口）`
+
+![ACK: Create Cluster in Zone](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-zone.png)
+
+选择专有网络和Node(ECS)的交换机，也可以点新建创建。
+
+![ACK: Apply Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-apply-vpc.png)
+
+选择Worker实例的类型和规格、创建的台数（默认3台）、镜像、密钥对。把相关组件都选择上，尤其是ApiServer公网访问。
+
+![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
+
+点`创建集群`，就可以成功创建K8s集群了。
+
+**Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
+
+![ACK: Setup Tool kubectl](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-kubectl.png)
+
+配置好kubectl后，执行下面的命令应该是成功的：
+
+```bash
+kubectl cluster-info
+```
+
+接下来，就可以创建SRS集群了，参考[QuickStart](#quick-start).
+
+### Publish Demo Streams to SRS
+
+<a name="ack-srs-publish-demo-stream-to-origin"></a>
+
+为了演示用，若存在源站服务`srs-origin-service`，也可以创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS源站：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-demo-deploy
+  labels:
+    app: srs-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-demo
+  template:
+    metadata:
+      labels:
+        app: srs-demo
+    spec:
+      containers:
+      - name: encoder
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
+              -c copy -f flv rtmp://srs-origin-service/live/livestream;
+            sleep 3;
+          done
+EOF
+```
+
+> Note: 可以创建多个应用推多个流，记得将推流域名改成你的嗯源站服务的名称。
+
+<a name="ack-srs-publish-demo-stream-to-edge"></a>
+
+集群中若已经有Edge(边缘)服务`srs-edge-service`，也可以创建无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，推流到SRS边缘：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-demo-deploy
+  labels:
+    app: srs-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-demo
+  template:
+    metadata:
+      labels:
+        app: srs-demo
+    spec:
+      containers:
+      - name: livestream
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+              -f flv rtmp://srs-edge-service/live/livestream && continue;
+            sleep 3;
+          done
+      - name: avatar
+        image: ossrs/srs:encoder
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+        - "-c"
+        - >
+          while true; do
+            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+              -f flv rtmp://srs-edge-service/live/avatar && continue;
+            sleep 3;
+          done
+EOF
+```
+
+> Note: 若存在源站服务，可以直接推源站，参考[to origin](#ack-srs-publish-demo-stream-to-origin)。
 
 Winlin 2020.02
