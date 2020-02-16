@@ -18,9 +18,9 @@
 
 1. [Quick Start](v4_CN_K8s#quick-start): 在ACK中部署单SRS源站服务。
 1. [Create K8s Cluster in ACK](v4_CN_K8s#create-k8s-in-ack): 在ACK创建你的K8s集群。
-1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作，比如：SRS分发RTMP/HTTP-FLV等流协议，并生成HLS切片到共享Volume，Nginx读取并分发HLS。
-1. [SRS Edge Cluster for High Concurrency Streaming](v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，在SLB下自动扩容和更新。
-1. [SRS Origin Cluster for a Large Number of Streams](v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，以及流的灾备。
+1. [SRS Shares Volume with Nginx](v4_CN_K8s#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，并生成HLS切片到共享Volume，Nginx读取并分发HLS。
+1. [SRS Edge Cluster for High Concurrency Streaming](v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
+1. [SRS Origin Cluster for a Large Number of Streams](v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. XXX: Coming soon...
 
 ## Quick Start
