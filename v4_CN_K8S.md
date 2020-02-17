@@ -611,6 +611,7 @@ EOF
 * `srs-origin-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Origin Server使用的配置文件。
 * `socs`: 创建一个Headless服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service/#headless-services)，基于Headless Service提供Origin服务，每个Origin都有自己的服务地址，例如`srs-origin-0.socs`，供内部Edge Server调用。
 * `srs-origin`: 创建一个有状态应用[k8s StatefulSet](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，运行SRS Origin Cluster，HLS写入共享存储PV。
+* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`statefulset.kubernetes.io/pod-name: srs-origin-0`。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -732,7 +733,6 @@ EOF
 
 * `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
 * `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
-* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`statefulset.kubernetes.io/pod-name: srs-origin-0`。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -917,11 +917,20 @@ EOF
 
 这里我们选择的是有状态集群方式，也可以选择以无状态应用(Deployment)方式部署源站，区别在于每个源站都需要创建一个Deployment和Service，参考[源站集群部署方式](https://github.com/ossrs/srs/issues/464#issuecomment-586550787)，例如：
 
+| 对比项 | 无状态源站集群 | 有状态源站集群 |
+| --- |       -----    |    ----      |
+| 部署 | 容易，源站只需要创建一个StatefulSet和Service | 复杂，需要几个源站就需要创建几个应用 |
+| 规模 | <30节点，需要将节点写入源站和边缘配置 | <10节点，需要将节点写入源站和边缘配置 |
+| 更新 | 简单，直接修改镜像更新Pod | 复杂，需要再创建源站同等数量的应用，几个源站就几个应用 |
+| 灰度 | 不支持，更新时断流有重推 | 支持灰度，可手动灰度指定的机器，<br/>更新时断流有重推 |
+
 * 第0个源站，Deployment命名为`srs-origin-0-deploy`，ClusterIP服务命名为`srs-origin-0`。
 * 第1个源站，Deployment命名为`srs-origin-1-deploy`，ClusterIP服务命名为`srs-origin-1`。
 * 第2个源站，Deployment命名为`srs-origin-2-deploy`，ClusterIP服务命名为`srs-origin-2`。
 * 源站配置改成`coworkers srs-origin-0 srs-origin-1 srs-origin-2;`。
 * 边缘配置改成`origin srs-origin-0 srs-origin-1 srs-origin-2;`。
+* 灰度时，可以手动更改某些源站的镜像版本，出现问题手动回滚，不适合较多机器的情况。
+* 更新和回滚时，都会造成源站重启，由于有边缘作为代理，所以用户不会中断，但边缘会有重试，用户可能会有感知。
 
 ## Useful Tips
 
@@ -1246,3 +1255,7 @@ spec:
 > Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8S Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
 
 Winlin 2020.02
+
+
+
+
