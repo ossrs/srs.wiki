@@ -1,17 +1,17 @@
-**[HOME](Home) > [EN](v4_EN_Home) > [K8s](#)**
+**[HOME](Home) > [EN](v4_EN_Home) > [K8S](#)**
 
-# K8s
+# K8S
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_K8s)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_K8S)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-> Cloud+Docker+K8s enable everyone to build live video streaming cluster and service.
+> Cloud+Docker+K8S enable everyone to build live video streaming cluster and service.
 
 Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-is-kubernetes) to build your SRS cluster?
 
 * Simple: It's really simple and convenient, let's figure it out by [QuickStart](#quick-start).
 * Declarative deployment: We declare a desired SRS cluster and it'll always be there, without starting and migrating service, watchdog and SLB configuration.
-* Expand easily: K8s allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
+* Expand easily: K8S allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
 * XXX: Coming soon...
 
 This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
@@ -21,7 +21,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
 1. [Useful Tips](#useful-tips)
-    1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
+    1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): Remove the temporary files for DVR/HLS.
 1. XXX: Coming soon...
@@ -111,7 +111,7 @@ metadata:
     service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2xxyfvpao868wzfvcmx7b
 ```
 
-> Remark: The SLB should be in the same VPC with your K8s cluster.
+> Remark: The SLB should be in the same VPC with your K8S cluster.
 
 **Step 3:** Done, you could get the EIP and play with SRS now.
 
@@ -147,10 +147,10 @@ Coming soon...
 
 There are some useful tips for you.
 
-1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
+1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
 
-### Create K8s Cluster in ACK
+### Create K8S Cluster in ACK
 
 Coming soon...
 

@@ -1,17 +1,17 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [K8s](#)**
+**[HOME](Home) > [CN](v4_CN_Home) > [K8S](#)**
 
-# K8s
+# K8S
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_K8s)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_K8S)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-> 流媒体服务和流媒体服务器的关键差异是什么？高效的运维能力是其中极其关键的差异之一，云计算+Docker+K8s让开源项目也能拥有这种能力，让每个人都能具备互联网流媒体服务能力，正如：旧时王谢堂前燕，飞入寻常百姓家！
+> 流媒体服务和流媒体服务器的关键差异是什么？高效的运维能力是其中极其关键的差异之一，云计算+Docker+K8S让开源项目也能拥有这种能力，让每个人都能具备互联网流媒体服务能力，正如：旧时王谢堂前燕，飞入寻常百姓家！
 
 为何要用[k8s](https://docs.kubernetes.io/zh/docs/concepts/overview/what-is-kubernetes)部署SRS集群？
 
 * Simple(简单有效): 这玩意儿真的非常简单、高效便捷、直击服务部署和维护的痛点。羽扇纶巾，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
-* Expand easily(扩容很容易): K8s可以自动扩容底层基础设施，例如可通过[ESS](https://essnew.console.aliyun.com/)自动，而业务集群(如SRS Edge)通过修改Pod数量(或根据策略)实现扩容。
+* Expand easily(扩容很容易): K8S可以自动扩容底层基础设施，例如可通过[ESS](https://essnew.console.aliyun.com/)自动，而业务集群(如SRS Edge)通过修改Pod数量(或根据策略)实现扩容。
 * XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
@@ -21,7 +21,7 @@
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
-    1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+    1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群，我们基于ACK构建流媒体服务。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 1. XXX: Coming soon...
@@ -34,16 +34,16 @@
 kubectl cluster-info
 ```
 
-基于K8s，我们可以快速构建一个流媒体服务，尽管只有一个SRS源站。
+基于K8S，我们可以快速构建一个流媒体服务，尽管只有一个SRS源站。
 
-在这个场景下，对比K8s和传统部署方式的差异：
+在这个场景下，对比K8S和传统部署方式的差异：
 
-| 对比项 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8S | 说明 |
 | --- |  ---    |   ---   |  ---  |
-| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8s自动购买需要的资源比如ECS、SLB和EIP等 |
+| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8S自动购买需要的资源比如ECS、SLB和EIP等 |
 | 部署 | 安装包 | 镜像 | Docker镜像可回滚(镜像不变性)，开发和生产环境一致，可Cache，<br/>高效率和高密度，高可移植性，资源隔离可预测程序性能 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 迁移 | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8S需要手动安装，<br/>K8S自动管理和拉起服务 |
+| 迁移 | 手动 | 自动 | ECS更换时，非K8S需要手动申请，修改SLB，安装服务，<br/>K8S自动迁移服务，更新SLB配置监听和保活等 |
 
 实现该场景的架构图如下所示：
 
@@ -125,9 +125,9 @@ metadata:
     service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
 ```
 
-> Note：购买时注意选择SLB的VPC，要和K8s集群在一个VPC下面。
+> Note：购买时注意选择SLB的VPC，要和K8S集群在一个VPC下面。
 
-> Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8s Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
+> Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8S Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
 
 **Step 3:** 大功告成。查询服务的EIP地址，你就可以推拉流了。
 
@@ -149,7 +149,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 
 ## SRS Shares Volume with Nginx
 
-本章描述了基于K8s，SRS如何和Nginx配合提供更丰富的HTTP服务。
+本章描述了基于K8S，SRS如何和Nginx配合提供更丰富的HTTP服务。
 
 我们可以用SRS分发RTMP和HTTP-FLV等流媒体，并生成HLS切片到共享Volume，然后Nginx读取Volume并分发HLS。当然SRS也可以直接分发HLS切片，之所以用Nginx，这个场景可以用在：
 
@@ -158,14 +158,14 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 * SRS不支持HLS的鉴权。Nginx或其他Web框架，可以在用户访问HLS文件时，实现鉴权的逻辑。
 * SRS只支持HTTP/1.1部分协议。Nginx有更完善的HTTP功能，比如HTTP/2，完整的HTTP协议支持。
 
-在这个场景下，对比K8s和传统部署方式的差异：
+在这个场景下，对比K8S和传统部署方式的差异：
 
-| 对比项 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8S | 说明 |
 | --- |  ---    |   ---   |  ---  |
-| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8s自动购买需要的资源比如ECS、SLB和EIP等 |
+| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8S自动购买需要的资源比如ECS、SLB和EIP等 |
 | 部署 | 安装包 | 镜像 | Docker镜像可回滚(镜像不变性)，开发和生产环境一致，可Cache，<br/>高效率和高密度，高可移植性，资源隔离可预测程序性能 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 迁移 | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8S需要手动安装，<br/>K8S自动管理和拉起服务 |
+| 迁移 | 手动 | 自动 | ECS更换时，非K8S需要手动申请，修改SLB，安装服务，<br/>K8S自动迁移服务，更新SLB配置监听和保活等 |
 
 实现该场景的架构图如下所示：
 
@@ -283,7 +283,7 @@ EOF
 
 ## SRS Edge Cluster for High Concurrency Streaming
 
-本章描述了基于K8s，如何构建Edge Cluster实现高并发流媒体播放。
+本章描述了基于K8S，如何构建Edge Cluster实现高并发流媒体播放。
 
 Edge Cluster实现了合并回源，对于某一路流，不管有多少客户端播放，Edge Server都只会从Origin Server取一路流，这样可以通过扩展Edge Cluster来增加支持的播放能力，也就是CDN网络具备的重要能力：高并发。
 
@@ -295,18 +295,18 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 * 可以使用多个Edge Cluster（只需要再加srs-edge-service就可以），对外用不同的SLB暴露，可以针对每个SLB限流，防止CDN之间互相干扰。这样能保证某些CDN是可用的，而不是Origin挂了后所有CDN都不可用。
 * 分离Origin关键业务，将下行流媒体分发业务交给Edge Cluster，Origin可以做切片、DVR、鉴权等关键业务，避免业务之间互相干扰。
 
-在这个场景下，对比K8s和传统部署方式的差异：
+在这个场景下，对比K8S和传统部署方式的差异：
 
-| 对比项 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8S | 说明 |
 | --- |  ---    |   ---   |  ---  |
-| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8s自动购买需要的资源比如ECS、SLB和EIP等 |
+| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8S自动购买需要的资源比如ECS、SLB和EIP等 |
 | 部署 | 安装包 | 镜像 | Docker镜像可回滚(镜像不变性)，开发和生产环境一致，可Cache，<br/>高效率和高密度，高可移植性，资源隔离可预测程序性能 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 迁移 | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
-| 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
-| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可(也可自动扩容) |
-| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s自动通知边缘和自动发现 |
-| SLB | 手动 | 自动 | 新增Edge时，ECS需要手动更新SLB配置，<br/>K8s自动更新SLB配置 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8S需要手动安装，<br/>K8S自动管理和拉起服务 |
+| 迁移 | 手动 | 自动 | ECS更换时，非K8S需要手动申请，修改SLB，安装服务，<br/>K8S自动迁移服务，更新SLB配置监听和保活等 |
+| 配置 | 文件 | Volume | ECS需要手动管理配置；K8S配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时不用变更 |
+| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8S只需要修改Replicas数目即可(也可自动扩容) |
+| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8S自动通知边缘和自动发现 |
+| SLB | 手动 | 自动 | 新增Edge时，ECS需要手动更新SLB配置，<br/>K8S自动更新SLB配置 |
 
 实现该场景的架构图如下所示：
 
@@ -532,7 +532,7 @@ EOF
 
 ## SRS Origin Cluster for a Large Number of Streams
 
-本章描述了基于K8s，如何构建Origin Cluster支持超多推流场景。
+本章描述了基于K8S，如何构建Origin Cluster支持超多推流场景。
 
 [Origin Cluster](v3_CN_OriginCluster)通过配置其他源站的信息，在本源站没有流时查询到流的位置，通过RTMP 302定向到指定源站，具体原理可以参考[#464](https://github.com/ossrs/srs/issues/464)。主要应用场景如下：
 
@@ -540,19 +540,19 @@ EOF
 * 海量推流：单源站可以支持1000到3000路流，高码率的流支持的路数更少，有DVR和HLS时支持的路更少，源站集群有多个源站同时接收推流，可以支持10k~100k推流，参考[规格](https://github.com/ossrs/srs/issues/464#issuecomment-586550917)。
 * 复杂源站业务：源站除了支持推流和拉流，还有重要的功能是DVR、转码、转HLS，DVR和HLS涉及磁盘，转码涉及CPU，都是容易发生瓶颈的资源依赖，源站集群扩展能力更强。
 
-在这个场景下，对比K8s和传统部署方式的差异：
+在这个场景下，对比K8S和传统部署方式的差异：
 
-| 对比项 | ECS | K8s | 说明 |
+| 对比项 | ECS | K8S | 说明 |
 | --- |  ---    |   ---   |  ---  |
-| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8s自动购买需要的资源比如ECS、SLB和EIP等 |
+| 资源 | 手动 | 自动 | 部署时，传统方式需要手动购买相关资源，<br/>K8S自动购买需要的资源比如ECS、SLB和EIP等 |
 | 部署 | 安装包 | 镜像 | Docker镜像可回滚(镜像不变性)，开发和生产环境一致，可Cache，<br/>高效率和高密度，高可移植性，资源隔离可预测程序性能 |
-| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8s需要手动安装，<br/>K8s自动管理和拉起服务 |
-| 迁移 | 手动 | 自动 | ECS更换时，非K8s需要手动申请，修改SLB，安装服务，<br/>K8s自动迁移服务，更新SLB配置监听和保活等 |
-| 配置 | 文件 | Volume | ECS需要手动管理配置；K8s配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时源站手动更新自动推送，<br/>边缘扩容自动更新 |
-| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8s只需要修改Replicas数目即可(也可自动扩容) |
-| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8s在迁移源站Pod时会保持，或自动更新 |
-| SLB | 手动 | 自动 | 新增Origin时，ECS需要手动安装和更新配置，<br/>K8s自动安装，手动更新但自动推送配置 |
-| 存储 | 手动 | 自动 | 扩容存储时，ECS需要手动安装和更新，<br/>K8s会自动更新，不影响业务 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8S需要手动安装，<br/>K8S自动管理和拉起服务 |
+| 迁移 | 手动 | 自动 | ECS更换时，非K8S需要手动申请，修改SLB，安装服务，<br/>K8S自动迁移服务，更新SLB配置监听和保活等 |
+| 配置 | 文件 | Volume | ECS需要手动管理配置；K8S配置在ConfigMap，<br/>通过Volume挂载为配置文件，扩容时源站手动更新自动推送，<br/>边缘扩容自动更新 |
+| 扩容 | 手动 | 自动 | 需要新开进程时，ECS需要申请部署和配置，<br/>K8S只需要修改Replicas数目即可(也可自动扩容) |
+| 发现 | 手动 | 自动 | Origin变更IP时，ECS需要手动修改配置，<br/>K8S在迁移源站Pod时会保持，或自动更新 |
+| SLB | 手动 | 自动 | 新增Origin时，ECS需要手动安装和更新配置，<br/>K8S自动安装，手动更新但自动推送配置 |
+| 存储 | 手动 | 自动 | 扩容存储时，ECS需要手动安装和更新，<br/>K8S会自动更新，不影响业务 |
 
 实现该场景的架构图如下所示：
 
@@ -924,11 +924,11 @@ EOF
 
 本章补充了一些比较实用的话题，以及前面章节用到的一些工具和场景。
 
-1. [Create K8s Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8s集群，我们基于ACK构建流媒体服务。
+1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群，我们基于ACK构建流媒体服务。
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
 1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 
-### Create K8s Cluster in ACK
+### Create K8S Cluster in ACK
 
 **Step 1:** [可选] 创建k8s集群用的专有网络[VPC](https://vpc.console.aliyun.com/vpc/cn-zhangjiakou/vpcs/new)和交换机。
 
@@ -955,7 +955,7 @@ EOF
 
 ![ACK: Create Cluster PV NAS Storage](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-cluster-pv-nas.png)
 
-**Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8s托管集群。
+**Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8S托管集群。
 
 * 集群名称：`srs`
 * 地域：`华北3（张家口）`
@@ -970,7 +970,7 @@ EOF
 
 ![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
 
-点`创建集群`，就可以成功创建K8s集群了。
+点`创建集群`，就可以成功创建K8S集群了。
 
 **Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
 
@@ -1080,7 +1080,7 @@ EOF
 
 ### Cleanup For DVR/HLS Temporary Files
 
-可以开启一个[K8s CronJob](https://v1-14.docs.kubernetes.io/docs/tasks/job/automated-tasks-with-cron-jobs/)定期清理存储的临时文件：
+可以开启一个[K8S CronJob](https://v1-14.docs.kubernetes.io/docs/tasks/job/automated-tasks-with-cron-jobs/)定期清理存储的临时文件：
 
 1. 若开启了HLS，推流结束后最后几个切片还会继续存在，当然也可以开启`hls_dispose`清理。
 1. SRS重启或Crash后，可能有临时文件不会被清理，会不断累积。
@@ -1091,7 +1091,7 @@ EOF
 1. 只清理3天前的，3天之内的文件可以暂时不用管。
 1. 扩展名为`*.ts*`或`*.m3u8*`或`*.flv.tmp`或`*.mp4.tmp`文件。
 1. 清理空目录，空目录一般不影响正常功能，清理不会出现问题。
-1. 每天凌晨1点运行清理任务，时间是按K8s集群时间，一般国内是北京时间。
+1. 每天凌晨1点运行清理任务，时间是按K8S集群时间，一般国内是北京时间。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -1131,7 +1131,7 @@ spec:
 EOF
 ```
 
-> Remark: K8s的Cron表达式没有秒，格式是`分 时 日 月 星期`，比如`15 1 * * *`表示每天`01:15`执行。另外，一般
+> Remark: K8S的Cron表达式没有秒，格式是`分 时 日 月 星期`，比如`15 1 * * *`表示每天`01:15`执行。另外，一般
 
 > Remark: 注意find命令的`-nmin`和`-mtime`时间限制，是和`-name`绑定在一起的，所以每种文件用一个命令删除。
 
