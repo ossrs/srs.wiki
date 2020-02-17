@@ -21,9 +21,9 @@
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
-    1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群，我们基于ACK构建流媒体服务。
+    1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
-    1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
+    1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期，比如每天凌晨1点，清理临时文件。
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
 1. XXX: Coming soon...
 
@@ -217,7 +217,9 @@ EOF
 
 > Note: Nginx的默认目录是`/usr/share/nginx/html`，若不是请改成你自己的目录。
 
-> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+> Note: SRS和Nginx挂载了[emptyDir Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)共享HLS文件，默认是空目录，会随着Pod的销毁而清空。
+
+> Note: 由于共享目录是空目录，我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
 
 **Step 2:** 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，使用SLB对外提供流媒体服务：
 
@@ -250,6 +252,8 @@ spec:
     targetPort: 8080
 EOF
 ```
+
+> Note: 我们通过Service暴露端口，对外提供服务，其中RTMP(1935)/FLV(8080)/API(1985)由SRS提供服务，HLS(80)由Nginx提供服务。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
@@ -396,11 +400,13 @@ spec:
 EOF
 ```
 
-> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+> Note: Origin Server在集群内部提供流媒体源站服务，他的服务类型为ClusterIP，内部域名为`srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
 
-> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-service`，Edge Server会通过该域名连接到Origin Server。
+> Note: SRS和Nginx挂载了[emptyDir Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)共享HLS文件，默认是空目录，会随着Pod的销毁而清空。
 
-> Note: Nginx通过Shared Volume读取SRS Origin生成的切片，对外提供HLS服务。
+> Note: 由于共享目录是空目录，我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
+
+> Note: 服务`srs-http-service`暴露的是Nginx(80)端口，对外提供HLS服务；以及SRS(1985)端口，对外提供API服务。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
@@ -495,7 +501,11 @@ spec:
 EOF
 ```
 
-> Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
+> Note: 我们将Edge Server的配置存储在[ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/)中，名称为`srs-edge-config`，然后将[ConfigMap挂载](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#configmap)为配置文件`/usr/local/srs/conf/srs.conf`，其中`srs.conf`是在ConfigMap的配置项名称。
+
+> Note: Edge Server读取配置文件，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
+
+> Note: 服务`srs-edge-service`暴露的是SRS的1935端口，对外提供RTMP服务；以及SRS的8080端口，对外提供HTTP-FLV服务。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
@@ -594,14 +604,13 @@ EOF
 
 > Note: 请将上面的挂载点(PV server)替换成你的。
 
+> Note: SRS和Nginx使用`pvc-nas`描述自己的存储需求，K8S会绑定和分配存储`pv-nas`。
+
 **Step 2:** 创建SRS源站集群和Nginx源站应用和服务。
 
 * `srs-origin-config`: 创建一个配置[k8s ConfigMap](https://v1-14.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#understanding-configmaps-and-pods)，存储了SRS Origin Server使用的配置文件。
 * `socs`: 创建一个Headless服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service/#headless-services)，基于Headless Service提供Origin服务，每个Origin都有自己的服务地址，例如`srs-origin-0.socs`，供内部Edge Server调用。
 * `srs-origin`: 创建一个有状态应用[k8s StatefulSet](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，运行SRS Origin Cluster，HLS写入共享存储PV。
-* `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
-* `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
-* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`statefulset.kubernetes.io/pod-name: srs-origin-0`。
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -694,6 +703,40 @@ spec:
 
 ---
 
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-api-service
+spec:
+  type: LoadBalancer
+  selector:
+    statefulset.kubernetes.io/pod-name: srs-origin-0
+  ports:
+  - name: srs-api-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
+
+EOF
+```
+
+> Note: 配置存储在ConfigMap中`srs-origin-config`，会被以Volume方式挂载成配置文件`/usr/local/srs/conf/srs.conf`。
+
+> Remark: 源站集群配置，需要配置各个源站的服务地址也就是域名。假设SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.socs`和`srs-origin-1.socs`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.socs`。
+
+> Note: Origin Server在集群内部提供流媒体源站服务，以有状态服务方式提供名字为`socs`，每个源站会自动分配内部域名，内部域名为`srs-origin-0.socs`和`srs-origin-1.socs`，Edge Server会配置这些域名连接到Origin Server。
+
+> Note: 源站对外提供API服务`srs-api-service`，我们选择第一个源站对外提供API服务，实际上源站集群需要改进这点，参考[#1607](https://github.com/ossrs/srs/issues/1607#issuecomment-586549464)。
+
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
+
+* `nginx-origin-deploy`: 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行Nginx，将SRS静态文件写入PV，从共享存储PV读取HLS和静态文件。
+* `srs-http-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，Nginx对外提供HLS服务。
+* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`statefulset.kubernetes.io/pod-name: srs-origin-0`。
+
+```bash
+cat <<EOF | kubectl apply -f -
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -755,30 +798,10 @@ spec:
     port: 80
     protocol: TCP
     targetPort: 80
-
----
-
-apiVersion: v1
-kind: Service
-metadata:
-  name: srs-api-service
-spec:
-  type: LoadBalancer
-  selector:
-    statefulset.kubernetes.io/pod-name: srs-origin-0
-  ports:
-  - name: srs-api-service-1985-1985
-    port: 1985
-    protocol: TCP
-    targetPort: 1985
 EOF
 ```
 
-> Remark: 假设SRS源站有状态服务`srs-origin`配置的Replicas为2，则会生成两个源站`srs-origin-0.socs`和`srs-origin-1.socs`，若新增了源站比如Replicas为3，则需要在配置中加上`srs-origin-2.socs`。
-
-> Remark: 我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
-
-> Note: Origin Server在集群内部提供流媒体源站服务，内部域名为`srs-origin-0.socs`和`srs-origin-1.socs`，Edge Server会通过该域名连接到Origin Server。
+> Note: 由于共享目录是空目录，我们启动了一个`srs-cp-files`的container，拷贝SRS默认的文件，参考[#1603](https://github.com/ossrs/srs/issues/1603).
 
 > Note: Nginx通过Shared Volume(PV)读取SRS Origin生成的切片，对外提供HLS服务。
 
