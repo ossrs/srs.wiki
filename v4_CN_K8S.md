@@ -12,6 +12,7 @@
 * Simple(简单有效): 这玩意儿真的非常简单、高效便捷、直击服务部署和维护的痛点。羽扇纶巾，谈笑间强撸灰飞湮灭，不信一起来看[QuickStart](#quick-start).
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
 * Expand easily(扩容很容易): K8S可以自动扩容底层基础设施，例如可通过[ESS](https://essnew.console.aliyun.com/)自动，而业务集群(如SRS Edge)通过修改Pod数量(或根据策略)实现扩容。
+* Rolling Update(滚动式更新): K8S可以在不中断服务的前提下，实现服务的更新、回滚和灰度发布，这是提供稳定可靠高效服务的大杀器，总不能每次更新就被用户投诉吧？总不能每次都半夜三更提心吊胆吧？
 * XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
@@ -20,6 +21,7 @@
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，Nginx分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
+1. [SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime): 如何在不中断服务的前提下，实现SRS集群的更新、回滚和灰度发布。
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
     1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
@@ -931,6 +933,12 @@ EOF
 * 边缘配置改成`origin srs-origin-0 srs-origin-1 srs-origin-2;`。
 * 灰度时，可以手动更改某些源站的镜像版本，出现问题手动回滚，不适合较多机器的情况。
 * 更新和回滚时，都会造成源站重启，由于有边缘作为代理，所以用户不会中断，但边缘会有重试，用户可能会有感知。
+
+> Note: 关于Rolling Update，参考[SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime)。
+
+## SRS Cluster Update, Rollback, Gray Release with Zero Downtime
+
+Coming soon...
 
 ## Useful Tips
 

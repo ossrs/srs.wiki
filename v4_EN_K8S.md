@@ -12,6 +12,7 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 * Simple: It's really simple and convenient, let's figure it out by [QuickStart](#quick-start).
 * Declarative deployment: We declare a desired SRS cluster and it'll always be there, without starting and migrating service, watchdog and SLB configuration.
 * Expand easily: K8S allows you to expand infrastructure automatically, and you can expand your business cluster easily by change the number of Pods.
+* Rolling Update: K8S allows deployment update, rollback and gray release with zero downtime.
 * XXX: Coming soon...
 
 This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
@@ -20,6 +21,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS origin cluster is designed to serve a large number of streams.
+1. [SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime): K8S allows deployment update, rollback and gray release with zero downtime.
 1. [Useful Tips](#useful-tips)
     1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
@@ -141,6 +143,10 @@ Coming soon...
 Coming soon...
 
 ## SRS Origin Cluster for a Large Number of Streams
+
+Coming soon...
+
+## SRS Cluster Update, Rollback, Gray Release with Zero Downtime
 
 Coming soon...
 
