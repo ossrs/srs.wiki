@@ -24,6 +24,7 @@
     1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群，我们基于ACK构建流媒体服务。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
+    1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -108,26 +109,7 @@ spec:
 EOF
 ```
 
-<a name="ack-srs-buy-slb-eip"></a>
-
-这里我们配置的是自动创建SLB和EIP，你也可以选择从[Aliyun](https://package-buy.aliyun.com/?planId=1018110001137801)组合购买，比如：
-
-* [SLB](https://www.aliyun.com/product/slb) ID: `lb-2zetmjpao868s9yzvr5ld`
-* [EIP](https://www.aliyun.com/product/eip): `28.170.32.118`
-
-然后可以在创建服务时，指定你自己购买的内网SLB：
-
-```
-metadata:
-  annotations:
-    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
-    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
-    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
-```
-
-> Note：购买时注意选择SLB的VPC，要和K8S集群在一个VPC下面。
-
-> Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8S Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
 
 **Step 3:** 大功告成。查询服务的EIP地址，你就可以推拉流了。
 
@@ -927,6 +909,7 @@ EOF
 1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群，我们基于ACK构建流媒体服务。
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
 1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
+1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
 
 ### Create K8S Cluster in ACK
 
@@ -1185,5 +1168,60 @@ EOF
 ```
 
 > Note: 一天就是86400秒，注意避开业务高峰期执行。
+
+<a name="ack-srs-buy-slb-eip"></a>
+
+### Use One SLB and EIP for All Streaming Service
+
+在例子中，我们默认配置的是自动创建SLB和EIP，这会导致对外提供的EIP是不一样的，比如RTMP/HTTP-FLV是一个EIP，HLS是另外一个IP。
+
+为了使用一个EIP对外提供服务，我们必须在创建Service时指定SLB，这需要一个已经存在的内网SLB（绑定了EIP），你可以从[Aliyun](https://package-buy.aliyun.com/?planId=1018110001137801)组合购买，比如：
+
+* [SLB](https://www.aliyun.com/product/slb) ID: `lb-2zetmjpao868s9yzvr5ld`
+* [EIP](https://www.aliyun.com/product/eip): `28.170.32.118`
+
+然后可以在创建服务时，通过指定Service的`metadata.annotations`，指定你自己购买的内网SLB：
+
+```
+metadata:
+  annotations:
+    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
+    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
+```
+
+例如，我们以[Quick Start](#quick-start)为例，可以修改Service如下：
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
+    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
+    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
+  name: srs-origin-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: srs
+  ports:
+  - name: srs-origin-service-1935-1935
+    port: 1935
+    protocol: TCP
+    targetPort: 1935
+  - name: srs-origin-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
+  - name: srs-origin-service-8080-8080
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+```
+
+> Note：购买时注意选择SLB的VPC，要和K8S集群在一个VPC下面。
+
+> Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8S Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
 
 Winlin 2020.02
