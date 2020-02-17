@@ -29,7 +29,7 @@
 
 ## Quick Start
 
-假设你有一个k8s集群（如果没有可以从[阿里云ACK](#create-k8s-in-ack)轻松创建），执行下面的命令应该是成功的：
+假设你有一个k8s集群（如果没有可以从[Create K8S Cluster in ACK](#create-k8s-cluster-in-ack)轻松创建），执行下面的命令应该是成功的：
 
 ```bash
 kubectl cluster-info
@@ -109,7 +109,7 @@ spec:
 EOF
 ```
 
-> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 3:** 大功告成。查询服务的EIP地址，你就可以推拉流了。
 
@@ -122,7 +122,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 
 例子中的IP是`28.170.32.118`，就可以推流到这个公网IP地址，也可以从这个地址播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](#ack-srs-publish-demo-stream-to-origin).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [Publish Demo Streams to SRS](#ack-srs-publish-demo-stream-to-origin).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
@@ -251,11 +251,11 @@ spec:
 EOF
 ```
 
-> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从SRS(8080)播放，也可以从Nginx(80)播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](#ack-srs-publish-demo-stream-to-origin).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [Publish Demo Streams to SRS](#ack-srs-publish-demo-stream-to-origin).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
@@ -402,9 +402,7 @@ EOF
 
 > Note: Nginx通过Shared Volume读取SRS Origin生成的切片，对外提供HLS服务。
 
-> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
-
-<a name="ack-srs-config-map-mount-as-file"></a>
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 2:** 创建SRS边缘配置、应用和服务。
 
@@ -499,18 +497,18 @@ EOF
 
 > Note: Edge Server的配置中，通过Service注册的内部域名`srs-origin-service`，连接到Origin Server。
 
-> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 3:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](#ack-srs-publish-demo-stream-to-origin) or [to edge](#ack-srs-publish-demo-stream).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [Publish Demo Streams to SRS](#ack-srs-publish-demo-stream-to-edge).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
-> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 ## SRS Origin Cluster for a Large Number of Streams
 
@@ -784,7 +782,7 @@ EOF
 
 > Note: Nginx通过Shared Volume(PV)读取SRS Origin生成的切片，对外提供HLS服务。
 
-> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 3:** 创建SRS边缘配置、应用和服务。
 
@@ -881,18 +879,18 @@ EOF
 
 > Note: Edge Server的配置中，通过源站在Headless Service注册的内部域名`srs-origin-0.socs`等等，连接到Origin Server。
 
-> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 **Step 4:** 大功告成。你可以推拉流了，其中HLS流可以从Nginx(80)播放，RTMP和HTTP-FLV从SRS播放：
 
-* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [to origin](#ack-srs-publish-demo-stream-to-origin) or [to edge](#ack-srs-publish-demo-stream).
+* Publish RTMP to `rtmp://28.170.32.118/live/livestream` or [Publish Demo Streams to SRS](#ack-srs-publish-demo-stream-to-edge).
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=80&autostart=true&vhost=28.170.32.118&schema=http)
 
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-http-service`或`kubectl get svc/srs-edge-service`查看你的EIP。
 
-> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[指定购买的SLB和EIP](#ack-srs-buy-slb-eip)。
+> Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
 这里我们选择的是有状态集群方式，也可以选择以无状态应用(Deployment)方式部署源站，区别在于每个源站都需要创建一个Deployment和Service，参考[源站集群部署方式](https://github.com/ossrs/srs/issues/464#issuecomment-586550787)，例如：
 
@@ -928,7 +926,7 @@ EOF
 
 <a name="ack-create-cluster-pv-nas"></a>
 
-**Step 3:** [可选] 创建源站集群使用的PV(Persistent Volume)持久化卷，可在[NAS](https://nasnext.console.aliyun.com/cn-zhangjiakou/filesystem)控制台`创建文件系统`。
+**Step 3:** [可选] [购买NAS](#ack-create-cluster-pv-nas)，创建源站集群使用的PV(Persistent Volume)持久化卷，可在[NAS](https://nasnext.console.aliyun.com/cn-zhangjiakou/filesystem)控制台`创建文件系统`。
 
 * 文件系统类型：可选择`通用型`，或者要求更快的速度可选择`极速型`。
 * 区域：请选择`华北3(张家口)`，千万注意别选错了，要和ACK集群在同一VPC中。
@@ -1059,7 +1057,7 @@ spec:
 EOF
 ```
 
-> Note: 若存在源站服务，可以直接推源站，参考[to origin](#ack-srs-publish-demo-stream-to-origin)。
+> Note: 若存在源站服务，可以直接推源站，参考[Publish Demo Streams to SRS](#ack-srs-publish-demo-stream-to-origin)。
 
 ### Cleanup For DVR/HLS Temporary Files
 
