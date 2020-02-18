@@ -95,6 +95,12 @@ Reload SRS：
 /etc/init.d/srs reload
 ```
 
+日志切割，给SRS发送`SIGUSR1`信号：
+
+```bash
+/etc/init.d/srs rotate
+```
+
 ## systemctl
 
 CentOS7使用systemctl管理服务，我们在init.d的基础上新增了systemctl的配置：

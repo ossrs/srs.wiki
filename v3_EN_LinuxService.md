@@ -98,6 +98,12 @@ Reload SRS：
 /etc/init.d/srs reload
 ```
 
+For logrotate(`SIGUSR1`):
+
+```bash
+/etc/init.d/srs rotate
+```
+
 ## systemctl
 
 CentOS7 use systemctl to manage services, we also need to install init.d service, then add to systemctl:
