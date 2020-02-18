@@ -101,6 +101,12 @@ Reload SRS：
 /etc/init.d/srs rotate
 ```
 
+平滑退出，给SRS发送`SIGQUIT`信号:
+
+```bash
+/etc/init.d/srs grace
+```
+
 ## systemctl
 
 CentOS7使用systemctl管理服务，我们在init.d的基础上新增了systemctl的配置：
@@ -119,5 +125,21 @@ sudo systemctl daemon-reload && sudo systemctl enable srs
 ```
 sudo systemctl start srs
 ```
+
+## Gracefully Upgrade
+
+Gracefully Upgrade是平滑升级，就是指老的连接服务完后退出，新版本的服务继续提供服务，对业务没有影响，涉及的技术包括：
+
+* 解决侦听冲突的问题，新版本的服务进程也需要侦听同样的端口，才能提供服务。一定时间内，新老进程是同时提供服务的。
+* 老进程关闭侦听，不再接受新连接。老进程上就只有已经存在的连接，等老的连接服务完后再退出。 这就是Gracefully Quit平滑退出。
+
+> Note: 关于这个机制，这里[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587233844)有更多的探讨。
+
+SRS3主要支持Gracefully Quit平滑退出：
+
+* 使用信号`SIGQUIT`作为平滑退出信号，也可以使用服务命令`/etc/init.d/srs grace`。
+* 新增配置，等待连接退出后，需要等待一定的时间，默认3.2秒，可以配置`grace_final_wait`。
+
+> Note: 关于平滑退出的命令和演示，可以查看[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587414898)。
 
 Winlin 2019.10

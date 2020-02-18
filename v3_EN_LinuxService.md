@@ -104,6 +104,12 @@ For logrotate(`SIGUSR1`):
 /etc/init.d/srs rotate
 ```
 
+For Gracefully Quit(`SIGQUIT`):
+
+```bash
+/etc/init.d/srs grace
+```
+
 ## systemctl
 
 CentOS7 use systemctl to manage services, we also need to install init.d service, then add to systemctl:
@@ -122,5 +128,21 @@ Use systemctl to start SRS:
 ```
 sudo systemctl start srs
 ```
+
+## Gracefully Upgrade
+
+Gracefully Upgrade allows upgrade with zero downtime, it can be done by:
+
+* New SRS and old SRS should be able to listen at the same ports. They provide services in the same ports simultaneously.
+* The old SRS then closes listeners, and quit util all connections closed, this is Gracefully Quit.
+
+> Note: About more informations, please see [#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587233844).
+
+SRS3 supports Gracefully Quit:
+
+* Use signal `SIGQUIT`, or command `/etc/init.d/srs grace`
+* A new config `grace_final_wait` allows wait for a few minutes finally, default 3.2s
+
+> Note: There is a example for Gracefully Quit, see [#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587414898)
 
 Winlin 2019.10
