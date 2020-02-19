@@ -1139,7 +1139,7 @@ REVISION  CHANGE-CAUSE
 2         kubectl set image deploy/srs-edge-deploy srs=ossrs/srs:v4.0.6 --record=true
 ```
 
-> Note: 默认ACK只保留两个Revision，可以通过设置`revisionHistoryLimit`增加可回滚的版本。
+> Note: 默认ACK只保留10个Revision，可以通过设置`revisionHistoryLimit`增加可回滚的版本。
 
 若出现异常，可以回滚到之前的版本，例如：
 
