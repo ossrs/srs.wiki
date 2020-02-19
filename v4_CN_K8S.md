@@ -1287,7 +1287,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 那么接下来，只需要调整新老的Deployment的Replicas，就能调整流量的比例了，比如我们增加新版本比重，只流一台老的：
 
-![ACK: SRS Cluster Canary Release with One New Pod](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-one-new-pod.png)
+![ACK: SRS Cluster Canary Release with More New Pods](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-more-new-pods.png)
 
 ```bash
 kubectl scale --replicas=3 deploy/srs-edge-r6-deploy
@@ -1306,7 +1306,11 @@ srs-edge-r6-deploy-f6b59c6c6-gvnd8     1/1     Running   0          2m54s
 srs-edge-r6-deploy-f6b59c6c6-j46b5     1/1     Running   0          2m58s
 ```
 
-爽吗？干净利落，可以称得上谈笑间强撸灰飞湮灭了吧。
+最终我们只要把老的Replicas设为0，然后就可以删除老的应用`srs-edge-r5-deploy`了，系统全部变成新的版本了，如下图所示：
+
+![ACK: SRS Cluster Canary Release with All New Pods](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-all-new-pods.png)
+
+亲，爽吗？干净利落，谈笑间，强撸灰飞湮灭啦。
 
 ## Useful Tips
 
