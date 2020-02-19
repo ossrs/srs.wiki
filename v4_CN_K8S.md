@@ -922,7 +922,391 @@ EOF
 
 ## SRS Cluster Update, Rollback, Gray Release with Zero Downtime
 
-Coming soon...
+服务的更新、回滚和灰度，是个简单的问题，如果加上一个条件"不中断服务的前提下"，那么就是一个难题，如果再加上"大规模"，那么就是K8S要解决的核心问题之一。
+坏消息是这个难搞的问题还真是流媒体服务的核心的、关键的、不可忽视的关键能力之一，好消息是K8S和云计算让这个难题稍微好一点点了。
+
+我们在什么场景下会遇到更新、回滚和灰度的问题：
+
+* SRS需要升级新版本，如何知道升级后对现有业务没有影响？如果选择业务量小升级，那一般常态会是半夜三更、凌晨三四点，还要不要头发了呢？
+* 改进了新的功能或优化，根据业务定制了新的东西（完全直接使用SRS也得有自己的业务服务器），如何只在一部分机器发布，看看效果有没有达到预期？
+* 更新新版本后，如果发现有问题，影响了用户服务，如何在最短时间内回滚到之前的版本？问题出现时首先是要确认问题后(若由升级引起则)回滚，而不是很费时间的找Bug。
+
+在这个场景下，对比K8S和传统部署方式的差异：
+
+| 对比项 | ECS | K8S | 说明 |
+| --- |  ---    |   ---   |  ---  |
+| 部署 | 安装包 | 镜像 | Docker镜像可回滚，开发和生产环境一致，可Cache，<br/>高效率和高密度，高可移植性，资源隔离可预测程序性能 |
+| 看门狗 | 手动 | 自动 | SRS异常退出由看门狗重新拉起，非K8S需要手动安装，<br/>K8S自动管理和拉起服务 |
+| 更新 | 手动 | 自动 | 传统方式用脚本下载和更新二进制，人工分批更新，<br/>K8S自动Rolling Update，自动下载镜像和分批更新 |
+| 灰度 | 手动 | 自动 | 传统方式手动操作SLB决定切量比例，K8S通过Replicas控制比例，自动切量 |
+| 回滚 | 手动 | 自动 | 传统方式手动回滚，K8S有版本管理和回滚机制 |
+
+> Note: 平滑更新的关键是平滑退出，重点是边缘集群的更新，对于源站集群我们可以选择直接重启，因为一般会有边缘集群作为代理，源站断开后边缘会重试，不影响用户，参考[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587233844)
+
+我们重点关注边缘集群的平滑退出，SRS边缘属于长连接无状态服务。和Nginx一样，SRS使用[SIGQUIT](https://github.com/ossrs/srs/wiki/v3_CN_LinuxService#gracefully-upgrade)作为信号，
+同时配置[force_grace_quit](https://github.com/ossrs/srs/issues/1579#issuecomment-587475077)认为SIGTERM也是平滑退出，收到SIGQUIT信号后，会等待[grace_start_wait](https://github.com/ossrs/srs/issues/1595#issuecomment-587516567)指定的时间，然后关闭Listeners新的连接不会分配到这个服务器，
+然后开始清理并等待现有连接退出，所有连接退出后还会等待[grace_final_wait](https://github.com/ossrs/srs/issues/1579#issuecomment-587414898)指定的时间，才会退出。
+
+以之前部署的SRS源站和边缘集群为例，参考[SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams)，SRS边缘的Pod的配置，需要指定平滑退出的参数，例如：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-edge-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    grace_start_wait    700;
+    grace_final_wait    800;
+    force_grace_quit    on;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        cluster {
+            mode            remote;
+            origin          srs-origin-0.socs srs-origin-1.socs srs-origin2.socs;
+        }
+        http_remux {
+            enabled     on;
+        }
+    }
+EOF
+```
+
+> Remark: 一定要开启`force_grace_quit`，不开启(默认)将使用暴力更新，直接断开现有的连接，参考[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587475077)
+
+> Note: 在K8S中开始删除Pod时，会快速从Service删除Pod，所以我们将`grace_start_wait`和`grace_final_wait`设置时间短一些，只需要几百毫秒就足够了。
+
+SRS边缘的配置，也需要在`lifecycle.preStop`事件时启动平滑退出，并设置`terminationGracePeriodSeconds`等待时间，例如：
+
+```bash
+cat <<EOF | kubectl apply --record -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-edge-deploy
+  labels:
+    app: srs-edge
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: srs-edge
+  template:
+    metadata:
+      labels:
+        app: srs-edge
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-edge-config
+      containers:
+      - name: srs
+        image: ossrs/srs:v4.0.5
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/usr/local/srs/etc/init.d/srs", "grace"]
+      terminationGracePeriodSeconds: 120
+EOF
+```
+
+> Note: `kubectl apply`增加了一个参数`--record`，后面回滚会用到。
+
+> Note: `terminationGracePeriodSeconds`等待退出时间我们设置2分钟，线上服务可以设置更长，比如12小时。
+
+> Remark: 为了更好体现平滑更新的逻辑，我们设置`Replicas=2`可以更容易演示。
+
+> Remark: 我们使用SRS4演示，例如`v4.0.5`，实际上SRS3也可以的比如`v3.0-b1`等。
+
+我们停掉了之前`srs-demo-deploy`推的两个DEMO流，采用手动推流到Edge，方便演示升级时有长连接需要服务的情况：
+
+```
+ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+    -f flv rtmp://28.170.32.118/live/livestream
+```
+
+> Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-edge-service`查看你的EIP。
+
+咱们可以看到目前启动了2个Edge，可以看下它的版本，是通过Pod(`z9gbm`)推流：
+
+```
+kubectl get po|grep edge
+srs-edge-deploy-58d9999b7c-pnr2f       1/1     Running   0          16s
+srs-edge-deploy-58d9999b7c-z9gbm       1/1     Running   0          16s
+
+kubectl exec srs-edge-deploy-58d9999b7c-pnr2f -- ./objs/srs -v
+4.0.5
+kubectl exec srs-edge-deploy-58d9999b7c-pnr2f -- yum install -y net-tools
+kubectl exec srs-edge-deploy-58d9999b7c-pnr2f -- netstat -anp|grep 1935
+tcp        0      0 0.0.0.0:1935            0.0.0.0:*               LISTEN      1/./objs/srs
+
+kubectl exec srs-edge-deploy-58d9999b7c-z9gbm -- ./objs/srs -v
+4.0.5
+kubectl exec srs-edge-deploy-58d9999b7c-z9gbm -- yum install -y net-tools
+kubectl exec srs-edge-deploy-58d9999b7c-z9gbm -- netstat -anp|grep 1935
+tcp        0      0 0.0.0.0:1935            0.0.0.0:*               LISTEN      1/./objs/srs
+tcp        0      0 172.20.0.62:46482       172.20.0.41:1935        ESTABLISHED 1/./objs/srs
+tcp        0      0 172.20.0.62:1935        172.20.0.1:12066        ESTABLISHED 1/./objs/srs
+```
+
+> Note: 我们只推流一个流，会有两个连接，一个是客户端到Edge的连接，一个是Edge回源到Origin的连接。
+
+### Rolling Update
+
+K8S的更新是[Rolling Update](https://v1-14.docs.kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/)，也就是修改和更新Pods时，会分批次执行。
+比如，上面的例子中SRS边缘的版本是`v4.0.5`，若我们现在需要更新到`4.0.6`，镜像已经打好了`ossrs/srs:v4.0.6`，那么我们可以用命令更新：
+
+```bash
+kubectl set image deploy/srs-edge-deploy srs=ossrs/srs:v4.0.6 --record
+```
+
+可以看这两个Pod的日志，没有连接的Pod很快就退出了，而有连接的Pod经过了一定的时间才退出(若客户端连接主动断开会更快退出)：
+
+```bash
+kubectl exec srs-edge-deploy-58d9999b7c-pnr2f -- tail -f objs/srs.log
+[2020-02-19 11:07:20.818][Trace][1][937] sig=3, user start gracefully quit
+[2020-02-19 11:07:20.960][Trace][1][937] force gracefully quit, signo=15
+[2020-02-19 11:07:21.772][Trace][1][932] cleanup for quit signal fast=0, grace=1
+[2020-02-19 11:07:21.772][Warn][1][932][11] main cycle terminated, system quit normally.
+command terminated with exit code 137
+
+kubectl exec srs-edge-deploy-58d9999b7c-z9gbm -- tail -f objs/srs.log
+[2020-02-19 11:07:23.095][Trace][1][1009] sig=3, user start gracefully quit
+[2020-02-19 11:07:23.316][Trace][1][1009] force gracefully quit, signo=15
+[2020-02-19 11:07:23.784][Trace][1][1004] cleanup for quit signal fast=0, grace=1
+[2020-02-19 11:07:23.784][Warn][1][1004][11] main cycle terminated, system quit normally.
+[2020-02-19 11:07:24.784][Trace][1][1004] wait for 1 conns to quit
+[2020-02-19 11:07:26.968][Trace][1][1010] <- CPB time=120041497, okbps=0,0,0, ikbps=252,277,0, mr=0/350, p1stpt=20000, pnt=5000
+[2020-02-19 11:08:26.791][Trace][1][1004] wait for 1 conns to quit
+[2020-02-19 11:08:52.602][Trace][1][1010] edge change from 200 to state 0 (init).
+[2020-02-19 11:08:52.792][Trace][1][1004] wait for 0 conns to quit
+command terminated with exit code 137
+
+kubectl get po |grep edge
+NAME                                   READY   STATUS        RESTARTS   AGE
+srs-edge-deploy-58d9999b7c-z9gbm       0/1     Terminating   0          3m52s
+srs-edge-deploy-76fcbfb848-z5rmn       1/1     Running       0          104s
+srs-edge-deploy-76fcbfb848-zt4wv       1/1     Running       0          106s
+```
+
+> Remark: 注意我们现在是有一个Pod有客户端在推流的。同样，我们指定了参数`--record`，会在后面回滚时用得着。
+
+若Rolling Update期间，我们需要暂停更新，可以用`kubectl rollout`暂停和恢复：
+
+```bash
+kubectl rollout pause deploy/srs-edge-deploy
+kubectl rollout resume deploy/srs-edge-deploy
+```
+
+### Rolling Back
+
+每次发布K8S都会记录一个Revision，若我们传递了`--record`参数(正如前面我们做的)，则会记录更详细的CHANGE-CAUSE，比如：
+
+```bash
+kubectl rollout history deploy/srs-edge-deploy
+REVISION  CHANGE-CAUSE
+1         kubectl apply --record=true --filename=-
+2         kubectl set image deploy/srs-edge-deploy srs=ossrs/srs:v4.0.6 --record=true
+```
+
+> Note: 默认ACK只保留两个Revision，可以通过设置`revisionHistoryLimit`增加可回滚的版本。
+
+若出现异常，可以回滚到之前的版本，例如：
+
+```bash
+kubectl rollout undo deploy/srs-edge-deploy --to-revision=1
+```
+
+实际上回滚的过程也是Rolling Update的过程，只是不用指定修改什么配置，而是指定的哪个历史版本的配置。回滚后，新增了一个版本3，和1是一样的：
+
+```
+REVISION  CHANGE-CAUSE
+1         kubectl apply --record=true --filename=-
+2         kubectl set image deploy/srs-edge-deploy srs=ossrs/srs:v4.0.6 --record=true
+3         kubectl apply --record=true --filename=-
+```
+
+> Note: 可以在阿里云控制台来选择回滚到哪个版本。
+
+### Canary
+
+Canary是金丝雀发布，指试探性的发布一些版本，没有问题就继续扩大比例。由于涉及到具体的发布比例，所以我们要在Rolling Update基础上，
+能控制新老Pods的数目，这就需要使用SLB了，参考[Kubernetes集群中使用阿里云 SLB 实现四层金丝雀发布](https://help.aliyun.com/document_detail/86751.html)。
+
+> Note: 关于金丝雀发布，最初发布的版本就好比金丝雀，在以前煤矿中会把金丝雀先送下去，如果缺氧雀儿就挂了。
+
+以上面的Edge集群为例，假设目前版本是`v4.0.5`，有三个Edge Pod在运行，通过SLB对外提供服务：
+
+![ACK: SRS Cluster Canary Release Starting Point](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-starting-point.png)
+
+```bash
+cat <<EOF | kubectl apply --record -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-edge-r5-deploy
+  labels:
+    run: srs-edge-r5
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      run: srs-edge-r5
+  template:
+    metadata:
+      labels:
+        run: srs-edge-r5
+        app: srs-edge
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-edge-config
+      containers:
+      - name: srs
+        image: ossrs/srs:v4.0.5
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/usr/local/srs/etc/init.d/srs", "grace"]
+      terminationGracePeriodSeconds: 120
+EOF
+```
+
+> Remark: 注意Pod的labels有两个，一个是`run: srs-edge-r5`是这个应用所使用的，另外一个是`app: srs-edge`是Service用的，新老的SRS都有这个标签这样Service就可以都转发了。
+
+执行命令后，可以看到三个Pod在运行：
+
+```bash
+kubectl get po
+NAME                                   READY   STATUS    RESTARTS   AGE
+srs-edge-r5-deploy-6c84cdc77b-q2j97    1/1     Running   0          3m15s
+srs-edge-r5-deploy-6c84cdc77b-s6pzh    1/1     Running   0          3m15s
+srs-edge-r5-deploy-6c84cdc77b-wjdtl    1/1     Running   0          3m15s
+```
+
+如果我们要升级到`v4.0.6`，但是只想先升级一台，这台就是金丝雀了。我们可以创建另外一个Deployment，他们的name不一样，但使用同样的Service：
+
+![ACK: SRS Cluster Canary Release with One New Pod](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-one-new-pod.png)
+
+```bash
+cat <<EOF | kubectl apply --record -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-edge-r6-deploy
+  labels:
+    run: srs-edge-r6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: srs-edge-r6
+  template:
+    metadata:
+      labels:
+        run: srs-edge-r6
+        app: srs-edge
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-edge-config
+      containers:
+      - name: srs
+        image: ossrs/srs:v4.0.6
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/usr/local/srs/etc/init.d/srs", "grace"]
+      terminationGracePeriodSeconds: 120
+EOF
+```
+
+> Remark: 注意Pod的labels有两个，一个是`run: srs-edge-r6`是这个应用所使用的，另外一个是`app: srs-edge`是Service用的，和之前的老版本是一样的，这样Service就可以都转发了。
+
+执行命令后，可以看到四个Pod在运行，三个老的，一个新的，这样就灰度了25%的流量到了新版本：
+
+```bash
+kubectl get po
+NAME                                   READY   STATUS    RESTARTS   AGE
+srs-edge-r5-deploy-6c84cdc77b-q2j97    1/1     Running   0          3m30s
+srs-edge-r5-deploy-6c84cdc77b-s6pzh    1/1     Running   0          3m30s
+srs-edge-r5-deploy-6c84cdc77b-wjdtl    1/1     Running   0          3m30s
+srs-edge-r6-deploy-598f4698d-kkfnb     1/1     Running   0          6s
+
+while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep server_version; sleep 1; done
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.6 # 这是新版本
+    server_version  : 4.0.5
+    server_version  : 4.0.5
+    server_version  : 4.0.6 # 这是新版本
+```
+
+那么接下来，只需要调整新老的Deployment的Replicas，就能调整流量的比例了，比如我们增加新版本比重，只流一台老的：
+
+![ACK: SRS Cluster Canary Release with One New Pod](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-one-new-pod.png)
+
+```bash
+kubectl scale --replicas=3 deploy/srs-edge-r6-deploy
+kubectl scale --replicas=1 deploy/srs-edge-r5-deploy
+```
+
+可以看到经过Gracefully Quit平滑升级和退出，最终变成了我们声明的那个样子，对业务不影响：
+
+```bash
+kubectl get po
+NAME                                   READY   STATUS    RESTARTS   AGE
+nginx-origin-deploy-85f4695685-gn2df   3/3     Running   0          5h31m
+srs-edge-r5-deploy-6c84cdc77b-s6pzh    1/1     Running   0          25m
+srs-edge-r6-deploy-f6b59c6c6-ddgxw     1/1     Running   0          2m59s
+srs-edge-r6-deploy-f6b59c6c6-gvnd8     1/1     Running   0          2m54s
+srs-edge-r6-deploy-f6b59c6c6-j46b5     1/1     Running   0          2m58s
+```
+
+爽吗？干净利落，可以称得上谈笑间强撸灰飞湮灭了吧。
 
 ## Useful Tips
 
