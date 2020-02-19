@@ -22,6 +22,9 @@
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
 1. [SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams): SRS源站集群，支持大规模的推流，流的自动发现，以及流的灾备。
 1. [SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime): 如何在不中断服务的前提下，实现SRS集群的更新、回滚和灰度发布。
+    1. [SRS Cluster Rolling Update](#srs-cluster-rolling-update): 在平滑退出基础上的滚动更新，集群更新的基础机制。
+    1. [SRS Cluster Rolling Back](#srs-cluster-rolling-back): 在平滑退出基础上的发布回滚，发布遇到问题首先考虑回滚。
+    1. [SRS Cluster Canary Release](#srs-cluster-canary-release): 金丝雀升级，可精确控制的流量控制和回滚。
 1. [Useful Tips](#useful-tips): 补充的实用话题和场景
     1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): 在阿里云ACK创建你的K8S集群。
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
@@ -1072,7 +1075,13 @@ tcp        0      0 172.20.0.62:1935        172.20.0.1:12066        ESTABLISHED 
 
 > Note: 我们只推流一个流，会有两个连接，一个是客户端到Edge的连接，一个是Edge回源到Origin的连接。
 
-### Rolling Update
+下面我们会分几个部分，看发布中遇到的问题：
+
+1. [SRS Cluster Rolling Update](#srs-cluster-rolling-update): 在平滑退出基础上的滚动更新，集群更新的基础机制。
+1. [SRS Cluster Rolling Back](#srs-cluster-rolling-back): 在平滑退出基础上的发布回滚，发布遇到问题首先考虑回滚。
+1. [SRS Cluster Canary Release](#srs-cluster-canary-release): 金丝雀升级，可精确控制的流量控制和回滚。
+
+### SRS Cluster Rolling Update
 
 K8S的更新是[Rolling Update](https://v1-14.docs.kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/)，也就是修改和更新Pods时，会分批次执行。
 比如，上面的例子中SRS边缘的版本是`v4.0.5`，若我们现在需要更新到`4.0.6`，镜像已经打好了`ossrs/srs:v4.0.6`，那么我们可以用命令更新：
@@ -1119,7 +1128,7 @@ kubectl rollout pause deploy/srs-edge-deploy
 kubectl rollout resume deploy/srs-edge-deploy
 ```
 
-### Rolling Back
+### SRS Cluster Rolling Back
 
 每次发布K8S都会记录一个Revision，若我们传递了`--record`参数(正如前面我们做的)，则会记录更详细的CHANGE-CAUSE，比如：
 
@@ -1149,7 +1158,7 @@ REVISION  CHANGE-CAUSE
 
 > Note: 可以在阿里云控制台来选择回滚到哪个版本。
 
-### Canary
+### SRS Cluster Canary Release
 
 Canary是金丝雀发布，指试探性的发布一些版本，没有问题就继续扩大比例。由于涉及到具体的发布比例，所以我们要在Rolling Update基础上，
 能控制新老Pods的数目，这就需要使用SLB了，参考[Kubernetes集群中使用阿里云 SLB 实现四层金丝雀发布](https://help.aliyun.com/document_detail/86751.html)。
@@ -1304,6 +1313,23 @@ srs-edge-r5-deploy-6c84cdc77b-s6pzh    1/1     Running   0          25m
 srs-edge-r6-deploy-f6b59c6c6-ddgxw     1/1     Running   0          2m59s
 srs-edge-r6-deploy-f6b59c6c6-gvnd8     1/1     Running   0          2m54s
 srs-edge-r6-deploy-f6b59c6c6-j46b5     1/1     Running   0          2m58s
+
+while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep server_version; sleep 1; done
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.5 # 这是老版本
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.6
+    server_version  : 4.0.5 # 这是老版本
+    server_version  : 4.0.6
+    server_version  : 4.0.6
 ```
 
 最终我们只要把老的Replicas设为0，然后就可以删除老的应用`srs-edge-r5-deploy`了，系统全部变成新的版本了，如下图所示：
