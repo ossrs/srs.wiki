@@ -27,6 +27,7 @@
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期，比如每天凌晨1点，清理临时文件。
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
+    1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -917,24 +918,7 @@ EOF
 
 > Note: 如果是自动创建SLB和EIP，那么HLS和RTMP/HTTP-FLV的IP是不一样的，你可以选择手动指定SLB，这两个服务可以用同一个SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
 
-这里我们选择的是有状态集群方式，也可以选择以无状态应用(Deployment)方式部署源站，区别在于每个源站都需要创建一个Deployment和Service，参考[源站集群部署方式](https://github.com/ossrs/srs/issues/464#issuecomment-586550787)，例如：
-
-| 对比项 | 无状态源站集群 | 有状态源站集群 |
-| --- |       -----    |    ----      |
-| 部署 | 容易，源站只需要创建一个StatefulSet和Service | 复杂，需要几个源站就需要创建几个应用 |
-| 规模 | <30节点，需要将节点写入源站和边缘配置 | <10节点，需要将节点写入源站和边缘配置 |
-| 更新 | 简单，直接修改镜像更新Pod | 复杂，需要再创建源站同等数量的应用，几个源站就几个应用 |
-| 灰度 | 不支持，更新时断流有重推 | 支持灰度，可手动灰度指定的机器，<br/>更新时断流有重推 |
-
-* 第0个源站，Deployment命名为`srs-origin-0-deploy`，ClusterIP服务命名为`srs-origin-0`。
-* 第1个源站，Deployment命名为`srs-origin-1-deploy`，ClusterIP服务命名为`srs-origin-1`。
-* 第2个源站，Deployment命名为`srs-origin-2-deploy`，ClusterIP服务命名为`srs-origin-2`。
-* 源站配置改成`coworkers srs-origin-0 srs-origin-1 srs-origin-2;`。
-* 边缘配置改成`origin srs-origin-0 srs-origin-1 srs-origin-2;`。
-* 灰度时，可以手动更改某些源站的镜像版本，出现问题手动回滚，不适合较多机器的情况。
-* 更新和回滚时，都会造成源站重启，由于有边缘作为代理，所以用户不会中断，但边缘会有重试，用户可能会有感知。
-
-> Note: 关于Rolling Update，参考[SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime)。
+这里我们选择的是有状态集群方式，也可以选择以无状态应用(Deployment)方式部署源站，参考[Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment)。
 
 ## SRS Cluster Update, Rollback, Gray Release with Zero Downtime
 
@@ -948,6 +932,7 @@ Coming soon...
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): 推送SRS的演示流，可直接推源站，也可以推边缘集群。
 1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
+1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
 
 ### Create K8S Cluster in ACK
 
@@ -1230,7 +1215,8 @@ metadata:
 
 例如，我们以[Quick Start](#quick-start)为例，可以修改Service如下：
 
-```
+```bash
+cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Service
 metadata:
@@ -1256,14 +1242,193 @@ spec:
     port: 8080
     protocol: TCP
     targetPort: 8080
+EOF
 ```
 
 > Note：购买时注意选择SLB的VPC，要和K8S集群在一个VPC下面。
 
 > Note：关于SLB的更多配置，比如保活、计费、证书等等，可以参考[SLB for K8S Service](https://help.aliyun.com/document_detail/86531.html#title-0ok-mot-kuj)。
 
+### Build SRS Origin Cluster as Deployment
+
+在源站集群部署中，可以选择StatefulSet(有状态应用)方式部署，参考：[SRS Origin Cluster for a Large Number of Streams](#srs-origin-cluster-for-a-large-number-of-streams)。
+当然也可以选择Deployment(无状态应用)方式部署，这两种方式的差异参考[#464](https://github.com/ossrs/srs/issues/464#issuecomment-586550787)。
+
+| 对比项 | 无状态源站集群 | 有状态源站集群 |
+| --- |       -----    |    ----      |
+| 部署 | 容易，源站只需要创建一个StatefulSet和Service | 复杂，需要几个源站就需要创建几个应用 |
+| 规模 | <30节点，需要将节点写入源站和边缘配置 | <10节点，需要将节点写入源站和边缘配置 |
+| 更新 | 简单，直接修改镜像更新Pod | 复杂，需要再创建源站同等数量的应用，几个源站就几个应用 |
+| 灰度 | 不支持，更新时断流有重推 | 支持灰度，可手动灰度指定的机器，<br/>更新时断流有重推 |
+
+* 新增源站时，都需要修改源站和边缘的配置，修改ConfigMap。
+* 灰度时，可以手动更改某些源站的镜像版本，出现问题手动回滚，不适合较多机器的情况。
+* 更新和回滚时，都会造成源站重启，由于有边缘作为代理，所以用户不会中断，但边缘会有重试，用户可能会有感知。
+
+> Note: 关于Rolling Update，参考[SRS Cluster Update, Rollback, Gray Release with Zero Downtime](#srs-cluster-update-rollback-gray-release-with-zero-downtime)。
+
+我们以部署三个源站为例，全部以无状态应用(Deployment)方式部署：
+
+| 源站 | Deployment | Service | 域名 |
+| --- | ---           | ---       | --- |
+| Origin Server 0 | srs-origin-0-deploy |  srs-origin-0-socs | srs-origin-0-socs |
+| Origin Server 1 | srs-origin-1-deploy |  srs-origin-1-socs | srs-origin-1-socs |
+| Origin Server 2 | srs-origin-2-deploy |  srs-origin-2-socs | srs-origin-2-socs |
+
+* 配置`srs-origin-config`，三个源站的配置都是一样的，都是Service的地址例如`srs-origin-0-socs`。新增源站时需要更新。
+* 配置`srs-edge-config`，边缘集群的配置项也是一样的，都是Service的地址例如`srs-origin-0-socs`。新增源站时需要更新。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-origin-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        cluster {
+            origin_cluster  on;
+            coworkers       srs-origin-0-socs srs-origin-1-socs srs-origin-2-socs;
+        }
+        http_remux {
+            enabled     on;
+        }
+        hls {
+            enabled         on;
+        }
+    }
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-edge-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        cluster {
+            mode            remote;
+            origin          srs-origin-0-socs srs-origin-1-socs srs-origin-2-socs;
+        }
+        http_remux {
+            enabled     on;
+        }
+    }
+
+EOF
+```
+
+第一个源站，服务地址为`srs-origin-0-socs`：
+
+* Deployment应用为`srs-origin-0-deploy`，注意Replicas应该为1。
+* Service服务为`srs-origin-0-socs`，只挂了一个应用`srs-origin-0-deploy`。
+
+```bash
+cat <<EOF | kubectl apply -f -
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-origin-0-deploy
+  labels:
+    app: srs-origin-0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs-origin-0
+  template:
+    metadata:
+      labels:
+        app: srs-origin-0
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-origin-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-origin-0-socs
+spec:
+  type: ClusterIP
+  selector:
+    app: srs-origin-0
+  ports:
+  - name: srs-origin-0-socs-service-1935-1935
+    port: 1935
+    protocol: TCP
+    targetPort: 1935
+
+EOF
+```
+
+> Remark: 按照上面的例子，建立第二个源站，服务地址为`srs-origin-1-socs`，Deployment应用为`srs-origin-1-deploy`，Service服务为`srs-origin-1-socs`。
+
+> Remark: 按照上面的例子，建立第三个源站，服务地址为`srs-origin-2-socs`，Deployment应用为`srs-origin-2-deploy`，Service服务为`srs-origin-2-socs`。
+
+* `srs-api-service`: 创建一个服务[k8s service](https://v1-14.docs.kubernetes.io/docs/concepts/services-networking/service)，基于SLB提供HTTP服务，SRS第一个源站提供API服务，标签为`srs-origin-0`。
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: Service
+metadata:
+  name: srs-api-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: srs-origin-0
+  ports:
+  - name: srs-origin-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
+EOF
+```
+
+> Note: 源站对外提供API服务`srs-api-service`，我们选择第一个源站对外提供API服务，实际上源站集群需要改进这点，参考[#1607](https://github.com/ossrs/srs/issues/1607#issuecomment-586549464)。
+
+> Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
+
 Winlin 2020.02
-
-
 
 

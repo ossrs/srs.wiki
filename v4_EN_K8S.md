@@ -27,6 +27,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
     1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): Remove the temporary files for DVR/HLS.
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): Use one SLB for RTMP/HTTP-FLV/HLS streaming service.
+    1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): Rather than StatefulSet, we can also use deployment to build Origin Cluster.
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -157,6 +158,7 @@ There are some useful tips for you.
 1. [Create K8S Cluster in ACK](#create-k8s-cluster-in-ack): Create your own k8s cluster in ACK.
 1. [Publish Demo Streams to SRS](#publish-demo-streams-to-srs): Publish the demo streams to SRS.
 1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): Use one SLB for RTMP/HTTP-FLV/HLS streaming service.
+1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): Rather than StatefulSet, we can also use deployment to build Origin Cluster.
 
 ### Create K8S Cluster in ACK
 
@@ -167,6 +169,10 @@ Coming soon...
 Coming soon...
 
 ### Use One SLB for All Streaming Service
+
+Coming soon...
+
+### Build SRS Origin Cluster as Deployment
 
 Coming soon...
 

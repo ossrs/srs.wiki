@@ -138,7 +138,28 @@ Gracefully Upgrade是平滑升级，就是指老的连接服务完后退出，�
 SRS3主要支持Gracefully Quit平滑退出：
 
 * 使用信号`SIGQUIT`作为平滑退出信号，也可以使用服务命令`/etc/init.d/srs grace`。
-* 新增配置，等待连接退出后，需要等待一定的时间，默认3.2秒，可以配置`grace_final_wait`。
+* 新增配置，`grace_start_wait`，等待一定时间后开始GracefullyQuit，等待Service摘除Pod，默认2.3秒，参考[#1579](https://github.com/ossrs/srs/issues/1595#issuecomment-587516567)。
+* 新增配置，`grace_final_wait`，等待连接退出后，需要等待一定的时间，默认3.2秒，参考[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587414898)。
+* 新增配置，`force_grace_quit`，强制使用Gracefully Quit，而不用Fast Quit，原因参考[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587475077)。
+
+```bash
+# For gracefully quit, wait for a while then close listeners,
+# because K8S notify SRS with SIGQUIT and update Service simultaneously,
+# maybe there is some new connections incoming before Service updated.
+# @see https://github.com/ossrs/srs/issues/1595#issuecomment-587516567
+# default: 2300
+grace_start_wait 2300;
+# For gracefully quit, final wait for cleanup in milliseconds.
+# @see https://github.com/ossrs/srs/issues/1579#issuecomment-587414898
+# default: 3200
+grace_final_wait 3200;
+# Whether force gracefully quit, never fast quit.
+# By default, SIGTERM which means fast quit, is sent by K8S, so we need to
+# force SRS to treat SIGTERM as gracefully quit for gray release or canary.
+# @see https://github.com/ossrs/srs/issues/1579#issuecomment-587475077
+# default: off
+force_grace_quit off;
+```
 
 > Note: 关于平滑退出的命令和演示，可以查看[#1579](https://github.com/ossrs/srs/issues/1579#issuecomment-587414898)。
 
