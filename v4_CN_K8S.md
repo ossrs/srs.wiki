@@ -1633,7 +1633,7 @@ metadata:
 
 > Remark: 也可以简单点，购买SLB时就带外网IP了，就可以直接对外提供服务，这时候去掉上面`alicloud-loadbalancer-address-type: intranet`这个条，不是内网了。
 
-> Remark: 如果是专有版K8S，而不是托管版K8S，需要安装CCM(Cloud Controller Manager)，才能使用SLB否则会发现指定了SLB的ID但找不到。
+> Remark: 如果是专有版K8S，而不是托管版K8S，需要安装CCM(Cloud Controller Manager)才能使用SLB，否则会发现指定了SLB的ID无法使用，Service无ExternalIP等。
 
 例如，我们以[Quick Start](#quick-start)为例，可以修改Service如下：
 
