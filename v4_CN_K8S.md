@@ -1128,6 +1128,8 @@ kubectl rollout pause deploy/srs-edge-deploy
 kubectl rollout resume deploy/srs-edge-deploy
 ```
 
+> Remark: 注意并不是滚动过程中停止，而是暂停的下一次Rollout，参考[理解rollout pause和resume](https://blog.csdn.net/waltonwang/article/details/77461697)。
+
 ### SRS Cluster Rolling Back
 
 每次发布K8S都会记录一个Revision，若我们传递了`--record`参数(正如前面我们做的)，则会记录更详细的CHANGE-CAUSE，比如：
@@ -1626,6 +1628,12 @@ metadata:
     service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
     service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2zetmjpao868s9yzvr5ld
 ```
+
+> Remark: 如果购买的是内网SLB，需要在单独买EIP，将EIP绑定到SLB对外提供服务。
+
+> Remark: 也可以简单点，购买SLB时就带外网IP了，就可以直接对外提供服务，这时候去掉上面`alicloud-loadbalancer-address-type: intranet`这个条，不是内网了。
+
+> Remark: 如果是专有版K8S，而不是托管版K8S，需要安装CCM(Cloud Controller Manager)，才能使用SLB否则会发现指定了SLB的ID但找不到。
 
 例如，我们以[Quick Start](#quick-start)为例，可以修改Service如下：
 
