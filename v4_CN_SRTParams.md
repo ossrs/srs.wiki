@@ -47,7 +47,7 @@ srt的配置配置在srt_server的模板下。
 ### peerlatency
 
 单位：ms(毫秒)，默认值120ms。 <br/>
-是srt发送方设置peerlatency，告知接收方的latency buffer的时间长度应该是多少；如果接收方也配置了recvlatency，接收方就取两者中最小值作为latency buffer时间长度。<br/>
+是srt发送方设置peerlatency，告知接收方的latency buffer的时间长度应该是多少；如果接收方也配置了recvlatency，接收方就取两者中最大值作为latency buffer时间长度。<br/>
 推荐配置：
 * 低延时网络 <br/>
 如果应用对延时要求低，可以考虑配置的参数低于250ms(常人对音视频低于250ms的延时不会被影响)
