@@ -1392,6 +1392,8 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 ![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
 
+> Remark: Worker推荐3台及以上，至少2CPU+4GB内存的ECS配置，太低的配置可能会造成负载太高。
+
 点`创建集群`，就可以成功创建K8S集群了。
 
 **Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
