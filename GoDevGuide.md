@@ -147,6 +147,7 @@ Go是面向软件工程的语言，Go在工程上的思考可以读[Go at Google
 
 看看Go做到了哪些，Go的重要事件：
 
+* 2020.02, [Go1.14](https://blog.golang.org/go1.14)发布。可在产品中使用[modules](https://blog.golang.org/migrating-to-go-modules)，极大提高[defer性能](https://mp.weixin.qq.com/s/IcTvadlrPdeNcXrP14jeKg)，抢占式goroutine调度。
 * 2019.09, [Go1.13](https://blog.golang.org/go1.13)发布。增强了[modules](https://golang.org/doc/go1.13#modules)，新增了环境变量GOPRIVATE和GOSUMDB，GOPROXY支持多个。支持了[ErrorWraping](https://golang.org/doc/go1.13#error_wrapping)。
 * 2019.02, [Go1.12](https://blog.golang.org/go1.12)发布，支持了TLS1.3，改进了modules，优化运行时和标准库。
 * 2018.08, [Go1.11](https://blog.golang.org/go1.11)发布，实验性支持[modules](https://golang.org/doc/go1.11#modules)，实验性支持[WebAssembly](https://golang.org/doc/go1.11#wasm)
