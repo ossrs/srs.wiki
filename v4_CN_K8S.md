@@ -31,6 +31,7 @@
     1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期，比如每天凌晨1点，清理临时文件。
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
+    1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
 1. XXX: Coming soon...
 
 ## Quick Start
@@ -1349,6 +1350,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 1. [Cleanup For DVR/HLS Temporary Files](#cleanup-for-dvrhls-temporary-files): 定期清理临时文件，比如每天凌晨1点，删除3天前的临时文件。
 1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
 1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
+1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
 
 ### Create K8S Cluster in ACK
 
@@ -1392,7 +1394,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 ![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
 
-> Remark: Worker推荐3台及以上，至少2CPU+4GB内存的ECS配置，太低的配置可能会造成负载太高。
+> Remark: Worker推荐3台及以上，至少4CPU+8GB内存的ECS配置，太低的配置可能会造成负载太高。
 
 点`创建集群`，就可以成功创建K8S集群了。
 
@@ -1852,6 +1854,120 @@ EOF
 > Note: 源站对外提供API服务`srs-api-service`，我们选择第一个源站对外提供API服务，实际上源站集群需要改进这点，参考[#1607](https://github.com/ossrs/srs/issues/1607#issuecomment-586549464)。
 
 > Note: 这里我们选择ACK自动创建SLB和EIP，也可以手动指定SLB，参考[Use One SLB and EIP for All Streaming Service](#ack-srs-buy-slb-eip)。
+
+### Managing Compute Resources for Containers
+
+计算资源有CPU、内存、磁盘、网络等，K8S内置的资源是指[CPU和内存](https://v1-14.docs.kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-types)，
+K8S也支持声明和消费[扩展资源](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#extended-resources)。
+
+可以指定Pod对于资源的Requests和Limits，比如：
+
+```bash
+spec.containers[].resources.limits.cpu
+spec.containers[].resources.limits.memory
+spec.containers[].resources.requests.cpu
+spec.containers[].resources.requests.memory
+```
+
+> Note: CPU单位是m(millicores或millicpu)千分之一核心的意思，0.1或100m就是10%的CPU。
+
+> Note: Memory单位是字节，可以是`Ei, Pi, Ti, Gi, Mi, Ki`，比如100Mi意思就是100MB内存。
+
+调度时，会根据Requests请求的资源大小，分配到合适的Pod。而Limits，对于CPU和内存的策略是不同的：
+
+* CPU是可以被压缩的资源，可能允许(也可能不允许)超过容器的Limits，这个会传递到容器的[cpu-quota](https://docs.docker.com/engine/reference/run/#/cpu-share-constraint%23cpu-quota-constraint)，会根据CPU已经容器的状态动态调整。
+* Memory是不可以被压缩的资源，如果内存被耗光就OOM了，会杀掉容器重启或迁移走一些容器，[K8S Resource QoS](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md)会根据Requests和Limits的定义，优先保障Guranteed，然后是Burstable，最低优先级是Best-Effort。
+
+对于SRS源站，我们可以指定更大的内存和CPU：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: srs-origin
+  labels:
+    app: srs-origin
+spec:
+  serviceName: "socs"
+  replicas: 3
+  selector:
+    matchLabels:
+      app: srs-origin
+  template:
+    metadata:
+      labels:
+        app: srs-origin
+    spec:
+      volumes:
+      - name: cache-volume
+        persistentVolumeClaim:
+          claimName: pvc-nas
+      - name: config-volume
+        configMap:
+          name: srs-origin-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            cpu: 200m
+            memory: 2Gi
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /usr/local/srs/objs/nginx/html
+          readOnly: false
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+EOF
+```
+
+对于SRS边缘，一般CPU可以少一些，内存可以多一些：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-edge-deploy
+  labels:
+    app: srs-edge
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: srs-edge
+  template:
+    metadata:
+      labels:
+        app: srs-edge
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-edge-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            cpu: 100m
+            memory: 3Gi
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+EOF
+```
 
 Winlin 2020.02
 
