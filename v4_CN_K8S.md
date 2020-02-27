@@ -13,7 +13,6 @@
 * Declarative deployment(声明式部署)：只需要根据业务量声明需要多少个SRS，自动配置和更新SLB，不用启动服务和看门狗，也不用机器故障时一顿操作猛如虎的迁移和更新。
 * Expand easily(扩容很容易): K8S可以自动扩容底层基础设施，例如可通过[ESS](https://essnew.console.aliyun.com/)自动，而业务集群(如SRS Edge)通过修改Pod数量(或根据策略)实现扩容。
 * Rolling Update(滚动式更新): K8S可以在不中断服务的前提下，实现服务的更新、回滚和灰度发布，这是提供稳定可靠高效服务的大杀器，总不能每次更新就被用户投诉吧？总不能每次都半夜三更提心吊胆吧？
-* XXX: Coming soon...
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
 
@@ -32,7 +31,6 @@
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
     1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
-1. XXX: Coming soon...
 
 ## Quick Start
 
