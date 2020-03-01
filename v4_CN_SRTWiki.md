@@ -11,5 +11,7 @@
 [Url格式](v4_CN_SRTURL)
 * SRT参数配置：
 [SRT参数](v4_CN_SRTParams)
+* SRT支持编码格式:
+[SRT支持编码格式](https://github.com/ossrs/srs/wiki/srt-media-codec)
 
 Runner365 2020.02
