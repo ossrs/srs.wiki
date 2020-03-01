@@ -19,6 +19,7 @@ srt_server {
     connect_timeout 4000;
     peerlatency 300;
     recvlatency 300;
+    mix_correct on;
 }
 </pre>
 srt的配置配置在srt_server的模板下。
@@ -97,5 +98,11 @@ srt接收buffer大小；
 
 单位：byte，默认值是1316=188x7 <br/>
 因为srt承载的媒体数据是mpegts封装，而每个mpegts的最小包是188bytes，所以payloadsize是188的倍数，默认是1316bytes(188x7)
+
+### mix_correct
+* on: 使能
+* off: 去使能
+
+默认是使能状态。srt的媒体封装格式是mpegts，对于AAC在mpegts中的封装，会出现多个报文只携带一个dts时间戳，导致音视频不同步，所以在mpegts的解析过程，需要做一下音视频同步，默认使能。
 
 Runner365 2020.02
