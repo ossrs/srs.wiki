@@ -21,6 +21,8 @@ SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_
 
 > Note: 高清图请看 https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef
 
+> Note: K8S部署实例参考[Edge Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
+
 ## Downloading
 
 SRS发布版本提供安装包下载，请访问[**ossrs.net**][website]。若您需要自己编译SRS，请参考[编译SRS](v3_CN_Build)。
