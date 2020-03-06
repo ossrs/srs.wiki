@@ -24,6 +24,8 @@ in both CDN and origin servers.
 
 > Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
 
+> Note: Use K8S to deploy [Edge Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
+
 ## Downloading
 
 Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
