@@ -29,7 +29,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): Use one SLB for RTMP/HTTP-FLV/HLS streaming service.
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): Rather than StatefulSet, we can also use deployment to build Origin Cluster.
     1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): Resource requests and limits, and how pods requests are scheduled and limits are run.
-1. XXX: Coming soon...
+    1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS supports auto reload by inotify watching ConfigMap changes.
 
 ## Quick Start
 
@@ -161,6 +161,7 @@ There are some useful tips for you.
 1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): Use one SLB for RTMP/HTTP-FLV/HLS streaming service.
 1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): Rather than StatefulSet, we can also use deployment to build Origin Cluster.
 1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): Resource requests and limits, and how pods requests are scheduled and limits are run.
+1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS supports auto reload by inotify watching ConfigMap changes.
 
 ### Create K8S Cluster in ACK
 
@@ -179,6 +180,10 @@ Coming soon...
 Coming soon...
 
 ### Managing Compute Resources for Containers
+
+Coming soon...
+
+### Auto Reload by Inotify
 
 Coming soon...
 

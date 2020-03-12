@@ -31,6 +31,7 @@
     1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
     1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
+    1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS侦听ConfigMap的变更，并支持自动reload。
 
 ## Quick Start
 
@@ -1349,6 +1350,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 1. [Use One SLB and EIP for All Streaming Service](#use-one-slb-and-eip-for-all-streaming-service): 使用一个SLB(EIP)对外提供RTMP、HTTP-FLV、HLS等服务。
 1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
 1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
+1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS侦听ConfigMap的变更，并支持自动reload。
 
 ### Create K8S Cluster in ACK
 
@@ -1966,6 +1968,130 @@ spec:
           mountPath: /usr/local/srs/conf
 EOF
 ```
+
+### Auto Reload by Inotify
+
+SRS会在ConfigMap变更后自动触发Reload，详细参考[#1635](https://github.com/ossrs/srs/issues/1635)。
+
+K8S使用ConfigMap存储配置文件，比如：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    http_api {
+        enabled         on;
+        listen          1985;
+    }
+    http_server {
+        enabled         on;
+        listen          8080;
+    }
+    vhost __defaultVhost__ {
+        http_remux {
+            enabled     on;
+        }
+        hls {
+            enabled         on;
+        }
+    }
+EOF
+```
+
+ConfigMap会以volume挂载成配置文件：
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srs-deploy
+  labels:
+    app: srs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srs
+  template:
+    metadata:
+      labels:
+        app: srs
+    spec:
+      volumes:
+      - name: config-volume
+        configMap:
+          name: srs-config
+      containers:
+      - name: srs
+        image: ossrs/srs:3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 1935
+        - containerPort: 1985
+        - containerPort: 8080
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/local/srs/conf
+EOF
+```
+
+当ConfigMap变更时，会更新SRS的配置文件，SRS会通过inotify收到通知，从而触发SRS的reload。比如我们禁用HTTP和HLS服务：
+
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srs-config
+data:
+  srs.conf: |-
+    listen              1935;
+    max_connections     1000;
+    daemon              off;
+    vhost __defaultVhost__ {
+    }
+EOF
+```
+
+可以看pod的日志，成功reload，关闭了HTTP服务：
+
+```
+kubectl exec `kubectl get po|grep srs-deploy|awk '{print $1}'` -- tail -f objs/srs.log
+
+[2020-03-12 14:32:59.049][Warn][1][348][16] enable auto reload for docker
+[2020-03-12 14:32:59.049][Trace][1][348] auto reload watching fd=11, watch=1, file=conf
+
+[2020-03-12 14:34:17.601][Trace][1][354] inotify event wd=1, mask=0x40000100, len=32, name=..2020_03_12_14_34_17.976827533, reload=0
+[2020-03-12 14:34:17.601][Trace][1][354] inotify event wd=1, mask=0x100, len=16, name=..data_tmp, reload=0
+[2020-03-12 14:34:17.601][Trace][1][354] inotify event wd=1, mask=0x80, len=16, name=..data, reload=1
+
+[2020-03-12 14:34:17.601][Trace][1][354] reload config, signo=1
+[2020-03-12 14:34:18.114][Trace][1][348] config parse complete
+[2020-03-12 14:34:18.114][Trace][1][348] srs checking config...
+[2020-03-12 14:34:18.114][Warn][1][348][11] stats network use index=0, ip=172.20.2.169
+[2020-03-12 14:34:18.114][Warn][1][348][11] stats disk not configed, disk iops disabled.
+[2020-03-12 14:34:18.114][Trace][1][348] write log to file ./objs/srs.log
+[2020-03-12 14:34:18.114][Trace][1][348] you can: tailf ./objs/srs.log
+[2020-03-12 14:34:18.114][Trace][1][348] @see: https://github.com/ossrs/srs/wiki/v1_CN_SrsLog
+[2020-03-12 14:34:18.115][Trace][1][348] reload http_api on=>off success.
+[2020-03-12 14:34:18.115][Trace][1][348] reload http stream on=>off success.
+[2020-03-12 14:34:18.115][Trace][1][348] vhost __defaultVhost__ maybe modified, reload its detail.
+[2020-03-12 14:34:18.115][Trace][1][348] vhost __defaultVhost__ reload hls success.
+[2020-03-12 14:34:18.115][Trace][1][348] vhost __defaultVhost__ http_remux reload success
+[2020-03-12 14:34:18.115][Trace][1][348] vhost __defaultVhost__ reload http_remux success.
+[2020-03-12 14:34:18.115][Trace][1][348] ingest nothing changed for vhost=__defaultVhost__
+[2020-03-12 14:34:18.115][Trace][1][348] reload config success.
+```
+
+> Note: 从ConfigMap的修改，到Pod的配置文件生效，一共花了118秒钟，时间比较久。
 
 Winlin 2020.02
 
