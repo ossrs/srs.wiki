@@ -8,6 +8,9 @@
 ## Design
 
 About the design of Origin Cluster, please read the [Issue#464](https://github.com/ossrs/srs/issues/464#issuecomment-306082751).
+SRS Origin Cluster is designed for large amount of streams.
+
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-origin-0.png)
 
 > Remark: Origin cluster only supports RTMP, use Edge to transmux RTMP to FLV.
 

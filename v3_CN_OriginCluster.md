@@ -7,7 +7,10 @@
 
 ## Design
 
-关于源站集群的设计参考[Issue#464](https://github.com/ossrs/srs/issues/464#issuecomment-306082751).
+关于源站集群的设计参考[Issue#464](https://github.com/ossrs/srs/issues/464#issuecomment-306082751)。
+源站集群主要解决大量推流的情况，比如需要推1万路流。
+
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-origin-0.png)
 
 > Remark: 源站集群只支持RTMP协议，如果需要HTTP-FLV，可以加一个Edge将RTMP转成HTTP-FLV。
 
