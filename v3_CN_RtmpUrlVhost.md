@@ -5,7 +5,12 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_RtmpUrlVhost)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-RTMP的url其实很简单，vhost其实也没有什么新的概念，但是对于没有使用过的同学来讲，还是很容易混淆。几乎每个新人都必问的问题：RTMP那个URL推流时应该填什么，什么是vhost，什么是app？
+RTMP的url其实很简单，vhost其实也没有什么新的概念，但是对于没有使用过的同学来讲，还是很容易混淆。
+几乎每个新人都必问的问题：RTMP那个URL推流时应该填什么，什么是vhost，什么是app？
+
+Vhost(Virtual Host)就是虚拟域，用来隔离客户或业务。如下图所示：
+
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-vhost-0.png)
 
 RTMP和HLS的优势参考：[HLS](v3_CN_DeliveryHLS)
 
