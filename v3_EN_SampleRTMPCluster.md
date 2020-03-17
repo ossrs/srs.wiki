@@ -28,7 +28,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, config origin srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>Step 3, config origin srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Save bellow as config, or use `conf/origin.conf`:
 
@@ -42,7 +42,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>Step 4, config edge srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>Step 4, config edge srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Save bellow as config, or use `conf/edge.conf`:
 
@@ -60,14 +60,14 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>Step 5, start srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>Step 5, start srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 ```bash
 ./objs/srs -c conf/origin.conf &
 ./objs/srs -c conf/edge.conf &
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Use FFMPEG to publish stream:
 
@@ -87,7 +87,7 @@ FMS URL: rtmp://192.168.1.170/live
 Stream: livestream
 ```
 
-<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP)
+<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Origin RTMP url is: `rtmp://192.168.1.170:19350/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player-19350][srs-player-19350]
 

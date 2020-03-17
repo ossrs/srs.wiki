@@ -5,13 +5,13 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_Edge)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
 
-SRS的Edge提供访问时回源机制，在CDN/VDN等流众多的应用场景中有重大意义，
-forward/ingest方案会造成大量带宽浪费。同时，SRS的Edge能对接所有的RTMP源站服务器，
-不像FMS的Edge只能对接FMS源站（有私有协议）；另外，SRS的Edge支持SRS源站的所有逻辑
-（譬如转码，转发，HLS，DVR等等），也就是说可以选择在源站切片HLS，也可以直接在
-边缘切片HLS。
+SRS的Edge主要解决几条流有大量播放请求的场景，比如一个流有上万人观看。SRS的Edge能对接所有的标准RTMP源站服务器。
 
-备注：Edge一般负载高，SRS支持的并发足够跑满千兆网带宽了。
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-edge-0.png)
+
+> 备注：Edge一般负载高，SRS支持的并发足够跑满千兆网带宽了。
+
+> Remark: SRS Edge does not support Transcoding, DVR and HLS, which is supported by SRS Origin Server.
 
 Edge的主要应用场景：
 * CDN/VDN大规模集群，客户众多流众多需要按需回源。
