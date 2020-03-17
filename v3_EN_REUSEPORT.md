@@ -3,7 +3,12 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_REUSEPORT)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
 
-The [performance of SRS2](https://github.com/ossrs/srs/tree/2.0release#performance) is improved huge, but is it enough? Absolutely NOT! In SRS3, we provide [OriginCluster](v3_EN_SampleOriginCluster) for multiple origin servers to work together, and [go-oryx](https://github.com/ossrs/go-oryx) as a tcp proxy for edge server, and these are not good enough, so we support SO_REUSEPORT feature for multiple processes edge server.
+The [performance of SRS2](https://github.com/ossrs/srs/tree/2.0release#performance) is improved huge, but is it enough?
+Absolutely NOT! In SRS3, we provide [OriginCluster](v3_EN_SampleOriginCluster) for multiple origin servers to work together,
+and [go-oryx](https://github.com/ossrs/go-oryx) as a tcp proxy for edge server, and these are not good enough, so we support
+SO_REUSEPORT feature for multiple processes edge server.
+
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-reuseport-0.png)
 
 > Remark: The SO_REUSEPORT requires Linux Kernel 3.9+, so you should upgrade your kernel for CentOS6, or you could choose CentOS7.
 
