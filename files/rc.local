@@ -15,14 +15,8 @@ cd /usr/local/https && nohup ./httpx-static -http 1980 -https 0 -root /usr/local
 cd /usr/local/events && nohup ./http-gif-sls-writer -port=1987 -log=/usr/local/events/logs/event.log >/dev/null 2>&1 &
 
 # RTC demo signaling
-cd /home/winlin/web-80/webrtc-web && nohup ./SignalingService >t.log 2>&1 &
+cd /home/winlin/web-80/webrtc-web && nohup ./SignalingService >/dev/null 2>&1 &
 
 # RTC coturn server.
 cd /home/winlin/git/coturn/release/bin && ./bin/turnserver -L 172.17.1.57 -p 3478 -a -u winlin:12345678 \
     -u guest:12345678 -r ossrs.net --min-port 50000 --max-port 60000 --external-ip 182.92.80.26 --daemon
-
-# RTC demo.
-cd /home/winlin/rtc/ && nohup ./sp_demo_app_server -c conf/sp_app_server.conf -p online >app.log 2>&1 &
-
-# RTC talks.
-cd /home/winlin/rtc/ && nohup ./talks -conf conf/talks.conf >talks.log 2>&1 &
