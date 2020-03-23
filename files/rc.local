@@ -1,0 +1,28 @@
+
+# HTTP and HTTPS
+cd /usr/local/https && nohup ./httpx-static -http=80 -http=1985 -http=8000 -https=443 -https=8443 \
+    -lets=false -proxy=http://127.0.0.1:1988/ai/v1 -proxy http://r.ossrs.net:1985/api/v1 \
+    -proxy http://r.ossrs.net/console -proxy http://127.0.0.1:1986/talks/v1 \
+    -proxy http://127.0.0.1:8888/api/webrtc -proxy http://127.0.0.1:9005/app/v1 \
+    -proxy http://127.0.0.1:1987/gif/v1 -sdomain ossrs.net -skey ossrs.net.key \
+    -scert ossrs.net.pem -sdomain www.ossrs.net -skey ossrs.net.key -scert ossrs.net.pem \
+    -sdomain alirtc.ossrs.net -skey alirtc.ossrs.net.key -scert alirtc.ossrs.net.pem 1>t.log 2>&1 &
+
+# HTTP 1980
+cd /usr/local/https && nohup ./httpx-static -http 1980 -https 0 -root /usr/local/https/html >/dev/null 2>&1 &
+
+# HTTP 1987, SRS event log service.
+cd /usr/local/events && nohup ./http-gif-sls-writer -port=1987 -log=/usr/local/events/logs/event.log >/dev/null 2>&1 &
+
+# RTC demo signaling
+cd /home/winlin/web-80/webrtc-web && nohup ./SignalingService >t.log 2>&1 &
+
+# RTC coturn server.
+cd /home/winlin/git/coturn/release/bin && ./bin/turnserver -L 172.17.1.57 -p 3478 -a -u winlin:12345678 \
+    -u guest:12345678 -r ossrs.net --min-port 50000 --max-port 60000 --external-ip 182.92.80.26 --daemon
+
+# RTC demo.
+cd /home/winlin/rtc/ && nohup ./sp_demo_app_server -c conf/sp_app_server.conf -p online >app.log 2>&1 &
+
+# RTC talks.
+cd /home/winlin/rtc/ && nohup ./talks -conf conf/talks.conf >talks.log 2>&1 &
