@@ -60,7 +60,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             origin_cluster  on;
-            coworkers       srs-origin-0.socs srs-origin-1.socs;
+            coworkers       srs-origin-0.socs;
         }
         http_remux {
             enabled     on;
@@ -96,7 +96,7 @@ metadata:
     app: srs-origin
 spec:
   serviceName: "socs"
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: srs-origin
@@ -237,7 +237,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             mode            remote;
-            origin          srs-origin-0.socs srs-origin-1.socs;
+            origin          srs-origin-0.socs;
         }
         http_remux {
             enabled     on;
@@ -253,7 +253,7 @@ metadata:
   labels:
     app: srs-edge
 spec:
-  replicas: 4
+  replicas: 1
   selector:
     matchLabels:
       app: srs-edge
