@@ -1,5 +1,4 @@
 
-
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -59,7 +58,7 @@ spec:
             name: dev-rtc-config
       containers:
       - name: srs
-        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.14
+        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.17
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 1935
@@ -119,35 +118,3 @@ spec:
     port: 18000
     protocol: UDP
     targetPort: 18000
-
----
-
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: rtc-demo-deploy
-  labels:
-    app: rtc-demo
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: rtc-demo
-  template:
-    metadata:
-      labels:
-        app: rtc-demo
-    spec:
-      containers:
-      - name: livestream
-        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder
-        imagePullPolicy: IfNotPresent
-        command: ["/bin/sh"]
-        args:
-        - "-c"
-        - >
-          while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
-              -f flv rtmp://dev-rtc-tcp-service:11935/live/livestream && continue;
-            sleep 3;
-          done
