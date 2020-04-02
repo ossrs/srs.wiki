@@ -1,7 +1,4 @@
-# Bravo Media Server
+# BMS
 
-BMS(Bravo Media Server)是基于SRS开发的商业版，由[chnvideo](http://www.chnvideo.com)研发。
+SRS目前只有开源版本，MIT协议。
 
-## Contact
-
-有需要请联系[chnvideo](http://www.chnvideo.com).
