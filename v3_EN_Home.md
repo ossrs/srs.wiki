@@ -116,8 +116,9 @@ Be aware of this bias and try to avoid it.
 
 <a name="client-sdk-guide"></a>
 
-***Client SDK Guide***
+***Develop Guide***
 
+* [SRS Code Analysis](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md), code and arch.
 * [SRS Librtmp](v3_EN_SrsLibrtmp): Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
 * [Third-party Client SDK](v3_EN_ClientSDK): For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
 
