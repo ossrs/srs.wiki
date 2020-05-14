@@ -56,6 +56,12 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 > For SRS to use shared library libsrt.so, please use `./configure --with-srt --use-shared-srt`.
 
+## FFmpeg
+
+**SRS4**
+
+[FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we should support `./configure --shared-ffmpeg=on` to build and link in so.
+
 ## Utility
 
 SRS forks FFMPEG process to transcode or ingest, however user can use other encoders.
