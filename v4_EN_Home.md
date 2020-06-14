@@ -28,11 +28,15 @@ in both CDN and origin servers.
 
 ## Downloading
 
-Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
+Strongly recommend to run SRS by [srs-docker](https://github.com/ossrs/srs-docker#usage), you can also get SRS from
+[downloads page][website]. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
 
-SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. For other OS, please use [srs-docker](https://github.com/ossrs/srs-docker). SRS build on the coroutine library [state-threads][st], which simplify the complex protocol imlementations.
+SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. For other OS, please use
+[srs-docker](https://github.com/ossrs/srs-docker). SRS build on the coroutine library [state-threads][st], which
+make it possible to build complex streaming server.
 
-SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple processes model; you can use [go-oryx][oryx] for multiple processes.
+SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple
+processes model; you can use [go-oryx][oryx] for multiple processes.
 
 ## Where to Go from Here
 
