@@ -7,6 +7,8 @@
 
 本文说明了如何编译和打包SRS，另外，可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://ossrs.net/srs.release/releases/)或者[国内镜像: release](http://www.ossrs.net/srs.release/releases/)
 
+* [Bilibili视频: SRS运行环境](https://www.bilibili.com/video/BV19A411v7Zz/)
+
 ## OS
 
 * README中的Usage，在<strong>Centos6.x/Ubuntu12</strong>下面测试成功。按照Step操作后，浏览器中打开服务器地址就能观看所有的DEMO。
