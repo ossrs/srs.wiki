@@ -66,7 +66,7 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 **SRS4**
 
-The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://github.com/sctplab/usrsctp/blob/master/LICENSE.md), for WebRTC DataChannel, #1809
+The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://github.com/sctplab/usrsctp/blob/master/LICENSE.md), for WebRTC DataChannel, [#1809](https://github.com/ossrs/srs/pull/1809).
 
 ## Utility
 
