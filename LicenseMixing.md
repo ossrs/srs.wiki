@@ -62,6 +62,12 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 [FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we should support `./configure --shared-ffmpeg=on` to build and link in so.
 
+## USRSCTP
+
+**SRS4**
+
+The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://github.com/sctplab/usrsctp/blob/master/LICENSE.md), for WebRTC DataChannel, #1809
+
 ## Utility
 
 SRS forks FFMPEG process to transcode or ingest, however user can use other encoders.
