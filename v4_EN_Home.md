@@ -1,23 +1,23 @@
 **[HOME](Home) > [EN](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_Home)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_EN_Contact#wechat)
 
 > Remark: SRS4 is developing and not stable.
 
 ## SRS Overview
 
 SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation.
-SRS provides variety of inputs, for example, [Push RTMP to SRS](v1_EN_SampleRTMP ), [Push RTSP/UDP/FLV to SRS](v2_EN_Streamer),
-[Pull Stream to SRS](v1_EN_Ingest). SRS can transform the RTMP to other protocols or deliveries, for example,
-[RTMP Transcode](v1_EN_SampleFFMPEG), [Snapshot]( v4_EN_Snapshot), [Forward to Other Servers](v4_EN_SampleForward),
-[Transmux to HTTP-FLV](v4_EN_SampleHttpFlv), [Transmux to HLS](v4_EN_SampleHLS), [Transmux to HDS](v2_EN_DeliveryHDS),
+SRS provides variety of inputs, for example, [Push RTMP to SRS](v4_EN_SampleRTMP ), [Push RTSP/UDP/FLV to SRS](v4_EN_Streamer),
+[Pull Stream to SRS](v4_EN_Ingest). SRS can transform the RTMP to other protocols or deliveries, for example,
+[RTMP Transcode](v4_EN_SampleFFMPEG), [Snapshot]( v4_EN_Snapshot), [Forward to Other Servers](v4_EN_SampleForward),
+[Transmux to HTTP-FLV](v4_EN_SampleHttpFlv), [Transmux to HLS](v4_EN_SampleHLS), [Transmux to HDS](v4_EN_DeliveryHDS),
 [Transmux SRT](v4_EN_SRTWiki), [DVR to FLV/MP4](v4_EN_DVR). SRS canbe used in CDN for large stream clusters,
 for example, [RTMP Cluster](v4_EN_SampleRTMPCluster)、
-[OriginCluster](v4_EN_OriginCluster), [VHOST](v4_EN_RtmpUrlVhost), [Reload](v1_EN_Reload),
+[OriginCluster](v4_EN_OriginCluster), [VHOST](v4_EN_RtmpUrlVhost), [Reload](v4_EN_Reload),
 [HTTP-FLV Cluster](v4_EN_SampleHttpFlvCluster). Futhermore, SRS provides apis, for example,
-[HTTP Callback](v4_EN_HTTPCallback), [Security](v2_EN_Security), [HTTP API](v4_EN_HTTPApi),
-[RTMP Bandwidth Test](v1_EN_BandwidthTestTool). There're lots of [Applications](v1_EN_Sample)
+[HTTP Callback](v4_EN_HTTPCallback), [Security](v4_EN_Security), [HTTP API](v4_EN_HTTPApi),
+[RTMP Bandwidth Test](v4_EN_BandwidthTestTool). There're lots of [Applications](v4_EN_Sample)
 in both CDN and origin servers.
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-0.png)
@@ -45,8 +45,8 @@ processes model; you can use [go-oryx][oryx] for multiple processes.
 ***User Guides:***
 
 * [Quick Start][qstart]: A quick introduction of SRS, please start here.
-* [Milestones](v1_EN_Product): The milestone and product design。
-* [Why SRS](v1_EN_Product): Why you should choose SRS? What's the roadmap?
+* [Milestones](v4_EN_Product): The milestone and product design。
+* [Why SRS](v4_EN_Product): Why you should choose SRS? What's the roadmap?
 * [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
 * [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
 * [Releases][releases]: The released versions of SRS.
@@ -58,21 +58,21 @@ processes model; you can use [go-oryx][oryx] for multiple processes.
 
 We illustrate and explain how to deploy SRS for typical use scenarios.
 
-* [Delivery RTMP](v1_EN_SampleRTMP): How to delivery RTMP using SRS.
+* [Delivery RTMP](v4_EN_SampleRTMP): How to delivery RTMP using SRS.
 * [Delivery HLS](v4_EN_SampleHLS): How to delivery RTMP and HLS using SRS.
 * [Delivery HTTP FLV](v4_EN_SampleHttpFlv): How to remux RTMP to HTTP FLV stream.
-* [Delivery HDS](v2_EN_DeliveryHDS): How to delivery HDS using SRS.
+* [Delivery HDS](v4_EN_DeliveryHDS): How to delivery HDS using SRS.
 * [Delivery DASH](v4_EN_SampleDASH): How to delivery DASH using SRS.
 * [Transmux SRT](v4_EN_SampleSRT): How to transmux SRT to live streaming.
-* [Transcode](v1_EN_SampleFFMPEG): How to transcode the RTMP stream.
+* [Transcode](v4_EN_SampleFFMPEG): How to transcode the RTMP stream.
 * [Snapshot]( v4_EN_Snapshot): How to snapshot thumbnail of RTMP stream.
 * [Forward](v4_EN_SampleForward): How to forward RTMP to other servers.
 * [Low latency](v4_EN_SampleRealtime): How to deploy the low latency SRS.
-* [Ingest](v1_EN_SampleIngest): How to ingest other streams to SRS.
+* [Ingest](v4_EN_SampleIngest): How to ingest other streams to SRS.
 * [HTTP Server](v4_EN_SampleHTTP): How to deploy SRS as HTTP server.
-* [SRS DEMO](v1_EN_SampleDemo): How to deploy the demo of SRS.
-* [Projects](v1_EN_Sample): Who are using SRS.
-* [Setup](v1_EN_Setup): How to setup SRS.
+* [SRS DEMO](v4_EN_SampleDemo): How to deploy the demo of SRS.
+* [Projects](v4_EN_Sample): Who are using SRS.
+* [Setup](v4_EN_Setup): How to setup SRS.
 * [WebRTC Play](https://github.com/ossrs/srs/issues/307#issue-76908382): Play stream by WebRTC.
 * [GB28181 Publish](https://github.com/ossrs/srs/issues/1500#issuecomment-606695679): Publish stream by GB28181.
 * [SRT Publish](https://github.com/ossrs/srs/issues/1147#issuecomment-577469119): Publish stream by SRT.
@@ -89,8 +89,8 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 * [Edge Cluster: RTMP](v4_EN_SampleRTMPCluster): Edge Cluster for RTMP streaming.
 * [Edge Cluster: FLV](v4_EN_SampleHttpFlvCluster): Edge Cluster for HTTP-FLV streaming.
 * [VHOST](v4_EN_RtmpUrlVhost): Support multiple customers in the same cluster by vhost.
-* [Reload](v1_EN_Reload): Apply changed config by reload.
-* [Tracable Log](v1_EN_SrsLog): Debug and trace user in cluster log.
+* [Reload](v4_EN_Reload): Apply changed config by reload.
+* [Tracable Log](v4_EN_SrsLog): Debug and trace user in cluster log.
 * [Log Rotate](v4_EN_LogRotate): How to rotate the log.
 
 <a name="integration-guides"></a>
@@ -99,7 +99,7 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 
 * [HTTP Callback](v4_EN_HTTPCallback): Use HTTP callback to hook the events of SRS.
 * [HTTP API](v4_EN_HTTPApi): Get system data from HTTP API of SRS.
-* [RTMP Bandwidth](v1_EN_BandwidthTestTool): Use bandwidth api to test the available bandwidth for SRS.
+* [RTMP Bandwidth](v4_EN_BandwidthTestTool): Use bandwidth api to test the available bandwidth for SRS.
 * [Special Control](v4_EN_SpecialControl): Some special control config for expert.
 
 <a name="migrate-from-nginx-rtmp"></a>
@@ -122,9 +122,9 @@ Be aware of this bias and try to avoid it.
 
 ***Join Us:***
 
-* [How to file a issue to SRS?](v1_EN_HowToAskQuestion)
+* [How to file a issue to SRS?](v4_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
-* [Contact](v1_EN_Contact): Contact us by DingTalk or Wechat.
+* [Contact](v4_EN_Contact): Contact us by DingTalk or Wechat.
 
 <a name="client-sdk-guide"></a>
 
@@ -138,7 +138,7 @@ Be aware of this bias and try to avoid it.
 
 ## Questions or need help?
 
-For any help, [contact us](v1_EN_Contact).
+For any help, [contact us](v4_EN_Contact).
 
 Winlin 2020.01
 

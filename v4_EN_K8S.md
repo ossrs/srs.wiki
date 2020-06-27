@@ -3,7 +3,7 @@
 # K8S
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_K8S)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_EN_Contact#wechat)
 
 > Cloud+Docker+K8S enable everyone to build live video streaming cluster and service.
 
