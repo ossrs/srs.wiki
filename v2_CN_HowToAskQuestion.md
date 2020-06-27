@@ -1,0 +1,16 @@
+**[HOME](Home) > [CN](v2_CN_Home) > [FAQ](#)**
+
+## Step
+
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_HowToAskQuestion)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
+
+如果你遇到了问题，如果在[Issues][issues]和[Wikis][wiki]中找不到答案，
+可以在[钉钉微信群](v2_CN_Contact)反馈给我们，或者按要求提交[Issue][new]。
+
+Winlin 2014.1
+
+[wiki]: https://github.com/ossrs/srs/wiki/Home
+[issues]: https://github.com/ossrs/srs/issues?q=
+[group]: https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat
+[new]: https://github.com/ossrs/srs/issues/new

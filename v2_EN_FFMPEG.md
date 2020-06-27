@@ -3,7 +3,7 @@
 # Live Streaming Transcode
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_FFMPEG)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 SRS can transcode RTMP streams and output to any RTMP server, typically itself.
 
@@ -344,7 +344,7 @@ There are lots of vhost in conf/full.conf for transcoding, or refer to FFMPEG:
 
 ## Transcoding on ARM CPUs
 
-SRS can fork FFMEPG on ARM, see: [Raspberry pi Transcode](v1_EN_ARMTranscode)
+SRS can fork FFMEPG on ARM, see: [Raspberry pi Transcode](v2_EN_ARMTranscode)
 
 Note: To use your own tool, you can disable ffmpeg by `--without-ffmpeg`, but you must open a transcoder by using `--with-transcode`, see: [Build](v2_EN_Build)
 

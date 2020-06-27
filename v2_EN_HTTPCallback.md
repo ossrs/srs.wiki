@@ -3,12 +3,12 @@
 # HTTPCallback
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_HTTPCallback)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 SRS does not support server-side scripting, instead it supports
-HTTP callbacks; read [ServerSide script](v1_EN_ServerSideScript).
+HTTP callbacks; read [ServerSide script](v2_EN_ServerSideScript).
 
-For token authentication based on HTTP callbacks, read [Token Authentication](v1_EN_DRM#token-authentication)
+For token authentication based on HTTP callbacks, read [Token Authentication](v2_EN_DRM#token-authentication)
 
 ## Compile
 

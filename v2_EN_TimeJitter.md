@@ -3,7 +3,7 @@
 # TimeJitter
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_TimeJitter)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 This article describes the timestamp correct of SRS.
 
@@ -88,7 +88,7 @@ vhost dvr.srs.com {
 
 ## ATC
 
-When [RTMP ATC](v1_EN_RTMP-ATC) is on,
+When [RTMP ATC](v2_EN_RTMP-ATC) is on,
 RTMP always disable the time_jitter.
 
 Winlin 2015.4

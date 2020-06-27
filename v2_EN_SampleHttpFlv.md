@@ -3,7 +3,7 @@
 # SRS HTTP FLV deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_SampleHttpFlv)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 About the HTTP FLV of SRS, read [HTTP FLV](v2_EN_DeliveryHttpStream#about-http-flv)
 
@@ -11,7 +11,7 @@ How to use multiple process for HTTP FLV? You can use HTTP reverse proxy, and SR
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
-<strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
+<strong>Step 1, get SRS.</strong> For detail, read [GIT](v2_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs

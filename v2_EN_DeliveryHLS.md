@@ -3,7 +3,7 @@
 # HLS Delivery
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_DeliveryHLS)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 SRS supports RTMP and HLS, the most popular delivery protocols for the Internet.
 
@@ -11,9 +11,9 @@ RTMP is Adobe RTMP (Realtime Message Protocol), for low latency live streaming, 
 
 HLS is Apple HLS (HTTP Live Streaming), for both live and VOD streaming over HTTP, and the standard protocol on Apple platforms.
 
-Servers delivering both HLS and RTMP can support all screens. For RTMP, see: [RTMP Delivery](v1_EN_DeliveryRTMP)。
+Servers delivering both HLS and RTMP can support all screens. For RTMP, see: [RTMP Delivery](v2_EN_DeliveryRTMP)。
 
-For information comparing RTMP and HLS, read [RTMP PK HLS](v1_EN_RTMP.PK.HTTP).
+For information comparing RTMP and HLS, read [RTMP PK HLS](v2_EN_RTMP.PK.HTTP).
 
 For information about how to deploy SRS to support HLS, read [Usage: HLS](v2_EN_SampleHLS).
 

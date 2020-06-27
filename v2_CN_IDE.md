@@ -3,7 +3,7 @@
 # 集成开发环境
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_IDE)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
 
 xcode开发SRS，参考：[SRS for osx](https://github.com/ossrs/srs/issues/155#issuecomment-77995950).
 

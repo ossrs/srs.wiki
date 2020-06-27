@@ -3,7 +3,7 @@
 # TimeJitter
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_TimeJitter)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
 
 描述了SRS的时间戳矫正机制。
 
@@ -88,6 +88,6 @@ vhost dvr.srs.com {
 
 ## ATC
 
-[RTMP ATC](v1_CN_RTMP-ATC)开启时，RTMP流分发的时间戳矫正机制变为关闭，不对时间戳做任何处理。
+[RTMP ATC](v2_CN_RTMP-ATC)开启时，RTMP流分发的时间戳矫正机制变为关闭，不对时间戳做任何处理。
 
 Winlin 2015.4

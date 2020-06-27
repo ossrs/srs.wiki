@@ -3,7 +3,7 @@
 # SRS-HTTP服务部署实例
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_SampleHTTP)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
 
 SRS内嵌了http服务器，支持分发hls流和文件。
 
@@ -13,7 +13,7 @@ SRS内嵌了http服务器，支持分发hls流和文件。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
-<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
+<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v2_CN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs

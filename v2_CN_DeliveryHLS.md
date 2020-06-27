@@ -3,7 +3,7 @@
 # Delivery HLS
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_DeliveryHLS)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
 
 SRS支持HLS/RTMP两种成熟而且广泛应用的流媒体分发方式。
 
@@ -11,9 +11,9 @@ RTMP指Adobe的RTMP(Realtime Message Protocol)，广泛应用于低延时直播�
 
 HLS指Apple的HLS(Http Live Streaming)，本身就是Live（直播）的，不过Vod（点播）也能支持。HLS是Apple平台的标准流媒体协议，和RTMP在PC上一样支持得天衣无缝。
 
-HLS和RTMP两种分发方式，就可以支持所有的终端。RTMP参考[RTMP分发](v1_CN_DeliveryRTMP)。
+HLS和RTMP两种分发方式，就可以支持所有的终端。RTMP参考[RTMP分发](v2_CN_DeliveryRTMP)。
 
-RTMP和HLS的比较参考：[RTMP PK HLS](v1_CN_RTMP.PK.HTTP)
+RTMP和HLS的比较参考：[RTMP PK HLS](v2_CN_RTMP.PK.HTTP)
 
 部署分发HLS的实例，参考：[Usage: HLS](v2_CN_SampleHLS)
 

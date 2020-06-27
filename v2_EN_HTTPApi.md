@@ -3,7 +3,7 @@
 # HTTP API
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_HTTPApi)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
 
 SRS provides HTTP api, to external application to manage SRS, and support crossdomain for js.
 
@@ -74,7 +74,7 @@ vhost __defaultVhost__ {
 
 The `http_api` enable the HTTP API, and `stats` used for SRS to stat the system info, including:
 
-* network: Used for heartbeat to report the network info, where heartbeat used to report system info. Please read [Heartbeat](https://github.com/ossrs/srs/wiki/v1_EN_Heartbeat)
+* network: Used for heartbeat to report the network info, where heartbeat used to report system info. Please read [Heartbeat](https://github.com/ossrs/srs/wiki/v2_EN_Heartbeat)
 * disk: Used to stat the specified disk iops. You can use command `cat /proc/diskstats` to get the right disk names, for instance, xvda.
 
 ## Start

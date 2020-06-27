@@ -3,13 +3,13 @@
 # HLS部署实例
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_SampleHLS)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_CN_Contact#wechat)
 
 SRS支持HLS的详细步骤；本文介绍的是使用NGINX作为HTTP服务器，可以使用SRS作为HTTP服务器，参考[v2_CN_SampleHTTP](v2_CN_SampleHTTP)。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
-<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
+<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v2_CN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
