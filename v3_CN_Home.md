@@ -33,7 +33,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 <a name="user-guides"></a>
 
-**Video Guides:***
+***Video Guides:***
 
 * [Bilibili视频: 运行环境](https://www.bilibili.com/video/BV19A411v7Zz/)
 * [Bilibili视频：开发和调试](https://www.bilibili.com/video/BV1az4y1Q7zL/)

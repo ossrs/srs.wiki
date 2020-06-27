@@ -22,7 +22,7 @@ Or update the exists code:
 git pull
 ```
 
-<strong>Step 2, build SRS.</strong> For detail, read [Build](v3_EN_Build)
+<strong>Step 2, build SRS.</strong> For detail, read [Build](v4_EN_Build)
 
 ```bash
 ./configure && make
@@ -92,4 +92,4 @@ Winlin 2020.01
 [srs-player-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
 [jwplayer]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
 [jwplayer-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream_ff.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
-[HLS-Audio-Only]: https://github.com/ossrs/srs/wiki/v3_EN_DeliveryHLS#hlsaudioonly
+[HLS-Audio-Only]: https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHLS#hlsaudioonly

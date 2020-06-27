@@ -29,13 +29,13 @@ function do_replace() {
 # for v2 wikis, update v1 to exists v2 wikis.
 #do_replace "v1" "v2"
 # for v3 wikis, update v1 to exists v3 wikis.
-do_replace "v1" "v3"
+#do_replace "v1" "v3"
 # for v3 wikis, update v2 to exists v3 wikis.
-do_replace "v2" "v3"
+#do_replace "v2" "v3"
 # for v4 wikis, update v1 to v4.
 #do_replace "v1" "v4"
 # for v4 wikis, update v2 to v4.
-do_replace "v2" "v4"
+#do_replace "v2" "v4"
 # for v4 wikis, update v3 to v4.
 do_replace "v3" "v4"
 

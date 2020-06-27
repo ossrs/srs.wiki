@@ -23,7 +23,7 @@ cd srs/trunk
 git pull
 ```
 
-<strong>第二步，编译SRS。</strong>详细参考[Build](v3_CN_Build)
+<strong>第二步，编译SRS。</strong>详细参考[Build](v4_CN_Build)
 
 ```bash
 ./configure && make
@@ -90,4 +90,4 @@ Winlin 2020.01
 [srs-player-19350]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
 [srs-player-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
 [jwplayer]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
-[HLS-Audio-Only]: https://github.com/ossrs/srs/wiki/v3_CN_DeliveryHLS#hlsaudioonly
+[HLS-Audio-Only]: https://github.com/ossrs/srs/wiki/v4_CN_DeliveryHLS#hlsaudioonly
