@@ -302,7 +302,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 
 实现该场景的架构图如下所示：
 
-![ACK: SRS Edge Cluster for High Concurrency Streaming](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-edge-cluster-for-high-concurrency-streaming3.png)
+![ACK: SRS Edge Cluster for High Concurrency Streaming](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-edge-cluster-for-high-concurrency-streaming4.png)
 
 **Step 1:** 创建SRS和Nginx源站应用和服务。
 
