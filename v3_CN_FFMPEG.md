@@ -3,7 +3,7 @@
 # Live Streaming Transcode
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_FFMPEG)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 SRS可以对推送到SRS的RTMP流进行转码，然后输出到RTMP服务器（也可以是SRS自己）。
 
@@ -365,7 +365,7 @@ conf/full.conf中有很多FFMPEG转码配置的实例，也可以参考ffmpeg的
 
 ## Transcode on ARM cpu
 
-SRS可以在ARM下调用系统的ffmpeg转码，参考：[Raspberry pi 转码](v1_CN_ARMTranscode)
+SRS可以在ARM下调用系统的ffmpeg转码，参考：[Raspberry pi 转码](v3_CN_ARMTranscode)
 
 注意：使用自己的工具时，需要禁用ffmpeg，但是打开transcode选项：`--with-transcode --without-ffmpeg`，这样就不会编译ffmpeg，但是编译了直播转码功能。参考：[Build](v3_CN_Build)
 

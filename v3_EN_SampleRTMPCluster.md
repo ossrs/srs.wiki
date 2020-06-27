@@ -3,13 +3,13 @@
 # RTMP Edge cluster deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleRTMPCluster)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 RTMP Edge cluster is the kernel feature of SRS.
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
-<strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
+<strong>Step 1, get SRS.</strong> For detail, read [GIT](v3_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
@@ -28,7 +28,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, config origin srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
+<strong>Step 3, config origin srs.</strong> For detail, read [RTMP](v3_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Save bellow as config, or use `conf/origin.conf`:
 
@@ -42,7 +42,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>Step 4, config edge srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
+<strong>Step 4, config edge srs.</strong> For detail, read [RTMP](v3_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Save bellow as config, or use `conf/edge.conf`:
 
@@ -60,14 +60,14 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>Step 5, start srs.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
+<strong>Step 5, start srs.</strong> For detail, read [RTMP](v3_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 ```bash
 ./objs/srs -c conf/origin.conf &
 ./objs/srs -c conf/edge.conf &
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
+<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v3_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Use FFMPEG to publish stream:
 
@@ -87,7 +87,7 @@ FMS URL: rtmp://192.168.1.170/live
 Stream: livestream
 ```
 
-<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v1_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
+<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v3_EN_DeliveryRTMP) and [Edge](v3_EN_Edge)
 
 Origin RTMP url is: `rtmp://192.168.1.170:19350/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player-19350][srs-player-19350]
 

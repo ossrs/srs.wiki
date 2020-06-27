@@ -3,7 +3,7 @@
 # SRS-HTTP服务部署实例
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SampleHTTP)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 SRS内嵌了http服务器，支持分发hls流和文件。
 
@@ -11,7 +11,7 @@ SRS内嵌了http服务器，支持分发hls流和文件。
 
 <strong>假设服务器的IP是：192.168.1.170</strong>
 
-<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v1_CN_Git)
+<strong>第一步，获取SRS。</strong>详细参考[GIT获取代码](v3_CN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
@@ -30,7 +30,7 @@ git pull
 ./configure && make
 ```
 
-<strong>第三步，编写SRS配置文件。</strong>详细参考[HLS分发]HLS]和[HTTP服务器](v2_CN_HTTPServer)
+<strong>第三步，编写SRS配置文件。</strong>详细参考[HLS分发]HLS]和[HTTP服务器](v3_CN_HTTPServer)
 
 将以下内容保存为文件，譬如`conf/http.hls.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -55,7 +55,7 @@ vhost __defaultVhost__ {
 
 备注：hls_path必须存在，srs只会自动创建${hls_path}下的app的目录。参考：[HLS分发: HLS流程](v3_CN_DeliveryHLS)
 
-<strong>第四步，启动SRS。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)和[HTTP服务器](v2_CN_HTTPServer)
+<strong>第四步，启动SRS。</strong>详细参考[HLS分发](v3_CN_DeliveryHLS)和[HTTP服务器](v3_CN_HTTPServer)
 
 ```bash
 ./objs/srs -c conf/http.hls.conf

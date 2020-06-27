@@ -3,7 +3,7 @@
 # SRS librtmp
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SrsLibrtmp)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 librtmp is a client side library, seems from rtmpdump.
 
@@ -16,7 +16,7 @@ The use scenarios of librtmp:
 * ARM: Can used for linux arm, for some embed device, to publish stream to server.
 * Publish h.264 raw stream: SRS2.0 supports this feature, read [publish-h264-raw-data](v3_EN_SrsLibrtmp#publish-h264-raw-data)
 
-Note: About the openssl, complex and simple handshake, read [RTMP protocol](v1_EN_RTMPHandshake)
+Note: About the openssl, complex and simple handshake, read [RTMP protocol](v3_EN_RTMPHandshake)
 
 Note: To cross build srs-librtmp for ARM cpu, read [srs-arm](v3_EN_SrsLinuxArm)
 
@@ -33,8 +33,8 @@ SRS provides different librtmp:
 * Min depends, SRS extract core/kernel/rtmp modules for srs-librtmp.
 * Min library requires, srs-librtmp only depends on stdc++.
 * NO ST, srs-librtmp does not depends on st.
-* Provides bandwidth api, to get the bandwidth data to server, read [Bandwidth Test](v1_EN_BandwidthTestTool)
-* Provides tracable log, to get the information on server of client, read [Tracable log](v1_EN_SrsLog)
+* Provides bandwidth api, to get the bandwidth data to server, read [Bandwidth Test](v3_EN_BandwidthTestTool)
+* Provides tracable log, to get the information on server of client, read [Tracable log](v3_EN_SrsLog)
 * Supports directly publish h.264 raw stream, read [publish-h264-raw-data](v3_EN_SrsLibrtmp#publish-h264-raw-data)
 * Exports SRS to srs-librtmp as single project which can be make to .h and .a, or exports SRS to a single .h and .cpp file, read [export srs librtmp](v3_EN_SrsLibrtmp#export-srs-librtmp)
 

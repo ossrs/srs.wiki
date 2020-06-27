@@ -3,7 +3,7 @@
 # RTMP Origin Cluster
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleOriginCluster)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 RTMP Origin Cluster is a powerful feature for huge pushing streams,
 we could use RTMP Origin Cluster and RTMP Edge Cluster together,
@@ -11,7 +11,7 @@ to support huge pushing and pulling streams.
 
 <strong>Suppose your server is: 192.168.1.170</strong>
 
-<strong>Step 1: Get SRS</strong>, for more information please read [here](v1_EN_Git)
+<strong>Step 1: Get SRS</strong>, for more information please read [here](v3_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs

@@ -3,15 +3,15 @@
 # SRS HTTP FLV deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleHttpFlv)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
-About the HTTP FLV of SRS, read [HTTP FLV](v2_EN_DeliveryHttpStream#about-http-flv)
+About the HTTP FLV of SRS, read [HTTP FLV](v3_EN_DeliveryHttpStream#about-http-flv)
 
 How to use multiple process for HTTP FLV? You can use HTTP reverse proxy, and SRS start the go-sharp project, which can proxy in load balance mode and detect the status of SRS. For go-sharp, read [go-sharp][go-sharp]
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
-<strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
+<strong>Step 1, get SRS.</strong> For detail, read [GIT](v3_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
@@ -30,7 +30,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, config srs.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)
+<strong>Step 3, config srs.</strong> For detail, read [HTTP FLV](v3_EN_DeliveryHttpStream)
 
 Save bellow as config, or use `conf/http.flv.live.conf`:
 
@@ -52,13 +52,13 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>Step 4, start srs.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)
+<strong>Step 4, start srs.</strong> For detail, read [HTTP FLV](v3_EN_DeliveryHttpStream)
 
 ```bash
 ./objs/srs -c conf/http.flv.live.conf
 ```
 
-<strong>Step 5, start encoder.</strong> For detail, read read [HTTP FLV](v2_EN_DeliveryHttpStream)
+<strong>Step 5, start encoder.</strong> For detail, read read [HTTP FLV](v3_EN_DeliveryHttpStream)
 
 Use FFMPEG to publish stream:
 
@@ -82,13 +82,13 @@ The streams on SRS:
 * RTMP: `rtmp://192.168.1.170/live/livestream`
 * HTTP FLV: `http://192.168.1.170:8080/live/livestream.flv`
 
-<strong>Step 6, play RTMP.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)
+<strong>Step 6, play RTMP.</strong> For detail, read [HTTP FLV](v3_EN_DeliveryHttpStream)
 
 RTMP url is: `rtmp://192.168.1.170:1935/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player][srs-player]
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 
-<strong>Step 7, play HTTP FLV.</strong> For detail, read [HTTP FLV](v2_EN_DeliveryHttpStream)
+<strong>Step 7, play HTTP FLV.</strong> For detail, read [HTTP FLV](v3_EN_DeliveryHttpStream)
 
 HTTP FLV url: `http://192.168.1.170:8080/live/livestream.flv`, User can use vlc to play the HLS stream. Or, use online SRS player(you must input the flv url): [jwplayer-flv][jwplayer-flv]
 

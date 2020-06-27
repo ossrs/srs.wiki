@@ -1,7 +1,7 @@
 **[HOME](Home) > [CN](v3_CN_Home) > [Client SDK](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_CommercialSDK)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 开源的客户端SDK，参考[WIKI](v3_CN_ClientSDK)。
 

@@ -1,7 +1,7 @@
 **[HOME](Home) > [CN](v3_EN_Home) > [Client SDK](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_CommercialSDK)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 For open-source client SDK, read [wiki](v3_EN_ClientSDK).
 

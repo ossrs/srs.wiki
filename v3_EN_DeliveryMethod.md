@@ -1,7 +1,7 @@
 **[HOME](Home) > [EN](v3_EN_Home) > [Delivery Method](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_DeliveryMethod)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 There are three major delivery methods for media streaming:
 
@@ -12,7 +12,7 @@ There are three major delivery methods for media streaming:
 # RTMP PK HTTP
 
 The two major delivery methods on internet, [HLS](v3_EN_DeliveryHLS)
-and [RTMP](v1_EN_DeliveryRTMP).
+and [RTMP](v3_EN_DeliveryRTMP).
 
 Ignore other delivery protocol, which is not used on internet:
 * UDP: Private protocols, realtime protocol, latence in ms.
@@ -79,7 +79,7 @@ SRS3 supports DASH, please read [#299](https://github.com/ossrs/srs/issues/299).
 ## Use Scenario
 
 See [HTTP](v3_EN_DeliveryHLS)
-and [RTMP](v1_EN_DeliveryRTMP)
+and [RTMP](v3_EN_DeliveryRTMP)
 
 I recomment to use these delivery protocols in:
 * Encoder always output RTMP for internet server.

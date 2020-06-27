@@ -3,7 +3,7 @@
 # SRS提供的librtmp
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SrsLibrtmp)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 librtmp是一个客户端库，好像是rtmpdump提供的一个客户端RTMP库。
 
@@ -16,7 +16,7 @@ librtmp的主要应用场景包括：
 * arm：编译出来给arm-linux用，譬如某些设备上，采集后推送到RTMP服务器。
 * 不支持直接发布h.264裸码流，而srs-librtmp支持，参考：[publish-h264-raw-data](v3_CN_SrsLibrtmp#publish-h264-raw-data)
 
-备注：关于链接ssl，握手协议，简单握手和复杂握手，参考[RTMP握手协议](v1_CN_RTMPHandshake)
+备注：关于链接ssl，握手协议，简单握手和复杂握手，参考[RTMP握手协议](v3_CN_RTMPHandshake)
 
 备注：ARM上使用srs-librtmp需要交叉编译，参考[srs-arm](v3_CN_SrsLinuxArm)，即使用交叉编译环境编译srs-librtmp（可以不依赖于其他库，ssl/st都不需要）
 
@@ -43,8 +43,8 @@ srs提供的客户端srs-librtmp的定位和librtmp不一样，主要是：
 * 最小依赖关系：srs调整了模块化，只取出了core/kernel/rtmp三个模块，其他代码没有编译到srs-librtmp中，避免了冗余。
 * 最少依赖库：srs-librtmp只依赖c/c++标准库（若需要复杂握手需要依赖openssl，srs也编译出来了，只需要加入链接即可）。
 * 不依赖st：srs-librtmp使用同步阻塞socket，没有使用st（st主要是服务器处理并发需要）。
-* SRS提供了测速函数，直接调用srs-librtmp就可以完成到服务器的测速。参考：[Bandwidth Test](v1_CN_BandwidthTestTool)
-* SRS提供了日志接口，可以获取服务器端的信息，譬如版本，对应的session id。参考：[Tracable log](v1_CN_SrsLog)
+* SRS提供了测速函数，直接调用srs-librtmp就可以完成到服务器的测速。参考：[Bandwidth Test](v3_CN_BandwidthTestTool)
+* SRS提供了日志接口，可以获取服务器端的信息，譬如版本，对应的session id。参考：[Tracable log](v3_CN_SrsLog)
 * 支持直接发布h.264裸码流，参考：[publish-h264-raw-data](v3_CN_SrsLibrtmp#publish-h264-raw-data)
 * SRS可以直接导出一个srs-librtmp的project，编译成.h和.a使用。或者导出为.h和.cpp，一个大文件。参考：[export srs librtmp](v3_CN_SrsLibrtmp#export-srs-librtmp)
 

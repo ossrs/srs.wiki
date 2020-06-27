@@ -3,13 +3,13 @@
 # SRS HTTP server deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_SampleHTTP)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_EN_Contact#wechat)
 
 SRS embeded HTTP server, to delivery HLS and files.
 
 <strong>Suppose the server ip is 192.168.1.170</strong>
 
-<strong>Step 1, get SRS.</strong> For detail, read [GIT](v1_EN_Git)
+<strong>Step 1, get SRS.</strong> For detail, read [GIT](v3_EN_Git)
 
 ```bash
 git clone https://github.com/ossrs/srs
@@ -28,7 +28,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, config srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS) and [HTTP Server](v2_EN_HTTPServer)
+<strong>Step 3, config srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS) and [HTTP Server](v3_EN_HTTPServer)
 
 Save bellow as config, or use `conf/http.hls.conf`:
 
@@ -53,7 +53,7 @@ vhost __defaultVhost__ {
 
 Note: The hls_path must exists, srs never create it. For detail, read [HLS](v3_EN_DeliveryHLS)
 
-<strong>Step 4, start srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS) and [SRS HTTP Server](v2_EN_HTTPServer)
+<strong>Step 4, start srs.</strong> For detail, read [HLS](v3_EN_DeliveryHLS) and [SRS HTTP Server](v3_EN_HTTPServer)
 
 ```bash
 ./objs/srs -c conf/http.hls.conf

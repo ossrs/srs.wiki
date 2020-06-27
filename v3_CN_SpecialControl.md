@@ -3,7 +3,7 @@
 # SpecialControl
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SpecialControl)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 SRS提供了一些特殊的配置，主要用来和各种系统对接的设置。
 
@@ -77,7 +77,7 @@ vhost __defaultVhost__ {
     # it's strongly recommend to open the debug_srs_upnode,
     # when connect to upnode, it will take the debug info, 
     # for example, the id, source id, pid.
-    # please see: https://github.com/ossrs/srs/wiki/v1_CN_SrsLog
+    # please see: https://github.com/ossrs/srs/wiki/v3_CN_SrsLog
     # default: on
     debug_srs_upnode    on;
 }

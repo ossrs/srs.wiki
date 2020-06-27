@@ -3,7 +3,7 @@
 # Install
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_Build)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 本文说明了如何编译和打包SRS，另外，可以直接下载release的binary，提供了几个常见系统的安装包，安装程序会安装系统服务，直接以系统服务启动即可。参考：[Github: release](http://ossrs.net/srs.release/releases/)或者[国内镜像: release](http://www.ossrs.net/srs.release/releases/)
 
@@ -45,7 +45,7 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 ./objs/srs -c conf/srs.conf
 ```
 
-推RTMP流和观看，参考[Usage: RTMP](v1_CN_SampleRTMP)
+推RTMP流和观看，参考[Usage: RTMP](v3_CN_SampleRTMP)
 
 更多使用方法，参考[Usage](https://github.com/ossrs/srs/tree/3.0release#usage)
 

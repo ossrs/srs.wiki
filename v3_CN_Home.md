@@ -1,21 +1,21 @@
 **[HOME](Home) > [CN](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_Home)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 > 注意：SRS3很快将发布，已经进入Beta版本，可以在生产环境灰度部署。
 
 ## SRS Overview
 
 SRS定位是运营级的互联网直播服务器集群，追求更好的概念完整性和最简单实现的代码。SRS提供了丰富的接入方案将RTMP流接入SRS，
-包括[推送RTMP到SRS](v1_CN_SampleRTMP )、[推送RTSP/UDP/FLV到SRS](v2_CN_Streamer)、[拉取流到SRS](v1_CN_Ingest)。
-SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v1_CN_SampleFFMPEG)、[流截图]( v3_CN_Snapshot)、
+包括[推送RTMP到SRS](v3_CN_SampleRTMP )、[推送RTSP/UDP/FLV到SRS](v3_CN_Streamer)、[拉取流到SRS](v3_CN_Ingest)。
+SRS还支持将接入的RTMP流进行各种变换，譬如[将RTMP流转码](v3_CN_SampleFFMPEG)、[流截图]( v3_CN_Snapshot)、
 [转发给其他服务器](v3_CN_SampleForward)、[转封装成HTTP-FLV流](v3_CN_SampleHttpFlv)、[转封装成HLS](v3_CN_SampleHLS)、
-[转封装成HDS](v2_CN_DeliveryHDS)、[转封装成DASH](v3_CN_SampleDASH)、[录制成FLV/MP4](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
+[转封装成HDS](v3_CN_DeliveryHDS)、[转封装成DASH](v3_CN_SampleDASH)、[录制成FLV/MP4](v3_CN_DVR)。SRS包含支大规模集群如CDN业务的关键特性，
 譬如[RTMP多级集群](v3_CN_SampleRTMPCluster)、[源站集群](v3_CN_OriginCluster)、[VHOST虚拟服务器 ](v3_CN_RtmpUrlVhost)、
-[无中断服务Reload](v1_CN_Reload)、[HTTP-FLV集群](v3_CN_SampleHttpFlvCluster)。此外，SRS还提供丰富的应用接口，
-包括[HTTP回调](v3_CN_HTTPCallback)、[安全策略Security](v2_CN_Security)、[HTTP API接口](v3_CN_HTTPApi)、
-[RTMP测速](v1_CN_BandwidthTestTool)。SRS在源站和CDN集群中都得到了广泛的[应用Applications](v1_CN_Sample)。
+[无中断服务Reload](v3_CN_Reload)、[HTTP-FLV集群](v3_CN_SampleHttpFlvCluster)。此外，SRS还提供丰富的应用接口，
+包括[HTTP回调](v3_CN_HTTPCallback)、[安全策略Security](v3_CN_Security)、[HTTP API接口](v3_CN_HTTPApi)、
+[RTMP测速](v3_CN_BandwidthTestTool)。SRS在源站和CDN集群中都得到了广泛的[应用Applications](v3_CN_Sample)。
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch3-0.png)
 
@@ -42,8 +42,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 ***User Guides:***
 
 * [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
-* [Milestones](v1_CN_Product): SRS的路线图和产品计划。
-* [Why SRS](v1_CN_Product): 为何选择SRS？SRS的路线图？
+* [Milestones](v3_CN_Product): SRS的路线图和产品计划。
+* [Why SRS](v3_CN_Product): 为何选择SRS？SRS的路线图？
 * [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
 * [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
 * [Releases][releases]: SRS目前已经发布的版本。
@@ -53,20 +53,20 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Deployment Guides:***
 
-* [Delivery RTMP](v1_CN_SampleRTMP): 如何部署SRS提供RTMP服务。
+* [Delivery RTMP](v3_CN_SampleRTMP): 如何部署SRS提供RTMP服务。
 * [Delivery HLS](v3_CN_SampleHLS): 如何部署SRS提供RTMP和HLS服务。
 * [Delivery HTTP FLV](v3_CN_SampleHttpFlv): 如何部署SRS分发FLV流。
-* [Delivery HDS](v2_CN_DeliveryHDS): 如何部署SRS分发HDS流。
+* [Delivery HDS](v3_CN_DeliveryHDS): 如何部署SRS分发HDS流。
 * [Delivery DASH](v3_CN_SampleDASH): 如何部署SRS分发DASH流。
-* [Transcode](v1_CN_SampleFFMPEG): 如何部署SRS对直播流转码。
+* [Transcode](v3_CN_SampleFFMPEG): 如何部署SRS对直播流转码。
 * [Snapshot]( v3_CN_Snapshot): 如何对直播流截图。
 * [Forward](v3_CN_SampleForward): 如何部署SRS转发RTMP流到其他服务器。
 * [Low latency](v3_CN_SampleRealtime): 如何部署SRS为低延迟模式。
-* [Ingest](v1_CN_SampleIngest): 如何将其他流拉到SRS作为RTMP流。
+* [Ingest](v3_CN_SampleIngest): 如何将其他流拉到SRS作为RTMP流。
 * [HTTP Server](v3_CN_SampleHTTP): 如何部署SRS为HTTP服务器。
-* [SRS DEMO](v1_CN_SampleDemo): 如何启动SRS的DEMO。
-* [Projects](v1_CN_Sample): 都有谁在使用SRS。
-* [Setup](v1_CN_Setup): SRS安装和部署摘要。
+* [SRS DEMO](v3_CN_SampleDemo): 如何启动SRS的DEMO。
+* [Projects](v3_CN_Sample): 都有谁在使用SRS。
+* [Setup](v3_CN_Setup): SRS安装和部署摘要。
 
 <a name="cluster-guides"></a>
 
@@ -76,8 +76,8 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Edge Cluster: RTMP](v3_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
 * [Edge Cluster: FLV](v3_CN_SampleHttpFlvCluster): 如何部署HTTP-FLV分发集群，譬如CDN支持HTTP-FLV分发。
 * [VHOST](v3_CN_RtmpUrlVhost): 如何一个集群支持多个用户，即Vhost。
-* [Reload](v1_CN_Reload): 如何不中断服务的前提下应用新的配置，即Reload。
-* [Tracable Log](v1_CN_SrsLog): 如何在集群中追溯错误和日志，基于连接的日志，排错日志。
+* [Reload](v3_CN_Reload): 如何不中断服务的前提下应用新的配置，即Reload。
+* [Tracable Log](v3_CN_SrsLog): 如何在集群中追溯错误和日志，基于连接的日志，排错日志。
 * [Log Rotate](v3_CN_LogRotate): 如何切割服务器的日志，然后压缩或者清理。
 
 <a name="integration-guides"></a>
@@ -86,7 +86,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 * [HTTP Callback](v3_CN_HTTPCallback): 使用HTTP回调侦听SRS的事件。
 * [HTTP API](v3_CN_HTTPApi): 使用SRS的HTTP API获取数据。
-* [RTMP Bandwidth](v1_CN_BandwidthTestTool): 使用SRS测速接口获取带宽数据。
+* [RTMP Bandwidth](v3_CN_BandwidthTestTool): 使用SRS测速接口获取带宽数据。
 * [Special Control](v3_CN_SpecialControl): 一些特殊的控制配置。
 
 <a name="migrate-from-nginx-rtmp"></a>
@@ -106,9 +106,9 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Join Us:***
 
-* [如何向SRS提交ISSUE？](v1_CN_HowToAskQuestion)
+* [如何向SRS提交ISSUE？](v3_CN_HowToAskQuestion)
 * [File Issue][issue]: 提交需求、Bug和反馈。
-* [Contact](v1_CN_Contact): 用钉钉、微信、邮箱联系我们。
+* [Contact](v3_CN_Contact): 用钉钉、微信、邮箱联系我们。
 
 <a name="client-sdk-guide"></a>
 
@@ -120,7 +120,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ## Questions or need help?
 
-其他联系方式，参考[联系我们](v1_CN_Contact)
+其他联系方式，参考[联系我们](v3_CN_Contact)
 
 Winlin 2015.7
 

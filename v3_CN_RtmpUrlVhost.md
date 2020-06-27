@@ -3,7 +3,7 @@
 # URL Specification
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_RtmpUrlVhost)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_CN_Contact#wechat)
+[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
 
 RTMP的url其实很简单，vhost其实也没有什么新的概念，但是对于没有使用过的同学来讲，还是很容易混淆。
 几乎每个新人都必问的问题：RTMP那个URL推流时应该填什么，什么是vhost，什么是app？
@@ -286,7 +286,7 @@ SRS的full.conf配置文件中，有很多Vhost，主要是为了说明各个功
 | Transcode | app.transcode.vhost.com | 转码实例：只对匹配的app的流进行转码。|
 | Transcode | stream.transcode.vhost.com | 转码实例：只对匹配的流进行转码。|
 
-SRS的demo.conf配置文件中，包含了demo用到的一些vhost，参考[Usage: Demo](v1_CN_SampleDemo)。
+SRS的demo.conf配置文件中，包含了demo用到的一些vhost，参考[Usage: Demo](v3_CN_SampleDemo)。
 
 | Category | Vhost | 说明 |
 | -------- | ----- | ---- |
