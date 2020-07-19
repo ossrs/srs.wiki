@@ -46,6 +46,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Bilibili视频：开发和调试](https://www.bilibili.com/video/BV1az4y1Q7zL/)，选择IDE和开发调试环境。
 * [Bilibili视频：配置和热加载](https://www.bilibili.com/video/BV1SZ4y1M7Ag/)，配置文件和Reload。
 * [Bilibili视频：日志和错误](https://www.bilibili.com/video/BV1mD4y1S7jy/)，排查问题和筛选日志。
+* [Bilibili视频：支持WebRTC](https://www.bilibili.com/video/BV1r54y1S77q/)，如何支持WebRTC播放。
 
 ***User Guides:***
 
