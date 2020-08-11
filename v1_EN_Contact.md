@@ -10,10 +10,6 @@
 
 ## Wechat
 
-Join us by [DingTalk](https://www.dingtalk.com):
-
-![](./images/AliDingTalk2.png)
-
 Join us by [WeChat](https://weixin.qq.com/):
 
 ![](./images/wechat.png)
