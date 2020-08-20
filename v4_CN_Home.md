@@ -49,6 +49,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Bilibili视频：支持WebRTC](https://www.bilibili.com/video/BV1r54y1S77q/)，如何支持WebRTC播放。
 * [Bilibili视频：如何支持HTTPS](https://www.bilibili.com/video/BV1bK4y1x7Ut/)，支持HTTPS-FLV和WebRTC推流。
 * [Bilibili视频：一码十多行](https://www.bilibili.com/video/BV18h411d7Ko/)，快速码代码的一个技巧。
+* [Bilibili视频：高效理解代码](https://www.bilibili.com/video/BV1Bp4y1v7hR/)，磨刀不误砍柴工。
 
 ***User Guides:***
 
