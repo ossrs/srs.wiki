@@ -12,25 +12,25 @@
 
 微信公众号(srs-server)：
 
-![](./images/srs-server.jpg)
+![](./images/srs-server2.jpg)
 
 ## Douyin
 
 抖音号(ossrs):
 
-![](./images/douyin.jpg)
+![](./images/douyin2.jpg)
 
 ## Bilibili
 
 B站(430256302):
 
-![](./images/bilibili.jpg)
+![](./images/bilibili2.jpg)
 
 ## Wechat
 
 微信号(winilnvip)：
 
-![](./images/wechat.jpg)
+![](./images/wechat2.jpg)
 
 
 ## Github
