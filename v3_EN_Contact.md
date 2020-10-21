@@ -10,11 +10,27 @@
 
 ## Wechat
 
-Join us by [WeChat](https://weixin.qq.com/):
+微信公众号(srs-server)：
 
-![](./images/wechat.png)
+![](./images/srs-server2.jpg)
 
-or join by account srs-server
+## Douyin
+
+抖音号(ossrs):
+
+![](./images/douyin2.jpg)
+
+## Bilibili
+
+B站(430256302):
+
+![](./images/bilibili2.jpg)
+
+## Wechat
+
+微信号(winilnvip)：
+
+![](./images/wechat2.jpg)
 
 ## Github
 
