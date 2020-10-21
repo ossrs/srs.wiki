@@ -26,6 +26,12 @@ B站(430256302):
 
 ![](./images/bilibili2.jpg)
 
+## Kuaishou
+
+快手号(winlin)：
+
+![](./images/kuaishou2.jpg)
+
 ## Wechat
 
 微信号(winilnvip)：
