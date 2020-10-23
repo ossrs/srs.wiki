@@ -43,9 +43,14 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Solution Guides:***
 
-* [国产开源流媒体SRS4.0对视频监控GB28181的支持](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484270&idx=1&sn=53a201d7325f5dd178f89e6ee076419f)
-* [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484310&idx=1&sn=78bfc5c650a8a88a992471553a4ce29f)
-* [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484414&idx=1&sn=f4f746b4db234160676e0acf66d70bae)
+* [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s/xhScUrkoroM7Q7ziODHyMA)
+* [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s/b19kBer_phZl4n4oUBOvxQ)
+* [干货 | 基于SRS直播平台的监控系统之实现思路与过程](https://mp.weixin.qq.com/s/QDTtW85giKmryhvCBkyyCg)
+* [Android直播实现](https://blog.csdn.net/dxpqxb/article/details/83012950)
+* [SRS直播服务器与APP用户服务器的交互](https://www.jianshu.com/p/f3dfa727475a)
+* [使用flvjs实现摄像头flv流低延时实时直播](https://www.jianshu.com/p/2647393f956a)
+* [IOS 直播方面探索（服务器搭建，推流，拉流）](https://www.jianshu.com/p/1aa677d99d17)
+* [最佳实践：如何扩展你的SRS并发能力？](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
 
 <a name="deployment-guides"></a>
 

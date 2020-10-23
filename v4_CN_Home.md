@@ -53,6 +53,21 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
 * [Bilibili视频：一剪定乾坤](https://www.bilibili.com/video/BV1gK411A7xA/)，重构提升质量，高效编程习惯。
 
+<a name="solution-guides"></a>
+
+***Solution Guides:***
+
+* [国产开源流媒体SRS4.0对视频监控GB28181的支持](https://mp.weixin.qq.com/s/VIPSPaBB5suUk7_I2oOkMw)
+* [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s/xhScUrkoroM7Q7ziODHyMA)
+* [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s/b19kBer_phZl4n4oUBOvxQ)
+* [干货 | 基于SRS直播平台的监控系统之实现思路与过程](https://mp.weixin.qq.com/s/QDTtW85giKmryhvCBkyyCg)
+* [Android直播实现](https://blog.csdn.net/dxpqxb/article/details/83012950)
+* [SRS直播服务器与APP用户服务器的交互](https://www.jianshu.com/p/f3dfa727475a)
+* [使用flvjs实现摄像头flv流低延时实时直播](https://www.jianshu.com/p/2647393f956a)
+* [IOS 直播方面探索（服务器搭建，推流，拉流）](https://www.jianshu.com/p/1aa677d99d17)
+* [最佳实践：如何扩展你的SRS并发能力？](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
+* [当SRS遇到K8s：快速构建高并发直播集群](v4_CN_K8S)
+
 <a name="deployment-guides"></a>
 
 ***Deployment Guides:***
