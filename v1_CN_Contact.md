@@ -14,29 +14,35 @@
 
 ![](./images/srs-server2.jpg)
 
+## Wechat
+
+微信视频号(ossrs)：
+
+![](./images/wx_video3.jpg)
+
+## Wechat
+
+微信群(winilnvip)：
+
+![](./images/wechat2.jpg)
+
 ## Douyin
 
 抖音号(ossrs):
 
-![](./images/douyin2.jpg)
+![](./images/douyin3.jpg)
 
 ## Bilibili
 
 B站(430256302):
 
-![](./images/bilibili2.jpg)
+![](./images/bilibili3.jpg)
 
 ## Kuaishou
 
 快手号(winlin)：
 
-![](./images/kuaishou2.jpg)
-
-## Wechat
-
-微信号(winilnvip)：
-
-![](./images/wechat2.jpg)
+![](./images/kuaishou3.jpg)
 
 
 ## Github
