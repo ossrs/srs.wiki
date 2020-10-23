@@ -37,7 +37,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ## Where to Go from Here
 
-<a name="user-guides"></a>
+<a name="video-guides"></a>
 
 ***Video Guides:***
 
@@ -52,16 +52,6 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Bilibili视频：高效理解代码](https://www.bilibili.com/video/BV1Bp4y1v7hR/)，磨刀不误砍柴工。
 * [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
 * [Bilibili视频：一剪定乾坤](https://www.bilibili.com/video/BV1gK411A7xA/)，重构提升质量，高效编程习惯。
-
-***User Guides:***
-
-* [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
-* [Milestones](v4_CN_Product): SRS的路线图和产品计划。
-* [Why SRS](v4_CN_Product): 为何选择SRS？SRS的路线图？
-* [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
-* [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
-* [Releases][releases]: SRS目前已经发布的版本。
-* [Docs](v4_CN_Docs): SRS的详细文档。
 
 <a name="deployment-guides"></a>
 
@@ -115,10 +105,15 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 * [NG EXEC](v4_CN_NgExec): 为特殊的事件执行外部程序，譬如exec_publish，当发布流时exec外部程序。
 
-<a name="benchmarks"></a>
+***User Guides:***
 
-***Benchmarks:***
-
+* [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
+* [Milestones](v4_CN_Product): SRS的路线图和产品计划。
+* [Why SRS](v4_CN_Product): 为何选择SRS？SRS的路线图？
+* [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
+* [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
+* [Releases][releases]: SRS目前已经发布的版本。
+* [Docs](v4_CN_Docs): SRS的详细文档。
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
 

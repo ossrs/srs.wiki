@@ -25,7 +25,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ## Where to Go from Here
 
-<a name="user-guides"></a>
+<a name="video-guides"></a>
 
 ***Video Guides:***
 
@@ -39,14 +39,13 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
 * [Bilibili视频：一剪定乾坤](https://www.bilibili.com/video/BV1gK411A7xA/)，重构提升质量，高效编程习惯。
 
-***User Guides:***
+<a name="solution-guides"></a>
 
-* [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
-* [Why SRS](v2_CN_Product): 为何选择SRS？SRS的路线图？
-* [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
-* [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
-* [Releases][releases]: SRS目前已经发布的版本。
-* [Docs](v2_CN_Docs): SRS的详细文档。
+***Solution Guides:***
+
+* [国产开源流媒体SRS4.0对视频监控GB28181的支持](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484270&idx=1&sn=53a201d7325f5dd178f89e6ee076419f)
+* [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484310&idx=1&sn=78bfc5c650a8a88a992471553a4ce29f)
+* [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s?__biz=MzI0NTMxMjA1MQ==&mid=2247484414&idx=1&sn=f4f746b4db234160676e0acf66d70bae)
 
 <a name="deployment-guides"></a>
 
@@ -84,10 +83,14 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 * [RTMP Bandwidth](v2_CN_BandwidthTestTool): 使用SRS测速接口获取带宽数据。
 * [Special Control](v2_CN_SpecialControl): 一些特殊的控制配置。
 
-<a name="benchmarks"></a>
+***User Guides:***
 
-***Benchmarks:***
-
+* [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
+* [Why SRS](v2_CN_Product): 为何选择SRS？SRS的路线图？
+* [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
+* [Main Features][features]: SRS的功能列表。请注意有些功能只有特定的版本才有。请注意有些功能是实验性的。
+* [Releases][releases]: SRS目前已经发布的版本。
+* [Docs](v2_CN_Docs): SRS的详细文档。
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
 
@@ -95,7 +98,6 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Join Us:***
 
-* [Donation][donation]: 给SRS捐献。
 * [File Issue][issue]: 提交需求、Bug和反馈。
 * [Contact](v2_CN_Contact): 用QQ、邮箱、微信联系我们。
 
