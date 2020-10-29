@@ -33,12 +33,13 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 ***Video Guides:***
 
+* [SRS官方App上线，全链路直播开发必备利器](https://mp.weixin.qq.com/s/GQJzByb3UhfXBzLQagVBtQ)。
+* [HTTPS直播实战，搞定HTTPS-HLS和HTTPS-FLV](https://mp.weixin.qq.com/s/KvETKAmMb9Nks-dzBOpYRQ)。
 * [Bilibili视频: SRS介绍](https://www.bilibili.com/video/BV1M54y1z7jo)，背景、思路和发展计划。
 * [Bilibili视频: 运行环境](https://www.bilibili.com/video/BV19A411v7Zz/)，先把SRS跑起来。
 * [Bilibili视频：开发和调试](https://www.bilibili.com/video/BV1az4y1Q7zL/)，选择IDE和开发调试环境。
 * [Bilibili视频：配置和热加载](https://www.bilibili.com/video/BV1SZ4y1M7Ag/)，配置文件和Reload。
 * [Bilibili视频：日志和错误](https://www.bilibili.com/video/BV1mD4y1S7jy/)，排查问题和筛选日志。
-* [Bilibili视频：如何支持HTTPS](https://www.bilibili.com/video/BV1bK4y1x7Ut/)，支持HTTPS-FLV。
 * [Bilibili视频：一码十多行](https://www.bilibili.com/video/BV18h411d7Ko/)（[抖版](https://www.bilibili.com/video/BV1dr4y1c7MS/)），快速码代码的一个技巧。
 * [Bilibili视频：高效理解代码](https://www.bilibili.com/video/BV1Bp4y1v7hR/)，磨刀不误砍柴工。
 * [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
