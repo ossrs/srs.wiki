@@ -72,22 +72,6 @@ spec:
         - name: cache-volume
           mountPath: /usr/local/srs/objs/nginx/html
           readOnly: false
-      - name: nginx
-        image: nginx
-        imagePullPolicy: IfNotPresent
-        resources:
-          requests:
-            cpu: 5m
-            memory: 30Mi
-          limits:
-            cpu: 200m
-            memory: 300Mi
-        ports:
-        - containerPort: 80
-        volumeMounts:
-        - name: cache-volume
-          mountPath: /usr/share/nginx/html
-          readOnly: true
       - name: srs3-cp-files
         image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:3
         imagePullPolicy: IfNotPresent
@@ -138,10 +122,10 @@ spec:
     port: 1985
     protocol: TCP
     targetPort: 1985
-  - name: nginx-origin-service-80-80
+  - name: srs3-origin-service-80-80
     port: 80
     protocol: TCP
-    targetPort: 80
+    targetPort: 8080
 
 ---
 
