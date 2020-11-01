@@ -23,9 +23,9 @@ You can:
 * Play: User can play the virtual live stream of SRS.
 
 You can play the virtual live stream of SRS：
-* [RTMP: speedup by verycloud](http://182.92.80.26:8085/players/srs_player.html?vhost=srs-rtmp.verycloud.cn&server=srs-rtmp.verycloud.cn&stream=livestream&autostart=true)
-* [Origin RTMP, directly play on public server of SRS](http://182.92.80.26:8085/players/srs_player.html?stream=livestream&autostart=true)
-* [Origin HLS, directly play on public server of SRS](http://182.92.80.26:8085/players/jwplayer6.html?stream=livestream&hls_autostart=true&hls_port=80)
+* [RTMP: speedup by verycloud](http://ossrs.net/players/srs_player.html?vhost=srs-rtmp.verycloud.cn&server=srs-rtmp.verycloud.cn&stream=livestream&autostart=true)
+* [Origin RTMP, directly play on public server of SRS](http://ossrs.net/players/srs_player.html?stream=livestream&autostart=true)
+* [Origin HLS, directly play on public server of SRS](http://ossrs.net/players/jwplayer6.html?stream=livestream&hls_autostart=true&hls_port=80)
 
 Thanks [verycloud.cn](http://verycloud.cn/) to  | speedup the virtual live stream of SRS.
 
@@ -45,7 +45,7 @@ The public server list：
 
 | Provider | Internet IP | City | Open? | Bandwidth | Disk | Link |
 | ---- | ---- | ---- | ----- | --- | ---- | ---- |
-| <a href="http://www.aliyun.com/product/ecs/">Aliyun</a> | 182.92.80.26 | Beijing | Open | 5Mbps | 100GB | <a href="http://182.92.80.26" target="_blank">SRS</a> |
+| <a href="http://www.aliyun.com/product/ecs/">Aliyun</a> | 182.92.80.26 | Beijing | Open | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a> |
 
 ## SRS Config
 
@@ -84,10 +84,10 @@ vhost __defaultVhost__ {
 }
 ```
 
-To play the virtual live stream：[http://182.92.80.26:8085/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://182.92.80.26:8085/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
+To play the virtual live stream：[http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
 
 ## SRS
 
-![SRS](http://182.92.80.26:8085/srs/wiki/images/srs.qq.jpg)
+![SRS](http://ossrs.net/srs/wiki/images/srs.qq.jpg)
 
 Winlin 2014.10

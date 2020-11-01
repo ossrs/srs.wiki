@@ -23,8 +23,8 @@
 * 观看：默认直播流在顺序播放完后，会将新的文件加入轮播列表。
 
 观看地址：
-* [源站RTMP](http://182.92.80.26:8085/players/srs_player.html?stream=livestream&autostart=true)
-* [源站HLS](http://182.92.80.26:8085/players/jwplayer6.html?stream=livestream&hls_autostart=true&hls_port=80)
+* [源站RTMP](http://ossrs.net/players/srs_player.html?stream=livestream&autostart=true)
+* [源站HLS](http://ossrs.net/players/jwplayer6.html?stream=livestream&hls_autostart=true&hls_port=80)
 
 感谢[verycloud.cn](http://verycloud.cn/)给SRS轮播流提供加速。
 
@@ -44,7 +44,7 @@ SRS感谢捐赠，我用这些捐赠购买公网阿里云的虚拟主机。这�
 
 | 供应商 | 公网IP | 地域 | 开放 | 带宽 | 磁盘 | 链接 |
 | ---- | ---- | ---- | ----- | --- | ---- | ---- |
-| <a href="http://www.aliyun.com/product/ecs/">阿里云</a> | 182.92.80.26 | 北京 | 开放 | 5Mbps | 100GB | <a href="http://182.92.80.26" target="_blank">SRS</a>|
+| <a href="http://www.aliyun.com/product/ecs/">阿里云</a> | 182.92.80.26 | 北京 | 开放 | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a>|
 
 ## SRS Config
 
@@ -83,10 +83,10 @@ vhost __defaultVhost__ {
 }
 ```
 
-实例流的播放地址：[http://182.92.80.26:8085/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://182.92.80.26:8085/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
+实例流的播放地址：[http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
 
 ## SRS
 
-![SRS](http://182.92.80.26:8085/srs/wiki/images/srs.qq.jpg)
+![SRS](http://ossrs.net/srs/wiki/images/srs.qq.jpg)
 
 Winlin 2014.5

@@ -95,7 +95,7 @@ We can get the server ip `192.168.1.107`, the pid `9131` and session id `117`. W
 [winlin@dev6 srs]$ grep -ina "\[12665\]\[114\]" objs/edge.log
 1307:[2014-05-27 19:21:27.276][trace][12665][114] serve client, peer ip=192.168.1.113
 1308:[2014-05-27 19:21:27.284][trace][12665][114] complex handshake with client success
-1309:[2014-05-27 19:21:27.284][trace][12665][114] rtmp connect app success. tcUrl=rtmp://dev:1935/live, pageUrl=http://182.92.80.26:8085/players/srs_player.html?vhost=dev&stream=livestream&server=dev&port=1935, swfUrl=http://182.92.80.26:8085/players/srs_player/release/srs_player.swf?_version=1.21, schema=rtmp, vhost=__defaultVhost__, port=1935, app=live
+1309:[2014-05-27 19:21:27.284][trace][12665][114] rtmp connect app success. tcUrl=rtmp://dev:1935/live, pageUrl=http://ossrs.net/players/srs_player.html?vhost=dev&stream=livestream&server=dev&port=1935, swfUrl=http://ossrs.net/players/srs_player/release/srs_player.swf?_version=1.21, schema=rtmp, vhost=__defaultVhost__, port=1935, app=live
 1310:[2014-05-27 19:21:27.486][trace][12665][114] set ack window size to 2500000
 1311:[2014-05-27 19:21:27.486][trace][12665][114] identify ignore messages except AMF0/AMF3 command message. type=0x5
 1312:[2014-05-27 19:21:27.501][trace][12665][114] ignored. set buffer length to 800
