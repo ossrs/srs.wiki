@@ -45,7 +45,7 @@ The public server list：
 
 | Provider | Internet IP | City | Open? | Bandwidth | Disk | Link |
 | ---- | ---- | ---- | ----- | --- | ---- | ---- |
-| <a href="http://www.aliyun.com/product/ecs/">Aliyun</a> | 182.92.80.26 | Beijing | Open | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a> |
+| <a href="http://www.aliyun.com/product/ecs/">Aliyun</a> | ossrs.net | Beijing | Open | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a> |
 
 ## SRS Config
 
@@ -84,7 +84,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-To play the virtual live stream：[http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
+To play the virtual live stream：[http://ossrs.net/players/srs_player.html?vhost=__defaultVhost__&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=__defaultVhost__&stream=livestream&autostart=true)
 
 ## SRS
 

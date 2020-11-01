@@ -44,7 +44,7 @@ SRS感谢捐赠，我用这些捐赠购买公网阿里云的虚拟主机。这�
 
 | 供应商 | 公网IP | 地域 | 开放 | 带宽 | 磁盘 | 链接 |
 | ---- | ---- | ---- | ----- | --- | ---- | ---- |
-| <a href="http://www.aliyun.com/product/ecs/">阿里云</a> | 182.92.80.26 | 北京 | 开放 | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a>|
+| <a href="http://www.aliyun.com/product/ecs/">阿里云</a> | ossrs.net | 北京 | 开放 | 5Mbps | 100GB | <a href="http://ossrs.net" target="_blank">SRS</a>|
 
 ## SRS Config
 
@@ -83,7 +83,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-实例流的播放地址：[http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=182.92.80.26&stream=livestream&autostart=true)
+实例流的播放地址：[http://ossrs.net/players/srs_player.html?vhost=__defaultVhost__&stream=livestream&autostart=true](http://ossrs.net/players/srs_player.html?vhost=__defaultVhost__&stream=livestream&autostart=true)
 
 ## SRS
 
