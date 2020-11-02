@@ -13,11 +13,12 @@
 touch /var/lock/subsys/local
 
 # HTTP and HTTPS
-cd /usr/local/https && nohup ./httpx-static -r `pwd`/html -http=80 -http=1985 -http=8000 -https=443 -https=8443 \
-    -lets=false -proxy=http://127.0.0.1:1988/ai/v1 -proxy http://r.ossrs.net:1985/api/v1 \
-    -proxy http://127.0.0.1:8888/api/webrtc -proxy http://127.0.0.1:9005/app/v1 \
-    -proxy http://127.0.0.1:1987/gif/v1 -sdomain ossrs.net -skey ossrs.net.key \
-    -scert ossrs.net.pem -sdomain www.ossrs.net -skey ossrs.net.key -scert ossrs.net.pem 1>t.log 2>&1 &
+cd /usr/local/https &&
+nohup ./httpx-static -r `pwd`/html -http=80 -http=1985 -http=8000 -https=443 -https=8443 -lets=false \
+    -proxy=http://127.0.0.1:1988/ai/v1 -proxy http://r.ossrs.net:1985/api/v1 -proxy http://127.0.0.1:8888/api/webrtc \
+    -proxy http://127.0.0.1:9005/app/v1 -proxy http://127.0.0.1:1987/gif/v1 \
+    -sdomain ossrs.net -skey ossrs.net.key -scert ossrs.net.pem -sdomain www.ossrs.net -skey ossrs.net.key -scert ossrs.net.pem \
+    1>t.log 2>&1 &
 
 # HTTP 1980
 cd /usr/local/https && nohup ./httpx-static -http 1980 -https 0 -root /usr/local/https/html >/dev/null 2>&1 &
