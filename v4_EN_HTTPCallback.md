@@ -40,6 +40,8 @@ vhost your_vhost {
         #       0
         # support multiple api hooks, format:
         #       on_connect http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_connect https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_connect      http://127.0.0.1:8085/api/v1/clients http://localhost:8085/api/v1/clients;
         # when client close/disconnect to vhost/app/stream, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -54,6 +56,8 @@ vhost your_vhost {
         #       0
         # support multiple api hooks, format:
         #       on_close http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_close https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_close        http://127.0.0.1:8085/api/v1/clients http://localhost:8085/api/v1/clients;
         # when client(encoder) publish to vhost/app/stream, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -61,13 +65,15 @@ vhost your_vhost {
         #           "action": "on_publish",
         #           "client_id": 1985,
         #           "ip": "192.168.1.10", "vhost": "video.test.com", "app": "live",
-        #           "stream": "livestream"
+        #           "stream": "livestream", "param":"?token=xxx&salt=yyy"
         #       }
         # if valid, the hook must return HTTP code 200(Status OK) and response
         # an int value specifies the error code(0 corresponding to success):
         #       0
         # support multiple api hooks, format:
         #       on_publish http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_publish https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_publish      http://127.0.0.1:8085/api/v1/streams http://localhost:8085/api/v1/streams;
         # when client(encoder) stop publish to vhost/app/stream, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -82,6 +88,8 @@ vhost your_vhost {
         #       0
         # support multiple api hooks, format:
         #       on_unpublish http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_unpublish https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_unpublish    http://127.0.0.1:8085/api/v1/streams http://localhost:8085/api/v1/streams;
         # when client start to play vhost/app/stream, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -97,6 +105,8 @@ vhost your_vhost {
         #       0
         # support multiple api hooks, format:
         #       on_play http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_play https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_play         http://127.0.0.1:8085/api/v1/sessions http://localhost:8085/api/v1/sessions;
         # when client stop to play vhost/app/stream, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -111,6 +121,8 @@ vhost your_vhost {
         #       0
         # support multiple api hooks, format:
         #       on_stop http://xxx/api0 http://xxx/api1 http://xxx/apiN
+        # @remark For SRS4, the HTTPS url is supported, for example:
+        #       on_stop https://xxx/api0 https://xxx/api1 https://xxx/apiN
         on_stop         http://127.0.0.1:8085/api/v1/sessions http://localhost:8085/api/v1/sessions;
         # when srs reap a dvr file, call the hook,
         # the request in the POST data string is a object encode by json:
@@ -201,6 +213,8 @@ To start it: `python research/api-server/server.py 8085`
 [27/Feb/2014:09:42:25] ENGINE Serving on 0.0.0.0:8085
 [27/Feb/2014:09:42:25] ENGINE Bus STARTED
 ```
+
+> Remark: For SRS4, the HTTP/HTTPS url is supported, see [#1657](https://github.com/ossrs/srs/issues/1657#issuecomment-720889906).
 
 ## Publish and Play
 
