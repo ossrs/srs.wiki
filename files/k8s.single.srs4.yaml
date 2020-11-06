@@ -11,10 +11,22 @@ data:
     http_api {
         enabled         on;
         listen          11985;
+        https {
+            enabled on;
+            listen 11990;
+            key ./etc/d.ossrs.net.key;
+            cert ./etc/d.ossrs.net.pem;
+        }
     }
     http_server {
         enabled         on;
         listen          18080;
+        https {
+            enabled on;
+            listen 18088;
+            key ./etc/d.ossrs.net.key;
+            cert ./etc/d.ossrs.net.pem;
+        }
     }
     rtc_server {
       enabled         on;
@@ -27,6 +39,9 @@ data:
             bframe      discard;
         }
         http_remux {
+            enabled     on;
+        }
+        hls {
             enabled     on;
         }
     }
@@ -53,9 +68,12 @@ spec:
         - name: config-volume
           configMap:
             name: srs4-config
+        - name: ssl-volume
+          configMap:
+            name: d.ossrs.net
       containers:
       - name: srs4
-        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.39
+        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.47
         imagePullPolicy: IfNotPresent
         resources:
           requests:
@@ -68,12 +86,16 @@ spec:
         - containerPort: 11935
         - containerPort: 11985
         - containerPort: 18080
+        - containerPort: 11990
+        - containerPort: 18088
         - containerPort: 18000
           name: udp-service
           protocol: UDP
         volumeMounts:
-        - name: config-volume
-          mountPath: /usr/local/srs/conf
+          - name: config-volume
+            mountPath: /usr/local/srs/conf
+          - name: ssl-volume
+            mountPath: /usr/local/srs/etc
 
 ---
 
@@ -102,6 +124,14 @@ spec:
     port: 18080
     protocol: TCP
     targetPort: 18080
+  - name: srs4-tcp-service-11990-11990
+    port: 11990
+    protocol: TCP
+    targetPort: 11990
+  - name: srs4-tcp-service-18088-18088
+    port: 18088
+    protocol: TCP
+    targetPort: 18088
 
 ---
 
