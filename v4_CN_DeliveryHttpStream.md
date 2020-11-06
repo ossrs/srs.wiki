@@ -16,13 +16,42 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].flv;
     }
 }
 ```
+
+配置项的详细信息参考下面的[配置章节](v4_CN_DeliveryHttpStream#http-live-stream-config)的说明。
+
+## HTTPS FLV Live Stream
+
+SRS支持将RTMP流转封装为HTTPS flv流，即在publish发布RTMP流时，在SRS的http模块中挂载一个对应的http地址（根据配置），用户在访问这个https flv文件时，从rtmp流转封装为flv分发给用户。
+
+分发HTTPS FLV直播流的配置如下：
+
+```
+http_server {
+    enabled         on;
+    listen          8080;
+    https {
+        enabled on;
+        listen 8088;
+        key ./conf/server.key;
+        cert ./conf/server.crt;
+    }
+}
+vhost __defaultVhost__ {
+    http_remux {
+        enabled     on;
+        mount       [vhost]/[app]/[stream].flv;
+    }
+}
+```
+
+> Remark: 请使用你的证书文件，代替上面配置中的key和cert。
 
 配置项的详细信息参考下面的[配置章节](v4_CN_DeliveryHttpStream#http-live-stream-config)的说明。
 
@@ -37,7 +66,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].ts;
@@ -58,7 +87,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         fast_cache  30;
@@ -80,7 +109,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         fast_cache  30;

@@ -16,13 +16,42 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].flv;
     }
 }
 ```
+
+@remark For more information about config, read [following detail config](v4_EN_DeliveryHttpStream#http-live-stream-config).
+
+## HTTPS FLV Live Stream
+
+SRS supports remux the rtmp stream to https flv stream, when publish rtmp stream on SRS, SRS will mount a https flv url and when user access the flv url, SRS will remux the rtmp stream to user.
+
+The config to delivery HTTPS flv live stream:
+
+```
+http_server {
+    enabled         on;
+    listen          8080;
+    https {
+        enabled on;
+        listen 8088;
+        key ./conf/server.key;
+        cert ./conf/server.crt;
+    }
+}
+vhost __defaultVhost__ {
+    http_remux {
+        enabled     on;
+        mount       [vhost]/[app]/[stream].flv;
+    }
+}
+```
+
+> Remark: Please use your HTTPS key and cert file.
 
 @remark For more information about config, read [following detail config](v4_EN_DeliveryHttpStream#http-live-stream-config).
 
@@ -37,7 +66,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         mount       [vhost]/[app]/[stream].ts;
@@ -58,7 +87,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         fast_cache  30;
@@ -80,7 +109,7 @@ http_server {
     enabled         on;
     listen          8080;
 }
-vhost your_vhost {
+vhost __defaultVhost__ {
     http_remux {
         enabled     on;
         fast_cache  30;
