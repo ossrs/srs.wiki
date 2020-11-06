@@ -171,14 +171,6 @@ vhost __defaultVhost__ {
 
 备注：HTTP服务器配置，参考[HTTP Server](v4_CN_HTTPServer#config)
 
-## HSTRS
-
-HSTRS(http stream trigger rtmp source)由HTTP流触发的RTMP回源，该功能可以用于构建HTTP-FLV集群，即HTTP-FLV流的合并回源，以及HTTP-FLV在没有流时的等待standby。
-
-HSTRS需要开启配置项`http_remux`的`hstrs`，默认是开启的。
-
-详细信息参考：https://github.com/ossrs/srs/issues/324
-
 ## About HTTP FLV
 
 这一节详细解释HTTP FLV的背景。
