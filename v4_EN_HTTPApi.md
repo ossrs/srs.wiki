@@ -110,9 +110,12 @@ The `http_api` enable the HTTP API, and `stats` used for SRS to stat the system 
 
 Start SRS: `./objs/srs -c http-api.conf`
 
-Access api, open the url in web browser: [http://192.168.1.170:1985/api/v1](http://192.168.1.170:1985/api/v1)
+Access api, open the url in web browser: 
 
-Remark: Please use your server ip instead.
+* [http://127.0.0.1:1985/api/v1](http://127.0.0.1:1985/api/v1)
+* [https://127.0.0.1:1986/api/v1](https://127.0.0.1:1986/api/v1)
+
+> Remark: Please use your server ip instead.
 
 ## Performance
 
