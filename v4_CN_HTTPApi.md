@@ -13,7 +13,7 @@ SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可�
 
 SRS的HTTP接口遵循最简单原则，主要包括：
 * 只提供json数据格式接口，要求请求和响应的数据全都是json。
-* 不提供html数据，譬如运行SRS后，浏览器打开HTTP接口或HTTP服务地址，看到的是json，不是html。
+* [srs-console](https://github.com/ossrs/srs-console)可访问SRS的API，提供管理后台。
 * 发生错误时，支持HTTP错误码，或者json中的code错误码。
 
 ## Build
