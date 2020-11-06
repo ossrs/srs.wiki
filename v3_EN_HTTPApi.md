@@ -14,7 +14,7 @@ Once HTTP API enabled, you can use [srs-console](http://ossrs.net:1985/console) 
 The HTTP API of SRS follows the simple priciple:
 
 * Only provides API in json format, both request and json are json.
-* No html, access the api return json format.
+* Please use [srs-console](https://github.com/ossrs/srs-console) to access API.
 * When error, response in HTTP status or code in json.
 
 ## Build
