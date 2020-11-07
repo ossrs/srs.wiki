@@ -43,6 +43,7 @@ SRS可以在一台服务器上运行集群，或者在多台服务器上也可�
 
 * [开源服务器眼花缭乱，差别在哪里？](https://mp.weixin.qq.com/s/F2HnRNW6EobIEgvrMn0c5g)。
 * [SRS官方App上线，全链路直播开发必备利器](https://mp.weixin.qq.com/s/GQJzByb3UhfXBzLQagVBtQ)。
+* [SRS控制台发布，HTTPS全面上线，便捷管理SRS](https://mp.weixin.qq.com/s/FvmqXSGMaGsRHR9_CAjqpw)。
 * [HTTPS直播实战，搞定HTTPS-HLS和HTTPS-FLV，还有WebRTC推流](https://mp.weixin.qq.com/s/KvETKAmMb9Nks-dzBOpYRQ)。
 * [Bilibili视频: SRS介绍](https://www.bilibili.com/video/BV1M54y1z7jo)，背景、思路和发展计划。
 * [Bilibili视频: 运行环境](https://www.bilibili.com/video/BV19A411v7Zz/)，先把SRS跑起来。
