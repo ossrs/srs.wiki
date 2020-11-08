@@ -53,7 +53,7 @@ spec:
         emptyDir: {}
       containers:
       - name: srs
-        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v3.0-r1
+        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v3.0-r2
         imagePullPolicy: IfNotPresent
         resources:
           requests:
@@ -161,7 +161,7 @@ spec:
         - "-c"
         - >
           while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+            ffmpeg -re -i ./doc/bbb.300kbps.640x360.baseline.flv -c copy \
               -f flv rtmp://srs3-service/live/livestream && continue;
             sleep 3;
           done
