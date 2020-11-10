@@ -83,6 +83,7 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 
 ***Integration Guides:***
 
+* [Linux Service](v3_EN_LinuxService): Start or stop SRS as service.
 * [HTTP Callback](v3_EN_HTTPCallback): Use HTTP callback to hook the events of SRS.
 * [HTTP API](v3_EN_HTTPApi): Get system data from HTTP API of SRS.
 * [RTMP Bandwidth](v3_EN_BandwidthTestTool): Use bandwidth api to test the available bandwidth for SRS.
