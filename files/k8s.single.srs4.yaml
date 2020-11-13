@@ -31,7 +31,9 @@ data:
     rtc_server {
       enabled         on;
       listen          18000;
-      candidate       d.ossrs.net;
+      # Firefox doesn't work with domain.
+      #candidate       d.ossrs.net;
+      candidate       39.107.238.185;
     }
     vhost __defaultVhost__ {
         rtc {
@@ -73,7 +75,7 @@ spec:
             name: d.ossrs.net
       containers:
       - name: srs4
-        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.53
+        image: registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.56
         imagePullPolicy: IfNotPresent
         resources:
           requests:
