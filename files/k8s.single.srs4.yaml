@@ -10,7 +10,7 @@ data:
     daemon              off;
     http_api {
         enabled         on;
-        listen          80;
+        listen          1985;
         https {
             enabled on;
             listen 443;
@@ -20,7 +20,7 @@ data:
     }
     http_server {
         enabled         on;
-        listen          8080;
+        listen          80;
         https {
             enabled on;
             listen 8088;
@@ -86,8 +86,8 @@ spec:
             memory: 500Mi
         ports:
         - containerPort: 1935
+        - containerPort: 1985
         - containerPort: 80
-        - containerPort: 8080
         - containerPort: 443
         - containerPort: 8088
         - containerPort: 8000
@@ -118,14 +118,14 @@ spec:
     port: 1935
     protocol: TCP
     targetPort: 1935
+  - name: srs4-tcp-service-1985-1985
+    port: 1985
+    protocol: TCP
+    targetPort: 1985
   - name: srs4-tcp-service-80-80
     port: 80
     protocol: TCP
     targetPort: 80
-  - name: srs4-tcp-service-8080-8080
-    port: 8080
-    protocol: TCP
-    targetPort: 8080
   - name: srs4-tcp-service-443-443
     port: 443
     protocol: TCP
