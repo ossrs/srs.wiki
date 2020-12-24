@@ -28,7 +28,7 @@ Get SRS from the [downloads page][website] of the project website. If you'd like
 
 SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. For other OS, please use [srs-docker](https://github.com/ossrs/srs-docker). SRS build on the coroutine library [state-threads][st], which simplify the complex protocol imlementations.
 
-SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple processes model; you can use [go-oryx][oryx] for multiple processes.
+SRS is single process model, please use cluster to extend multiple CPUs.
 
 ## Where to Go from Here
 

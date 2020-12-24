@@ -35,8 +35,7 @@ SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIP
 [srs-docker](https://github.com/ossrs/srs-docker). SRS build on the coroutine library [state-threads][st], which
 make it possible to build complex streaming server.
 
-SRS is easy to run on a machine, or multiple machines, to run the cluster. SRS is single process, not multiple
-processes model; you can use [go-oryx][oryx] for multiple processes.
+SRS is single process model, please use cluster to extend multiple CPUs.
 
 ## Where to Go from Here
 
