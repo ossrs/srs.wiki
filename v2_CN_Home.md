@@ -56,6 +56,7 @@ SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、
 * [SRS直播服务器与APP用户服务器的交互](https://www.jianshu.com/p/f3dfa727475a)
 * [使用flvjs实现摄像头flv流低延时实时直播](https://www.jianshu.com/p/2647393f956a)
 * [IOS 直播方面探索（服务器搭建，推流，拉流）](https://www.jianshu.com/p/1aa677d99d17)
+* [WebRTC 的现状和未来：专访 W3C WebRTC Chair Bernard Aboba](https://mp.weixin.qq.com/s/0HzzWSb5irvpNKNnSJL6Bg)
 
 <a name="deployment-guides"></a>
 
