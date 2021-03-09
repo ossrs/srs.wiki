@@ -85,7 +85,7 @@ vhost __defaultVhost__ {
 ```bash
 ./objs/srs -c conf/http.flv.live.conf &
 ./objs/srs -c conf/http.flv.live.edge1.conf &
-./objs/srs -c conf/http.flv.live.edg2.conf &
+./objs/srs -c conf/http.flv.live.edge2.conf &
 ```
 
 <strong>第六步，启动推流编码器。</strong>详细参考[HTTP FLV](v2_CN_DeliveryHttpStream)
