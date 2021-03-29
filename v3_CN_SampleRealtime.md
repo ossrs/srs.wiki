@@ -39,7 +39,7 @@ git pull
 listen              1935;
 max_connections     1000;
 vhost __defaultVhost__ {
-    tcp_nodelay     on
+    tcp_nodelay     on;
     min_latency     on;
 
     play {

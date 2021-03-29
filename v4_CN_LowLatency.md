@@ -186,7 +186,7 @@ vhost __defaultVhost__ {
 # the listen ports, split by space.
 listen              1935;
 vhost __defaultVhost__ {
-    tcp_nodelay     on
+    tcp_nodelay     on;
     min_latency     on;
 
     play {
