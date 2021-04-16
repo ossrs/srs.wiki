@@ -47,11 +47,13 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [Bilibili视频：高效理解代码](https://www.bilibili.com/video/BV1Bp4y1v7hR/)，磨刀不误砍柴工。
 * [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
 * [Bilibili视频：一剪定乾坤](https://www.bilibili.com/video/BV1gK411A7xA/)，重构提升质量，高效编程习惯。
+* [零声学院：SRS流媒体服务器实战](https://www.bilibili.com/video/BV1XZ4y1P7um)
 
 <a name="solution-guides"></a>
 
 ***Solution Guides:***
 
+* [音视频开发为什么要学SRS流媒体服务器](https://zhuanlan.zhihu.com/p/190182314)
 * [最佳实践：如何扩展你的SRS并发能力？](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
 * [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s/xhScUrkoroM7Q7ziODHyMA)
 * [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s/b19kBer_phZl4n4oUBOvxQ)
