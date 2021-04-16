@@ -30,20 +30,11 @@ SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、
 
 ***Video Guides:***
 
-* [开源服务器眼花缭乱，差别在哪里？](https://mp.weixin.qq.com/s/F2HnRNW6EobIEgvrMn0c5g)。
-* [SRS官方App上线，全链路直播开发必备利器](https://mp.weixin.qq.com/s/GQJzByb3UhfXBzLQagVBtQ)。
-* [SRS控制台发布，便捷管理你的SRS服务器](https://mp.weixin.qq.com/s/FvmqXSGMaGsRHR9_CAjqpw)。
-* [HTTPS直播实战，搞定HTTPS-HLS和HTTPS-FLV](https://mp.weixin.qq.com/s/KvETKAmMb9Nks-dzBOpYRQ)。
-* [Bilibili视频: SRS介绍](https://www.bilibili.com/video/BV1M54y1z7jo)，背景、思路和发展计划。
-* [Bilibili视频: 运行环境](https://www.bilibili.com/video/BV19A411v7Zz/)，先把SRS跑起来。
-* [Bilibili视频：开发和调试](https://www.bilibili.com/video/BV1az4y1Q7zL/)，选择IDE和开发调试环境。
-* [Bilibili视频：配置和热加载](https://www.bilibili.com/video/BV1SZ4y1M7Ag/)，配置文件和Reload。
-* [Bilibili视频：日志和错误](https://www.bilibili.com/video/BV1mD4y1S7jy/)，排查问题和筛选日志。
-* [Bilibili视频：一码十多行](https://www.bilibili.com/video/BV18h411d7Ko/)（[抖版](https://www.bilibili.com/video/BV1dr4y1c7MS/)），快速码代码的一个技巧。
-* [Bilibili视频：高效理解代码](https://www.bilibili.com/video/BV1Bp4y1v7hR/)，磨刀不误砍柴工。
-* [Bilibili视频：雕刻时光](https://www.bilibili.com/video/BV1sA41177zn/)，核心时钟和时间处理。
-* [Bilibili视频：一剪定乾坤](https://www.bilibili.com/video/BV1gK411A7xA/)，重构提升质量，高效编程习惯。
-* [零声学院：SRS流媒体服务器实战](https://www.bilibili.com/video/BV1XZ4y1P7um)
+* [公众号专栏：SRS，知识库，重要功能和阶段性结果，解决方案和DEMO](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1703565147509669891&count=10#wechat_redirect)
+* [公众号专栏：深度，底层技术分析，服务器模型，协议处理，性能优化等](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1827796744709914627&count=10#wechat_redirect)
+* [公众号专栏：动态，关于最新的会议和动态，新闻，社区等](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA4NTQ3MzQ5OA==&action=getalbum&album_id=1683217451712299009&count=10#wechat_redirect)
+* [B站专栏(视频)：SRS开源服务器](https://space.bilibili.com/430256302/channel/detail?cid=136049)
+* [零声学院(视频)：SRS流媒体服务器实战](https://www.bilibili.com/video/BV1XZ4y1P7um)
 
 <a name="solution-guides"></a>
 
