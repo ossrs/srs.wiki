@@ -18,14 +18,6 @@
 
 SRS是一个活跃的开源项目，如果你发现有新的Bug（请先在[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+)中搜索），欢迎提交[issue](https://github.com/ossrs/srs/issues/new)或者PR。
 
-## Email
-
-邮箱：[winlin@vip.126.com][email]
-
-## Skype
-
-Skype帐号：winterserver
-
 Winlin 2015.3
 
 [email]: mailto:winlin@vip.126.com
