@@ -96,24 +96,7 @@ For more information, read https://github.com/ossrs/srs/issues/250#issuecomment-
 
 # Push RTSP to SRS
 
-SRS can listen a tcp port, which recv tcp packet(RTSP) from encoder, then remux the RTSP/RTP to a RTMP stream. All features for RTMP is ok for this RTMP stream.
-
-The config for pushing MPEG-TS over UDP, see `conf/push.rtsp.conf`：
-
-```
-# the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
-stream_caster {
-    enabled         on;
-    caster          rtsp;
-    output          rtmp://127.0.0.1/[app]/[stream];
-    listen          554;
-    rtp_port_min    57200;
-    rtp_port_max    57300;
-}
-```
-
-For more information, read https://github.com/ossrs/srs/issues/133#issuecomment-75531884
+It's deprecated and will be removed in the future, see [#2304](https://github.com/ossrs/srs/issues/2304#issuecomment-826009290).
 
 ## Push HTTP FLV to SRS
 

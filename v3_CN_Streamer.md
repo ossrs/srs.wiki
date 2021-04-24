@@ -94,24 +94,7 @@ stream_caster {
 
 # Push RTSP to SRS
 
-SRS可以侦听一个tcp端口，编码器将流推送到这个tcp端口（RTSP）后，SRS会转成一路RTMP流。后面RTMP流能支持的功能都支持。
-
-配置如下，参考`conf/push.rtsp.conf`：
-
-```
-# the streamer cast stream from other protocol to SRS over RTMP.
-# @see https://github.com/ossrs/srs/tree/develop#stream-architecture
-stream_caster {
-    enabled         on;
-    caster          rtsp;
-    output          rtmp://127.0.0.1/[app]/[stream];
-    listen          554;
-    rtp_port_min    57200;
-    rtp_port_max    57300;
-}
-```
-
-参考：https://github.com/ossrs/srs/issues/133#issuecomment-75531884
+这个功能被标记为了过时(Deprecated)，并且会在未来删除，详细原因参考[#2304](https://github.com/ossrs/srs/issues/2304#issuecomment-826009290)。
 
 ## Push HTTP FLV to SRS
 
