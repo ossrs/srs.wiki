@@ -16,8 +16,8 @@
 如何使用国内镜像站点clone，然后把服务器设置为github上？这样和直接从github上clone一模一样了。执行下面的命令就可以了：
 
 ```
-git clone https://git.oschina.net/winlinvip/srs.oschina.git && cd srs.oschina &&
-git remote set-url origin https://github.com/ossrs/srs.git
+git clone -b 1.0release https://gitee.com/ossrs/srs.git && 
+cd srs && git remote set-url origin https://github.com/ossrs/srs.git
 ```
 
 其他国内镜像参考：https://github.com/ossrs/srs/tree/develop#mirrors
