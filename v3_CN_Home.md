@@ -23,12 +23,14 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 我们从几个典型的应用场景来说下上面的大图，更多场景请看[Applications](v3_CN_Sample)：
 
 * 入门搭建环境，惊鸿一瞥。如果想感觉下SRS能做什么用，可以直接根据 [Usage](https://github.com/ossrs/srs/tree/3.0release#usage) 操作，仅仅需要两个命令三个步骤就能跑起来。这个场景下用到了Encoders(FFmpeg)推流，SRS(Origin)源站接收流，Players(H5)播放流。
-* 全平台直播，小荷才露尖尖角。只需要上图的Encoders(FFmpeg/OBS)[推送RTMP到SRS](v3_CN_SampleRTMP )；一台SRS Origin(不需要Cluster)，[转封装成HTTP-FLV流](v3_CN_SampleHttpFlv)、[转封装成HLS](v3_CN_SampleHLS)；Players根据平台的播放器可以选HTTP-FLV或HLS流播放。
+* 全平台直播，小荷才露尖尖角。只需要上图的Encoders(FFmpeg/OBS)[推送RTMP到SRS](v3_CN_SampleRTMP)；一台SRS Origin(不需要Cluster)，[转封装成HTTP-FLV流](v3_CN_SampleHttpFlv)、[转封装成HLS](v3_CN_SampleHLS)；Players根据平台的播放器可以选HTTP-FLV或HLS流播放。
 * 大规模业务，带你装逼带你飞。如果业务快速上涨，可以通过[Edge Cluster](v3_CN_SampleRTMPCluster)支持海量Players，或者[Origin Cluster](v3_CN_OriginCluster)支持海量Encoders，当然可以直接平滑迁移到视频云。
+
+> Note: 这些场景的K8S部署，请参考[Edge Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
 
 每个场景可能会用到一些通用的能力，比如：
 
-* 一般都需要[录制成FLV/MP4](v3_CN_DVR)，[将RTMP流转码](v3_CN_SampleFFMPEG)，[流截图]( v3_CN_Snapshot)。
+* 一般都需要[录制成FLV/MP4](v3_CN_DVR)，[将RTMP流转码](v3_CN_SampleFFMPEG)，[流截图](v3_CN_Snapshot)。
 * 也需要和现有业务系统集成，比如[HTTP回调](v3_CN_HTTPCallback)，或者通过[HTTP API接口](v3_CN_HTTPApi)查询流和客户端的信息。
 * 使用FFmpeg主动[拉取流到SRS](v3_CN_Ingest)，或者[Forward](v3_CN_SampleForward)处理流后转给其他服务，或者[推送RTSP/UDP/FLV到SRS](v3_CN_Streamer)。
 * 安全方面，使用[安全策略Security](v3_CN_Security)设置访问，或者用[HTTP API接口](v3_CN_HTTPApi)踢流。
@@ -92,7 +94,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [Delivery HDS](v3_CN_DeliveryHDS): 如何部署SRS分发HDS流。
 * [Delivery DASH](v3_CN_SampleDASH): 如何部署SRS分发DASH流。
 * [Transcode](v3_CN_SampleFFMPEG): 如何部署SRS对直播流转码。
-* [Snapshot]( v3_CN_Snapshot): 如何对直播流截图。
+* [Snapshot](v3_CN_Snapshot): 如何对直播流截图。
 * [Forward](v3_CN_SampleForward): 如何部署SRS转发RTMP流到其他服务器。
 * [Low latency](v3_CN_SampleRealtime): 如何部署SRS为低延迟模式。
 * [Ingest](v3_CN_SampleIngest): 如何将其他流拉到SRS作为RTMP流。
