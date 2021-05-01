@@ -216,7 +216,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   objs/srs -c conf/rtc2rtmp.conf
 ```
 
-> Remark: SRS 4.0.95+支持WebRTC推流，RTMP/HTTP-FLV播放。
+> Remark: SRS 4.0.95+支持WebRTC推流，RTMP/HTTP-FLV播放，参考[#2303](https://github.com/ossrs/srs/pull/2303)。
 
 相关的配置说明：
 
