@@ -230,4 +230,9 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 * HTTP-FLV播放：[http://localhost:8080/live/show.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=show.flv)
 * RTMP流（可用VLC播放）：rtmp://localhost/live/show
 
+## SFU: One to One
+
+SRS早就具备了SFU的能力，比如一对一通话、多人通话、直播连麦等等。在沟通中，一对一是常用而且典型的场景，
+让我们一起来看看如何用SRS做直播和RTC一体化的一对一通话。
+
 Winlin 2020.03
