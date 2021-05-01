@@ -253,4 +253,26 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 > Note：Docker的详细用法参考[srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage)，
 > 镜像地址和可用的版本参考[这里](https://hub.docker.com/r/ossrs/srs/tags)或[这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images)。
 
+## Stream URL
+
+直播和WebRTC的基本概念都是流(Stream)，流的URL定义有很高的概念一致性，
+参考下面SRS的几个演示流：
+
+* [webrtc://d.ossrs.net/live/livestream](http://ossrs.net/players/rtc_player.html?vhost=d.ossrs.net&server=d.ossrs.net&port=1985&autostart=true)
+* [http://d.ossrs.net/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=d.ossrs.net&port=80&autostart=true&vhost=d.ossrs.net&schema=http)
+* rtmp://d.ossrs.net/live/livestream
+
+本机启动SRS后，开启直播和RTC，对应的流地址是：
+
+* VLC(RTMP): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+* H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
+
+SRS的URL定义，遵守的是HTTP的URL定义，不同的流的schema不同，比如RTC的是`webrtc`。
+
+## RTMP to RTC
+
+WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还要低，更能抗网络抖动。
+
 Winlin 2020.03
