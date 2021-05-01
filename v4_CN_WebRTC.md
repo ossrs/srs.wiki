@@ -262,7 +262,20 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 * [http://d.ossrs.net/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=d.ossrs.net&port=80&autostart=true&vhost=d.ossrs.net&schema=http)
 * rtmp://d.ossrs.net/live/livestream
 
-本机启动SRS后，开启直播和RTC，对应的流地址是：
+在线演示，WebRTC推流，WebRTC播放：
+
+* 推流：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_publisher.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
+* 播放：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_player.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
+
+> Remark: 可能会比较卡，因为服务器支持3个并发观看。
+
+> Remark: 默认静音(WebRTC自动播放要求的)，可以点右下角小喇叭开启声音。
+
+> Remark: 由于Flash已经被禁用，RTMP流无法在Chrome播放，请使用VLC播放。
+
+> Remark: 推流时，必须是HTTPS页面，当然本机localhost没这个限制。
+
+本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，开启直播和RTC，对应的流地址是：
 
 * VLC(RTMP): rtmp://localhost/live/livestream
 * H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
@@ -274,5 +287,44 @@ SRS的URL定义，遵守的是HTTP的URL定义，不同的流的schema不同，�
 ## RTMP to RTC
 
 WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还要低，更能抗网络抖动。
+
+本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，以macOS为例：
+
+```bash
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.91 \
+  objs/srs -c conf/rtc.conf
+```
+
+使用RTMP推流到本机：
+
+```bash
+docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv \
+  -c copy -f flv -y rtmp://localhost/live/livestream
+```
+
+可播放的流地址：
+
+* WebRTC播放：[webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
+* HTTP-FLV播放：[http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+
+## RTC to RTC
+
+WebRTC本身是可以推流和拉流的，全链路延迟都很低。
+
+本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，以macOS为例：
+
+```bash
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.91 \
+  objs/srs -c conf/rtc.conf
+```
+
+演示，WebRTC推流和播放，链接：
+
+* WebRTC推流：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
+* WebRTC播放：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
 
 Winlin 2020.03
