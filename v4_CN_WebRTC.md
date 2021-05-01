@@ -30,28 +30,32 @@ RTC的配置很多，详细配置参考`full.conf`，如下：
 
 ```bash
 rtc_server {
+    enabled on;
+    listen 8000;
+    candidate $CANDIDATE;
 }
 
 vhost rtc.vhost.srs.com {
     rtc {
-    }
-    nack {
-    }
-    twcc {
+        enabled on;
+        nack on;
+        twcc on;
     }
 }
 ```
 
 第一部分，`rtc_server`是全局的RTC服务器的配置，部分关键配置包括：
+* `enabled`：是否开启RTC服务器，默认是off。
 * `listen`：侦听的RTC端口，注意是UDP协议。
 * `candidate`：服务器提供服务的IP地址，由于RTC的特殊性，必须配置这个地址。
 * `ecdsa`：服务器自动生成的证书种类，ECDSA或RSA，是否用ECDSA。
 
 第二部分，每个vhost中的RTC配置，部分关键配置包括：
+* `rtc.enabled`：是否开启RTC能力，默认是off。
 * `rtc.stun_timeout`：会话超时时间，单位秒。
 * `rtc.dtls_role`：DTLS角色，active就是DTLS Client(主动发起)，passive是DTLS Server(被动接受)。
-* `nack`：关于NACK的配置，RTC的重传的配置。
-* `twcc`：关于TWCC的配置，RTC的反馈机制。
+* `rtc.nack`：关于NACK的配置，RTC的重传的配置。
+* `rtc.twcc`：关于TWCC的配置，RTC的反馈机制。
 
 ## Config: Candidate
 
