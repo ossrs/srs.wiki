@@ -2,7 +2,7 @@
 
 # WebRTC
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_RTCWiki)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_WebRTC)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_CN_Contact#wechat)
 
 WebRTC是通信的能力，从技术上看是两个或多个客户端，让用户具备互动的能力。
@@ -39,7 +39,7 @@ rtc_server {
     # The exposed candidate IPs, response in SDP candidate line. It can be:
     #       *           Retrieve server IP automatically, from all network interfaces.
     #       eth0        Retrieve server IP by specified network interface name. # TODO: Implements it.
-    #       $CANDIDATE  Read the IP from ENV variable, use * if not set, see https://github.com/ossrs/srs/issues/307#issuecomment-599028124
+    #       $CANDIDATE  Read the IP from ENV variable, use * if not set.
     #       x.x.x.x     A specified IP address or DNS name, which can be access by client such as Chrome.
     # You can specific more than one interface name:
     #       eth0 eth1   Use network interface eth0 and eth1. # TODO: Implements it.
@@ -47,7 +47,8 @@ rtc_server {
     #       192.168.1.3 10.1.2.3 rtc.me # TODO: Implements it.
     # And by multiple ENV variables:
     #       $CANDIDATE $EIP # TODO: Implements it.
-    # @remark For Firefox, the candidate MUST be IP, MUST NOT be DNS name, see also https://github.com/ossrs/srs/pull/1998#issuecomment-726442999
+    # @remark For Firefox, the candidate MUST be IP, MUST NOT be DNS name.
+    # @see https://github.com/ossrs/srs/wiki/v4_CN_WebRTC#config-candidate
     # default: *
     candidate       *;
     # The IP family filter for candidate, it can be:
@@ -219,5 +220,37 @@ a=candidate:0 1 udp 2130706431 192.168.3.6 8000 typ host generation 0
 
 简单来说，如果在SRS运行的服务器上，运行`ifconfig`获取的IP地址，是客户端访问不了的地址，
 就必须通过配置`candidate`，指定一个客户端能访问的地址。
+
+通过`ifconfig`获取本机IP：
+
+```bash
+# For macOS
+ifconfig en0 inet| grep 'inet '|awk '{print $2}'
+
+# For CentOS
+ifconfig eth0|grep 'inet '|awk '{print $2}'
+```
+
+设置环境变量，然后启动SRS：
+
+```bash
+# For macOS
+env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+./objs/srs -c conf/rtc.conf
+```
+
+> Note：这里以macOS为例，CentOS可以参考上面获取IP的方法。
+
+用Docker方式运行SRS，设置环境变量的方法：
+
+```bash
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.91 \
+  objs/srs -c conf/rtc.conf
+```
+
+> Note：Docker的详细用法参考[srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage)，
+> 镜像地址和可用的版本参考[这里](https://hub.docker.com/r/ossrs/srs/tags)或[这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images)。
 
 Winlin 2020.03
