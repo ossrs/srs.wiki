@@ -53,9 +53,9 @@ vhost rtc.vhost.srs.com {
 第二部分，每个vhost中的RTC配置，部分关键配置包括：
 * `rtc.enabled`：是否开启RTC能力，默认是off。
 * `rtc.stun_timeout`：会话超时时间，单位秒。
+* `rtc.nack`：是否开启NACK的支持，即丢包重传，默认on。
+* `rtc.twcc`：是否开启TWCC的支持，即拥塞控制的反馈机制，默认on。
 * `rtc.dtls_role`：DTLS角色，active就是DTLS Client(主动发起)，passive是DTLS Server(被动接受)。
-* `rtc.nack`：关于NACK的配置，RTC的重传的配置。
-* `rtc.twcc`：关于TWCC的配置，RTC的反馈机制。
 
 ## Config: Candidate
 
@@ -198,5 +198,30 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 * WebRTC播放：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
 
 > Remark: 推流时，必须是HTTPS页面，当然本机localhost没这个限制。
+
+## RTC to RTMP
+
+WebRTC推流，可以转成RTMP流播放，SRS只会对音频转码（Opus转AAC），因此要求视频是H.264编码。
+
+本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，以macOS为例：
+
+```bash
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.95 \
+  objs/srs -c conf/rtc2rtmp.conf
+```
+
+相关的配置说明：
+
+* `rtc.rtc_to_rtmp`：是否开启RTC转RTMP，只会对音频转码（Opus转AAC），视频（H.264）不转码，默认off。
+* `rtc.pli_for_rtmp`：请求关键帧的间隔，单位秒，RTC没有固定GOP，而RTMP一般需要，默认6.0。
+
+演示，WebRTC推流和播放，链接：
+
+* WebRTC推流：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
+* WebRTC播放：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
+* HTTP-FLV播放：[http://localhost:8080/live/show.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=show.flv)
+* RTMP流（可用VLC播放）：rtmp://localhost/live/show
 
 Winlin 2020.03
