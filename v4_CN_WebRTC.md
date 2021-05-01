@@ -155,8 +155,8 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 相关的配置说明：
 
-* `rtc.bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，所以默认是需要丢弃。
-* `rtc.aac`：如何处理AAC音频包，转码成Opus（一路流消耗2%左右CPU），还是丢弃（无声音）。
+* `rtc.bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，默认丢弃B帧。
+* `rtc.aac`：如何处理AAC音频包，默认转码成Opus（一路流消耗2%左右CPU），可以选择丢弃（无声音）。
 * `min_latency`：如果开启了RTC，这个配置的默认值也是on，而RTMP这个的默认值是off。
 * `play.mw_latency`：如果开启了RTC，这个配置的默认值是0。
 * `play.mw_msgs`：如果开启RTC，`min_latency`开启默认为0，否则默认为1，比直播的默认值要小。
