@@ -275,7 +275,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 > Remark: 推流时，必须是HTTPS页面，当然本机localhost没这个限制。
 
-本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，开启直播和RTC，对应的流地址是：
+本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，开启直播和RTC，对应的流地址是：
 
 * VLC(RTMP): rtmp://localhost/live/livestream
 * H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
@@ -288,7 +288,7 @@ SRS的URL定义，遵守的是HTTP的URL定义，不同的流的schema不同，�
 
 WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还要低，更能抗网络抖动。
 
-本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，以macOS为例：
+本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，以macOS为例：
 
 ```bash
 docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
@@ -313,7 +313,7 @@ docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv 
 
 WebRTC本身是可以推流和拉流的，全链路延迟都很低。
 
-本机启动SRS后，参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage)，以macOS为例：
+本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，以macOS为例：
 
 ```bash
 docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
