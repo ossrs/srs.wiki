@@ -129,11 +129,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 > Remark: 可能会比较卡，因为服务器支持3个并发观看。
 
-> Remark: 默认静音(WebRTC自动播放要求的)，可以点右下角小喇叭开启声音。
-
 > Remark: 由于Flash已经被禁用，RTMP流无法在Chrome播放，请使用VLC播放。
-
-> Remark: 推流时，必须是HTTPS页面，当然本机localhost没这个限制。
 
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，开启直播和RTC，对应的流地址是：
 
@@ -157,6 +153,14 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   objs/srs -c conf/rtc.conf
 ```
 
+相关的配置说明：
+
+* `rtc.bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，所以默认是需要丢弃。
+* `rtc.aac`：如何处理AAC音频包，转码成Opus（一路流消耗2%左右CPU），还是丢弃（无声音）。
+* `min_latency`：如果开启了RTC，这个配置的默认值也是on，而RTMP这个的默认值是off。
+* `play.mw_latency`：如果开启了RTC，这个配置的默认值是0。
+* `play.mw_msgs`：如果开启RTC，`min_latency`开启默认为0，否则默认为1，比直播的默认值要小。
+
 使用RTMP推流到本机：
 
 ```bash
@@ -168,6 +172,8 @@ docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv 
 
 * WebRTC播放：[webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 * HTTP-FLV播放：[http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+
+> Remark: 默认静音(H5自动播放要求的)，可以点右下角小喇叭开启声音。
 
 ## RTC to RTC
 
@@ -186,5 +192,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 * WebRTC推流：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
 * WebRTC播放：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
+
+> Remark: 推流时，必须是HTTPS页面，当然本机localhost没这个限制。
 
 Winlin 2020.03
