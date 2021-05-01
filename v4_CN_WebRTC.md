@@ -157,6 +157,8 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   objs/srs -c conf/rtc.conf
 ```
 
+> Remark: SRS 4.0.14+支持RTMP推流，WebRTC播放。
+
 相关的配置说明：
 
 * `rtc.bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，默认丢弃B帧。
@@ -192,6 +194,8 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   objs/srs -c conf/rtc.conf
 ```
 
+> Remark: SRS 4.0.76+支持WebRTC推流，WebRTC播放。
+
 演示，WebRTC推流和播放，链接：
 
 * WebRTC推流：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
@@ -211,6 +215,8 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.95 \
   objs/srs -c conf/rtc2rtmp.conf
 ```
+
+> Remark: SRS 4.0.95+支持WebRTC推流，RTMP/HTTP-FLV播放。
 
 相关的配置说明：
 
