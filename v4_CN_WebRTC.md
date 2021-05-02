@@ -235,4 +235,32 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 SRS早就具备了SFU的能力，比如一对一通话、多人通话、直播连麦等等。在沟通中，一对一是常用而且典型的场景，
 让我们一起来看看如何用SRS做直播和RTC一体化的一对一通话。
 
+本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，以macOS为例：
+
+```bash
+git clone -b 4.0release https://gitee.com/ossrs/srs.git srs &&
+cd srs/trunk && ./configure && make && ./objs/srs -c conf/signaling.conf
+```
+
+本机启动信令(参考[usage](https://github.com/ossrs/signaling#usage))，例如：
+
+```bash
+cd srs/trunk/3rdparty/signaling && make && ./objs/signaling
+```
+
+启动[httpx-static](https://github.com/ossrs/go-oryx/tree/develop/httpx-static#usage)，转换HTTPS和WSS协议：
+
+```bash
+cd srs/trunk/3rdparty/httpx-static && make && 
+./objs/httpx-static -http 80 -https 443 -ssk server.key -ssc server.crt \
+  -proxy http://127.0.0.1:1989/sig -proxy http://127.0.0.1:1985/rtc \
+  -root ../../objs/nginx/html
+```
+
+本机(localhost)可以直接打开[http://localhost/demos/one2one.html?autostart=true](http://localhost/demos/one2one.html?autostart=true)。
+
+若非本机，则可以打开[https://192.168.3.6/demos/one2one.html?autostart=true](https://192.168.3.6/demos/one2one.html?autostart=true)。
+
+> 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
+
 Winlin 2020.03
