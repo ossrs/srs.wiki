@@ -8,28 +8,28 @@ Welcome to SRS wiki!
 SRS 1.0 was released at 2014-12-05.
 
 * [SRS 1.0 English][en1]
-* [SRS 1.0 Chinese][cn1]
+* [SRS 1.0 Chinese][cn1] 中文文档
 
 ## SRS 2.0 wiki
 
 SRS 2.0 was released at 2017.03.03.
 
 * [SRS 2.0 English][en2]
-* [SRS 2.0 Chinese][cn2]
+* [SRS 2.0 Chinese][cn2] 中文文档
 
 ## SRS 3.0 wiki
 
 SRS 3.0 will be released soon, it's beta now.
 
 * [SRS 3.0 English][en3]
-* [SRS 3.0 Chinese][cn3]
+* [SRS 3.0 Chinese][cn3] 中文文档
 
 ## SRS 4.0 wiki
 
 SRS 4.0 is developing.
 
 * [SRS 4.0 English][en4]
-* [SRS 4.0 Chinese][cn4]
+* [SRS 4.0 Chinese][cn4] 中文文档
 
 Winlin 2014.5
 
