@@ -4,7 +4,7 @@ Welcome to SRS wiki!
 
 Please select your language:
 * [SRS 1.0 English](v1_EN_Home)
-* [SRS 1.0 Chinese](v1_CN_Home)
+* [SRS 1.0 Chinese](v1_CN_Home) 中文文档
 
 ## SRS 2.0 wiki
 
