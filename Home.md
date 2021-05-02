@@ -5,21 +5,21 @@ Welcome to SRS wiki!
 
 ## SRS 1.0 wiki
 
-SRS 1.0 was released at 2014-12-05.
+SRS 1.0 was released at 2014.12.
 
 * [SRS 1.0 English][en1]
 * [SRS 1.0 Chinese][cn1] 中文文档
 
 ## SRS 2.0 wiki
 
-SRS 2.0 was released at 2017.03.03.
+SRS 2.0 was released at 2017.03.
 
 * [SRS 2.0 English][en2]
 * [SRS 2.0 Chinese][cn2] 中文文档
 
 ## SRS 3.0 wiki
 
-SRS 3.0 will be released soon, it's beta now.
+SRS 3.0 was released at 2020.06.
 
 * [SRS 3.0 English][en3]
 * [SRS 3.0 Chinese][cn3] 中文文档
