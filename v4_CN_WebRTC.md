@@ -251,7 +251,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 本机启动信令(参考[usage](https://github.com/ossrs/signaling#usage))，例如：
 
 ```bash
-docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:v1.0.4
+docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:v1.0.5
 ```
 
 > Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/signaling/images).
@@ -271,5 +271,36 @@ docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/http
 若非本机，则可以打开[https://192.168.3.6/demos/one2one.html?autostart=true](https://192.168.3.6/demos/one2one.html?autostart=true)。
 
 > 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
+
+## Room to Live
+
+上面我们介绍了[一对一通话](v4_CN_WebRTC#sfu-one-to-one)，如果能将这个通话合成一个流，叠加视频和混音，
+转成RTMP流推送到直播，这就是连麦了。
+
+合流非常消耗CPU，而且有很多中方式：
+* SRS+FFmpeg，SRS将WebRTC流转RTMP，FFmpeg将多路RTMP合流。优势：延迟小，音质好；缺点是命令行难度高。
+* SRS+OBS，方案和SRS+FFmpeg一样，不过用OBS来实现合流。优势：图形化界面更友好，音质好；缺点是延迟大有不同步风险较大。
+* OBS抓浏览器，OBS直接捕获浏览器窗口和电脑的音频。优势：可见即所得，依赖少；缺点是音质不如前面的方案。
+
+SRS+FFmpeg方案，我们在一对一通话的DEMO中，给出了使用FFmpeg合流的命令，比如：
+
+```bash
+ffmpeg -f flv -i rtmp://192.168.3.6/live/alice -f flv -i rtmp://192.168.3.6/live/314d0336 \
+     -filter_complex "[1:v]scale=w=96:h=72[ckout];[0:v][ckout]overlay=x=W-w-10:y=H-h-10[out]" -map "[out]" \
+     -c:v libx264 -profile:v high -preset medium \
+     -filter_complex amix -c:a aac \
+     -f flv -y rtmp://192.168.3.6/live/merge
+```
+
+输入：
+* rtmp://192.168.3.6/live/alice
+* rtmp://192.168.3.6/live/314d0336
+
+输出：
+* rtmp://192.168.3.6/live/merge
+
+SRS+OBS可以添加多个MediaSource（媒体源），将File（文件）的勾选去掉，就可以输入上面的两个RTMP流。
+
+OBS直接捕获浏览器，可以选择WindowCapature（窗口捕获），直接选择浏览器即可。
 
 Winlin 2020.03
