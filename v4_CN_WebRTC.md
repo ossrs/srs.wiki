@@ -238,23 +238,30 @@ SRS早就具备了SFU的能力，比如一对一通话、多人通话、直播�
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，以macOS为例：
 
 ```bash
-git clone -b 4.0release https://gitee.com/ossrs/srs.git srs &&
-cd srs/trunk && ./configure && make && ./objs/srs -c conf/signaling.conf
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.96 \
+  objs/srs -c conf/rtc.conf
 ```
+
+> Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images).
 
 本机启动信令(参考[usage](https://github.com/ossrs/signaling#usage))，例如：
 
 ```bash
-cd srs/trunk/3rdparty/signaling && make && ./objs/signaling
+docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:v1.0.4
 ```
+
+> Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/signaling/images).
 
 启动[httpx-static](https://github.com/ossrs/go-oryx/tree/develop/httpx-static#usage)，转换HTTPS和WSS协议：
 
 ```bash
-cd srs/trunk/3rdparty/httpx-static && make && 
-./objs/httpx-static -http 80 -https 443 -ssk server.key -ssc server.crt \
-  -proxy http://127.0.0.1:1989/sig -proxy http://127.0.0.1:1985/rtc \
-  -root ../../objs/nginx/html
+CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') &&
+docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/httpx:v1.0.2 \
+    ./bin/httpx-static -http 80 -https 443 -ssk ./etc/server.key -ssc ./etc/server.crt \
+          -proxy http://$CANDIDATE:1989/sig -proxy http://$CANDIDATE:1985/rtc \
+          -proxy http://$CANDIDATE:8080/
 ```
 
 本机(localhost)可以直接打开[http://localhost/demos/one2one.html?autostart=true](http://localhost/demos/one2one.html?autostart=true)。
