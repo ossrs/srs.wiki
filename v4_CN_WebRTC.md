@@ -277,7 +277,20 @@ docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/http
 上面我们介绍了[一对一通话](v4_CN_WebRTC#sfu-one-to-one)，如果能将这个通话合成一个流，叠加视频和混音，
 转成RTMP流推送到直播，这就是连麦了。
 
-合流非常消耗CPU，而且有很多种方式：
+注意请开启RTC转RTMP，我们合并的是RTMP流，以macOS为例：
+
+```bash
+docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:v4.0.97 \
+  objs/srs -c conf/rtc2rtmp.conf
+```
+
+> Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images).
+
+> Note: 请参考[一对一通话](v4_CN_WebRTC#sfu-one-to-one)启动Signaling和httpx-static。
+
+视频合流非常非常消耗CPU，而且有很多种方式：
 * SRS+FFmpeg，SRS将WebRTC流转RTMP，FFmpeg将多路RTMP合流。优势：延迟小，音质好；缺点是命令行难度高。
 * SRS+OBS，方案和SRS+FFmpeg一样，不过用OBS来实现合流。优势：图形化界面更友好，音质好；缺点是延迟大有不同步风险较大。
 * OBS抓浏览器，OBS直接捕获浏览器窗口和电脑的音频。优势：可见即所得，依赖少；缺点是音质不如前面的方案。
