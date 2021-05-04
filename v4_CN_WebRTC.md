@@ -318,4 +318,16 @@ OBS直接捕获浏览器，可以选择WindowCapature（窗口捕获），直接
 
 > Note: 转直播后，就可以使用SRS的直播录制（DVR）功能，将每个RTC流录下来，也可以录合并的流。
 
+## SFU: Video Room
+
+SRS支持多人通话的SFU能力，请参考[一对一通话](v4_CN_WebRTC#sfu-one-to-one)搭建环境，然后访问页面：
+
+本机(localhost)可以直接打开[http://localhost/demos/room.html?autostart=true](http://localhost/demos/room.html?autostart=true)。
+
+若非本机，则可以打开[https://192.168.3.6/demos/room.html?autostart=true](https://192.168.3.6/demos/room.html?autostart=true)。
+
+> 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
+
+若需要会议转直播，请参考[RTC转直播](v4_CN_WebRTC#room-to-live)。
+
 Winlin 2020.03
