@@ -232,7 +232,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 ## SFU: One to One
 
-SRS早就具备了SFU的能力，比如一对一通话、多人通话、直播连麦等等。在沟通中，一对一是常用而且典型的场景，
+SRS早就具备了SFU的能力，比如一对一通话、[多人通话](v4_CN_WebRTC#sfu-video-room)、[直播连麦](v4_CN_WebRTC#room-to-live)等等。在沟通中，一对一是常用而且典型的场景，
 让我们一起来看看如何用SRS做直播和RTC一体化的一对一通话。
 
 > 下面以Docker中运行DEMO为例子，若希望从代码编译，请参考[这里](https://github.com/ossrs/signaling#build-from-source)。
@@ -276,6 +276,8 @@ docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/http
 
 上面我们介绍了[一对一通话](v4_CN_WebRTC#sfu-one-to-one)，如果能将这个通话合成一个流，叠加视频和混音，
 转成RTMP流推送到直播，这就是连麦了。
+
+> Note: [多人通话](v4_CN_WebRTC#sfu-video-room)也是可以转直播的，原理一样，只是多人通话的流更多。
 
 注意请开启RTC转RTMP，我们合并的是RTMP流，以macOS为例：
 
