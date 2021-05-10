@@ -39,6 +39,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 如果你更喜欢看视频，可以移步看下面的视频专栏介绍，最后还是要墙裂劝说看一遍Wiki：
 
 * [B站专栏(视频)：SRS开源服务器](https://space.bilibili.com/430256302/channel/detail?cid=136049)
+* [零声学院(视频)：SRS4.0入门系列](https://ke.qq.com/course/3202131)
 * [零声学院(视频)：SRS流媒体服务器实战](https://www.bilibili.com/video/BV1XZ4y1P7um)
 
 > 再啰嗦一遍：不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
