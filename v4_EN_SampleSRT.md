@@ -25,7 +25,7 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [Build](v4_EN_Build)
 
 ```bash
-./configure && make
+./configure --srt=on && make
 ```
 
 > Remark: Recommend [srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899) to run SRS and FFMPEG.
