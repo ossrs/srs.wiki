@@ -26,7 +26,7 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v4_CN_Build)
 
 ```bash
-./configure && make
+./configure --srt=on && make
 ```
 
 > 备注：推荐使用[srs-docker](https://github.com/ossrs/srs/issues/1147#issuecomment-577951899)启动SRS和运行FFMPEG。
