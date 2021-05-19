@@ -5,9 +5,9 @@
 关于SRS的来源，定位，愿景和计划。
 
 * [Release1.0](#release10), 2013~2014，开发代号：HuKaiqun（胡开群）。
-* Release2.0, 2015~2017，开发代号：ZhouGuowen（周国文）。
-* Release3.0, 2018~2019，开发代号：OuXuli（欧旭理）。
-* Release4.0, 2020~至今，开发代号：Leo（付亮）。
+* [Release2.0](#release20), 2015~2017，开发代号：ZhouGuowen（周国文）。
+* [Release3.0](#release30), 2018~2019，开发代号：OuXuli（欧旭理）。
+* [Release4.0](#release40), 2020~至今，开发代号：Leo（付亮）。
 * Release5.0, 开发代号（待定）。
 
 ## History
