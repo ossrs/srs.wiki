@@ -12,44 +12,60 @@
 
 ## History
 
-简单介绍下SRS的历史吧。
+简单介绍下SRS的历史吧，我们倒着说。
 
-SRS是2013.9我从蓝汛离职后，我参考nginx_rtmp写了个简洁直播源站服务器。蓝汛接我工作的同事也可以看到服务器如何一步步构建。
-蓝汛的客户也可以用这个源站，那些乱七八糟的源站对接太麻烦。我想用业余时间构建不受客户随意影响的产品，只遵循核心价值而加入功能，
-而不是为了赚钱或者客户头脑发热，总之，实现我对于产品价值和质量，真正实现客户核心要求，定位清晰，一个实践现代软件工程和研发理念的服务器。
+2021年，[1月开源技术委员会成立](https://mp.weixin.qq.com/s/NM7zOKYNUbMZPPZLi1wGeA)，
+[4月在LVS分享SRS在阿里云的最佳实践](https://mp.weixin.qq.com/s/keeVd2Lu3ZEYERo_jvZSFg)并支持[AV1](https://mp.weixin.qq.com/s/v7jp58geuvrcet8zskDxdQ)，
+5月完善RTC文档包括[RTC和RTMP转换](https://mp.weixin.qq.com/s/SMGER9vso14cqDtB-XkGNw)、[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)、
+[直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)和[多人会议](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)，
+5月[改善SRT](https://mp.weixin.qq.com/s/FjzeBmVZ-sSeWhXgulk5bw)。
 
-2013.10底加入观止负责研发管理工作。后来观止创想做编码器，编码器需要输出到rtmp服务器，nginx-rtmp又经常出问题，
-就打算用我的SRS替换nginx-rtmp。后来编码器上线过程中，我也逐步完善了SRS，是快速成长期。开放服务器，就让客户可以更好的用我们编码器，
-而且我们编码器可以支持拉模式。这个阶段主要是源站阶段。
+2020年，SRS4.0开始开发，[1月支持SRT](https://mp.weixin.qq.com/s/xWuB6_J99N-C-pSXDZzKvA)，
+[2月支持K8S](https://mp.weixin.qq.com/s/RCGEnGmuf3MtYpDd_7k5HQ)，[3月支持WebRTC](https://mp.weixin.qq.com/s/PhKOzA60eXI7LJpqgA5O_w)，
+[6月发布SRS 3.0](https://mp.weixin.qq.com/s/pN3Y-C6DvdTwLMngKrmxIg)，
+[10月官方App上线](https://mp.weixin.qq.com/s/GQJzByb3UhfXBzLQagVBtQ)和[Flutter](https://mp.weixin.qq.com/s/lmmiRFIoGu1h_8ashPZsGQ)，
+[11月支持HTTPS](https://mp.weixin.qq.com/s/FvmqXSGMaGsRHR9_CAjqpw)，[12月成为全球Top1开源视频服务器](https://mp.weixin.qq.com/s/8arzMkgmiOUpiZutiDfh8w)。
 
-2014.3进入反馈期，树莓派，极路由，cubieboard等嵌入式设备上有人问是否能支持。我自己买了树莓派，在上面运行成功，
-改了st的一个bug。从这个时候开始，是功能爆发的时期，得到群里童鞋们的反馈。转码，转发，采集，录制都是这个时期的工作。
+2019.12，SRS3核心协议HTTP/RTMP覆盖率95%，总体覆盖率42%，稳定性工作有了关键进展。开始进入Alpha发布阶段。
+SRS全面支持[Docker](https://github.com/ossrs/srs-docker)。
 
-2014.5，SRS功能冻结，测试和解决问题。我们公司扩大产品线，准备做VDN，视频分发网络，自然srs成为最佳选择。公司各位老大也一致认为srs的定位比较合适，
-一致商议决定直播服务器使用srs。SRS的功能都已经完善，VDN其他业务系统譬如监控和计费开始研发，我只有周末时间做SRS了。
+2018.02，支持[源站集群](https://mp.weixin.qq.com/s/mATtX0yY5pabRQ2YgEgvbw)，直播集群（源站集群和边缘集群）完善。
 
-2014.10，[SRS1.0][p1.0release]beta发布，坐等大家反馈bug，如果没有bug就在2014年底发布[SRS1.0][p1.0release]release。
-观止创想也准备在1.0release的基础上上研发下一代商用流媒体服务器。从0到1.0，SRS花了1年时间，[17][releases]个里程碑，
-[7][1.0release]个开发版，223个修订版，43700行功能代码，15616行utest代码，1803次提交，[161][issues]个bug和功能，
-解决了[117][1.0release]个，可在[1][1.0release]个平台运行(linux)，支持4种cpu(x86/x64/arm/mips)，[11][1.0release]个核心功能(origin、 
-[edge](v4_CN_Edge)、 [vhost](v4_CN_RtmpUrlVhost)、 [transcode](v4_CN_FFMPEG)、 [ingest](v4_CN_Ingest)、 [dvr](v4_CN_DVR)、 
-[forward](v4_CN_FFMPEG)、 [http-api](v4_CN_HTTPApi)、 [http-callback](v4_CN_HTTPCallback)、 [reload](v4_CN_Reload)、 
-[tracable-log](v4_CN_SrsLog))，[35][1.0release]个功能点，[58](v4_CN_Home)篇wiki，SRS的QQ群有245位成员，活跃成员141人，
-[2][authors]位主作者，[12][authors]位贡献者，[14][donations]位捐赠者，至少有蓝汛、VeryCloud、VeryCDN、 
-清华电视台在[使用或基于SRS改自己的服务器](v4_CN_Sample)，数百个各种行业的公司在使用SRS主要包含视频监控、移动端、在线教育、
-秀场和KTV、互动视频、电视台、物联网、学生。
-
-2014.10启动[SRS2.0][p2.0release]研发，预计6个月左右的研发周期，主要目标是完全了解和掌握st，简化服务器的客户端模型，
-以及其他小功能的完善。比较[大的方向][backlog]在3.0+支持。
-
-2017.3.3, [SRS2.0 r0](https://github.com/ossrs/srs/releases/tag/v2.0-r0)正式发布，足足延期了24个月，主要是工作太忙了，
+2017.3.3, [SRS2.0 r0](https://github.com/ossrs/srs/releases/tag/v2.0-r0)正式发布，足足延期了2年，主要是工作太忙了，
 没有大块的时间维护SRS。2017年初换工作了，中间有2个月时间撸起袖子加油干的时间，就把r0给刨出来了。一共挣扎了869天(+100%)，234次(+5%)更新，
 新增1550次(+80%)提交，平均每天1.78次(-60%)提交，新增了2.69万行(+45%)代码，解决了229个(+27%)ISSUE。
 参考[微信文章](http://mp.weixin.qq.com/s/DJaRjZ_ItmpdUkA23cn5Dw).
 
-2019.4, 开始SRS3.0的发布工作，改进代码，提升稳定性。
+2017.02，支持[录制为MP4](https://mp.weixin.qq.com/s/2x0_NVMyL-LsX9-D_E3zFg)和MP4格式。
+[4月支持Haivison编码器](https://mp.weixin.qq.com/s/Fr4vlOYkj3WQlSAprcrNlA)，[6月支持DASH](https://mp.weixin.qq.com/s/FKo0Ii6mEjCcGvPQaqXtmA)。
 
-2019.12，SRS3核心协议HTTP/RTMP覆盖率95%，总体覆盖率42%，稳定性工作有了关键进展。
+2016.05，对比了[SRS/BMS/NGINX和CDN的区别](https://mp.weixin.qq.com/s/DYrivGni_JCy4coq94yp_Q)。
+当时尝试过开源商业化方案，提供SRS开源免费版本，BMS是商业化收费版本，但这条路在国内不好走；中国的开源要走出中国特色的道理，
+国外的模式搬过来不一定行得通。
+
+2014.10启动[SRS2.0][p2.0release]研发，预计6个月左右的研发周期，主要目标是完全了解和掌握st，简化服务器的客户端模型，
+以及其他小功能的完善。比较[大的方向][backlog]在3.0+支持。
+
+2014.10，[SRS1.0][p1.0release]beta发布。从0到1.0，SRS花了1年时间，[17][releases]个里程碑，
+[7][1.0release]个开发版，223个修订版，43700行功能代码，15616行utest代码，1803次提交，[161][issues]个bug和功能，
+解决了[117][1.0release]个，可在[1][1.0release]个平台运行(linux)，支持4种cpu(x86/x64/arm/mips)，[11][1.0release]个核心功能(origin、
+[edge](v4_CN_Edge)、 [vhost](v4_CN_RtmpUrlVhost)、 [transcode](v4_CN_FFMPEG)、 [ingest](v4_CN_Ingest)、 [dvr](v4_CN_DVR)、
+[forward](v4_CN_FFMPEG)、 [http-api](v4_CN_HTTPApi)、 [http-callback](v4_CN_HTTPCallback)、 [reload](v4_CN_Reload)、
+[tracable-log](v4_CN_SrsLog))，[35][1.0release]个功能点，[58](v4_CN_Home)篇wiki，SRS的QQ群有245位成员，活跃成员141人，
+[2][authors]位主作者，[12][authors]位贡献者，[14][donations]位捐赠者，至少有蓝汛、VeryCloud、VeryCDN、
+清华电视台在[使用或基于SRS改自己的服务器](v4_CN_Sample)，数百个各种行业的公司在使用SRS主要包含视频监控、移动端、在线教育、
+秀场和KTV、互动视频、电视台、物联网、学生。
+
+2014.3进入反馈期，树莓派，极路由，cubieboard等嵌入式设备上有人问是否能支持。我自己买了树莓派，在上面运行成功，
+改了st的一个bug。从这个时候开始，是功能爆发的时期，得到群里童鞋们的反馈。转码，转发，采集，录制都是这个时期的工作。
+
+2013年底，加入观止负责研发管理工作。后来观止创想做编码器，编码器需要输出到rtmp服务器，nginx-rtmp又经常出问题，
+就打算用我的SRS替换nginx-rtmp。后来编码器上线过程中，我也逐步完善了SRS，这是SRS的快速成长期。开放服务器，
+就让客户可以更好的用我们编码器，而且我们编码器可以支持拉模式。这个阶段主要是源站阶段。
+
+SRS是2013.9我从蓝汛离职后，我参考nginx-rtmp写了个简洁直播源站服务器。蓝汛接我工作的同事也可以看到服务器如何一步步构建。
+蓝汛的客户也可以用这个源站，那些乱七八糟的源站对接太麻烦。我想用业余时间构建不受客户随意影响的产品，只遵循核心价值而加入功能，
+而不会因为赚钱或者客户头脑发热，总之，实现我对于产品价值和质量，真正实现客户核心要求，定位清晰，一个实践现代软件工程和研发理念的服务器。
 
 ## Vision
 
