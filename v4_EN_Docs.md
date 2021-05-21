@@ -21,10 +21,6 @@ For a comparison of SRS and other streaming media servers. Please read [Product 
 
 The key features of SRS, the implementation, both planned and not planned. Please read [SRS Features](v4_EN_Features)
 
-## [SRS Demo Server](v4_EN_LiveShow)
-
-Is there a public server for an SRS demo? I provide a server with public ip and name (ossrs.net) for all users to publish and play, it's free but it's only for testing. Please read [SRS Demo Server](v4_EN_LiveShow)
-
 ## [Applications](v4_EN_Sample)
 
 Who is using SRS? What can you use SRS for, for your project and customers? Please read [Applications](v4_EN_Sample)
@@ -116,10 +112,6 @@ How to use SRS with CDNs? Does SRS support the key features for CDN: vhost, edge
 ## [Forward: Tiny Live Cluster](v4_EN_Forward)
 
 How to use SRS for a small number of streams and server cluster? How to build origin fault backup with only one stream? Please read [Forward: Tiny Live Cluster](v4_EN_Forward)
-
-## [Kafka/Spark Cluster](v4_EN_Kafka)
-
-SRS how to report to Kafka/Spark big-data system? How to analysis and manage the big SRS clusters? Please read [Kafka/Spark Cluster](v4_EN_Kafka)
 
 ## [Security: Allow or Deny Clients](v4_EN_Security)
 

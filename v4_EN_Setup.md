@@ -5,7 +5,7 @@
 
 The following guide you to basic feature of SRS:
 
-1. [The demo stream of ossrs.net](v4_EN_LiveShow)
+1. [The demo streams](https://ossrs.net)
 1. [Run the demo of SRS](v4_EN_SampleDemo)
 1. [Delivery RTMP stream](v4_EN_SampleRTMP)
 1. [Delivery RTMP stream cluster](v4_EN_SampleRTMPCluster)

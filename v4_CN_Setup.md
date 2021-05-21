@@ -5,7 +5,7 @@
 
 下面的列表可以让你一步步了解SRS的各项功能：
 
-1. [查看ossrs.net的公网服务器演示流](v4_CN_LiveShow)
+1. [查看公网服务器演示流](https://ossrs.net)
 1. [运行SRS的演示](v4_CN_SampleDemo)
 1. [分发RTMP流](v4_CN_SampleRTMP)
 1. [分发RTMP流集群](v4_CN_SampleRTMPCluster)

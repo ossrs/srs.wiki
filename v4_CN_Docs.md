@@ -25,10 +25,6 @@ SRS和其他流媒体产品的对比，差别在哪里，定位、区别、优�
 
 SRS支持的功能，包括已经支持的，计划中的，和没有计划的。参考[Features](v4_CN_Features)
 
-## [公用服务器](v4_CN_LiveShow)
-
-SRS是否提供公用服务器？供大家测试，演示，版本发布，自动编译等。是否有现成的SRS服务器可以推流和播放？参考[Live Show](v4_CN_LiveShow)
-
 ## [应用实例](v4_CN_Sample)
 
 SRS的实际应用，可以用SRS实际做点什么？参考：[Examples/Samples](v4_CN_Sample)
@@ -122,10 +118,6 @@ SRS如何支持大规模CDN集群？在流众多时forward/ingest太浪费怎么
 ## [Forward搭建小型集群](v4_CN_Forward)
 
 使用forward搭建小型集群的配置方法。链接：[Forward](v4_CN_Forward)
-
-## [对接Kafka/Spark集群](v4_CN_Kafka)
-
-SRS如何对接到Kafka/Spark大数据系统？如何支持超大规模SRS集群的实时分析，动态调度，日志分析？请参考：[Kafka/Big Data](v4_CN_Kafka)
 
 ## [Security禁用或允许连接](v4_CN_Security)
 
