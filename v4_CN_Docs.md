@@ -45,10 +45,6 @@ SRS的实际应用，可以用SRS实际做点什么？参考：[Examples/Samples
 
 如何查看SRS的日志？如何不以nohup但是后台启动？如何将日志打印到控制台？如何打印出更多或者更少的日志？如何打印出详细级别的日志？如何只打印出警告以上的日志？参考：[Log](v4_CN_SrsLog)
 
-## [SRS的架构](v4_CN_Architecture)
-
-SRS开发者必看的基础wiki，SRS的基础架构。链接：[Architecture](v4_CN_Architecture)
-
 ## [RTMP URL & Vhost](v4_CN_RtmpUrlVhost)
 
 搞不清楚RTMP的那些个vhost/app/stream？特别还有参数的时候？参考链接：[RTMP URL & Vhost](v4_CN_RtmpUrlVhost)
@@ -146,10 +142,6 @@ SRS如何对接到Kafka/Spark大数据系统？如何支持超大规模SRS集群
 ## [RaspberryPi性能测试](v4_CN_RaspberryPi)
 
 SRS在arm（RaspberryPi）下的性能如何？最多支持多少个并发？参考：[RaspberryPi](v4_CN_RaspberryPi)
-
-## [RaspberryPi下转码](v4_CN_ARMTranscode)
-
-如何在RaspberryPi下转码音频？如何在pi下面开启HTTP服务器分发HLS？参考：[ARM Transcode](v4_CN_ARMTranscode)
 
 ## [ServerSideScript服务器端脚本](v4_CN_ServerSideScript)
 

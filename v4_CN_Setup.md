@@ -30,7 +30,7 @@
 
 如何搭建RTMP集群？如何支持全国各地的观众观看？如何跨网分发流？如何预推流到边缘？CDN的RTMP集群如何使用SRS搭建？如何构建自己的RTMP直播分发CDN？Forward和Edge的区别是什么？为何优先使用Edge而不是Forward？什么是HSTRS？SRS是否支持HTTP-FLV的合并回源？如何搭建HTTP-FLV集群？如何支持绝对时间？如何做主备？请读[Forward](v4_CN_Forward)、[Edge](v4_CN_Edge)、[HTTP Stream](v4_CN_DeliveryHttpStream)、[ATC](v4_CN_RTMP-ATC)
 
-SRS的架构是什么？如何设置http回调？SRS为何不支持服务器端脚本？SRS如何矫正时间戳？RTMP的时间戳单增是什么意思？如何让SRS主动汇报信息到你的服务器？请读[Arch](v4_CN_Architecture)、[Callback](v4_CN_HTTPCallback)、[Script](v4_CN_ServerSideScript)、[Jitter](v4_CN_TimeJitter)、[Heartbeat](v4_CN_Heartbeat)
+SRS的架构是什么？如何设置http回调？SRS为何不支持服务器端脚本？SRS如何矫正时间戳？RTMP的时间戳单增是什么意思？如何让SRS主动汇报信息到你的服务器？请读[Callback](v4_CN_HTTPCallback)、[Script](v4_CN_ServerSideScript)、[Jitter](v4_CN_TimeJitter)、[Heartbeat](v4_CN_Heartbeat)
 
 SRS支持哪些IDE？如何使用GIT？如何切换分支？如何切换到开发版？如何切换到其他release分支？如何提交pull request？如何和SRS保持同步？如何分析SRS的性能瓶颈？请读[IDE](v4_CN_IDE)、[Git](v4_CN_Git)、[Perf](v4_CN_Performance)、[GProf](v4_CN_GPROF)、[GPerf](v4_CN_GPERF)
 

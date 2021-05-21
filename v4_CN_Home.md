@@ -24,7 +24,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 我们从几个典型的应用场景来说下上面的大图，更多场景请看[Applications](v4_CN_Sample)：
 
-* 入门搭建环境，惊鸿一瞥。如果想感觉下SRS能做什么用，可以直接根据 [Usage](https://github.com/ossrs/srs/tree/3.0release#usage) 操作，仅仅需要两个命令三个步骤就能跑起来。这个场景下用到了Encoders(FFmpeg)推流，SRS(Origin)源站接收流，Players(H5)播放流。
+* 入门搭建环境，惊鸿一瞥。如果想感觉下SRS能做什么用，可以直接根据 [Usage](https://github.com/ossrs/srs/tree/4.0release#usage) 操作，仅仅需要两个命令三个步骤就能跑起来。这个场景下用到了Encoders(FFmpeg)推流，SRS(Origin)源站接收流，Players(H5)播放流。
 * 全平台直播，小荷才露尖尖角。只需要上图的Encoders(FFmpeg/OBS)[推送RTMP到SRS](v4_CN_SampleRTMP)；一台SRS Origin(不需要Cluster)，[转封装成HTTP-FLV流](v4_CN_SampleHttpFlv)、[转封装成HLS](v4_CN_SampleHLS)；Players根据平台的播放器可以选HTTP-FLV或HLS流播放。
 * 大规模业务，带你装逼带你飞。如果业务快速上涨，可以通过[Edge Cluster](v4_CN_SampleRTMPCluster)支持海量Players，或者[Origin Cluster](v4_CN_OriginCluster)支持海量Encoders，当然可以直接平滑迁移到视频云。
 * 监控和广电上云，各行业风起云涌。除了使用FFmpeg主动[拉取流到SRS](v4_CN_Ingest)，还可以广电行业[SRT协议](v4_CN_SRTWiki)推流，或监控行业[GB28181协议](https://github.com/ossrs/srs/issues/1500#issue-528623588)推流，SRS转换成互联网的协议观看。
@@ -185,17 +185,11 @@ Winlin 2020.01
 [st]: https://github.com/ossrs/state-threads
 [website]: http://ossrs.net
 
-[sharp]: https://github.com/ossrs/go-sharp
-[dolphin]: https://github.com/ossrs/srs-dolphin
-[oryx]: https://github.com/ossrs/go-oryx
-
-[qstart]: https://github.com/ossrs/srs/tree/3.0release#usage
-[mirrors]: https://github.com/ossrs/srs/tree/3.0release#mirrors
-[features]: https://github.com/ossrs/srs/tree/3.0release#features
-[releases]: https://github.com/ossrs/srs/tree/3.0release#releases
-
-[donation]: http://www.ossrs.net/srs.release/donation/index.html
+[qstart]: https://github.com/ossrs/srs/tree/4.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/4.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/4.0release#features
+[releases]: https://github.com/ossrs/srs/tree/4.0release#releases
 [issue]: https://github.com/ossrs/srs/issues/new
 
-[compare]: https://github.com/ossrs/srs/tree/3.0release#compare
-[performance]: https://github.com/ossrs/srs/tree/3.0release#performance
+[compare]: https://github.com/ossrs/srs/tree/4.0release#compare
+[performance]: https://github.com/ossrs/srs/tree/4.0release#performance

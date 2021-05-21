@@ -345,12 +345,6 @@ There are lots of vhost in conf/full.conf for transcoding, or refer to FFMPEG:
 * stream.transcode.srs.com 
 * vn.transcode.srs.com
 
-## Transcoding on ARM CPUs
-
-SRS can fork FFMEPG on ARM, see: [Raspberry pi Transcode](v4_EN_ARMTranscode)
-
-Note: To use your own tool, you can disable ffmpeg by `--without-ffmpeg`, but you must open a transcoder by using `--with-transcode`, see: [Build](v4_EN_Build)
-
 ## FFMPEG Transcoding Streams by Flash Encoder
 
 Flash web pages can encode and publish RTMP streams to the server, and the audio codec must be speex, nellymoser or pcma/pcmu.

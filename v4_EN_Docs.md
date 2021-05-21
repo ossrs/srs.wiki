@@ -41,10 +41,6 @@ How to use init.d script to start SRS as a system service? How to run SRS as a d
 
 How to get the SRS logs? How to trace logs to console? How to get less verbose logs because the log files are too large? How to get more detailed log levels? How to get warning level log only? Please read [SRS Log](v4_EN_SrsLog)
 
-## [SRS Architecture](v4_EN_Architecture)
-
-The architecture for all SRS developers。Please read [SRS Architecture](v4_EN_Architecture)
-
 ## [RTMP URL & Vhost](v4_EN_RtmpUrlVhost)
 
 What is the vhost or app or stream of RTMP? How to pass the authentication params to the server in the RTMP URL? Please read [RTMP URL & Vhost](v4_EN_RtmpUrlVhost)
@@ -140,10 +136,6 @@ How many concurrent connections can SRS serve? What about the performance of SRS
 ## [RaspberryPi Performance Benchmark](v4_EN_RaspberryPi)
 
 What about the performance benchmark on arm (raspberrypi)? How many concurrent connections are supported on arm for SRS? Please read [RaspberryPi Performance Benchmark](v4_EN_RaspberryPi)
-
-## [RaspberryPi Transcoding](v4_EN_ARMTranscode)
-
-How do you transcode live streams on a raspberrypi? How do you deliver HLS on raspberrypi? Please read [RaspberryPi Transcoding](v4_EN_ARMTranscode)
 
 ## [ServerSide Script](v4_EN_ServerSideScript)
 

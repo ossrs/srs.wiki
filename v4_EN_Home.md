@@ -145,17 +145,11 @@ Winlin 2020.01
 [st]: https://github.com/ossrs/state-threads
 [website]: http://ossrs.net
 
-[sharp]: https://github.com/ossrs/go-sharp
-[dolphin]: https://github.com/ossrs/srs-dolphin
-[oryx]: https://github.com/ossrs/go-oryx
-
-[qstart]: https://github.com/ossrs/srs/tree/2.0release#usage
-[mirrors]: https://github.com/ossrs/srs/tree/2.0release#mirrors
-[features]: https://github.com/ossrs/srs/tree/2.0release#features
-[releases]: https://github.com/ossrs/srs/tree/2.0release#releases
-
-[donation]: http://www.ossrs.net/srs.release/donation/index.html
+[qstart]: https://github.com/ossrs/srs/tree/4.0release#usage
+[mirrors]: https://github.com/ossrs/srs/tree/4.0release#mirrors
+[features]: https://github.com/ossrs/srs/tree/4.0release#features
+[releases]: https://github.com/ossrs/srs/tree/4.0release#releases
 [issue]: https://github.com/ossrs/srs/issues/new
 
-[compare]: https://github.com/ossrs/srs/tree/2.0release#compare
-[performance]: https://github.com/ossrs/srs/tree/2.0release#performance
+[compare]: https://github.com/ossrs/srs/tree/4.0release#compare
+[performance]: https://github.com/ossrs/srs/tree/4.0release#performance
