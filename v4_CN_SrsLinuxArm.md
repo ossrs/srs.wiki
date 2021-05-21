@@ -132,6 +132,14 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 SRS可以直接在RespberryPI上编译和运行，不用交叉编译。
 
+## Armv8 and Aarch64
+
+对于龙芯和鲲鹏等armv8平台，可能无法识别出来，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
+
+```bash
+./configure --extra-flags='-D__aarch64__' && make
+```
+
 ## Armel and Armhf
 
 有时候总是碰到`Illegal instruction`，那是编译器的目标CPU太高，虚拟机的CPU太低。

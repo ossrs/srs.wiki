@@ -88,9 +88,18 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
   --randlib=<RANDLIB>       Use randlib tool RANDLIB, default is randlib.
   --extra-flags=<EFLAGS>    Set EFLAGS as CFLAGS and CXXFLAGS. Also passed to ST as EXTRA_CFLAGS.
 ```
+
 ## RaspberryPi
 
 We can directly build and run SRS on RespberryPI, without crossbuild.
+
+## Armv8 and Aarch64
+
+For armv8 or aarch64, user can specify the arch, see [#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854):
+
+```bash
+./configure --extra-flags='-D__aarch64__' && make
+```
 
 ## Armel and Armhf
 
