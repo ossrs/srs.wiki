@@ -33,10 +33,10 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考：[SrsLinuxArm](v4_CN_SrsLinuxArm)
 
 ```bash
-./configure --arm && make
+./configure --cross-build && make
 ```
 
-> 备注：如果直接在ARM上编译，比如在RaspberryPi上编译，用`./configure --pi`就可以，其他的编译请参考[SrsLinuxArm](v4_CN_SrsLinuxArm)。
+> 备注：如果直接在ARM上编译，比如在RaspberryPi上编译，用`./configure`就可以，其他的编译请参考[SrsLinuxArm](v4_CN_SrsLinuxArm)。
 
 <strong>第三步，将SRS发送到ARM虚拟机。</strong>详细参考：[SrsLinuxArm](v4_CN_SrsLinuxArm)
 

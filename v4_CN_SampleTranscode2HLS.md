@@ -34,20 +34,10 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v4_CN_Build)
 
 ```bash
-./configure --with-nginx --with-ffmpeg && make
+./configure --ffmpeg-tool=on && make
 ```
 
-<strong>第三步，启动分发hls（m3u8/ts）的nginx。详细参考[HLS分发](v4_CN_DeliveryHLS)
-
-```bash
-sudo ./objs/nginx/sbin/nginx
-```
-
-备注：为了突出HLS的配置，我们在HLS的实例中没有使用SRS内置的HTTP Server，可以配置几行就可以不用nginx。参考：[Usage: HTTP](v4_CN_SampleHTTP)
-
-备注：请确定nginx已经启动，可以访问[nginx][nginx]，若能看到`nginx is ok`则没有问题。
-
-<strong>第四步，编写SRS配置文件。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
+<strong>第三步，编写SRS配置文件。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
 
 将以下内容保存为文件，譬如`conf/transcode2hls.audio.only.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
@@ -55,6 +45,11 @@ sudo ./objs/nginx/sbin/nginx
 # conf/transcode2hls.audio.only.conf
 listen              1935;
 max_connections     1000;
+http_server {
+    enabled         on;
+    listen          8080;
+    dir             ./objs/nginx/html;
+}
 vhost __defaultVhost__ {
     hls {
         enabled         on;
@@ -82,13 +77,13 @@ vhost __defaultVhost__ {
 
 备注：这个配置使用只转码音频，因为视频是h.264符合要求，若需要全转码，参考[HLS+Transcode][HLS-And-Transcode]
 
-<strong>第五步，启动SRS。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
+<strong>第四步，启动SRS。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
 
 ```bash
 ./objs/srs -c conf/transcode2hls.audio.only.conf
 ```
 
-<strong>第六步，启动推流编码器。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
+<strong>第五步，启动推流编码器。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
 
 使用FFMPEG命令推流：
 
@@ -111,7 +106,7 @@ Stream: livestream
 生成的流地址为：
 * RTMP流地址为（FMLE推流无HLS地址）：`rtmp://192.168.1.170/live/livestream`
 * 转码后的RTMP流地址为：`rtmp://192.168.1.170/live/livestream_ff`
-* 转码后的HLS流地址为： `http://192.168.1.170/live/livestream_ff.m3u8`
+* 转码后的HLS流地址为： `http://192.168.1.170:8080/live/livestream_ff.m3u8`
 
 备注：因为FMLE推上来的音频有问题，不是aac，所以srs会报错（当然啦，不然就不用转码了）。这个错误可以忽略，srs是说，rtmp流没有问题，但是无法切片为hls，因为音频编码不对。没有关系，ffmpeg会转码后重新推一路流给srs。
 
@@ -129,7 +124,7 @@ RTMP流地址为：`rtmp://192.168.1.170/live/livestream_ff`
 
 <strong>第八步，观看HLS流。</strong>详细参考[HLS分发](v4_CN_DeliveryHLS)
 
-HLS流地址为： `http://192.168.1.170/live/livestream_ff.m3u8`
+HLS流地址为： `http://192.168.1.170:8080/live/livestream_ff.m3u8`
 
 可以使用VLC观看。
 

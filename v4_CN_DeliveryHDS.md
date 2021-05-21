@@ -14,7 +14,7 @@ HDS规范参考：http://www.adobe.com/devnet/hds.html
 编译SRS时可以打开或者关闭HDS，详细参考：[Build](v4_CN_Build)
 
 ```
-./configure --with-hds
+./configure --hds=on
 ```
 
 # Player

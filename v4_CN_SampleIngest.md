@@ -25,7 +25,7 @@ git pull
 <strong>第二步，编译SRS。</strong>详细参考[Build](v4_CN_Build)
 
 ```bash
-./configure --with-ffmpeg && make
+./configure --ffmpeg-tool=on && make
 ```
 
 <strong>第三步，编写SRS配置文件。</strong>详细参考[Ingest](v4_CN_Ingest)

@@ -10,7 +10,7 @@ SRS supports gprof performance analysis.
 ## SRS performance analysis
 
 To use gprof to test SRS performance:
-* Configure SRS: `./configure --with-gprof`
+* Configure SRS: `./configure --gprof=on`
 * Build: `make`
 * Start SRS: `rm -f gmon.out; ./objs/srs -c conf/console.conf`
 * Stop SRS: `killall -2 srs # or CTRL+C to stop gprof`

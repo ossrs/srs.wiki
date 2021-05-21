@@ -22,7 +22,7 @@ Streamer是SRS作为服务器侦听并接收其他协议的流（譬如RTSP，MP
 编译SRS时打开StreamCaster支持，参考[Build](v4_CN_Build)：
 
 ```
-./configure --with-stream-caster
+./configure --stream-caster=on
 ```
 
 ## Protocols

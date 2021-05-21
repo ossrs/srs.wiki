@@ -14,7 +14,7 @@ For specification of HDS, read http://www.adobe.com/devnet/hds.html
 We can disable or enable HDS when build SRS, read [Build](v4_EN_Build)
 
 ```
-./configure --with-hds
+./configure --hds=on
 ```
 
 # Player

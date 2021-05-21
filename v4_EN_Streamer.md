@@ -24,7 +24,7 @@ Remark: The streamer will demux other protocol then push to SRS over RTMP, so al
 Build SRS with stream caster, read [Build](v4_EN_Build)
 
 ```
-./configure --with-stream-caster
+./configure --stream-caster=on
 ```
 
 ## Protocols

@@ -35,10 +35,10 @@ git pull
 <strong>Step 2, build SRS.</strong> For detail, read [SrsLinuxArm](v4_EN_SrsLinuxArm)
 
 ```bash
-./configure --arm && make
+./configure --cross-build && make
 ```
 
-> Note: To directly build on ARM device, for example RaspberryPi, use `./configure --pi` instead. For others, please read [SrsLinuxArm](v4_EN_SrsLinuxArm)
+> Note: To directly build on ARM device, for example RaspberryPi, use `./configure` instead. For others, please read [SrsLinuxArm](v4_EN_SrsLinuxArm)
 
 <strong>Step 3, send SRS to ARM virtual machine.</strong> For detail, read [SrsLinuxArm](v4_EN_SrsLinuxArm)
 

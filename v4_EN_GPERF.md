@@ -19,7 +19,7 @@ The use scenarios:
 ## gmc memory check
 
 To use gmc for SRS:
-* When configure gmc: `./configure --with-gperf --with-gmc`
+* When configure gmc: `./configure --gperf=on --gmc=on`
 * Compile srs: `make`
 * Set env when start SRS: `env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/srs.conf`
 * Stop SRS, get the gmc report: press `CTRL+C` or send SIGINT to SRS.
@@ -53,7 +53,7 @@ Other examples, see `research/gperftools/heap-checker`
 ## GMP memory profile
 
 To use gmp for SRS:
-* Configure SRS: `./configure --with-gperf --with-gmp`
+* Configure SRS: `./configure --gperf=on --gmp=on`
 * Build SRS: `make`
 * Start SRS for memory profile: `rm -f gperf.srs.gmp*; ./objs/srs -c conf/srs.conf`
 * Stop SRS to generate gmp file, press `CTRL+C` or send SIGINT to SRS.
@@ -87,7 +87,7 @@ Other examples, read `research/gperftools/heap-profiler`
 ## GCP cpu profile
 
 To use gmp for SRS:
-* Configure with gcp: `./configure --with-gperf --with-gcp`
+* Configure with gcp: `./configure --gperf=on --gcp=on`
 * Build SRS: `make`
 * Start SRS with gcp: `rm -f gperf.srs.gcp*; ./objs/srs -c conf/srs.conf`
 * Stop SRS to generate the gcp file, press `CTRL+C` or send SIGINT to SRS.

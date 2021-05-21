@@ -19,7 +19,7 @@ gperf主要有三个应用：
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。除此之外，必须设置环境变量，gmc才被开启。
 
 SRS开启gmc的方法是：
-* 配置时加上gmc：`./configure --with-gperf --with-gmc`
+* 配置时加上gmc：`./configure --gperf=on --gmc=on`
 * 编译srs：`make`
 * 启动时指定环境变量：`env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/srs.conf`
 * 停止srs，打印gmc结果：`CTRL+C` 或者发送SIGINT信号给SRS
@@ -88,7 +88,7 @@ Total: 9 objects
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
 SRS开启gmp的方法是：
-* 配置时加上gmc：`./configure --with-gperf --with-gmp`
+* 配置时加上gmc：`./configure --gperf=on --gmp=on`
 * 编译srs：`make`
 * 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gmp*; ./objs/srs -c conf/srs.conf`
 * 停止srs，生成gmp分析文件：`CTRL+C` 或者发送SIGINT信号给SRS
@@ -124,7 +124,7 @@ Total: 0.1 MB
 使用gcp时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
 SRS开启gcp的方法是：
-* 配置时加上gmc：`./configure --with-gperf --with-gcp`
+* 配置时加上gmc：`./configure --gperf=on --gcp=on`
 * 编译srs：`make`
 * 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gcp*; ./objs/srs -c conf/srs.conf`
 * 停止srs，生成gmc分析文件：`CTRL+C` 或者发送SIGINT信号给SRS

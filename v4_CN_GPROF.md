@@ -10,7 +10,7 @@ SRS支持gprof性能分析。
 ## SRS性能分析
 
 SRS使用gprof分析的步骤如下：
-* 配置：`./configure --with-gprof`
+* 配置：`./configure --gprof=on`
 * 编译：`make`
 * 直接启动即可：`rm -f gmon.out; ./objs/srs -c conf/console.conf`
 * 退出SRS：`killall -2 srs # or CTRL+C to stop gprof`
