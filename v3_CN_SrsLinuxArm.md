@@ -9,12 +9,16 @@ arm芯片上，如何使用SRS？一般arm上的硬件可以获取到h.264裸码
 * arm推送RTMP到SRS：从arm上将h.264裸码流包装成flv流，使用[srs-librtmp](v3_CN_SrsLibrtmp)，或者librtmp，将flv格式的包以RTMP发送到SRS。
 * arm上运行SRS：在arm上运行SRS，使用上面两个方案将h.264裸码流推送到arm上的SRS。客户端或者RTMP边缘直接从arm上的SRS源站取RTMP流。
 
+注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
+
 ## Why run SRS on ARM?
 
 ARM跑SRS主要原因：
 * arm设备，像摄像头，比较多，譬如一万个摄像头，如果有中心服务器，都往上面推，中心服务器就完蛋了。
 * 用户看摄像头时，一般需要装插件，一般摄像头只能出rtmp。所以没法用浏览器flash直接看。所以arm上跑个srs，就可以让用户直接打开。
 * arm上跑srs，每个摄像头都是服务器，相当于分布式服务器。不过都是源站。
+
+注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 
 ## Ubuntu Cross Build SRS
 
@@ -84,6 +88,8 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 ![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Use Other Cross build tools
+
+注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 
 从这个comment( https://github.com/ossrs/srs/issues/1168#issuecomment-404376674 )看，除了设置tookchain，可能CFlags也需要设置，需要开放多个选项，不仅仅是开启crossbuild就可以了。
 
