@@ -135,7 +135,6 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [Linux Service](v4_CN_LinuxService): 启动或停止服务。
 * [HTTP Callback](v4_CN_HTTPCallback): 使用HTTP回调侦听SRS的事件。
 * [HTTP API](v4_CN_HTTPApi): 使用SRS的HTTP API获取数据。
-* [RTMP Bandwidth](v4_CN_BandwidthTestTool): 使用SRS测速接口获取带宽数据。
 * [Special Control](v4_CN_SpecialControl): 一些特殊的控制配置。
 
 <a name="migrate-from-nginx-rtmp"></a>

@@ -163,10 +163,6 @@ linux-arm设备如何使用SRS分发RTMP流？linux-arm上SRS的性能如何？�
 
 SRS在windows上支持到什么程度？客户端库支持得如何？服务器能在windows跑吗？参考：[Windows](v4_CN_WindowsSRS)
 
-## [SRS带宽测试](v4_CN_BandwidthTestTool)
-
-视频很卡，播放不了，缓冲区突然很大，推流上不来，都有可能是带宽过低，SRS支持测试客户端到服务器的带宽。参考：[Bandwidth Test](v4_CN_BandwidthTestTool)(BandwidthTestTool, BWTC)
-
 ## [RTMP ATC](v4_CN_RTMP-ATC)
 
 如何让SRS分发ATC时间（即不从零开始）？如何支持HDS/HLS源站热备？参考：[RTMP ATC](v4_CN_RTMP-ATC)

@@ -16,8 +16,8 @@ SRS provides variety of inputs, for example, [Push RTMP to SRS](v4_EN_SampleRTMP
 for example, [RTMP Cluster](v4_EN_SampleRTMPCluster)、
 [OriginCluster](v4_EN_OriginCluster), [VHOST](v4_EN_RtmpUrlVhost), [Reload](v4_EN_Reload),
 [HTTP-FLV Cluster](v4_EN_SampleHttpFlvCluster). Futhermore, SRS provides apis, for example,
-[HTTP Callback](v4_EN_HTTPCallback), [Security](v4_EN_Security), [HTTP API](v4_EN_HTTPApi),
-[RTMP Bandwidth Test](v4_EN_BandwidthTestTool). There're lots of [Applications](v4_EN_Sample)
+[HTTP Callback](v4_EN_HTTPCallback), [Security](v4_EN_Security), [HTTP API](v4_EN_HTTPApi).
+There're lots of [Applications](v4_EN_Sample)
 in both CDN and origin servers.
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-0.png)
@@ -99,7 +99,6 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 * [Linux Service](v4_EN_LinuxService): Start or stop SRS as service.
 * [HTTP Callback](v4_EN_HTTPCallback): Use HTTP callback to hook the events of SRS.
 * [HTTP API](v4_EN_HTTPApi): Get system data from HTTP API of SRS.
-* [RTMP Bandwidth](v4_EN_BandwidthTestTool): Use bandwidth api to test the available bandwidth for SRS.
 * [Special Control](v4_EN_SpecialControl): Some special control config for expert.
 
 <a name="migrate-from-nginx-rtmp"></a>

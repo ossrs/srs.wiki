@@ -157,10 +157,6 @@ How to use SRS on linux-arm devices to deliver RTMP? What is the performance of 
 
 What is the status of the SRS Windows branch? Why is the SRS Windows branch experimental and not recommended for use? What about the srs-librtmp Windows branch? Why is srs-librtmp Windows branch okay for Windows? Please read [SRS windows Branch](v4_EN_WindowsSRS)
 
-## [SRS Bandwidth Test](v4_EN_BandwidthTestTool)
-
-What is the bandwidth between the player and the SRS server? SRS provides c (in srs-librtmp), javascript and flash SDKs to test the bandwidth. Please read [SRS Bandwidth Test](v4_EN_BandwidthTestTool)(BandwidthTestTool, BWTC)
-
 ## [RTMP ATC](v4_EN_RTMP-ATC)
 
 How to deliver streams with ATC timestamp? How to support HDS/HLS origin server fault-backup? Please read [RTMP ATC](v4_EN_RTMP-ATC)
