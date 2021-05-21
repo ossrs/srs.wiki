@@ -30,7 +30,7 @@ Use RTMP or HLS? Or HDS? What about HTTP-FLV stream? What is the difference betw
 
 How to build RTMP cluster? Why use edge, not the forward? How to enable ATC for fault backup? What is HSTRS? How to support merge fetch from origin for HTTP-FLV edge server? Read [Forward](v4_EN_Forward)、[Edge](v4_EN_Edge)、[HTTP Stream](v4_EN_DeliveryHttpStream)、[ATC](v4_EN_RTMP-ATC)
 
-What is the architecture of SRS? How to set http callback? How does SRS correct the timestamp? Why timestamp should monotonically increase for RTMP? Read [Callback](v4_EN_HTTPCallback)、[Script](v4_EN_ServerSideScript)、[Jitter](v4_EN_TimeJitter)
+What is the architecture of SRS? How to set http callback? How does SRS correct the timestamp? Why timestamp should monotonically increase for RTMP? Read [Callback](v4_EN_HTTPCallback)、[Jitter](v4_EN_TimeJitter)
 
 How to use git? How to switch to develop branch? What about other release branch? How to create pull request, or sync with SRS? How to analysis the performance bottleneck? Read [Git](v4_EN_Git)、[Perf](v4_EN_Performance)、[GProf](v4_EN_GPROF)、[GPerf](v4_EN_GPERF)
 

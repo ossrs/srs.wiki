@@ -129,10 +129,6 @@ How many concurrent connections can SRS serve? What about the performance of SRS
 
 What about the performance benchmark on arm (raspberrypi)? How many concurrent connections are supported on arm for SRS? Please read [RaspberryPi Performance Benchmark](v4_EN_RaspberryPi)
 
-## [ServerSide Script](v4_EN_ServerSideScript)
-
-Why doesn't SRS support ServerSide script? How to use HTTP callbacks instead? Please read [ServerSide Script](v4_EN_ServerSideScript)
-
 ## [Flash/Android/IOS P2P](v4_EN_WebP2P)
 
 How does SRS support Flash/Android/IOS P2P? Please read [Flash/Android/IOS P2P](v4_EN_WebP2P)

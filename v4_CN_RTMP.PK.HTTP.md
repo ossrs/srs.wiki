@@ -5,7 +5,10 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_RTMP.PK.HTTP)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_CN_Contact#wechat)
 
-互联网上的两种主要的分发方式：[HLS](v4_CN_DeliveryHLS)和[RTMP](v4_CN_DeliveryRTMP)，什么时候用谁，完全决定于应用场景。
+互联网上的两种主要的分发方式：直播和WebRTC，什么时候用谁，完全决定于应用场景。
+
+* 直播：[HLS](v4_CN_DeliveryHLS)，[RTMP](v4_CN_DeliveryRTMP)和[HTTP-FLV](v4_CN_DeliveryHttpStream)，主要是娱乐和教育场景。
+* WebRTC：[RTC](v4_CN_WebRTC)，主要应用于通话，直播连麦，教育等场景。
 
 还有其他的分发方式，这些分发方式不属于互联网常见和通用的方式，不予以比较：
 * UDP：譬如YY的实时应用，视频会议等等，或者RTSP之类。这类应用的特点就是实时性要求特别高，以毫秒计算。TCP家族协议根本就满足不了要求，所以HTTP/TCP都不靠谱。这类应用没有通用的方案，必须自己实现分发（服务端）和播放（客户端）。

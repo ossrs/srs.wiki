@@ -5,8 +5,10 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_RTMP.PK.HTTP)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_EN_Contact#wechat)
 
-The two major delivery methods on internet, [HLS](v4_EN_DeliveryHLS)
-and [RTMP](v4_EN_DeliveryRTMP).
+There are two major methods to deliver video over internet, Live and WebRTC.
+
+* Live streaming: [HLS](v4_EN_DeliveryHLS), [RTMP](v4_EN_DeliveryRTMP) and [HTTP-FLV](v4_EN_DeliveryHttpStream) for entertainment.
+* WebRTC: [RTC](v4_EN_WebRTC), for communication.
 
 Ignore other delivery protocol, which is not used on internet:
 * UDP: Private protocols, realtime protocol, latence in ms.
