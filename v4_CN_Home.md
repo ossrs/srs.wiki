@@ -170,7 +170,6 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 ***Develop Guide***
 
 * [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑。
-* [SRS Librtmp](v4_CN_SrsLibrtmp): 使用SRS提供的librtmp客户端库，C++代码，可以在Android和iOS上编译，基于RTMP协议推送和拉取流。
 * [Third-party Client SDK](v4_CN_ClientSDK): 第三方厂商提供的客户端推流和播放的SDK，一般是移动端包括Andoird和iOS。
 * [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
 * [高性能网络服务器设计](https://blog.csdn.net/win_lin/article/details/8242653)，分析高性能网络服务器的设计要点。

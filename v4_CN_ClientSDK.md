@@ -79,8 +79,6 @@ YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/
 
 [LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
 
-[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v4_CN_SrsLibrtmp)。
-
 ## PC
 
 PC端已经日落西山了啊，一年不如一年，被移动端给闹的啊。

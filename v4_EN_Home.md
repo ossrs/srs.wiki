@@ -132,7 +132,6 @@ Be aware of this bias and try to avoid it.
 * [SRS Code Analysis](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md), code and arch.
 * [ST coroutine analysis](https://github.com/ossrs/state-threads#analysis), the base of SRS.
 * [High concurrency network server arch](https://blog.csdn.net/win_lin/article/details/8242653), the design of ST/SRS.
-* [SRS Librtmp](v4_EN_SrsLibrtmp): Exported librtmp library by SRS, can be used to push or pull stream over RTMP, and it's C++ code to compile for Android or iOS.
 * [Third-party Client SDK](v4_EN_ClientSDK): For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
 
 ## Questions or need help?

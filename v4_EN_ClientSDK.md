@@ -80,8 +80,6 @@ Using encoder YASEA and player EXOPlayer, we can make a Android solution for liv
 
 The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
 
-The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v4_EN_SrsLibrtmp)。
-
 ## PC
 
 <a name="obs"></a>

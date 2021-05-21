@@ -7,7 +7,6 @@
 
 How to run SRS on ARM pcu?
 
-* Application on ARM to publish stream to SRS, use [srs-librtmp](v4_EN_SrsLibrtmp).
 * Run SRS on ARM: Client can play stream from ARM server.
 
 ## Why run SRS on ARM?

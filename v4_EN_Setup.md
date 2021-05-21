@@ -38,7 +38,7 @@ How to support authentication? How to config referee antisuck? How to support RT
 
 How to DVR? What is the segment plan and session plan? How to custom the path of DVR? How to config http callback of dvd? Read [DVR](v4_EN_DVR)
 
-How to analysis the log of SRS? How to reload config? How to get the server ip on client? How to get the id of client on server? Read [Reload](v4_EN_Reload)、[Log](v4_EN_SrsLog)、[SrsLibrtmp](v4_EN_SrsLibrtmp)
+How to analysis the log of SRS? How to reload config? Read [Reload](v4_EN_Reload)、[Log](v4_EN_SrsLog)
 
 Need more help? [Contact](v4_EN_Contact) with us by qq, weixin or email, please read [HowToAskQuestion](v4_EN_HowToAskQuestion) first.
 

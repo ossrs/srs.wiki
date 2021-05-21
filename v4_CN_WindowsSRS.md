@@ -10,6 +10,4 @@ SRS不支持直接在windows上运行，但你可以用docker镜像[ossrs/srs:de
 
 ![SRS for windows](./images/srs-docker-windows.jpg)
 
-srs-librtmp支持Windows，参考[v4_CN_SrsLibrtmp](v4_CN_SrsLibrtmp).
-
 Winlin 2014.5

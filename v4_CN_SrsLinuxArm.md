@@ -6,7 +6,7 @@
 # SRS for linux-arm
 
 arm芯片上，如何使用SRS？一般arm上的硬件可以获取到h.264裸码流。有几个方案：
-* arm推送RTMP到SRS：从arm上将h.264裸码流包装成flv流，使用[srs-librtmp](v4_CN_SrsLibrtmp)，或者librtmp，将flv格式的包以RTMP发送到SRS。
+
 * arm上运行SRS：在arm上运行SRS，使用上面两个方案将h.264裸码流推送到arm上的SRS。客户端或者RTMP边缘直接从arm上的SRS源站取RTMP流。
 
 ## Why run SRS on ARM?

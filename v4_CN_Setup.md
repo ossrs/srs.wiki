@@ -38,7 +38,7 @@ SRS支持哪些IDE？如何使用GIT？如何切换分支？如何切换到开�
 
 如何支持录制？如何按时间段录制？如何按照推流和结束推流录制？如何定制DVR的路径？如何设置DVR的HTTP回调？请读[DVR](v4_CN_DVR)
 
-如何分析SRS日志？流卡顿如何分析？如何不重启服务器应用新配置？如何知道客户端连接的服务器IP？如何知道客户端在服务器的id？请读[Reload](v4_CN_Reload)、[Log](v4_CN_SrsLog)、[SrsLibrtmp](v4_CN_SrsLibrtmp)
+如何分析SRS日志？流卡顿如何分析？如何不重启服务器应用新配置？请读[Reload](v4_CN_Reload)、[Log](v4_CN_SrsLog)
 
 如果没有找到你的答案，请在QQ群、微信或邮件[联系我们](v4_CN_Contact)，请先阅读[如何提问](v4_CN_HowToAskQuestion)
 

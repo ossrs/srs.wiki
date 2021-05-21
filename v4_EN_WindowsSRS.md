@@ -11,6 +11,4 @@ Although you can't directly run SRS on windows, but there's a workaround to use 
 
 ![SRS for windows](./images/srs-docker-windows.jpg)
 
-For srs-librtmp on windows, read [v4_EN_SrsLibrtmp](v4_EN_SrsLibrtmp).
-
 Winlin 2014.5
