@@ -20,7 +20,58 @@ The use scenario:
 
 ## Ubuntu Cross Build SRS
 
-Please read and follow steps [here](https://github.com/ossrs/srs/issues/1547#issuecomment-576491259).
+Cross build ST and OpenSSL on Ubuntu16.
+
+**CrossBuild SRS in Ubuntu16**
+
+Use docker，Ubuntu 16(xenial)：
+
+```
+docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
+```
+
+Build SRS in docker：
+
+```
+cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
+```
+
+Install toolchain, for example [Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+
+```
+apt-get install -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+```
+
+Cross build SRS:
+
+```
+./configure --arm --cc=arm-linux-gnueabihf-gcc --cxx=arm-linux-gnueabihf-g++ \
+    --ar=arm-linux-gnueabihf-ar --ld=arm-linux-gnueabihf-ld --randlib=arm-linux-gnueabihf-randlib &&
+make
+```
+
+**Run SRS on ARM board**
+
+Run SRS on [ARMv7 docker](https://hub.docker.com/r/armv7/armhf-ubuntu):
+
+```
+docker pull armv7/armhf-ubuntu &&
+cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+    -p 1935:1935 -p 1985:1985 -p 8080:8080 armv7/armhf-ubuntu \
+    ./objs/srs -c conf/console.conf
+```
+
+Publish stream:
+
+```
+ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
+    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+```
+
+Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
+
+![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Use Other Cross build tools
 

@@ -18,7 +18,62 @@ ARM跑SRS主要原因：
 
 ## Ubuntu Cross Build SRS
 
-详细步骤请参考[这里](https://github.com/ossrs/srs/issues/1547#issuecomment-576491259)。
+先使用UBUNTU16交叉编译SRS以及依赖的ST和OpenSSL。
+
+**CrossBuild SRS in Ubuntu16**
+
+使用docker，Ubuntu 16(xenial)：
+
+```
+docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
+```
+
+> 推荐使用阿里云的容器，下载的速度比较快，也可以使用docker官方容器：`docker pull ossrs/srs:ubuntu16`
+
+启动容器，主目录为SRS：
+
+```
+cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
+```
+
+安装toolchain，例如[Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+
+```
+apt-get install -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+```
+
+交叉编译SRS：
+
+```
+./configure --arm --cc=arm-linux-gnueabihf-gcc --cxx=arm-linux-gnueabihf-g++ \
+    --ar=arm-linux-gnueabihf-ar --ld=arm-linux-gnueabihf-ld --randlib=arm-linux-gnueabihf-randlib &&
+make
+```
+
+> 编译时，默认会重新交叉编译OpenSSL，而不会使用系统的SSL，如果需要强制使用系统的SSL，可以用`--use-sys-ssl`。
+
+**Run SRS on ARM board**
+
+在ARMv7的docker上跑：https://hub.docker.com/r/armv7/armhf-ubuntu
+
+```
+docker pull armv7/armhf-ubuntu &&
+cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+    -p 1935:1935 -p 1985:1985 -p 8080:8080 armv7/armhf-ubuntu \
+    ./objs/srs -c conf/console.conf
+```
+
+推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+
+```
+ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
+    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+```
+
+播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
+
+![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Use Other Cross build tools
 
