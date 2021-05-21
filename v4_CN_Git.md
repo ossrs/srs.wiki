@@ -38,7 +38,19 @@ git pull && git checkout 1.0release
 git pull && git checkout 2.0release
 ```
 
-如果是3.0的功能，更新代码后要改变到3.0分支（没有单独的3.0release分支就是develop）：
+如果是3.0的功能，更新代码后要改变到3.0分支：
+
+```
+git pull && git checkout 2.0release
+```
+
+如果是4.0的功能，更新代码后要改变到4.0分支：
+
+```
+git pull && git checkout 4.0release
+```
+
+如果是5.0的功能，更新代码后要改变到5.0分支（没有单独的5.0release分支就是develop）：
 
 ```
 git pull && git checkout develop
@@ -46,46 +58,19 @@ git pull && git checkout develop
 
 ## SRS Branches
 
-稳定的SRS版本会新建branch，譬如1.0release，或2.0release。1.0release是1.0的release，有最新的bug fix。
+release分支会比develop稳定，不过只有正式发布的版本才比较稳定，发布中的版本也会有release分支。
 
-Master分支目前用做了链接和说明。
+* 3.0release，稳定发布版本。
+* 4.0release，正在发布中的版本，还不够稳定。
+* develop，开发版本，没有稳定性保障。
 
-所以稳定度 2.0release/1.0release >> develop.
+所谓稳定性，开源项目和商业产品的定义是不同的。开源产品没有明确的稳定性定义，也没有SLA定义，肯定是会碰到问题，就需要开发者自己能解决。
+毕竟代码都有了，如果解决不了问题，那还是建议用商业的云服务吧。
 
-## Get SRS Code
+SRS的稳定性保障，主要依靠几个方法：
 
-注意：中国国内访问github慢，可以使用oschina或csdn镜像，参考下面的其他镜像。
-
-你可以从github获取SRS的代码，需要先安装git（如何安装git可以百度下）。
-
-安装好git后，执行以下命令获取SRS最新代码：
-
-```bash
-git clone https://github.com/ossrs/srs
-```
-
-其他镜像git地址: https://github.com/ossrs/srs/tree/develop#mirrors
-
-## Update SRS Code
-
-SRS包含的软件很多，不需要额外下载其他的包就可以编译。所以第一次从github上下载后，不需要每次都git clone，用以下命令即可更新：
-
-```bash
-git pull
-```
-
-另外，不需要删除objs后编译srs，只需要make就可以编译。若make出错，则执行configure之后再make，可能有配置项更新。
-
-## Fetch and Push
-
-具体参考：[Pro Git](http://git-scm.com/book/zh/v2/GitHub-%E5%AF%B9%E9%A1%B9%E7%9B%AE%E5%81%9A%E5%87%BA%E8%B4%A1%E7%8C%AE)
-
-## Patch
-
-可以生成patch后发送邮件给`winlin at vip.126.com`，例如针对SRS2的patch：
-
-```
-git format-patch origin/2.0release
-```
+* 一旦进入Release阶段，变更会考虑稳定性，不会新增功能，基本上只改善代码和解决bug。
+* 不断完善UTest和RegressionTest，防止引入问题，提前发现问题。
+* 依靠社区的反馈，一般Release分支会提交一些Commit但不一定会打版本，如果过段时间没有稳定性问题反馈才会发版本。
 
 Winlin 2014.3
