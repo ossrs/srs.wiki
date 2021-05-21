@@ -161,10 +161,6 @@ How to deliver streams with ATC timestamp? How to support HDS/HLS origin server 
 
 How does SRS correct the timestamps of streams? How to correct the time jitter? How to ensure the timestamp of RTMP to increase monotonically? Please read [TimeJitter Timestamp Correct](v4_EN_TimeJitter)
 
-## [Heartbeat](v4_EN_Heartbeat)
-
-SRS can report status to external HTTP servers by POSTing to an HTTP URL. For example, SRS on arm can report its data to a management server. Please read [Heartbeat](v4_EN_Heartbeat)
-
 ## [FLV VOD stream](v4_EN_FlvVodStream)
 
 Does SRS support VOD? What about the FLV VOD stream? How to support time-shift for live streams? How to deliver DVR files as VOD streams? Please read [FLV VOD stream](v4_EN_FlvVodStream)

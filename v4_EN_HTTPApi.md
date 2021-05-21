@@ -103,7 +103,7 @@ vhost __defaultVhost__ {
 
 The `http_api` enable the HTTP API, and `stats` used for SRS to stat the system info, including:
 
-* network: Used for heartbeat to report the network info, where heartbeat used to report system info. Please read [Heartbeat](https://github.com/ossrs/srs/wiki/v4_EN_Heartbeat)
+* network: Used for heartbeat to report the network info, where heartbeat used to report system info.
 * disk: Used to stat the specified disk iops. You can use command `cat /proc/diskstats` to get the right disk names, for instance, xvda.
 
 ## Start

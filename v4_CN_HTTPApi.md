@@ -102,7 +102,7 @@ vhost __defaultVhost__ {
 
 其中，`http_api`开启了HTTP API，`stats`配置了SRS后台统计的信息，包括：
 
-* network: 这个配置了heartbeat使用的网卡ip，即SRS主动汇报的网卡信息。参考[Heartbeat](https://github.com/ossrs/srs/wiki/v4_CN_Heartbeat)
+* network: 这个配置了heartbeat使用的网卡ip，即SRS主动汇报的网卡信息。
 * disk: 这个配置了需要统计的磁盘的IOPS，可以通过`cat /proc/diskstats`命令获得名称，譬如阿里云的磁盘名称叫xvda.
 
 ## Start

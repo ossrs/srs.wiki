@@ -167,10 +167,6 @@ SRS在windows上支持到什么程度？客户端库支持得如何？服务器�
 
 SRS如何矫正时间戳？时间戳抖动如何处理？RTMP时间戳单增如何处理？参考：[TimeJitter](v4_CN_TimeJitter)
 
-## [Heartbeat](v4_CN_Heartbeat)
-
-SRS如何以心跳形式汇报自己的信息？譬如arm嵌入式设备上运行服务器，每隔一定时间将自己的信息上报到api服务器。参考：[Heartbeat](v4_CN_Heartbeat)
-
 ## [点播FLV流](v4_CN_FlvVodStream)
 
 SRS如何支持点播？FLV流如何支持？如何支持时移？录制的文件如何作为点播分发？参考：[VOD](v4_CN_FlvVodStream)
