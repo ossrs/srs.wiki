@@ -75,7 +75,20 @@ Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.htm
 
 ## Use Other Cross build tools
 
-For other crossbuild toolchains, please read [here](https://github.com/ossrs/srs/issues/1547#issuecomment-576078411).
+SRS configure options for cross build:
+
+```
+root@4c618f90fc4c:/tmp/git/srs/trunk# ./configure -h
+Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuecomment-576078411
+  --arm                     Enable crossbuild for ARM.
+  --mips                    Enable crossbuild for MIPS.
+  --cc=<CC>                 Use c compiler CC, default is gcc.
+  --cxx=<CXX>               Use c++ compiler CXX, default is g++.
+  --ar=<AR>                 Use archive tool AR, default is ar.
+  --ld=<LD>                 Use linker tool LD, default is ld.
+  --randlib=<RANDLIB>       Use randlib tool RANDLIB, default is randlib.
+  --extra-flags=<EFLAGS>    Set EFLAGS as CFLAGS and CXXFLAGS. Also passed to ST as EXTRA_CFLAGS.
+```
 
 ## RaspberryPi
 

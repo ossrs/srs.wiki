@@ -77,7 +77,42 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 
 ## Use Other Cross build tools
 
-若需要使用其他的交叉编译工具，或者其他的CPU体系或OS，也可以支持，参考[这里](https://github.com/ossrs/srs/issues/1547#issuecomment-576078411)。
+从这个comment( https://github.com/ossrs/srs/issues/1168#issuecomment-404376674 )看，除了设置tookchain，可能CFlags也需要设置，需要开放多个选项，不仅仅是开启crossbuild就可以了。
+
+参考FFMPEG的选项：
+
+```
+Mac:ffmpeg chengli.ycl$ ./configure -h
+  --ar=AR                  use archive tool AR [ar]
+  --cc=CC                  use C compiler CC [gcc]
+  --cxx=CXX                use C compiler CXX [g++]
+  --ld=LD                  use linker LD []
+```
+
+> 可能OpenSSL在交叉编译时也需要一些额外的Flags( https://stackoverflow.com/questions/7827622/how-can-one-provide-custom-compiler-linker-flags-for-openssl )，但也可以用`--use-sys-ssl`使用系统的已经编译好的ssl库。
+
+SRS相关的参数如下：
+
+```
+root@4c618f90fc4c:/tmp/git/srs/trunk# ./configure -h
+Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuecomment-576078411
+  --cross-build               Enable crossbuild for ARM.
+  --mips                    Enable crossbuild for MIPS.
+  --cc=<CC>                 Use c compiler CC, default is gcc.
+  --cxx=<CXX>               Use c++ compiler CXX, default is g++.
+  --ar=<AR>                 Use archive tool AR, default is ar.
+  --ld=<LD>                 Use linker tool LD, default is ld.
+  --randlib=<RANDLIB>       Use randlib tool RANDLIB, default is randlib.
+  --extra-flags=<EFLAGS>    Set EFLAGS as CFLAGS and CXXFLAGS. Also passed to ST as EXTRA_CFLAGS.
+```
+
+具体使用例子参考[这里](v4_CN_SrsLinuxArm#ubuntu-cross-build-srs)
+
+**--extra-flags**
+
+之前在支持ARM时，新增过一个Flags的选项( https://github.com/ossrs/srs/issues/1282#issuecomment-568891854 )，会设置`CFLAGS and CXXFLAGS`，也会将这个设置传递到ST设置`EXTRA_CFLAGS`。
+
+同样，对于交叉编译，这个选项也是有效的。
 
 ## RaspberryPi
 
