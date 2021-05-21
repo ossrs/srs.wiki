@@ -94,20 +94,4 @@ Although the number of PC users are smaller, there are still some use scenarios 
 
 The players for PC platform, either Flash(RTMP, FLV, HLS) or MSE(H5, DASH, videojs, FLV).
 
-## Low Latency
-
-The low latency around 1s workflow is verified:
-
-```
-+-----------------+         +-------+         +-----------+
-| OBS/FMLE/FFMPEG +---->----+  SRS  +----->---+   Flash   +
-+-----------------+         +-------+         +-----------+
-```
-
-But when encoder and player replace by Android/iOS, none of SDK consider about the latency, what a fuck! 
-
-## NOT Open Source Version
-
-The bellow are some project, they are not open-source, but provide libraries or partial-open-source. Please read [wiki](v4_EN_CommercialSDK).
-
 Winlin 2017.4
