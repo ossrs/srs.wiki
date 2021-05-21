@@ -55,6 +55,8 @@ Docker启动SRS，参考[srs-docker](https://github.com/ossrs/srs-docker#usage)
 
 ## ARM
 
-对于ARM或MIPS等平台，或者需要交叉编译SRS，请参考[这里](v4_CN_SrsLinuxArm).
+一般的ARM都可以直接编译，使用和上面的方法是一样的。
+
+某些编译非常慢，或者没有编译器的嵌入式平台，才需要交叉编译，请参考[这里](v4_CN_SrsLinuxArm).
 
 Winlin 2014.11
