@@ -135,10 +135,6 @@ SRS如何支持大规模CDN集群？在流众多时forward/ingest太浪费怎么
 
 SRS在arm（RaspberryPi）下的性能如何？最多支持多少个并发？参考：[RaspberryPi](v4_CN_RaspberryPi)
 
-## [Flash/Android/IOS P2P](v4_CN_WebP2P)
-
-SRS支持Flash/Android/IOS P2P吗？如何支持？参考：[Web P2P](v4_CN_WebP2P)
-
 ## [SRS应用于linux-arm](v4_CN_SrsLinuxArm)
 
 linux-arm设备如何使用SRS分发RTMP流？linux-arm上SRS的性能如何？参考：[Linux ARM](v4_CN_SrsLinuxArm)

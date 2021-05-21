@@ -129,10 +129,6 @@ How many concurrent connections can SRS serve? What about the performance of SRS
 
 What about the performance benchmark on arm (raspberrypi)? How many concurrent connections are supported on arm for SRS? Please read [RaspberryPi Performance Benchmark](v4_EN_RaspberryPi)
 
-## [Flash/Android/IOS P2P](v4_EN_WebP2P)
-
-How does SRS support Flash/Android/IOS P2P? Please read [Flash/Android/IOS P2P](v4_EN_WebP2P)
-
 ## [SRS for linux-arm](v4_EN_SrsLinuxArm)
 
 How to use SRS on linux-arm devices to deliver RTMP? What is the performance of SRS on linux-arm? Please read [SRS for linux-arm](v4_EN_SrsLinuxArm)
