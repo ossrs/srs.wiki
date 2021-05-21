@@ -32,7 +32,7 @@ How to build RTMP cluster? Why use edge, not the forward? How to enable ATC for 
 
 What is the architecture of SRS? How to set http callback? How does SRS correct the timestamp? Why timestamp should monotonically increase for RTMP? Read [Callback](v4_EN_HTTPCallback)、[Script](v4_EN_ServerSideScript)、[Jitter](v4_EN_TimeJitter)
 
-What is the IDE supported by SRS? How to use git? How to switch to develop branch? What about other release branch? How to create pull request, or sync with SRS? How to analysis the performance bottleneck? Read [IDE](v4_EN_IDE)、[Git](v4_EN_Git)、[Perf](v4_EN_Performance)、[GProf](v4_EN_GPROF)、[GPerf](v4_EN_GPERF)
+How to use git? How to switch to develop branch? What about other release branch? How to create pull request, or sync with SRS? How to analysis the performance bottleneck? Read [Git](v4_EN_Git)、[Perf](v4_EN_Performance)、[GProf](v4_EN_GPROF)、[GPerf](v4_EN_GPERF)
 
 How to support authentication? How to config referee antisuck? How to support RTMP auth token traverse? Read [Callback](v4_EN_HTTPCallback)、[DRM](v4_EN_DRM)
 

@@ -177,10 +177,6 @@ How to figure out the performance issues of SRS? How to use gprof? How to draw p
 
 How to use the kernel performance tool perf to figure out the performance issues of SRS? Please read [Perf Performance Analysis](v4_EN_Perf)
 
-## [C++ IDE](v4_EN_IDE)
-
-How to choose a C++ IDE? We recommend the UltimateC++ or Clion. Please read [C++ IDE](v4_EN_IDE)
-
 ## [GIT Usage](v4_EN_Git)
 
 How to get the stable release of SRS? How to merge master with your branch? How to use CSDN mirror in China? Please read [GIT Usage](v4_EN_Git)

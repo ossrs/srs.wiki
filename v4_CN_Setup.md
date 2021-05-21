@@ -32,7 +32,7 @@
 
 SRS的架构是什么？如何设置http回调？SRS为何不支持服务器端脚本？SRS如何矫正时间戳？RTMP的时间戳单增是什么意思？请读[Callback](v4_CN_HTTPCallback)、[Script](v4_CN_ServerSideScript)、[Jitter](v4_CN_TimeJitter)
 
-SRS支持哪些IDE？如何使用GIT？如何切换分支？如何切换到开发版？如何切换到其他release分支？如何提交pull request？如何和SRS保持同步？如何分析SRS的性能瓶颈？请读[IDE](v4_CN_IDE)、[Git](v4_CN_Git)、[Perf](v4_CN_Performance)、[GProf](v4_CN_GPROF)、[GPerf](v4_CN_GPERF)
+如何使用GIT？如何切换分支？如何切换到开发版？如何切换到其他release分支？如何提交pull request？如何和SRS保持同步？如何分析SRS的性能瓶颈？请读[Git](v4_CN_Git)、[Perf](v4_CN_Performance)、[GProf](v4_CN_GPROF)、[GPerf](v4_CN_GPERF)
 
 如何做认证？如何支持Referer防盗链？如何支持RTMP token穿越？请读[Callback](v4_CN_HTTPCallback)、[DRM](v4_CN_DRM)
 
