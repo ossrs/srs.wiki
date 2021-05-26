@@ -140,6 +140,20 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [HTTP API](v4_CN_HTTPApi): 使用SRS的HTTP API获取数据。
 * [Special Control](v4_CN_SpecialControl): 一些特殊的控制配置。
 
+<a name="join-us"></a>
+
+<a name="client-sdk-guide"></a>
+
+### Develop Guide
+
+* [高性能网络服务器设计](https://blog.csdn.net/win_lin/article/details/8242653)，分析高性能网络服务器的设计要点。
+* [SRS高精度、低误差定时器](https://mp.weixin.qq.com/s/DDSzRKHyJ-uYQ9QQC9VOZg)，论高并发服务器的定时器问题。
+* [协程原理：函数调用过程、参数和寄存器](https://mp.weixin.qq.com/s/2TsYSiV8ysyLrELHdlHtjg)，剖析SRS协程实现的最底层原理。
+* [性能优化：SRS为何能做到同类的三倍](https://mp.weixin.qq.com/s/r2jn1GAcHe08IeTW32OyuQ)，论性能优化的七七八八、前前后后。
+* [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑。
+* [Third-party Client SDK](v4_CN_ClientSDK): 第三方厂商提供的客户端推流和播放的SDK，一般是移动端包括Andoird和iOS。
+* [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
+
 <a name="migrate-from-nginx-rtmp"></a>
 
 ### Migrate From NGINX-RTMP
@@ -150,7 +164,6 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 ### User Guides
 
-* [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
 * [Milestones](v4_CN_Product): SRS的路线图和产品计划。
 * [Why SRS](v4_CN_Product): 为何选择SRS？SRS的路线图？
 * [GIT Mirrors][mirrors]: SRS在各个主要GIT站点的镜像，代码都是保持同步的。
@@ -160,22 +173,11 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
 
-<a name="join-us"></a>
-
 ### Join Us
 
 * [如何向SRS提交ISSUE？](v4_CN_HowToAskQuestion)
 * [File Issue][issue]: 提交需求、Bug和反馈。
 * [Contact](v4_CN_Contact): 用钉钉、微信、邮箱联系我们。
-
-<a name="client-sdk-guide"></a>
-
-### Develop Guide
-
-* [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑。
-* [Third-party Client SDK](v4_CN_ClientSDK): 第三方厂商提供的客户端推流和播放的SDK，一般是移动端包括Andoird和iOS。
-* [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
-* [高性能网络服务器设计](https://blog.csdn.net/win_lin/article/details/8242653)，分析高性能网络服务器的设计要点。
 
 ### Questions or need help?
 
