@@ -66,7 +66,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="video-guides"></a>
 
-***Video Guides:***
+### Video Guides
 
 * [公众号专栏：SRS，知识库，重要功能和阶段性结果，解决方案和DEMO](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1703565147509669891&count=10#wechat_redirect)
 * [公众号专栏：深度，底层技术分析，服务器模型，协议处理，性能优化等](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1827796744709914627&count=10#wechat_redirect)
@@ -76,7 +76,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="solution-guides"></a>
 
-***Solution Guides:***
+### Solution Guides
 
 * [音视频开发为什么要学SRS流媒体服务器](https://zhuanlan.zhihu.com/p/190182314)
 * 最佳实践：[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)，[多人通话](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)和[直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)
@@ -93,7 +93,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="deployment-guides"></a>
 
-***Deployment Guides:***
+### Deployment Guides
 
 * [Delivery RTMP](v4_CN_SampleRTMP): 如何部署SRS提供RTMP服务。
 * [Delivery HLS](v4_CN_SampleHLS): 如何部署SRS提供RTMP和HLS服务。
@@ -118,7 +118,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="cluster-guides"></a>
 
-***Cluster Guides:***
+### Cluster Guides
 
 * [Origin Cluster](v4_CN_OriginCluster): 如何支持源站集群，扩展源站能力。
 * [Edge Cluster: RTMP](v4_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
@@ -131,7 +131,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="integration-guides"></a>
 
-***Integration Guides:***
+### Integration Guides
 
 * [Linux Service](v4_CN_LinuxService): 启动或停止服务。
 * [HTTP Callback](v4_CN_HTTPCallback): 使用HTTP回调侦听SRS的事件。
@@ -140,13 +140,13 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="migrate-from-nginx-rtmp"></a>
 
-***Migrate From NGINX-RTMP:***
+### Migrate From NGINX-RTMP
 
 * [NG EXEC](v4_CN_NgExec): 为特殊的事件执行外部程序，譬如exec_publish，当发布流时exec外部程序。
 
 <a name="user-guides"></a>
 
-***User Guides:***
+### User Guides
 
 * [Quick Start][qstart]: 使用SRS的主要功能的快速手册。您应该从这个文章入手。
 * [Milestones](v4_CN_Product): SRS的路线图和产品计划。
@@ -160,7 +160,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="join-us"></a>
 
-***Join Us:***
+### Join Us
 
 * [如何向SRS提交ISSUE？](v4_CN_HowToAskQuestion)
 * [File Issue][issue]: 提交需求、Bug和反馈。
@@ -168,14 +168,14 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="client-sdk-guide"></a>
 
-***Develop Guide***
+### Develop Guide
 
 * [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑。
 * [Third-party Client SDK](v4_CN_ClientSDK): 第三方厂商提供的客户端推流和播放的SDK，一般是移动端包括Andoird和iOS。
 * [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
 * [高性能网络服务器设计](https://blog.csdn.net/win_lin/article/details/8242653)，分析高性能网络服务器的设计要点。
 
-## Questions or need help?
+### Questions or need help?
 
 其他联系方式，参考[联系我们](v4_CN_Contact)
 
