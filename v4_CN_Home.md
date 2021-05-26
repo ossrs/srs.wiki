@@ -24,11 +24,11 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 我们从几个典型的应用场景来说下上面的大图，更多场景请看[Applications](v4_CN_Sample)：
 
-* 入门搭建环境，惊鸿一瞥。如果想感觉下SRS能做什么用，可以直接根据 [Usage](https://github.com/ossrs/srs/tree/4.0release#usage) 操作，仅仅需要两个命令三个步骤就能跑起来。这个场景下用到了Encoders(FFmpeg)推流，SRS(Origin)源站接收流，Players(H5)播放流。
-* 全平台直播，小荷才露尖尖角。只需要上图的Encoders(FFmpeg/OBS)[推送RTMP到SRS](v4_CN_SampleRTMP)；一台SRS Origin(不需要Cluster)，[转封装成HTTP-FLV流](v4_CN_SampleHttpFlv)、[转封装成HLS](v4_CN_SampleHLS)；Players根据平台的播放器可以选HTTP-FLV或HLS流播放。
-* 大规模业务，带你装逼带你飞。如果业务快速上涨，可以通过[Edge Cluster](v4_CN_SampleRTMPCluster)支持海量Players，或者[Origin Cluster](v4_CN_OriginCluster)支持海量Encoders，当然可以直接平滑迁移到视频云。
-* 监控和广电上云，各行业风起云涌。除了使用FFmpeg主动[拉取流到SRS](v4_CN_Ingest)，还可以广电行业[SRT协议](v4_CN_SRTWiki)推流，或监控行业[GB28181协议](https://github.com/ossrs/srs/issues/1500#issue-528623588)推流，SRS转换成互联网的协议观看。
-* 低延迟互动，聚变近在咫尺。[RTMP转WebRTC播放](https://github.com/ossrs/srs/issues/307#issue-76908382)降低播放延迟，还能做直播连麦，一对一通话，多人视频会议，会议转直播等场景，后续会更新链接。
+* 全平台直播，小荷才露尖尖角。只需要上图的Encoders(FFmpeg/OBS)[推送RTMP到SRS](https://gitee.com/ossrs/srs/wikis/v4_CN_SampleRTMP)；一台SRS Origin(不需要Cluster)，[转封装成HTTP-FLV流](https://gitee.com/ossrs/srs/wikis/v4_CN_SampleHttpFlv)、[转封装成HLS](https://gitee.com/ossrs/srs/wikis/v4_CN_SampleHLS)；Players根据平台的播放器可以选HTTP-FLV或HLS流播放。
+* WebRTC通话业务，[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)，[多人通话](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)，会议室等。[WebRTC](https://gitee.com/ossrs/srs/wikis/v4_CN_WebRTC)是SRS4引入的关键和核心的能力，从1到3秒延迟，到100到300毫秒延迟，绝对不是数字的变化，而是本质的变化。
+* 监控和广电上云，各行业风起云涌。除了使用FFmpeg主动[拉取流到SRS](https://gitee.com/ossrs/srs/wikis/v4_CN_Ingest)，还可以广电行业[SRT协议](https://gitee.com/ossrs/srs/wikis/v4_CN_SRTWiki)推流，或监控行业[GB28181协议](https://github.com/ossrs/srs/issues/1500#issue-528623588)推流，SRS转换成互联网的协议观看。
+* 直播低延迟和互动，聚变近在咫尺。[RTMP转WebRTC播放](https://github.com/ossrs/srs/issues/307#issue-76908382)降低播放延迟，还能做[直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)，或者使用WebRTC推流，未来还会支持WebTransport直播等等。
+* 大规模业务，带你装逼带你飞。如果业务快速上涨，可以通过[Edge Cluster](https://gitee.com/ossrs/srs/wikis/v4_CN_SampleRTMPCluster)支持海量Players，或者[Origin Cluster](https://gitee.com/ossrs/srs/wikis/v4_CN_OriginCluster)支持海量Encoders，当然可以直接平滑迁移到视频云。未来还会支持RTC的级联和集群。
 
 > Note: 这些场景的K8S部署，请参考[Edge Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_CN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
 
@@ -79,6 +79,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 ***Solution Guides:***
 
 * [音视频开发为什么要学SRS流媒体服务器](https://zhuanlan.zhihu.com/p/190182314)
+* 最佳实践：[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)，[多人通话](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)和[直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)
 * [最佳实践：如何扩展你的SRS并发能力？](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
 * [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s/xhScUrkoroM7Q7ziODHyMA)
 * [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s/b19kBer_phZl4n4oUBOvxQ)
