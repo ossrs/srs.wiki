@@ -162,7 +162,7 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 <a name="user-guides"></a>
 
-### User Guides
+### Product & Milestones
 
 * [Milestones](v4_CN_Product): SRS的路线图和产品计划。
 * [Why SRS](v4_CN_Product): 为何选择SRS？SRS的路线图？
