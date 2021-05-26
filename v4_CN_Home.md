@@ -64,6 +64,8 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 
 ## Where to Go from Here
 
+看完上面的文档，对SRS能做的事情有了大概的了解，可以阅读下面的文档，深入了解SRS。
+
 <a name="video-guides"></a>
 
 ### Video Guides
