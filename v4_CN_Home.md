@@ -50,9 +50,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 ## Downloading
 
-墙又裂了建议用 [srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage) 直接运行SRS，每个Release的版本都会有Docker镜像，
-还有[海外镜像](https://hub.docker.com/r/ossrs/srs/tags) 或 [国内镜像](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images) ，
-能避免各种的坑，即使是开发也可以用 [srs-docker/dev](https://github.com/ossrs/srs-docker/tree/dev#usage) 开发镜像。
+墙又裂了建议用 [srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage) 直接运行SRS，每个Release的版本都会有Docker镜像，还有[海外镜像](https://hub.docker.com/r/ossrs/srs/tags) 或 [国内镜像](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images) ，能避免各种的坑，即使是开发也可以用 [srs-docker/dev](https://github.com/ossrs/srs-docker/tree/dev#usage) 开发镜像。
 
 如果坚持要用安装包，也提供Release版本的安装包下载，请访问[**ossrs.net**][website]。非发布版本，则需要自己编译SRS，请参考[编译SRS](v4_CN_Build)。
 
