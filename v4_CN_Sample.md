@@ -192,10 +192,6 @@ me没怎么去具体分析srs只是觉得作者文档写得比较流畅不乏幽
 
 2014.7 [chnvideo](http://chnvideo.com/)编码器内置SRS提供RTMP和HLS拉服务。
 
-## verycloud
-
-2014.6 [verycloud](http://verycloud.cn/)开始用srs。
-
 ## 某工厂监控系统
 
 2014.4 by 斗破苍穷(154554381)
