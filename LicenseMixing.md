@@ -14,9 +14,15 @@ This wiki describes the licenses about SRS and related libraries.
 
 ## SRS
 
+**SRS 1/2/3/4**
+
 SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that is very liberal.
 
+SRS 4.0 [use SPDX-License-Identifier: MIT](https://github.com/ossrs/srs/commit/3cd22b6e6eaf0c64834bfbcf1182270153850ad1), to make it more simple without any changes of MIT, by following the specification of [SPDX](https://spdx.org/ids/), which is also used by [POCO](https://github.com/pocoproject/poco/blob/master/LICENSE) and [Linux Kernel](https://www.kernel.org/doc/html/latest/process/license-rules.html#license-identifier-syntax), etc.
+
 > SRS使用的是MIT协议，非常宽松，可以在商业化中使用的。
+
+> SRS 4.0仍然使用的是MIT授权，不过简化和规范了LICENSE申明，参考[Use SPDX-License-Identifier: MIT](https://github.com/ossrs/srs/commit/3cd22b6e6eaf0c64834bfbcf1182270153850ad1)。[SPDX](https://spdx.org/ids/)是Linux基金会的规范，被[POCO](https://github.com/pocoproject/poco/blob/master/LICENSE)和[Linux Kernel](https://www.kernel.org/doc/html/latest/process/license-rules.html#license-identifier-syntax)等广泛使用。
 
 ## State Threads
 
