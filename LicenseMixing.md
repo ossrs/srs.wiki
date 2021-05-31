@@ -20,7 +20,7 @@ SRS uses [MIT](https://github.com/ossrs/srs/blob/develop/LICENSE) license that i
 SRS 4.0(and later) [use SPDX-License-Identifier: MIT](https://github.com/ossrs/srs/commit/3cd22b6e6eaf0c64834bfbcf1182270153850ad1), to make it more simple, by following the specification of [SPDX](https://spdx.org/ids/), which is also used by [POCO](https://github.com/pocoproject/poco/blob/master/LICENSE) and [Linux Kernel](https://www.kernel.org/doc/html/latest/process/license-rules.html#license-identifier-syntax), etc.
 
 > SRS使用的是MIT协议，非常宽松，可以在商业化中使用的。
-> SRS 4.0(以及后续版本)，简化和规范了LICENSE申明，参考[Use SPDX-License-Identifier: MIT](https://github.com/ossrs/srs/commit/3cd22b6e6eaf0c64834bfbcf1182270153850ad1)。[SPDX](https://spdx.org/ids/)是Linux基金会的规范，被[POCO](https://github.com/pocoproject/poco/blob/master/LICENSE)和[Linux Kernel](https://www.kernel.org/doc/html/latest/process/license-rules.html#license-identifier-syntax)等广泛使用。
+> SRS 4.0(以及后续版本)，简化和规范了LICENSE申明，参考[Use SPDX-License-Identifier: MIT](https://github.com/ossrs/srs/commit/67272f0721db044d98e324df23bc0d2a3e8817c8#commitcomment-51515520)。[SPDX](https://spdx.org/ids/)是Linux基金会的规范，被[POCO](https://github.com/pocoproject/poco/blob/master/LICENSE)和[Linux Kernel](https://www.kernel.org/doc/html/latest/process/license-rules.html#license-identifier-syntax)等广泛使用。
 
 ## State Threads
 
