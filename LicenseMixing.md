@@ -90,6 +90,8 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 [FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we will support `./configure --ffmpeg-fit=on --shared-ffmpeg=on` to build and link in so.
 
+* [Opus](https://opus-codec.org/license/) uses BSD, to transcode RTC(opus) to Live(aac).
+
 > FFmpeg是LGPL，如果用`--enable-gpl`开启了GPL就是GPL了。SRS未来会支持`./configure --ffmpeg-fit=on --shared-ffmpeg=on`来动态库链接FFmpeg。
 
 ## USRSCTP
