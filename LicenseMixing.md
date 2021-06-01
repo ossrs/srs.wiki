@@ -80,17 +80,17 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 [libsrt](https://github.com/Haivision/srt/blob/master/LICENSE) use MPL 2.0, please read [#1147](https://github.com/ossrs/srs/issues/1147).
 
-> For SRS to use shared library libsrt.so, please use `./configure --with-srt --shared-srt=on`.
+> For SRS to use shared library libsrt.so, please use `./configure --srt=on --shared-srt=on`.
 
-> libsrt是MPL 2.0授权，可以用`./configure --shared-srt=on`动态库链接。
+> libsrt是MPL 2.0授权，可以用`./configure --srt=on --shared-srt=on`动态库链接。
 
 ## FFmpeg
 
 **SRS4**
 
-[FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we will support `./configure --shared-ffmpeg=on` to build and link in so.
+[FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we will support `./configure --ffmpeg-fit=on --shared-ffmpeg=on` to build and link in so.
 
-> FFmpeg是LGPL，如果用`--enable-gpl`开启了GPL就是GPL了。SRS未来会支持`./configure --shared-ffmpeg=on`来动态库链接FFmpeg。
+> FFmpeg是LGPL，如果用`--enable-gpl`开启了GPL就是GPL了。SRS未来会支持`./configure --ffmpeg-fit=on --shared-ffmpeg=on`来动态库链接FFmpeg。
 
 ## USRSCTP
 
