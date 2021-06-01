@@ -80,7 +80,7 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 [libsrt](https://github.com/Haivision/srt/blob/master/LICENSE) use MPL 2.0, please read [#1147](https://github.com/ossrs/srs/issues/1147).
 
-> For SRS to use shared library libsrt.so, please use `./configure --srt=on --shared-srt=on`.
+> For SRS to use shared library libsrt.so, please use `./configure --srt=on --shared-srt=on`, please see [f44224a](https://github.com/ossrs/srs/commit/f44224a2a121bb305868b7c00188bf0fcf8fce72).
 
 > libsrt是MPL 2.0授权，可以用`./configure --srt=on --shared-srt=on`动态库链接。
 
