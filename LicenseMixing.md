@@ -38,9 +38,9 @@ For more information, please read [LICENSE](http://state-threads.sourceforge.net
 
 [ST(State Threads)](https://github.com/ossrs/state-threads) is forked from [SourceForge](https://sourceforge.net/projects/state-threads/) and SRS uses the [patched ST](https://github.com/ossrs/state-threads/tree/srs). ST uses [GPLv2](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L25) or [MPL](https://github.com/ossrs/state-threads/blob/st-1.9/public.h#L2). Well, MPL is nice for commercial products, please read [#907](https://github.com/ossrs/srs/issues/907).
 
-> Remark: For MPL license, please use `./configure --use-shared-st` to link ST by shared library.
+> Remark: For MPL license, please use `./configure --shared-st=on` to link ST by shared library.
 
-> 注意SRS如果需要使用State Threads的MPL授权，那么要开启`./configure --use-shared-st`，采用库的方式链接。
+> 注意SRS如果需要使用State Threads的MPL授权，那么要开启`./configure --shared-st=on`，采用库的方式链接。
 
 ## OpenSSL
 
@@ -80,9 +80,9 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 [libsrt](https://github.com/Haivision/srt/blob/master/LICENSE) use MPL 2.0, please read [#1147](https://github.com/ossrs/srs/issues/1147).
 
-> For SRS to use shared library libsrt.so, please use `./configure --with-srt --use-shared-srt`.
+> For SRS to use shared library libsrt.so, please use `./configure --with-srt --shared-srt=on`.
 
-> libsrt是MPL 2.0授权，可以用`./configure --use-shared-srt`动态库链接。
+> libsrt是MPL 2.0授权，可以用`./configure --shared-srt=on`动态库链接。
 
 ## FFmpeg
 
