@@ -88,7 +88,7 @@ SRS3+ uses json-parser, read [#904](https://github.com/ossrs/srs/issues/904).
 
 **SRS4**
 
-[FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we will support `./configure --ffmpeg-fit=on --shared-ffmpeg=on` to build and link in so.
+[FFmpeg](https://github.com/ossrs/srs/issues/1762) use LGPL, we will support `./configure --ffmpeg-fit=on --shared-ffmpeg=on` to build and link in so, see [d526672](https://github.com/ossrs/srs/commit/d5266725e2e40fd23bf3cbb4af814f392e161304).
 
 * [Opus](https://opus-codec.org/license/) uses BSD, to transcode RTC(opus) to Live(aac).
 
