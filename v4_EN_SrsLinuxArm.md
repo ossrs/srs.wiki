@@ -13,9 +13,8 @@ How to run SRS on ARM pcu?
 
 The use scenario:
 
-* There are lots of ARM device, and the center server cannot accept so many streams.
-* User can directly play stream on ARM when ARM running SRS server.
-* SRS can output RTMP and HLS, for both PC and mobile(Android+IOS).
+* Run SRS on ARM server, see [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124).
+* Crossbuild for ARM embeded device, see [#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097).
 
 ## Ubuntu Cross Build SRS
 
