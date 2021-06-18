@@ -14,6 +14,8 @@ ARM跑SRS主要原因：
 
 ## Ubuntu Cross Build SRS
 
+参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
+
 !!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况。
 
 > 翁晓晶：看来很多人误解了交叉编译的意思了，异构平台编译才要，比如编译平台跟运行平台是异构的，才需要，都是同一个平台不需要。
@@ -81,6 +83,8 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 
 ## Use Other Cross build tools
 
+参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
+
 注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 
 从这个comment( https://github.com/ossrs/srs/issues/1168#issuecomment-404376674 )看，除了设置tookchain，可能CFlags也需要设置，需要开放多个选项，不仅仅是开启crossbuild就可以了。
@@ -122,9 +126,13 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 ## RaspberryPi
 
+参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+
 SRS可以直接在RespberryPI上编译和运行，不用交叉编译。
 
 ## Armv8 and Aarch64
+
+参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
 
 对于龙芯和鲲鹏等armv8平台，可能无法识别出来，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
 
