@@ -39,7 +39,7 @@ docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
 启动容器，主目录为SRS：
 
 ```
-cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
 ```
 
