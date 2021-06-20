@@ -52,7 +52,7 @@ cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
 
 > 推荐使用阿里云的容器，下载的速度比较快，也可以使用docker官方容器：`ossrs/srs:ubuntu16`
 
-安装toolchain(容器已经安装好了)，例如[Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+安装toolchain(容器已经安装好了)：
 
 ```
 apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
@@ -70,7 +70,7 @@ make
 
 > 若编译时无法识别出aarch64，可以在configure时加编译选项`--extra-flags='-D__aarch64__'`，一般没有这个问题。
 
-在ARMv7的docker上跑SRS：https://hub.docker.com/r/aarch64/ubuntu
+在ARMv8(aarch64)的docker上跑SRS：https://hub.docker.com/r/aarch64/ubuntu
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
