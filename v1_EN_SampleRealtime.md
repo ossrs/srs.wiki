@@ -3,7 +3,7 @@
 # RTMP low latency deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_SampleRealtime)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v1_EN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 The SRS realtime(low latency) mode can decrease the latency to 0.8-3s.
 For detail about latency, read [LowLatency](v1_EN_LowLatency).
