@@ -14,6 +14,22 @@
 
 > 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
 
+## RaspberryPi
+
+SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+
+<a name="armv8-and-aarch64"></a>
+
+## ARM Server: armv7, armv8(aarch64)
+
+SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+
+对于龙芯和鲲鹏等armv8平台，可能无法识别出来CPU，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
+
+```bash
+./configure --extra-flags='-D__aarch64__' && make
+```
+
 ## Why run SRS on ARM?
 
 ARM跑SRS主要原因：
@@ -142,21 +158,5 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 **--extra-flags**
 
 之前在支持ARM时，新增过一个Flags的选项( https://github.com/ossrs/srs/issues/1282#issuecomment-568891854 )，会设置`CFLAGS and CXXFLAGS`，也会将这个设置传递到ST设置`EXTRA_CFLAGS`。同样，对于交叉编译，这个选项也是有效的。
-
-## RaspberryPi
-
-SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
-
-<a name="armv8-and-aarch64"></a>
-
-## ARM Server: armv7, armv8(aarch64)
-
-SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
-
-对于龙芯和鲲鹏等armv8平台，可能无法识别出来CPU，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
-
-```bash
-./configure --extra-flags='-D__aarch64__' && make
-```
 
 Winlin 2014.2
