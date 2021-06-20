@@ -77,11 +77,11 @@ make
 
 > 若编译时无法识别出aarch64，可以在configure时加编译选项`--extra-flags='-D__aarch64__'`，一般没有这个问题。
 
-在ARMv8(aarch64)的docker上跑SRS：https://hub.docker.com/r/aarch64/ubuntu
+在ARMv8(aarch64)的docker上跑SRS：https://hub.docker.com/r/arm64v8/ubuntu
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
-    -p 1935:1935 -p 1985:1985 -p 8080:8080 aarch64/ubuntu \
+    -p 1935:1935 -p 1985:1985 -p 8080:8080 arm64v8/ubuntu \
     ./objs/srs -c conf/console.conf
 ```
 
