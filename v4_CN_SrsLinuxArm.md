@@ -53,6 +53,8 @@ make
 
 > 编译时，默认会重新交叉编译OpenSSL，而不会使用系统的SSL，如果需要强制使用系统的SSL，可以用`--use-sys-ssl`。
 
+> 若编译时无法识别出aarch64，可以在configure时加编译选项`--extra-flags='-D__aarch64__'`，一般没有这个问题。
+
 **Run SRS on ARM board**
 
 在ARMv7的docker上跑：https://hub.docker.com/r/aarch64/ubuntu
