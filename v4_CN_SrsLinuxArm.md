@@ -70,6 +70,8 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 
 播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
 
+![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
+
 ## Ubuntu Cross Build SRS: ARMv7
 
 !!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况，参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
@@ -115,8 +117,6 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 ```
 
 播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
-
-![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Use Other Cross build tools
 
