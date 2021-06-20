@@ -144,74 +144,18 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 ## RaspberryPi
 
-参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
 
-SRS可以直接在RespberryPI上编译和运行，不用交叉编译。
+<a name="armv8-and-aarch64'></a>
 
-## Armv8 and Aarch64
+## ARM Server: armv7, armv8(aarch64)
 
-参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
 
-对于龙芯和鲲鹏等armv8平台，可能无法识别出来，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
+对于龙芯和鲲鹏等armv8平台，可能无法识别出来CPU，可以指定为armv8，参考[#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854)：
 
 ```bash
 ./configure --extra-flags='-D__aarch64__' && make
-```
-
-## Armel and Armhf
-
-有时候总是碰到`Illegal instruction`，那是编译器的目标CPU太高，虚拟机的CPU太低。
-参考：[http://stackoverflow.com/questions/14253626/arm-cross-compiling](http://stackoverflow.com/questions/14253626/arm-cross-compiling)
-
-写一个简单的测试程序，测试编译环境：
-
-```cpp
-/*
- arm-linux-gnueabi-g++ -o test test.cpp -static
- arm-linux-gnueabi-strip test
-*/
-#include <stdio.h>
-
-int main(int argc, char** argv) {
-    printf("hello, arm!\n");
-    return 0;
-}
-```
-
-编译出test后，使用工具查看目标CPU：
-
-```bash
-arm-linux-gnueabi-readelf --file-header --arch-specific test
-运行结果如下：
-  Machine:                           ARM
-File Attributes
-  Tag_CPU_name: "7-A"
-  Tag_CPU_arch: v7
-```
-
-可见Ubuntu12的交叉环境是cpuv7（debian armhf），所以arm虚拟机需要是v7的。
-
-若使用debian armel，cpu是v5的，信息如下：
-
-```bash
-root@debian-armel:~# cat /proc/cpuinfo 
-Processor	: ARM926EJ-S rev 5 (v5l)
-CPU revision	: 5
-```
-
-若使用debian armhf，cpu是v7的，信息如下：
-
-```bash
-root@debian-armhf:~# cat /proc/cpuinfo 
-Processor	: ARMv7 Processor rev 0 (v7l)
-CPU architecture: 7
-```
-
-将测试程序编译后scp到arm虚拟机，可以运行：
-
-```bash
-root@debian-armhf:~# ./test 
-hello, arm!
 ```
 
 Winlin 2014.2
