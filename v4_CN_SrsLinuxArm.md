@@ -24,26 +24,18 @@ ARM跑SRS主要原因：
 
 > 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
 
-先使用UBUNTU16交叉编译SRS以及依赖的ST和OpenSSL。
-
 **CrossBuild SRS in Ubuntu16**
 
-使用docker，Ubuntu 16(xenial)：
-
-```
-docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
-```
-
-> 推荐使用阿里云的容器，下载的速度比较快，也可以使用docker官方容器：`docker pull ossrs/srs:ubuntu16`
-
-启动容器，主目录为SRS：
+启动容器Ubuntu 16(xenial)，主目录为SRS：
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
 ```
 
-安装toolchain，例如[Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+> 推荐使用阿里云的容器，下载的速度比较快，也可以使用docker官方容器：`ossrs/srs:ubuntu16`
+
+安装toolchain(容器已经安装好了)，例如[Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
 
 ```
 apt-get install -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
@@ -64,7 +56,6 @@ make
 在ARMv7的docker上跑：https://hub.docker.com/r/armv7/armhf-ubuntu
 
 ```
-docker pull armv7/armhf-ubuntu &&
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     -p 1935:1935 -p 1985:1985 -p 8080:8080 armv7/armhf-ubuntu \
     ./objs/srs -c conf/console.conf
