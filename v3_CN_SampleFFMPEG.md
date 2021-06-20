@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_SampleFFMPEG)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 FFMPEG对RTMP直播流转码，SRS在收到编码器推送的直播流后，可以对直播流进行转码，输出RTMP流到服务器（也可以到SRS自己）。
 详细规则参考：[FFMPEG](v3_CN_FFMPEG)，本文列出了具体的部署的实例。

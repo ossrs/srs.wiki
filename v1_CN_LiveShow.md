@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_LiveShow)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 公用机器是SRS提供给所有人使用的服务器。
 

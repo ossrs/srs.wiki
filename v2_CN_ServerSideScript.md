@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_ServerSideScript)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 SRS不支持服务器端脚本，所谓服务器端脚本，指的是服务器可以加载外部脚本文件，解释并执行。
 

@@ -2,6 +2,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SrsLinuxArm)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 

@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_RTMPHandshake)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 The rtmp specification 1.0 defines the RTMP handshake:
 * c0/s0: 1 bytes, specifies the protocol is RTMP or RTMPE/RTMPS.

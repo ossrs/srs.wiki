@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_WebRTC)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 WebRTC是通信的能力，从技术上看是两个或多个客户端，让用户具备互动的能力。
 人对于延迟的感知是400ms，也就是一般的对话能顺利进行，这是RTC的核心指标。

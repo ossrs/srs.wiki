@@ -4,6 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_LowLatency)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
 直播应用中，RTMP和HLS基本上可以覆盖所有客户端观看（参考：[DeliveryHLS](v1_CN_DeliveryHLS)），HLS主要是延时比较大，RTMP主要优势在于延时低。
 
