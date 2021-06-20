@@ -22,20 +22,14 @@ Cross build ST and OpenSSL on Ubuntu16.
 
 **CrossBuild SRS in Ubuntu16**
 
-Use docker，Ubuntu 16(xenial)：
-
-```
-docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
-```
-
-Build SRS in docker：
+Build SRS in docker(Ubuntu 16(xenial))：
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
 ```
 
-Install toolchain, for example [Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+Install toolchain(optional), for example [Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
 
 ```
 apt-get install -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
@@ -54,7 +48,6 @@ make
 Run SRS on [ARMv7 docker](https://hub.docker.com/r/armv7/armhf-ubuntu):
 
 ```
-docker pull armv7/armhf-ubuntu &&
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     -p 1935:1935 -p 1985:1985 -p 8080:8080 armv7/armhf-ubuntu \
     ./objs/srs -c conf/console.conf
