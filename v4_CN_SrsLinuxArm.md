@@ -14,6 +14,13 @@
 
 > 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
 
+## Why run SRS on ARM?
+
+ARM跑SRS主要原因：
+
+* ARM服务器越来越多了，可以直接编译和运行SRS，参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+* ARM嵌入式设备上用SRS，会比较难，但可以交叉编译，参考 [#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
+
 ## RaspberryPi
 
 SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
@@ -29,13 +36,6 @@ SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1
 ```bash
 ./configure --extra-flags='-D__aarch64__' && make
 ```
-
-## Why run SRS on ARM?
-
-ARM跑SRS主要原因：
-
-* ARM服务器越来越多了，可以直接编译和运行SRS，参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
-* ARM嵌入式设备上用SRS，会比较难，但可以交叉编译，参考 [#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
 <a name="ubuntu-cross-build-srs"></a>
 
