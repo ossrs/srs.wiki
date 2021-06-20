@@ -65,11 +65,11 @@ Cross build SRS:
 make
 ```
 
-Run SRS on [aarch64 docker](https://hub.docker.com/r/aarch64/ubuntu):
+Run SRS on [aarch64 docker](https://hub.docker.com/r/arm64v8/ubuntu):
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
-    -p 1935:1935 -p 1985:1985 -p 8080:8080 aarch64/ubuntu \
+    -p 1935:1935 -p 1985:1985 -p 8080:8080 arm64v8/ubuntu \
     ./objs/srs -c conf/console.conf
 ```
 
