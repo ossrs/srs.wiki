@@ -12,9 +12,9 @@
 
 微信公众号(srs-server)和微信群：
 
-> Welcome to use [wechat](https://www.wechat.com/) to contact us.
+> Welcome to use [wechat](https://www.wechat.com/) to contact us, the id is `srs-server`.
 
-![](./images/srs-server2.jpg)
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server2.jpg)
 
 ## BBS
 
