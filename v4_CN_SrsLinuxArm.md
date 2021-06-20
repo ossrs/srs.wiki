@@ -12,7 +12,7 @@ ARM跑SRS主要原因：
 
 注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 
-<a name="v4_CN_SrsLinuxArm#ubuntu-cross-build-srs"></a>
+<a name="ubuntu-cross-build-srs"></a>
 
 ## Ubuntu Cross Build SRS: ARMv8(aarch64)
 
