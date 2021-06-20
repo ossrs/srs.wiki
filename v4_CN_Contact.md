@@ -1,24 +1,4 @@
 **[HOME](Home) > [CN](v4_CN_Home) > [Contact](#)**
 
-# Contact
+请看[Contact](Contact)。
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_Contact)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_CN_Contact#wechat)
-
-<a name="weixin"/>
-<a name="dingtalk"/>
-
-## Wechat
-
-微信公众号(srs-server)和微信群：
-
-![](./images/srs-server2.jpg)
-
-## Github
-
-SRS是一个活跃的开源项目，如果你发现有新的Bug（请先在[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+)中搜索），欢迎提交[issue](https://github.com/ossrs/srs/issues/new)或者PR。
-
-Winlin 2015.3
-
-[email]: mailto:winlin@vip.126.com
-[issues]: https://github.com/ossrs/srs/issues/new
