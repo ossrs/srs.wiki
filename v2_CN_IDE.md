@@ -19,16 +19,16 @@ SRS添加了QT的配置文件，使用QT打开`srs/trunk/src/qt/srs/srs-qt.pro`�
 
 JetBrains终于放出来c++的IDE了。目前是60天的预览版，下载：[http://www.jetbrains.com/clion/](http://www.jetbrains.com/clion/)
 
-CLion的主要亮点：
+Clion的主要亮点：
 
 1. windows下linux程序的IDE。别纠缠vs是不是王中之王，用vs打开srs代码错误就一坨一坨的，没法正常使用。
-1. 可以忽略编译，当作编辑器使用。windows下的linux代码无法编译过，mingw有时也不好使，但是CLion可以当作编辑器使用。
+1. 可以忽略编译，当作编辑器使用。windows下的linux代码无法编译过，mingw有时也不好使，但是Clion可以当作编辑器使用。
 1. 支持基本功能：函数跳转，类跳转，头文件跳转，hpp和cpp直接跳转，智能提示，没用的宏定义的提示。
 1. 支持FindUsage：函数或者类在什么地方使用了，这个功能对于代码阅读和修改很有用。
 1. 支持Refactor：Rename，Extract，Move，ChangeSignature，PullMemberUp/Down众多减少苦力的功能。
 1. 还有个牛逼的东西，选中后按CTRL+F，自动高亮。这个是非常非常常用的功能，比notepad++好。upp就是没有这个愁死我了。
 1. InspectCode，代码检查，分析代码潜在的问题，譬如我检查srs有：一千个拼写问题，没有用到的代码2百行，类型检查1百个，声明问题2个。
-术业有专攻，JetBrains的IDE做得非常之用心，只要CLion出来，我就果断抛弃upp。
+术业有专攻，JetBrains的IDE做得非常之用心，只要Clion出来，我就果断抛弃upp。
 
 使用方法：OpenProject，选择srs的trunk目录下的CMakeLists.txt，点OK即可。
 
