@@ -78,71 +78,18 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 ## RaspberryPi
 
-We can directly build and run SRS on RespberryPI, without crossbuild.
+User is able to build and run SRS on RespberryPI. Please don't use crossbuild.
 
-## Armv8 and Aarch64
+<a name="armv8-and-aarch64'></a>
 
-For armv8 or aarch64, user can specify the arch, see [#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854):
+## ARM Server: armv7, armv8(aarch64)
+
+User is able to build and run SRS on ARM servers. Please don't use crossbuild.
+
+For armv8 or aarch64, user should specify the arch, if the CPU arch is not identified automatically, see [#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854):
 
 ```bash
 ./configure --extra-flags='-D__aarch64__' && make
-```
-
-## Armel and Armhf
-
-The error `Illegal instruction` is the cpu not compatible,
-the cross build target cpu too high, read 
-[http://stackoverflow.com/questions/14253626/arm-cross-compiling](http://stackoverflow.com/questions/14253626/arm-cross-compiling)
-
-The bellow is a simple test program:
-
-```cpp
-/*
- arm-linux-gnueabi-g++ -o test test.cpp -static
- arm-linux-gnueabi-strip test
-*/
-#include <stdio.h>
-
-int main(int argc, char** argv) {
-    printf("hello, arm!\n");
-    return 0;
-}
-```
-
-To get the target cpu:
-
-```bash
-arm-linux-gnueabi-readelf --file-header --arch-specific test
-Result:
-  Machine:                           ARM
-File Attributes
-  Tag_CPU_name: "7-A"
-  Tag_CPU_arch: v7
-```
-
-So, the ubuntu12 cross build target cpu is cpuv7(debian armhf).
-
-The debian armel, cpu is armv5:
-
-```bash
-root@debian-armel:~# cat /proc/cpuinfo 
-Processor	: ARM926EJ-S rev 5 (v5l)
-CPU revision	: 5
-```
-
-While the debian armhf, cpu is armv7:
-
-```bash
-root@debian-armhf:~# cat /proc/cpuinfo 
-Processor	: ARMv7 Processor rev 0 (v7l)
-CPU architecture: 7
-```
-
-Run test program on armhf:
-
-```bash
-root@debian-armhf:~# ./test 
-hello, arm!
 ```
 
 Winlin 2014.11
