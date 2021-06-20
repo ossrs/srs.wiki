@@ -71,8 +71,7 @@ SRS configure options for cross build:
 ```
 root@4c618f90fc4c:/tmp/git/srs/trunk# ./configure -h
 Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuecomment-576078411
-  --cross-build             Enable crossbuild for ARM.
-  --mips                    Enable crossbuild for MIPS.
+  --cross-build             Enable crossbuild for ARM/MIPS.
   --cc=<CC>                 Use c compiler CC, default is gcc.
   --cxx=<CXX>               Use c++ compiler CXX, default is g++.
   --ar=<AR>                 Use archive tool AR, default is ar.
