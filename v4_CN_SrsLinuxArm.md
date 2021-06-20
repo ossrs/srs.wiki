@@ -146,7 +146,7 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
 
-<a name="armv8-and-aarch64'></a>
+<a name="armv8-and-aarch64"></a>
 
 ## ARM Server: armv7, armv8(aarch64)
 
