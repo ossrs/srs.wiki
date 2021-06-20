@@ -3,20 +3,7 @@
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SrsLinuxArm)
 [![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_CN_Contact#wechat)
 
-## Why run SRS on ARM?
-
-ARM跑SRS主要原因：
-
-* ARM服务器越来越多了，可以直接编译和运行SRS，参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
-* ARM嵌入式设备上用SRS，会比较难，但可以交叉编译，参考 [#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
-
 注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
-
-<a name="ubuntu-cross-build-srs"></a>
-
-## Ubuntu Cross Build SRS: ARMv8(aarch64)
-
-参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
 !!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况。
 
@@ -26,7 +13,18 @@ ARM跑SRS主要原因：
 
 > 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
 
-**CrossBuild SRS in Ubuntu16**
+## Why run SRS on ARM?
+
+ARM跑SRS主要原因：
+
+* ARM服务器越来越多了，可以直接编译和运行SRS，参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
+* ARM嵌入式设备上用SRS，会比较难，但可以交叉编译，参考 [#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
+
+<a name="ubuntu-cross-build-srs"></a>
+
+## Ubuntu Cross Build SRS: ARMv8(aarch64)
+
+!!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况，参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
 启动容器Ubuntu 16(xenial)，主目录为SRS：
 
@@ -55,9 +53,7 @@ make
 
 > 若编译时无法识别出aarch64，可以在configure时加编译选项`--extra-flags='-D__aarch64__'`，一般没有这个问题。
 
-**Run SRS on ARM board**
-
-在ARMv7的docker上跑：https://hub.docker.com/r/aarch64/ubuntu
+在ARMv7的docker上跑SRS：https://hub.docker.com/r/aarch64/ubuntu
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
@@ -76,17 +72,7 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 
 ## Ubuntu Cross Build SRS: ARMv7
 
-参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
-
-!!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况。
-
-> 翁晓晶：看来很多人误解了交叉编译的意思了，异构平台编译才要，比如编译平台跟运行平台是异构的，才需要，都是同一个平台不需要。
-
-> 翁晓晶：最常见的场景就是玩网络设备的，因为网络设备的u都很弱，编译很慢，所以才在pc上做交叉编译，因为pc的u是x86，网络设备的u基本上都是mips或者arm的低频率的，属于异构，x86的u编译速度明显快于它们，所以大家都在pc上做交叉编译，然后把结果拷贝进网络设备，这样编译速度快很多，当然你有时间也可以直接在网络设备上正常编译也是可以的，就是慢很多。
-
-> 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
-
-**CrossBuild SRS in Ubuntu16**
+!!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况，参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
 启动容器Ubuntu 16(xenial)，主目录为SRS：
 
@@ -113,9 +99,7 @@ make
 
 > 编译时，默认会重新交叉编译OpenSSL，而不会使用系统的SSL，如果需要强制使用系统的SSL，可以用`--use-sys-ssl`。
 
-**Run SRS on ARM board**
-
-在ARMv7的docker上跑：https://hub.docker.com/r/armv7/armhf-ubuntu
+在ARMv7的docker上跑SRS：https://hub.docker.com/r/armv7/armhf-ubuntu
 
 ```
 cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
@@ -136,23 +120,7 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 
 ## Use Other Cross build tools
 
-参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
-
-注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
-
-从这个comment( https://github.com/ossrs/srs/issues/1168#issuecomment-404376674 )看，除了设置tookchain，可能CFlags也需要设置，需要开放多个选项，不仅仅是开启crossbuild就可以了。
-
-参考FFMPEG的选项：
-
-```
-Mac:ffmpeg chengli.ycl$ ./configure -h
-  --ar=AR                  use archive tool AR [ar]
-  --cc=CC                  use C compiler CC [gcc]
-  --cxx=CXX                use C compiler CXX [g++]
-  --ld=LD                  use linker LD []
-```
-
-> 可能OpenSSL在交叉编译时也需要一些额外的Flags( https://stackoverflow.com/questions/7827622/how-can-one-provide-custom-compiler-linker-flags-for-openssl )，但也可以用`--use-sys-ssl`使用系统的已经编译好的ssl库。
+!!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况，参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
 SRS相关的参数如下：
 
@@ -172,9 +140,7 @@ Toolchain options:          @see https://github.com/ossrs/srs/issues/1547#issuec
 
 **--extra-flags**
 
-之前在支持ARM时，新增过一个Flags的选项( https://github.com/ossrs/srs/issues/1282#issuecomment-568891854 )，会设置`CFLAGS and CXXFLAGS`，也会将这个设置传递到ST设置`EXTRA_CFLAGS`。
-
-同样，对于交叉编译，这个选项也是有效的。
+之前在支持ARM时，新增过一个Flags的选项( https://github.com/ossrs/srs/issues/1282#issuecomment-568891854 )，会设置`CFLAGS and CXXFLAGS`，也会将这个设置传递到ST设置`EXTRA_CFLAGS`。同样，对于交叉编译，这个选项也是有效的。
 
 ## RaspberryPi
 
