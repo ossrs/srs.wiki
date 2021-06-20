@@ -20,8 +20,6 @@ The use scenario:
 
 Cross build ST and OpenSSL on Ubuntu16.
 
-**CrossBuild SRS in Ubuntu16**
-
 Build SRS in docker(Ubuntu 16(xenial))：
 
 ```
@@ -42,8 +40,6 @@ Cross build SRS:
     --ar=arm-linux-gnueabihf-ar --ld=arm-linux-gnueabihf-ld --randlib=arm-linux-gnueabihf-randlib &&
 make
 ```
-
-**Run SRS on ARM board**
 
 Run SRS on [ARMv7 docker](https://hub.docker.com/r/armv7/armhf-ubuntu):
 
