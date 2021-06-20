@@ -3,7 +3,7 @@
 # Build SRS
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_EN_Build)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v2_EN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 You can directly use the release binaries, or build SRS step by step. See: [Github: release](http://ossrs.net/srs.release/releases/) or [Mirror of China: release](http://www.ossrs.net/srs.release/releases/)
 

@@ -1,7 +1,7 @@
 **[HOME](Home) > [CN](v3_CN_Home) > [REUSE PORT](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_REUSEPORT)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 SRS2的性能有大幅的提升，参考[SRS2性能](https://github.com/ossrs/srs/tree/2.0release#performance)。SRS3我们支持了源站集群，
 解决了源站的性能瓶颈，参考[OriginCluster](v3_CN_SampleOriginCluster)；对于边缘服务器，我们提供了TCP代理方案，

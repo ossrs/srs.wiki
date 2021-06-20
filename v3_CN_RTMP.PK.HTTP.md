@@ -3,7 +3,7 @@
 # 分发方式比较
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_RTMP.PK.HTTP)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 互联网上的两种主要的分发方式：[HLS](v3_CN_DeliveryHLS)和[RTMP](v3_CN_DeliveryRTMP)，什么时候用谁，完全决定于应用场景。
 

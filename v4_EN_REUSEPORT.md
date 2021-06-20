@@ -1,7 +1,7 @@
 **[HOME](Home) > [EN](v4_EN_Home) > [REUSE PORT](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_REUSEPORT)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v4_EN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 The [performance of SRS2](https://github.com/ossrs/srs/tree/2.0release#performance) is improved huge, but is it enough?
 Absolutely NOT! In SRS3, we provide [OriginCluster](v4_EN_SampleOriginCluster) for multiple origin servers to work together,

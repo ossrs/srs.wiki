@@ -3,7 +3,7 @@
 ## Step
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_HowToAskQuestion)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 如果你遇到了问题，如果在[Issues][issues]和[Wikis][wiki]中找不到答案，
 可以在[钉钉微信群](v3_CN_Contact)反馈给我们，或者按要求提交[Issue][new]。

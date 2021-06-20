@@ -3,7 +3,7 @@
 # RTMP Handshake
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_RTMPHandshake)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 rtmp 1.0规范中，指定了RTMP的握手协议：
 * c0/s0：一个字节，说明是明文还是加密。

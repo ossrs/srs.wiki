@@ -3,7 +3,7 @@
 #Windows下的SRS
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_WindowsSRS)
-[![](https://cloud.githubusercontent.com/assets/2777660/22814959/c51cbe72-ef92-11e6-81cc-32b657b285d5.png)](https://github.com/ossrs/srs/wiki/v3_CN_Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 
 SRS不支持直接在windows上运行，但你可以用docker镜像[ossrs/srs:dev](https://github.com/ossrs/srs-docker/tree/dev#usage)编译和调试，
 以及[ossrs/srs:3](https://github.com/ossrs/srs-docker#windows)运行。
