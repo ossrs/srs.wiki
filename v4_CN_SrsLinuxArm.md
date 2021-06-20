@@ -12,7 +12,67 @@ ARM跑SRS主要原因：
 
 注意：一般情况下，直接在ARM下是可以编译SRS的，参考官网正常的编译方法就可以，不需要交叉编译。
 
-## Ubuntu Cross Build SRS
+<a name="#ubuntu-cross-build-srs"></a>
+
+## Ubuntu Cross Build SRS: ARMv8(aarch64)
+
+参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
+
+!!! 注意，请先确认是否需要交叉编译，一般可以直接编译，除非极少数情况。
+
+> 翁晓晶：看来很多人误解了交叉编译的意思了，异构平台编译才要，比如编译平台跟运行平台是异构的，才需要，都是同一个平台不需要。
+
+> 翁晓晶：最常见的场景就是玩网络设备的，因为网络设备的u都很弱，编译很慢，所以才在pc上做交叉编译，因为pc的u是x86，网络设备的u基本上都是mips或者arm的低频率的，属于异构，x86的u编译速度明显快于它们，所以大家都在pc上做交叉编译，然后把结果拷贝进网络设备，这样编译速度快很多，当然你有时间也可以直接在网络设备上正常编译也是可以的，就是慢很多。
+
+> 翁晓晶：我看到有个朋友提到arm的服务器比如鲲鹏，那就直接在arm的服务器上编译就好了，没必要再交叉编译了，arm服务器又不是网络设备，U编译个程序还是没问题的，不要走弯路了。
+
+**CrossBuild SRS in Ubuntu16**
+
+启动容器Ubuntu 16(xenial)，主目录为SRS：
+
+```
+cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
+```
+
+> 推荐使用阿里云的容器，下载的速度比较快，也可以使用docker官方容器：`ossrs/srs:ubuntu16`
+
+安装toolchain(容器已经安装好了)，例如[Acqua or RoadRunner board](https://www.acmesystems.it/arm9_toolchain)
+
+```
+apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+交叉编译SRS：
+
+```
+./configure --cross-build --cc=aarch64-linux-gnu-gcc --cxx=aarch64-linux-gnu-g++ \
+    --ar=aarch64-linux-gnu-ar --ld=aarch64-linux-gnu-ld --randlib=aarch64-linux-gnu-randlib &&
+make
+```
+
+> 编译时，默认会重新交叉编译OpenSSL，而不会使用系统的SSL，如果需要强制使用系统的SSL，可以用`--use-sys-ssl`。
+
+**Run SRS on ARM board**
+
+在ARMv7的docker上跑：https://hub.docker.com/r/aarch64/ubuntu
+
+```
+cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
+    -p 1935:1935 -p 1985:1985 -p 8080:8080 aarch64/ubuntu \
+    ./objs/srs -c conf/console.conf
+```
+
+推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+
+```
+ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
+    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+```
+
+播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
+
+## Ubuntu Cross Build SRS: ARMv7
 
 参考[#1547](https://github.com/ossrs/srs/issues/1547#issue-543780097)。
 
