@@ -27,6 +27,13 @@ User is able to build and run SRS on RespberryPI. Please don't use crossbuild.
 
 User is able to build and run SRS on ARM servers. Please don't use crossbuild.
 
+Build SRS in ARM server docker, see [aarch64](https://github.com/ossrs/srs-docker/tree/aarch64#usage)
+
+```
+docker run -it --rm -v `pwd`:/srs -w /srs ossrs/srs:aarch64 \
+    bash -c "./configure && make"
+```
+
 For armv8 or aarch64, user should specify the arch, if the CPU arch is not identified automatically, see [#1282](https://github.com/ossrs/srs/issues/1282#issuecomment-568891854):
 
 ```bash
