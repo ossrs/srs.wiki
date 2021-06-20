@@ -31,7 +31,7 @@ docker pull registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16
 Build SRS in docker：
 
 ```
-cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     registry.cn-hangzhou.aliyuncs.com/ossrs/srs:ubuntu16 bash
 ```
 
@@ -55,7 +55,7 @@ Run SRS on [ARMv7 docker](https://hub.docker.com/r/armv7/armhf-ubuntu):
 
 ```
 docker pull armv7/armhf-ubuntu &&
-cd ~/git && docker run -it -v `pwd`:/tmp/git -w /tmp/git/srs/trunk \
+cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     -p 1935:1935 -p 1985:1985 -p 8080:8080 armv7/armhf-ubuntu \
     ./objs/srs -c conf/console.conf
 ```
