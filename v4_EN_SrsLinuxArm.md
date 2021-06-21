@@ -27,6 +27,10 @@ User is able to build and run SRS on RespberryPI. Please don't use crossbuild.
 
 User is able to build and run SRS on ARM servers. Please don't use crossbuild.
 
+```
+./configure && make
+```
+
 Build SRS in ARM server docker, see [aarch64](https://github.com/ossrs/srs-docker/tree/aarch64#usage)
 
 ```
@@ -39,6 +43,23 @@ For armv8 or aarch64, user should specify the arch, if the CPU arch is not ident
 ```bash
 ./configure --extra-flags='-D__aarch64__' && make
 ```
+
+Run SRS:
+
+```
+./objs/srs -c conf/console.conf
+```
+
+Publish stream:
+
+```
+ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
+    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+```
+
+Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
+
+![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 <a name="ubuntu-cross-build-srs"></a>
 
@@ -81,8 +102,6 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 ```
 
 Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
-
-![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Ubuntu Cross Build SRS: ARMv7
 
