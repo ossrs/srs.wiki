@@ -31,6 +31,10 @@ SRS可以直接在RespberryPI上编译和运行，不用交叉编译。参考 [#
 
 SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1282](https://github.com/ossrs/srs/issues/1282#issue-386077124)。
 
+```
+./configure && make
+```
+
 如果想编译出arm的二进制，在arm服务器上运行，比如在mac上编译出二进制后放在鲲鹏服务器上跑，也可以用arm docker编译，参考[aarch64](https://github.com/ossrs/srs-docker/tree/aarch64#usage)。
 
 ```
@@ -43,6 +47,23 @@ docker run -it --rm -v `pwd`:/srs -w /srs ossrs/srs:aarch64 \
 ```bash
 ./configure --extra-flags='-D__aarch64__' && make
 ```
+
+直接运行SRS：
+
+```
+./objs/srs -c conf/console.conf
+```
+
+推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+
+```
+ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
+    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+```
+
+播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
+
+![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 <a name="ubuntu-cross-build-srs"></a>
 
@@ -93,8 +114,6 @@ ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
 ```
 
 播放：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
-
-![image](https://user-images.githubusercontent.com/2777660/72774670-7108c980-3c46-11ea-9e8b-d4fb3a475ea2.png)
 
 ## Ubuntu Cross Build SRS: ARMv7
 
