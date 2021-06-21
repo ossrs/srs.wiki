@@ -54,7 +54,7 @@ docker run -it --rm -v `pwd`:/srs -w /srs ossrs/srs:aarch64 \
 ./objs/srs -c conf/console.conf
 ```
 
-推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+推流到这个docker：
 
 ```
 ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
@@ -106,7 +106,7 @@ cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     ./objs/srs -c conf/console.conf
 ```
 
-推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+推流到这个docker：
 
 ```
 ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
@@ -152,7 +152,7 @@ cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
     ./objs/srs -c conf/console.conf
 ```
 
-推流，由于没有ARM的FFMEPG，可以在其他机器推流到这个docker：
+推流到这个docker：
 
 ```
 ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
