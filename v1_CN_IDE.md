@@ -29,7 +29,7 @@ Clion的主要亮点：
 1. InspectCode，代码检查，分析代码潜在的问题，譬如我检查srs有：一千个拼写问题，没有用到的代码2百行，类型检查1百个，声明问题2个。
 术业有专攻，JetBrains的IDE做得非常之用心，只要Clion出来，我就果断抛弃upp。
 
-使用方法：OpenProject，选择srs的trunk目录下的CMakeLists.txt，点OK即可。
+使用方法：OpenProject，选择srs的`trunk/ide/srs_clion/CMakeLists.txt`，点OK即可。
 
 linux版的，在centos下也挺好用，需要下载cmake2.8：[http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz](http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz)和gdb：[http://ftp.gnu.org/gnu/gdb/gdb-7.7.tar.gz](http://ftp.gnu.org/gnu/gdb/gdb-7.7.tar.gz)，然后指定toolchain为：/usr/local/bin/cmake和/usr/local/bin/gdb，因为centos6默认的cmake和gdb都太老了。
 
