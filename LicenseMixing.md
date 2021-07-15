@@ -4,8 +4,6 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fossrs%2Fsrs.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fossrs%2Fsrs?ref=badge_shield)
-
 SRS used some third party libraries, which are distributed using their own licenses.
 This wiki describes the licenses about SRS and related libraries.
 
@@ -14,6 +12,8 @@ This wiki describes the licenses about SRS and related libraries.
 **I am not a lawyer and this is not legal advice!**
 
 > 注意我不是个律师，所以这不是法律建议，请找相关专业人士确认。
+
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fossrs%2Fsrs.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fossrs%2Fsrs?ref=badge_shield)
 
 ## SRS
 
