@@ -19,7 +19,7 @@ The project file for QT is `srs/trunk/src/qt/srs/srs-qt.pro`
 
 ## JetBrains
 
-The clion of JetBrains, great work!
+The clion of JetBrains, please open `trunk/ide/srs_clion/CMakeLists.txt`
 
 Read [http://www.jetbrains.com/clion/](http://www.jetbrains.com/clion/)
 
