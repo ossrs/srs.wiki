@@ -21,7 +21,7 @@ IDE操作步骤：
 1. 选择右上角`Load CMake project`，就开始编译SRS的依赖，对应的是 `./configure` 命令，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-001.png) ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-003.png)
 1. 点右上角编译、启动或调试SRS，就可以启动调试，对应的是 `make && ./objs/srs -c conf/clion.conf` ，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-004.png)
 
-> Note: 也可以右键`CMakeLists.txt`，选择`Reload CMake project`，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-002.png)
+若执行失败，也可以右键`CMakeLists.txt`，选择`Reload CMake project`重试，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-002.png)
 
 也可以直接执行命令：
 
