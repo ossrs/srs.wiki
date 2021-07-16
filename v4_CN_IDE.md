@@ -31,6 +31,10 @@ cmake -B cmake-build-debug . && cd cmake-build-debug &&
 make
 ```
 
+在IDE调试SRS，对新同学是非常友好的，各种信息扑面而来，有种信心大增的错觉：
+
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-005.png)
+
 Clion的主要亮点：
 
 1. windows下linux程序的IDE。别纠缠vs是不是王中之王，用vs打开srs代码错误就一坨一坨的，没法正常使用。
