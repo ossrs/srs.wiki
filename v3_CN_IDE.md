@@ -1,6 +1,6 @@
 **[HOME](Home) > [CN](v3_CN_Home) > [IDE](#)**
 
-# 集成开发环境
+# IDE
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_IDE)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)

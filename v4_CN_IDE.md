@@ -1,16 +1,35 @@
 **[HOME](Home) > [CN](v3_CN_Home) > [IDE](#)**
 
-# 集成开发环境
+# IDE
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_CN_IDE)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
 
+关于SRS的IDE（集成开发环境）。
+
+<a name="jetbrains"></a>
+
+## CLion
+
 SRS只支持JetBrains的[CLion](http://www.jetbrains.com/clion/)，它是基于cmake编译的。
 
-## JetBrains
+IDE操作步骤：
 
-JetBrains终于放出来c++的IDE了。目前是60天的预览版，下载：[http://www.jetbrains.com/clion/](http://www.jetbrains.com/clion/)
+1. 先下载和安装[CLion](http://www.jetbrains.com/clion/)
+1. 运行CLion，打开SRS的目录，打开文件 `trunk/ide/srs_clion/CMakeLists.txt`
+1. 选择右上角`Load CMake project`，就开始编译SRS的依赖，对应的是 `./configure` 命令，参考：![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-001.png) ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-002.png) ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-003.png)
+1. 点右上角编译、启动或调试SRS，就可以启动调试，对应的是 `make && ./objs/srs -c conf/clion.conf` ，参考：![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-004.png)
+
+> Note: 也可以右键`CMakeLists.txt`，选择`Reload CMake project`。
+
+也可以直接执行命令：
+
+```bash
+cd trunk/ide/srs_clion &&
+cmake -B cmake-build-debug . && cd cmake-build-debug && 
+make
+```
 
 Clion的主要亮点：
 
@@ -21,22 +40,7 @@ Clion的主要亮点：
 1. 支持Refactor：Rename，Extract，Move，ChangeSignature，PullMemberUp/Down众多减少苦力的功能。
 1. 还有个牛逼的东西，选中后按CTRL+F，自动高亮。这个是非常非常常用的功能，比notepad++好。upp就是没有这个愁死我了。
 1. InspectCode，代码检查，分析代码潜在的问题，譬如我检查srs有：一千个拼写问题，没有用到的代码2百行，类型检查1百个，声明问题2个。
-术业有专攻，JetBrains的IDE做得非常之用心，只要Clion出来，我就果断抛弃upp。
 
-使用方法：OpenProject，选择srs的`trunk/ide/srs_clion/CMakeLists.txt`，点OK即可。
-
-linux版的，在centos下也挺好用，需要下载cmake2.8：[http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz](http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz)和gdb：[http://ftp.gnu.org/gnu/gdb/gdb-7.7.tar.gz](http://ftp.gnu.org/gnu/gdb/gdb-7.7.tar.gz)，然后指定toolchain为：/usr/local/bin/cmake和/usr/local/bin/gdb，因为centos6默认的cmake和gdb都太老了。
-
-另外，还需要java虚拟机，可以下载jdk7之类：jdk-7u45-linux-x64.tar.gz，然后编辑环境脚本：`sudo vi /etc/profile`，在文件尾部加入：
-```
-# winlin
-JAVA_HOME=/usr/local/jdk1.7.0_45
-PATH=$PATH:$JAVA_HOME/bin
-CLASSPATH=.:$JAVA_HOME/bin/dt.jar:$JAVA_HOME/lib/tools.jar
-export JAVA_HOME
-export PATH
-export CLASSPATH
-```
-假设jdk7解压在/usr/local/jdk1.7.0_45的话。解压clion后，执行bin/clion.sh脚本即可，在centos图形界面下执行。
+术业有专攻，JetBrains的IDE做得非常之用心。
 
 Winlin 2015.3
