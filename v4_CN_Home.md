@@ -16,7 +16,7 @@ SRS的目标是**降低**音视频的门槛，是**降低**而无法消除，因
 
 SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场景。下图是SRS的概览大地图，先有个大概印象：
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
 
 > Note: 高清图请看 https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef
 
