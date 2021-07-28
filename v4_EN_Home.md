@@ -21,7 +21,7 @@ for example, [RTMP Cluster](v4_EN_SampleRTMPCluster)、
 There're lots of [Applications](v4_EN_Sample)
 in both CDN and origin servers.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
 
 > Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
 
