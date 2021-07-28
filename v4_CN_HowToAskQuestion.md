@@ -4,7 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_HowToAskQuestion)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
 如果你遇到了问题，如果在[Issues][issues]和[Wikis][wiki]中找不到答案，
 可以在[微信群](v4_CN_Contact)反馈给我们，或者按要求提交[Issue][new]。

@@ -2,7 +2,7 @@ Welcome to SRS wiki!
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/home)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
 ## SRS 1.0 wiki
 

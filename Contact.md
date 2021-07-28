@@ -4,7 +4,7 @@
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/Contact)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
 <a name="weixin"/>
 <a name="dingtalk"/>
@@ -17,9 +17,10 @@
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server2.jpg)
 
-## BBS
+## Forum
 
-官方BBS是[http://bbs.ossrs.net/](http://bbs.ossrs.net/)。可以发问题，搜索问题，也可以发咨询，或者定制的请求，
+官方论坛是[SRS知识星球](http://bbs.ossrs.net/)。可以发问题，搜索问题，也可以发咨询，或者定制的请求。
+
 欢迎来灌水。
 
 论坛对中文社区还是非常有用的，它其实是邮件组的能力，但中国都不太用邮件。
@@ -29,7 +30,7 @@
 * 微信群：实时沟通和通知，重点是交流。
 * 论坛（公开邮件组）：半实时，有沉淀，不固定的知识，也有沟通，有点像中间状态的一个集中点。
 
-> The bbs of SRS is [http://bbs.ossrs.net/](http://bbs.ossrs.net/), feel free to contact us here.
+> The bbs of SRS is [SRS知识星球](http://bbs.ossrs.net/), feel free to contact us here.
 
 <a name="github"></a>
 
