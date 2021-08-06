@@ -13,8 +13,6 @@ This wiki describes the licenses about SRS and related libraries.
 
 > 注意我不是个律师，所以这不是法律建议，请找相关专业人士确认。
 
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fossrs%2Fsrs.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fossrs%2Fsrs?ref=badge_shield)
-
 ## SRS
 
 **SRS 1/2/3/4/5**
@@ -107,7 +105,7 @@ The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://gith
 
 ## LIBUUID
 
-The [libuuid](https://sourceforge.net/p/libuuid/code/ci/master/tree/COPYING) is BSD-3 LICENSE.
+The [libuuid](https://sourceforge.net/p/libuuid/code/ci/master/tree/COPYING) is BSD-3 LICENSE. See [SRS2](https://github.com/ossrs/srs/commit/c8871413e4c5ed72abfad3ff9523c0b0d1a6bb50).
 
 ## Utility
 
