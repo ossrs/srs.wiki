@@ -105,6 +105,10 @@ The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://gith
 
 > usrsctp是BSD授权。
 
+## LIBUUID
+
+The [libuuid](https://sourceforge.net/projects/libuuid/) is BSD LICENSE.
+
 ## Utility
 
 SRS forks FFMPEG process to transcode or ingest, however user can use other encoders.
