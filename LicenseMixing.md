@@ -107,7 +107,7 @@ The [usrsctp](https://github.com/sctplab/usrsctp) is [BSD-3-Clause](https://gith
 
 ## LIBUUID
 
-The [libuuid](https://sourceforge.net/projects/libuuid/) is BSD LICENSE.
+The [libuuid](https://sourceforge.net/p/libuuid/code/ci/master/tree/COPYING) is BSD-3 LICENSE.
 
 ## Utility
 
