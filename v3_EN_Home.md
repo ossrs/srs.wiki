@@ -6,6 +6,67 @@
 
 ## SRS Overview
 
+SRS/3.0 [Leo](https://github.com/ossrs/srs/wiki/Product#release30) is a simple, high efficiency and realtime video server, supports RTMP/WebRTC/HLS/HTTP-FLV/SRT.
+
+## Getting Started
+
+Get SRS source, recommend [CentOS7](v3_EN_Build):
+
+```
+git clone -b 3.0release https://github.com/ossrs/srs.git
+```
+
+Build SRS in `srs/trunk`:
+
+```
+cd srs/trunk
+./configure
+make
+```
+
+Run SRS server:
+
+```
+./objs/srs -c conf/srs.conf
+```
+
+Check SRS by [http://localhost:8080/](http://localhost:8080/) or:
+
+```
+# Check the process status
+./etc/init.d/srs status
+
+# Check the SRS logs
+tail -f ./objs/srs.log
+```
+
+Publish stream by [FFmpeg](https://ffmpeg.org/download.html) or [OBS](https://obsproject.com/download) :
+
+```
+ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestream
+```
+
+Play stream by:
+
+* RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+
+Please read more information about SRS.
+
+## Docker
+
+Run SRS docker, the available images is [here](https://hub.docker.com/r/ossrs/srs/tags) :
+
+```bash
+docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
+    ossrs/srs:3 ./objs/srs -c conf/srs.conf
+```
+
+Please read more information about SRS.
+
+## Effective SRS
+
 SRS is industrial-strength live streaming cluster, for the best conceptual integrity and the simplest implementation.
 SRS provides variety of inputs, for example, [Push RTMP to SRS](v3_EN_SampleRTMP ), [Push RTSP/UDP/FLV to SRS](v3_EN_Streamer),
 [Pull Stream to SRS](v3_EN_Ingest). SRS can transform the RTMP to other protocols or deliveries, for example,
@@ -22,16 +83,6 @@ in both CDN and origin servers.
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch3-0.png)
 
 > Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
-
-## Downloading
-
-Get SRS from the [downloads page][website] of the project website. If you'd like to build SRS from scratch, visit [Build SRS](v3_EN_Build).
-
-SRS runs on Linuxs, for instace, Centos and Ubuntu, and x86, x86-64, ARM and MIPS is ok. For other OS, please use [srs-docker](https://github.com/ossrs/srs-docker). SRS build on the coroutine library [state-threads][st], which simplify the complex protocol imlementations.
-
-SRS is single process model, please use cluster to extend multiple CPUs.
-
-## Where to Go from Here
 
 <a name="user-guides"></a>
 

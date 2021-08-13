@@ -10,9 +10,94 @@
 
 SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FLV/SRT/GB28181。
 
-SRS的目标是**降低**音视频的门槛，是**降低**而无法消除，因为对于新手来说，音视频的门槛真的非常高，所以请一定要读完Wiki。不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
+对于新手来说，音视频的门槛真的非常高，SRS的目标是**降低**（不能**消除**）音视频的门槛，所以请一定要读完Wiki。
+不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_Home) 镜像。
+
+## Getting Started
+
+下载源码，推荐用[CentOS7](v4_CN_Build)系统：
+
+```
+git clone -b 4.0release https://gitee.com/ossrs/srs.git
+```
+
+编译，注意需要切换到`srs/trunk`目录：
+
+```
+cd srs/trunk
+./configure
+make
+```
+
+启动服务器：
+
+```
+./objs/srs -c conf/srs.conf
+```
+
+检查SRS是否成功启动，可以打开 [http://localhost:8080/](http://localhost:8080/) ，或者执行命令：
+
+```
+# 查看SRS的状态
+./etc/init.d/srs status
+
+# 或者看SRS的日志
+tail -f ./objs/srs.log
+```
+
+> Note: 若按照文档操作遇到问题，请在 [SRS星球](http://bbs.ossrs.net) 上发文章求助，请贴上本文档链接以及遇到的问题。
+
+例如，下面的命令显示SRS正在运行：
+
+```
+MB0:trunk $ ./etc/init.d/srs status
+SRS(pid 90408) is running.                                 [  OK  ]
+
+MB0:trunk $ tail -f ./objs/srs.log
+[2021-08-13 10:30:36.634][Trace][90408][12c97232] Hybrid cpu=0.00%,0MB, cid=1,1, timer=61,0,0, clock=0,22,25,0,0,0,0,1,0
+```
+
+使用 [FFmpeg](https://ffmpeg.org/download.html) 或 [OBS](https://obsproject.com/download) 推流：
+
+```
+ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestream
+```
+
+打开下面的页面播放流（若SRS不在本机，请将localhost更换成服务器IP）:
+
+* RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+* H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
+
+请继续阅读下面的内容，了解更多SRS的信息。
+
+## Docker
+
+推荐使用Docker直接启动SRS，可用镜像在 [这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images) :
+
+```bash
+docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
+    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+```
+
+> Note: 若按照文档操作遇到问题，请在 [SRS星球](http://bbs.ossrs.net) 上发文章求助，请贴上本文档链接以及遇到的问题。
+
+若需要支持WebRTC，需要设置CANDIATE，并开启UDP/8000端口：
+
+```bash
+docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
+    --env CANDIDATE="192.168.1.10" -p 8000:8000/udp \
+    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+```
+
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](https://github.com/ossrs/srs/wiki/v4_CN_WebRTC#config-candidate)。
+
+请继续阅读下面的内容，了解更多SRS的信息。
+
+## Effective SRS
 
 SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场景。下图是SRS的概览大地图，先有个大概印象：
 
@@ -48,20 +133,6 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 > 再啰嗦一遍：不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
 
-## Downloading
-
-墙又裂了建议用 [srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage) 直接运行SRS，每个Release的版本都会有Docker镜像，还有[海外镜像](https://hub.docker.com/r/ossrs/srs/tags) 或 [国内镜像](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images) ，能避免各种的坑，即使是开发也可以用 [srs-docker/dev](https://github.com/ossrs/srs-docker/tree/dev#usage) 开发镜像。
-
-如果坚持要用安装包，也提供Release版本的安装包下载，请访问[**ossrs.net**][website]。非发布版本，则需要自己编译SRS，请参考[编译SRS](v4_CN_Build)。
-
-SRS主要运行在Linux系统上，譬如Centos和Ubuntu，包括x86、x86-64、ARM和MIPS。 其他的OS可以使用[srs-docker](https://github.com/ossrs/srs-docker)开发和运行，
-比如macOS、Windows等。SRS的系统偏好主要是由于[state-threads][st]导致的，它极大的简化了服务器在复杂协议的处理。
-
-SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
-或者[ReusePort](v4_CN_REUSEPORT)扩展多进程(多核)能力。
-
-## Where to Go from Here
-
 看完上面的文档，对SRS能做的事情有了大概的了解，可以阅读下面的文档，深入了解SRS。
 
 <a name="video-guides"></a>
@@ -81,6 +152,8 @@ SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.wei
 * [音视频开发为什么要学SRS流媒体服务器](https://zhuanlan.zhihu.com/p/190182314)
 * 最佳实践：[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)，[多人通话](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)和[直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)
 * [最佳实践：如何扩展你的SRS并发能力？](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
+* SRS是单进程模型，不支持多进程；可以使用[集群](https://mp.weixin.qq.com/s/pd9YQS0WR3hSuHybkm1F7Q)
+  或者[ReusePort](v4_CN_REUSEPORT)扩展多进程(多核)能力。
 * [基于HLS-TS&RTMP-FLV的微信小程序点直播方案](https://mp.weixin.qq.com/s/xhScUrkoroM7Q7ziODHyMA)
 * [借力SRS落地实际业务的几个关键事项](https://mp.weixin.qq.com/s/b19kBer_phZl4n4oUBOvxQ)
 * [干货 | 基于SRS直播平台的监控系统之实现思路与过程](https://mp.weixin.qq.com/s/QDTtW85giKmryhvCBkyyCg)

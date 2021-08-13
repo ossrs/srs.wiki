@@ -216,9 +216,9 @@ Winlin
 [3.0release]: https://github.com/ossrs/srs/tree/develop
 [2.0release]: https://github.com/ossrs/srs/tree/2.0release
 [1.0release]: https://github.com/ossrs/srs/tree/1.0release
-[p2.0release]: https://github.com/ossrs/srs/wiki/v4_CN_Product#release20
-[p1.0release]: https://github.com/ossrs/srs/wiki/v4_CN_Product#release10
-[backlog]: https://github.com/ossrs/srs/wiki/v4_CN_Product#backlog
+[p2.0release]: https://github.com/ossrs/srs/wiki/Product#release20
+[p1.0release]: https://github.com/ossrs/srs/wiki/Product#release10
+[backlog]: https://github.com/ossrs/srs/wiki/Product#backlog
 [donations]: https://github.com/ossrs/srs/blob/develop/DONATIONS.txt
 [issues]: https://github.com/ossrs/srs/issues
 [releases]: https://github.com/ossrs/srs/releases
