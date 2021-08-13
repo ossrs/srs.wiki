@@ -8,7 +8,7 @@
 
 ## SRS Overview
 
-SRS/3.0 [Leo](https://github.com/ossrs/srs/wiki/Product#release30) is a simple, high efficiency and realtime video server, supports RTMP/WebRTC/HLS/HTTP-FLV/SRT.
+SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC/HLS/HTTP-FLV/SRT.
 
 ## Getting Started
 
