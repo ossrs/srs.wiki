@@ -39,7 +39,7 @@ Check SRS by [http://localhost:8080/](http://localhost:8080/) or:
 ./etc/init.d/srs status
 
 # Check the SRS logs
-tail -f ./objs/srs.log
+tail -n 30 -f ./objs/srs.log
 ```
 
 Publish stream by [FFmpeg](https://ffmpeg.org/download.html) or [OBS](https://obsproject.com/download) :

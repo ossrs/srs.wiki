@@ -44,7 +44,7 @@ make
 ./etc/init.d/srs status
 
 # 或者看SRS的日志
-tail -f ./objs/srs.log
+tail -n 30 -f ./objs/srs.log
 ```
 
 > Note: 若按照文档操作遇到问题，请在 [SRS星球](http://bbs.ossrs.net) 上发文章求助，请贴上本文档链接以及遇到的问题。
@@ -55,7 +55,7 @@ tail -f ./objs/srs.log
 MB0:trunk $ ./etc/init.d/srs status
 SRS(pid 90408) is running.                                 [  OK  ]
 
-MB0:trunk $ tail -f ./objs/srs.log
+MB0:trunk $ tail -n 30 -f ./objs/srs.log
 [2021-08-13 10:30:36.634][Trace][90408][12c97232] Hybrid cpu=0.00%,0MB, cid=1,1, timer=61,0,0, clock=0,22,25,0,0,0,0,1,0
 ```
 
