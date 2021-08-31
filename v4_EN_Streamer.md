@@ -34,7 +34,7 @@ The protocols supported by Streamer:
 
 * MPEG-TS over UDP: Support encoder to push MPEG-TS over UDP to SRS.
 * Push RTSP to SRS: Support encoder to push RTSP to SRS.
-* POST FLV over HTTP to SRS: Support encoder, for instance [AndroidPublisher][ap] to push HTTP FLV to SRS.
+* POST FLV over HTTP to SRS: Support encoder.
 
 ## Config
 
