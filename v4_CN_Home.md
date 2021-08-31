@@ -59,7 +59,7 @@ MB0:trunk $ tail -f ./objs/srs.log
 [2021-08-13 10:30:36.634][Trace][90408][12c97232] Hybrid cpu=0.00%,0MB, cid=1,1, timer=61,0,0, clock=0,22,25,0,0,0,0,1,0
 ```
 
-使用 [FFmpeg](https://ffmpeg.org/download.html) 或 [OBS](https://obsproject.com/download) 推流：
+使用 [FFmpeg(点击下载)](https://ffmpeg.org/download.html) 或 [OBS(点击下载)](https://obsproject.com/download) 推流：
 
 ```
 ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestream
