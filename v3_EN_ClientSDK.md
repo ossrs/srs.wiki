@@ -45,17 +45,21 @@ Using encoder YASEA and player EXOPlayer, we can make a Android solution for liv
 
 [ijkplayer](https://github.com/Bilibili/ijkplayer) is a player from [bilibili](http://www.bilibili.com/), for both Android and iOS.
 
-## LFLiveKit
+## FFmpeg
 
-[LFLiveKit](https://github.com/LaiFengiOS/LFLiveKit) is a encoder for iOS from [LaiFeng](http://www.laifeng.com/).
-
-> Remark: The [lf.swift](https://github.com/shogo4405/lf.swift) project is a iOS library, but seems not popular as LFLiveKit.
+[FFmpeg](https://ffmpeg.org) is a complete, cross-platform solution to record, convert and stream audio and video.
 
 ## LIBRTMP
 
 The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
 
 The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v3_EN_SrsLibrtmp)。
+
+## LFLiveKit
+
+[LFLiveKit](https://github.com/LaiFengiOS/LFLiveKit) is a encoder for iOS from [LaiFeng](http://www.laifeng.com/).
+
+> Remark: The [lf.swift](https://github.com/shogo4405/lf.swift) project is a iOS library, but seems not popular as LFLiveKit.
 
 ## YASEA
 
