@@ -41,15 +41,15 @@ The basic features of player:
 
 Using encoder YASEA and player EXOPlayer, we can make a Android solution for live streaming around 3s latency.
 
+## IJKPlayer
+
+[ijkplayer](https://github.com/Bilibili/ijkplayer) is a player from [bilibili](http://www.bilibili.com/), for both Android and iOS.
+
 ## LFLiveKit
 
 [LFLiveKit](https://github.com/LaiFengiOS/LFLiveKit) is a encoder for iOS from [LaiFeng](http://www.laifeng.com/).
 
 > Remark: The [lf.swift](https://github.com/shogo4405/lf.swift) project is a iOS library, but seems not popular as LFLiveKit.
-
-## IJKPlayer
-
-[ijkplayer](https://github.com/Bilibili/ijkplayer) is a player from [bilibili](http://www.bilibili.com/), for both Android and iOS.
 
 ## LIBRTMP
 
