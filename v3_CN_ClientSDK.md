@@ -28,32 +28,6 @@
 
 关于Codec，可以使用硬件编码器或者软件编码器。硬件编码器指移动端设备中专用的编码芯片；软件编码指用FFMPEG/LIBX264直接编码设备的YUV/PCM原始数据。硬件编码的效率高，库很小，但是可以控制的参数，以及出现问题后的解决周期很长。软件编码效率当然是低，但是方便控制每个参数，如果需要做特殊处理，比如降低编码延迟，可以选软件方案，另外，软件方案的适配性会更好。
 
-## YASEA
-
-[YASEA](https://github.com/begeekmyfriend/yasea)是[SRS-SEA](https://github.com/ossrs/srs-sea)的超级升级版。YASEA是一个可商用的版本，关注的人也非常多，无比强大，有RTMP推流和美颜。SRS-SEA只是一个原型，想了解Android推流可以看这个代码。
-
-编码器特性：
-
-|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
-|---|---|---|---|---|---|---|
-|YES|NO|H.264+AAC|RTMP/FLV|YES|YES|NO|
-
-编码器高级特性：
-
-|美颜|横竖屏|摄像头<br/>切换|对焦|动态码率|水印|贴纸|
-|---|---|---|---|---|---|---|
-|YES|NO|NO|NO|NO|NO|NO|
-
-编码器其他特性：
-
-* 回声抑制。
-
-> 版本要求：Android SDK level 16+, Android 4.1, the JELLY_BEAN
-
-SDK链接：
-
-* Android Encoder: [YASEA](https://github.com/begeekmyfriend/yasea)
-
 ## EXOPlayer
 
 [EXOPlayer](https://github.com/google/ExoPlayer)是基于Android新的播放器框架的新播放器，支持众多的协议，包括HTTP-FLV和HLS。虽然不支持RTMP，但是支持FLV，因此延迟可以比HLS低很多。
@@ -81,6 +55,32 @@ YASEA可以和EXOPlayer配合，实现Android上的推流和播放，基于RTMP/
 [LIBRTMP](https://github.com/ossrs/librtmp)或者[SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)，只是提供了Transport(RTMP)的功能，用于只需要做传输的场景，比如一些安防摄像头厂商，Transport之前是用RTSP/RTP做的，如果需要接入互联网，将流送到CDN给PC和移动端观看，直接使用H5或者Flash，不需要装插件时，可以用librtmp将已经编码的流MUX成FLV（RTMP传输实际上用的是FLV格式），然后通过librtmp发送出去。
 
 [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp)是SRS导出的库，为何要导出这个库呢？参考[WIKI](v3_CN_SrsLibrtmp)。
+
+## YASEA
+
+[YASEA](https://github.com/begeekmyfriend/yasea)是[SRS-SEA](https://github.com/ossrs/srs-sea)的超级升级版。YASEA是一个可商用的版本，关注的人也非常多，无比强大，有RTMP推流和美颜。SRS-SEA只是一个原型，想了解Android推流可以看这个代码。
+
+编码器特性：
+
+|Android|iOS|Codec|Transport|Hardware<br/>Encoder|Software<br/>Encoder|Lowlatency|
+|---|---|---|---|---|---|---|
+|YES|NO|H.264+AAC|RTMP/FLV|YES|YES|NO|
+
+编码器高级特性：
+
+|美颜|横竖屏|摄像头<br/>切换|对焦|动态码率|水印|贴纸|
+|---|---|---|---|---|---|---|
+|YES|NO|NO|NO|NO|NO|NO|
+
+编码器其他特性：
+
+* 回声抑制。
+
+> 版本要求：Android SDK level 16+, Android 4.1, the JELLY_BEAN
+
+SDK链接：
+
+* Android Encoder: [YASEA](https://github.com/begeekmyfriend/yasea)
 
 ## PC
 
