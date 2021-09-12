@@ -53,8 +53,6 @@ Using encoder YASEA and player EXOPlayer, we can make a Android solution for liv
 
 The [LIBRTMP](https://github.com/ossrs/librtmp) or [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) only provides transport over RTMP.
 
-The [SRS-LIBRTMP](https://github.com/ossrs/srs-librtmp) is exported by SRS, please read [WIKI](v3_EN_SrsLibrtmp)。
-
 ## LFLiveKit
 
 [LFLiveKit](https://github.com/LaiFengiOS/LFLiveKit) is a encoder for iOS from [LaiFeng](http://www.laifeng.com/).
