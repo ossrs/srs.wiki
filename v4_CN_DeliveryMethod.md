@@ -4,6 +4,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_DeliveryMethod) 镜像。
+
 目前用到的分发有三类：
 
 1. LIVE streaming: RTMP/HTTP-FLV/HTTP-TS/HTTP-MP3，这种都是内存直接把内容给客户端了，通过TCP传输。对接CDN一般是用RTMP，譬如用RTMP推送流到CDN。

@@ -4,6 +4,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_Home) 镜像。
+
 > 注意：SRS4属于开发版，不稳定。
 
 ## SRS Overview
@@ -12,8 +14,6 @@ SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FL
 
 对于新手来说，音视频的门槛真的非常高，SRS的目标是**降低**（不能**消除**）音视频的门槛，所以请一定要读完Wiki。
 不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
-
-> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_Home) 镜像。
 
 ## Getting Started
 

@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_DeliveryHttpStream) 镜像。
+
 ## HTTP FLV VOD Stream
 
 关于HTTP flv 点播流，参考：[v3_CN_FlvVodStream](v3_CN_FlvVodStream)

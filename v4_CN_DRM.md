@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_DRM) 镜像。
+
 DRM重要的功能就是防盗链，只有允许的用户，才能访问服务器的流。有多种DRM的方式：
 * refer防盗链：检查用户从哪个网站过来的。譬如不是从公司的页面过来的人都不让看。
 * token防盗链：用户在播放时，必须先申请token，SRS会回调http检查这个token合法性。

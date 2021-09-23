@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_Forward) 镜像。
+
 srs定位为直播服务器，其中一项重要的功能是forward，即将服务器的流转发到其他服务器。
 
 备注：SRS的边缘RTMP参考[Edge](v3_CN_Edge)，支持访问时回源，为大规模并发提供最佳解决方案。

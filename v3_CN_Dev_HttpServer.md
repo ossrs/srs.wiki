@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_Dev_HttpServer) 镜像。
+
 本文描述了SRS的HTTP模块的结构和原理，侧重介绍了如何使用和定制SRS的HTTP模块。
 
 ## HTTP Arch

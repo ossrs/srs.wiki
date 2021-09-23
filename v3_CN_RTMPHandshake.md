@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_RTMPHandshake) 镜像。
+
 rtmp 1.0规范中，指定了RTMP的握手协议：
 * c0/s0：一个字节，说明是明文还是加密。
 * c1/s1: 1536字节，4字节时间，4字节0x00，1528字节随机数

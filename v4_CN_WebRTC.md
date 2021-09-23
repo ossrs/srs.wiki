@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_WebRTC) 镜像。
+
 WebRTC是通信的能力，从技术上看是两个或多个客户端，让用户具备互动的能力。
 人对于延迟的感知是400ms，也就是一般的对话能顺利进行，这是RTC的核心指标。
 由于端和端之间有关联，导致系统复杂度比直播高了多个数量级，这是很多问题的根源。

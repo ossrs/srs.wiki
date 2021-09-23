@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_SampleTranscode2HLS) 镜像。
+
 HLS需要h.264+aac，若符合这个要求可以按照[Usage: HLS](v3_CN_DeliveryHLS)部署，若不符合这个要求则需要转码。
 
 如何知道流是否是h264+aac编码：

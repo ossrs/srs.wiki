@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_SRTURL) 镜像。
+
 介绍srt在live模式下如何构造推/拉流地址。<br/>
 了解更多的srt，请访问[srt wiki](v4_CN_SRTWiki)。
 ## rtmp常规地址格式

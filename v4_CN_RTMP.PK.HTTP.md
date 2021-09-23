@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_RTMP) 镜像。
+
 互联网上的两种主要的分发方式：直播和WebRTC，什么时候用谁，完全决定于应用场景。
 
 * 直播：[HLS](v4_CN_DeliveryHLS)，[RTMP](v4_CN_DeliveryRTMP)和[HTTP-FLV](v4_CN_DeliveryHttpStream)，主要是娱乐和教育场景。

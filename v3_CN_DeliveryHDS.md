@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_DeliveryHDS) 镜像。
+
 HDS指Adobe的Http Dynamic Stream，和Apple的[HLS](v3_CN_DeliveryHLS)类似。
 
 HDS规范参考：http://www.adobe.com/devnet/hds.html

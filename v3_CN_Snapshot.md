@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_Snapshot) 镜像。
+
 截图有以下几种方式可以实现：
 
 1. HttpCallback：使用HTTP回调，收到`on_publish`事件后开启ffmpeg进程截图，收到`on_unpublish`事件后停止ffmpeg进程。SRS提供了实例，具体参考下面的内容。

@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_RTMP) 镜像。
+
 互联网上的两种主要的分发方式：[HLS](v3_CN_DeliveryHLS)和[RTMP](v3_CN_DeliveryRTMP)，什么时候用谁，完全决定于应用场景。
 
 还有其他的分发方式，这些分发方式不属于互联网常见和通用的方式，不予以比较：

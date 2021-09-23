@@ -8,6 +8,8 @@ SRS真实的应用实例。
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_Sample) 镜像。
+
 一般来讲，SRS的应用方式有以下几类：
 
 1. 搭建大规模CDN集群，可以在CDN内部的源站和边缘部署SRS。
