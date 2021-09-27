@@ -844,7 +844,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             mode            remote;
-            origin          srs-origin-0.socs srs-origin-1.socs srs-origin2.socs;
+            origin          srs-origin-0.socs srs-origin-1.socs srs-origin-2.socs;
         }
         http_remux {
             enabled     on;
@@ -980,7 +980,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             mode            remote;
-            origin          srs-origin-0.socs srs-origin-1.socs srs-origin2.socs;
+            origin          srs-origin-0.socs srs-origin-1.socs srs-origin-2.socs;
         }
         http_remux {
             enabled     on;
