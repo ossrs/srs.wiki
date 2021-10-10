@@ -101,18 +101,6 @@ in both CDN and origin servers.
 
 > Note: Use K8S to deploy [Edge Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
 
-<a name="user-guides"></a>
-
-***User Guides:***
-
-* [Quick Start][qstart]: A quick introduction of SRS, please start here.
-* [Milestones](v4_EN_Product): The milestone and product design。
-* [Why SRS](v4_EN_Product): Why you should choose SRS? What's the roadmap?
-* [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
-* [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
-* [Releases][releases]: The released versions of SRS.
-* [Docs](v4_EN_Docs): The detail tech docs of SRS.
-
 <a name="deployment-guides"></a>
 
 ***Deployment Guides:***
@@ -163,6 +151,16 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 * [HTTP API](v4_EN_HTTPApi): Get system data from HTTP API of SRS.
 * [Special Control](v4_EN_SpecialControl): Some special control config for expert.
 
+<a name="client-sdk-guide"></a>
+<a name="develop-guide"></a>
+
+***Develop Guide***
+
+* [SRS Code Analysis](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md), code and arch.
+* [ST coroutine analysis](https://github.com/ossrs/state-threads#analysis), the base of SRS.
+* [High concurrency network server arch](https://blog.csdn.net/win_lin/article/details/8242653), the design of ST/SRS.
+* [Third-party Client SDK](v4_EN_ClientSDK): For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
+
 <a name="migrate-from-nginx-rtmp"></a>
 
 ***Migrate From NGINX-RTMP:***
@@ -172,10 +170,17 @@ Be aware of this bias and try to avoid it.
 
 * [NG EXEC](v4_EN_NgExec): Fork/Exec external program when got some event.
 
-<a name="benchmarks"></a>
+<a name="user-guides"></a>
 
-***Benchmarks:***
+***User Guides:***
 
+* [Quick Start][qstart]: A quick introduction of SRS, please start here.
+* [Milestones](v4_EN_Product): The milestone and product design。
+* [Why SRS](v4_EN_Product): Why you should choose SRS? What's the roadmap?
+* [GIT Mirrors][mirrors]: The GIT mirrors of SRS to get SRS faster.
+* [Main Features][features]: The features list of SRS. Some features is introduced from specified version; while some features are experiment.
+* [Releases][releases]: The released versions of SRS.
+* [Docs](v4_EN_Docs): The detail tech docs of SRS.
 * [Compare][compare]: The comparation of SRS to other servers.
 * [Performance][performance]: The performance benchmark.
 
@@ -186,15 +191,6 @@ Be aware of this bias and try to avoid it.
 * [How to file a issue to SRS?](v4_EN_HowToAskQuestion)
 * [File Issue][issue]: File an issue.
 * [Contact](v4_EN_Contact): Contact us by DingTalk or Wechat.
-
-<a name="client-sdk-guide"></a>
-
-***Develop Guide***
-
-* [SRS Code Analysis](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md), code and arch.
-* [ST coroutine analysis](https://github.com/ossrs/state-threads#analysis), the base of SRS.
-* [High concurrency network server arch](https://blog.csdn.net/win_lin/article/details/8242653), the design of ST/SRS.
-* [Third-party Client SDK](v4_EN_ClientSDK): For mobile platform, such as Android and iOS, there are some client SDKs to publish or play live stream.
 
 ## Questions or need help?
 
