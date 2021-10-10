@@ -420,8 +420,6 @@ http_api {
     raw_api {
         enabled             on;
         allow_reload        on;
-        allow_query         on;
-        allow_update        on;
     }
 }
 ```
@@ -430,10 +428,6 @@ SRS支持的HTTP RAW API包括：
 
 * [Raw][raw-raw]: 查看HTTP RAW API的配置。
 * [Reload][raw-reload]: 支持reload配置。
-* [Query][raw-query]: 查询全局和Vhost配置。
-* [Update][raw-update]: 更新全局和Vhost配置。
-* [Vhost][raw-vhost]: Vhost操作是Update的子集。
-* [DVR][raw-dvr]: DVR操作是Update的子集。
 
 ### Raw
 
