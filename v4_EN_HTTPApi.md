@@ -397,8 +397,6 @@ http_api {
     raw_api {
         enabled             on;
         allow_reload        on;
-        allow_query         on;
-        allow_update        on;
     }
 }
 ```
@@ -407,10 +405,6 @@ The supported HTTP RAW APi of SRS is:
 
 * [Raw][raw-raw]: To query the HTTP RAW API config.
 * [Reload][raw-reload]: To reload the SRS.
-* [Query][raw-query]: Query the global and vhost config of SRS.
-* [Update][raw-update]: Update the global and vhost config of SRS.
-* [Vhost][raw-vhost]: Vhost is a subset of update.
-* [DVR][raw-dvr]: DVR is a subset of update.
 
 ### Raw
 
