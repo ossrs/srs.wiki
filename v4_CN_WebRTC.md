@@ -42,6 +42,7 @@ vhost rtc.vhost.srs.com {
     rtc {
         enabled on;
         aac discard;
+        rtc_to_rtmp off;
         nack on;
         twcc on;
     }
