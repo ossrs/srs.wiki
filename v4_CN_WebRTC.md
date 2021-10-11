@@ -167,7 +167,7 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 相关的配置说明：
 
-* `rtc.rtmp_to_rtc`：开启时，transcode转码为opus。禁用时，丢弃音频（无声音）。若转码成Opus（一路流消耗2%左右CPU）。
+* `rtc.rtmp_to_rtc`：是否将RTMP转RTC。禁用时，丢弃音频（无声音）。开启时，音频转码为opus。若转码成Opus（一路流消耗2%左右CPU）。
 * `rtc.keep_bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，默认丢弃B帧。
 * `min_latency`：如果开启了RTC，这个配置的默认值也是on，而RTMP这个的默认值是off。
 * `play.mw_latency`：如果开启了RTC，这个配置的默认值是0。
