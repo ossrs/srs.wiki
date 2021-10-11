@@ -41,7 +41,7 @@ rtc_server {
 vhost rtc.vhost.srs.com {
     rtc {
         enabled on;
-        aac discard;
+        rtmp_to_rtc off;
         rtc_to_rtmp off;
         nack on;
         twcc on;
@@ -57,7 +57,7 @@ vhost rtc.vhost.srs.com {
 
 第二部分，每个vhost中的RTC配置，部分关键配置包括：
 * `rtc.enabled`：是否开启RTC能力，默认是off。
-* `rtc.aac`：RTMP转RTC时，如何处理aac。discard丢弃（无声音），transcode转码为opus。
+* `rtc.rtmp_to_rtc`：是否开启RTMP转RTC。
 * `rtc.stun_timeout`：会话超时时间，单位秒。
 * `rtc.nack`：是否开启NACK的支持，即丢包重传，默认on。
 * `rtc.twcc`：是否开启TWCC的支持，即拥塞控制的反馈机制，默认on。
@@ -167,8 +167,8 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 
 相关的配置说明：
 
-* `rtc.bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，默认丢弃B帧。
-* `rtc.aac`：如何处理AAC音频包，默认丢弃（无声音）。若转码成Opus（一路流消耗2%左右CPU）。
+* `rtc.rtmp_to_rtc`：开启时，transcode转码为opus。禁用时，丢弃音频（无声音）。若转码成Opus（一路流消耗2%左右CPU）。
+* `rtc.keep_bframe`：是否保留B帧，RTMP流中一般会有B帧，而RTC没有，默认丢弃B帧。
 * `min_latency`：如果开启了RTC，这个配置的默认值也是on，而RTMP这个的默认值是off。
 * `play.mw_latency`：如果开启了RTC，这个配置的默认值是0。
 * `play.mw_msgs`：如果开启RTC，`min_latency`开启默认为0，否则默认为1，比直播的默认值要小。
