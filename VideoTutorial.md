@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
 
+如果你是在微信公众号看到的这篇文章，请点文末尾"阅读原文"，跳转到Wiki阅读，会更新更快，链接可以直接点击。
+
 SRS的视频专栏：
 
 * [B站专栏(视频)：SRS开源服务器](https://space.bilibili.com/430256302/channel/detail?cid=136049)
