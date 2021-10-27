@@ -197,7 +197,7 @@ WebRTC本身是可以推流和拉流的，全链路延迟都很低。
 docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
-  objs/srs -c conf/rtmp2rtc.conf
+  objs/srs -c conf/rtc.conf
 ```
 
 > Remark: SRS 4.0.76+支持WebRTC推流，WebRTC播放。
