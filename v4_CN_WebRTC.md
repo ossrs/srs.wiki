@@ -160,7 +160,7 @@ WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还�
 docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
-  objs/srs -c conf/rtc.conf
+  objs/srs -c conf/rtmp2rtc.conf
 ```
 
 > Remark: SRS 4.0.14+支持RTMP推流，WebRTC播放。
