@@ -26,7 +26,7 @@ rtmp如何确认对rtmp url是推流还是拉流：<br/>
 * publish <br/>
 rtmp协议中publish消息表示是对该url进行推流 <br/>
 * play <br/>
-rtmp协议中publish消息表示是对该url进行推流
+rtmp协议中publish消息表示是对该url进行拉流
 <br/>
 
 ## srt直播地址格式
