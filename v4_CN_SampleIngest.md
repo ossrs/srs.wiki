@@ -31,7 +31,9 @@ git pull
 ./configure --ffmpeg-tool=on && make
 ```
 
-> 注意：需要自己下载和安装FFmpeg，请看[Download](https://ffmpeg.org/download.html)。若执行失败，请查看日志，确认FFmpeg路径是SRS能检测到的。
+> 注意：需要自己下载和安装FFmpeg，请看[Download](https://ffmpeg.org/download.html)。
+
+> 注意：若执行失败，请查看日志，确认FFmpeg路径是SRS能检测到的。
 
 <strong>第三步，编写SRS配置文件。</strong>详细参考[Ingest](v4_CN_Ingest)
 
