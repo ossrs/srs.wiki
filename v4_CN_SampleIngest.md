@@ -59,6 +59,8 @@ vhost __defaultVhost__ {
 }
 ```
 
+> 注意：请检查软链接`./objs/ffmpeg/bin/ffmpeg`是否正常，也可以直接改成你安装的FFmpeg的路径。
+
 <strong>第四步，启动SRS。</strong>详细参考[Ingest](v4_CN_Ingest)
 
 ```bash
