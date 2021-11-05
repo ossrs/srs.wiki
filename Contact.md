@@ -15,7 +15,7 @@
 
 > Welcome to use [wechat](https://www.wechat.com/) to contact us, the id is `srs-server`.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server2.jpg)
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha2.jpg)
 
 ## Forum
 
