@@ -72,7 +72,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestrea
 * H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
-> Note: 若需要开启WebRTC能力，请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](https://github.com/ossrs/srs/wiki/v4_CN_WebRTC#config-candidate)。
+> Note: 若需要开启WebRTC能力，请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 请继续阅读下面的内容，了解更多SRS的信息。
 
