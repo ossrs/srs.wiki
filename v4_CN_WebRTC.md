@@ -273,12 +273,14 @@ docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:v
 启动[httpx-static](https://github.com/ossrs/go-oryx/tree/develop/httpx-static#usage)，转换HTTPS和WSS协议：
 
 ```bash
-CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') &&
+CANDIDATE="192.168.1.10" &&
 docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/httpx:v1.0.2 \
     ./bin/httpx-static -http 80 -https 443 -ssk ./etc/server.key -ssc ./etc/server.crt \
           -proxy http://$CANDIDATE:1989/sig -proxy http://$CANDIDATE:1985/rtc \
           -proxy http://$CANDIDATE:8080/
 ```
+
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 本机(localhost)可以直接打开[http://localhost/demos/one2one.html?autostart=true](http://localhost/demos/one2one.html?autostart=true)。
 
