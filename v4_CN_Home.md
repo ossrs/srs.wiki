@@ -95,7 +95,7 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
     ossrs/srs:4 ./objs/srs -c conf/srs.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](https://github.com/ossrs/srs/wiki/v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 请继续阅读下面的内容，了解更多SRS的信息。
 
