@@ -3,8 +3,8 @@
 # SRS Embeded HTTP Server
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_HTTPServer)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 SRS内嵌了一个web服务器，支持api和简单的文件分发。
 

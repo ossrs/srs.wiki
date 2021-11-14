@@ -3,8 +3,8 @@
 # Performance benchmark for SRS on RaspberryPi
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_RaspberryPi)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能指标。
 

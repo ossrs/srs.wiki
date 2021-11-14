@@ -3,8 +3,8 @@
 # 转码后分发HLS部署实例
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v2_CN_SampleTranscode2HLS)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 HLS需要h.264+aac，若符合这个要求可以按照[Usage: HLS](v2_CN_DeliveryHLS)部署，若不符合这个要求则需要转码。
 

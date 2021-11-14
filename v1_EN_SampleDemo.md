@@ -3,8 +3,8 @@
 # SRS demo deploy example
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_EN_SampleDemo)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 The DEMO of SRS, to study RTMP and HLS, show the player/publisher/meeting/transcoding features.
 

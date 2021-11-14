@@ -3,8 +3,8 @@
 # 低延时直播应用
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_LowLatency)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 直播应用中，RTMP和HLS基本上可以覆盖所有客户端观看（参考：[DeliveryHLS](v1_CN_DeliveryHLS)），HLS主要是延时比较大，RTMP主要优势在于延时低。
 

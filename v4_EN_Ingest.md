@@ -3,8 +3,8 @@
 # Ingest
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_Ingest)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 Ingest is used to ingest file(flv, mp4, mkv, avi, rmvb...), 
 stream(RTMP, RTMPT, RTMPS, RTSP, HTTP, HLS...) and device,

@@ -3,8 +3,8 @@
 # LogRotate
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_LogRotate)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 SRS always writes log to a single log file `srs.log`, so it will become very larger. We can use rotate the log to zip or remove it.
 

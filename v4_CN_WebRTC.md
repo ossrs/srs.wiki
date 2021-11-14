@@ -3,8 +3,8 @@
 # WebRTC
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_WebRTC)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge.png)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/bbs2.png)](http://bbs.ossrs.net)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_WebRTC) 镜像。
 
@@ -278,6 +278,18 @@ docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/http
 
 > 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
 
+## SFU: Video Room
+
+SRS支持多人通话的SFU能力，请参考[一对一通话](v4_CN_WebRTC#sfu-one-to-one)搭建环境，然后访问页面：
+
+本机(localhost)可以直接打开[http://localhost/demos/room.html?autostart=true](http://localhost/demos/room.html?autostart=true)。
+
+若非本机，则可以打开[https://192.168.3.6/demos/room.html?autostart=true](https://192.168.3.6/demos/room.html?autostart=true)。
+
+> 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
+
+若需要会议转直播，请参考[RTC转直播](v4_CN_WebRTC#room-to-live)。
+
 ## Room to Live
 
 上面我们介绍了[一对一通话](v4_CN_WebRTC#sfu-one-to-one)，如果能将这个通话合成一个流，叠加视频和混音，
@@ -325,17 +337,5 @@ SRS+OBS可以添加多个MediaSource（媒体源），将File（文件）的勾�
 OBS直接捕获浏览器，可以选择WindowCapature（窗口捕获），直接选择浏览器即可。
 
 > Note: 转直播后，就可以使用SRS的直播录制（DVR）功能，将每个RTC流录下来，也可以录合并的流。
-
-## SFU: Video Room
-
-SRS支持多人通话的SFU能力，请参考[一对一通话](v4_CN_WebRTC#sfu-one-to-one)搭建环境，然后访问页面：
-
-本机(localhost)可以直接打开[http://localhost/demos/room.html?autostart=true](http://localhost/demos/room.html?autostart=true)。
-
-若非本机，则可以打开[https://192.168.3.6/demos/room.html?autostart=true](https://192.168.3.6/demos/room.html?autostart=true)。
-
-> 注意：自签名证书，在空白处输入`thisisunsafe`（注意没空格）。
-
-若需要会议转直播，请参考[RTC转直播](v4_CN_WebRTC#room-to-live)。
 
 Winlin 2020.03
