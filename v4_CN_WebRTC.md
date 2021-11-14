@@ -157,7 +157,8 @@ WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还�
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，例如：
 
 ```bash
-docker run --rm --env CANDIDATE="192.168.1.10" \
+CANDIDATE="192.168.1.10" \
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtmp2rtc.conf
@@ -196,7 +197,8 @@ WebRTC本身是可以推流和拉流的，全链路延迟都很低。
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，例如：
 
 ```bash
-docker run --rm --env CANDIDATE="192.168.1.10" \
+CANDIDATE="192.168.1.10" \
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtc.conf
@@ -220,7 +222,8 @@ WebRTC推流，可以转成RTMP流播放，SRS只会对音频转码（Opus转AAC
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，例如：
 
 ```bash
-docker run --rm --env CANDIDATE="192.168.1.10" \
+CANDIDATE="192.168.1.10" \
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtc2rtmp.conf
@@ -252,7 +255,8 @@ SRS早就具备了SFU的能力，比如一对一通话、[多人通话](v4_CN_We
 本机启动SRS(参考[usage](https://github.com/ossrs/srs/tree/4.0release#usage))，例如：
 
 ```bash
-docker run --rm --env CANDIDATE="192.168.1.10" \
+CANDIDATE="192.168.1.10" \
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtc.conf
@@ -261,6 +265,8 @@ docker run --rm --env CANDIDATE="192.168.1.10" \
 > Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images).
+
+> Note: Demo的H5页面，是在SRS镜像中的。
 
 本机启动信令(参考[usage](https://github.com/ossrs/signaling#usage))，例如：
 
@@ -310,7 +316,8 @@ SRS支持多人通话的SFU能力，请参考[一对一通话](v4_CN_WebRTC#sfu-
 注意请开启RTC转RTMP，我们合并的是RTMP流，例如：
 
 ```bash
-docker run --rm --env CANDIDATE="192.168.1.10" \
+CANDIDATE="192.168.1.10" \
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtc2rtmp.conf
