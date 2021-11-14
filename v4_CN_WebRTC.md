@@ -265,7 +265,7 @@ docker run --rm --env CANDIDATE="192.168.1.10" \
 本机启动信令(参考[usage](https://github.com/ossrs/signaling#usage))，例如：
 
 ```bash
-docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:v1.0.5
+docker run --rm -p 1989:1989 registry.cn-hangzhou.aliyuncs.com/ossrs/signaling:1
 ```
 
 > Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/signaling/images).
