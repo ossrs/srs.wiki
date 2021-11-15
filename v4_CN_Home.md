@@ -80,15 +80,16 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestrea
 
 ```bash
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
-    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 ./objs/srs -c conf/srs.conf
 ```
 
 若需要支持WebRTC，需要设置CANDIATE，并开启UDP/8000端口：
 
 ```bash
+CANDIDATE="192.168.1.10"
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
-    --env CANDIDATE="192.168.1.10" -p 8000:8000/udp \
-    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+    --env CANDIDATE=$CANDIDATE -p 8000:8000/udp \
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 ./objs/srs -c conf/srs.conf
 ```
 
 > Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
