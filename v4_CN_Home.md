@@ -47,8 +47,6 @@ make
 tail -n 30 -f ./objs/srs.log
 ```
 
-> Note: 若按照文档操作遇到问题，请在 [SRS星球](http://bbs.ossrs.net) 上发文章求助，请贴上本文档链接以及遇到的问题。
-
 例如，下面的命令显示SRS正在运行：
 
 ```
@@ -84,8 +82,6 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestrea
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
     ossrs/srs:4 ./objs/srs -c conf/srs.conf
 ```
-
-> Note: 若按照文档操作遇到问题，请在 [SRS星球](http://bbs.ossrs.net) 上发文章求助，请贴上本文档链接以及遇到的问题。
 
 若需要支持WebRTC，需要设置CANDIATE，并开启UDP/8000端口：
 
