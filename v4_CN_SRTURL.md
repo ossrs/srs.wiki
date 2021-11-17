@@ -32,7 +32,7 @@ rtmp协议中publish消息表示是对该url进行拉流
 ## srt直播地址格式
 因为srt是四层传输协议，所以无法确定对某个srt url操作是推流还是拉流。
 <br/>
-在srt官网中有对推/拉流的推荐：[AccessControl.md](https://github.com/Haivision/srt/blob/master/docs/AccessControl.md) <br/>
+在srt官网中有对推/拉流的推荐：[AccessControl.md](https://github.com/Haivision/srt/blob/master/docs/features/access-control.md) <br/>
 关键方法是通过streamid参数来明确url的作用，strreamid的格式符合YAML格式。<br/>
 
 ### srt常规地址(无vhost)
