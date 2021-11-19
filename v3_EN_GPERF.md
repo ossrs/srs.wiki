@@ -14,7 +14,7 @@ to analysis memory and cpu, base on tcmalloc. SRS can use gperf.
 The use scenarios:
 * gmc: gperf memory check, read https://gperftools.github.io/gperftools/heap_checker.html
 * gmp: gperf memory profile, read https://gperftools.github.io/gperftools/heapprofile.html
-* gcp: gperf cpu profile, read https://gperftools.github.io/gperftools/heapprofile.html
+* gcp: gperf cpu profile, read https://gperftools.github.io/gperftools/cpuprofile.html
 
 ## gmc memory check
 

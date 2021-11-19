@@ -15,7 +15,7 @@ valgrind一个很好用的内存和CPU分析工具，srs由于使用了st(state-
 gperf主要有三个应用：
 * gmc: gperf memory check, 内存检查（泄漏，错误等），参考：https://gperftools.github.io/gperftools/heap_checker.html
 * gmp: gperf memory profile, 内存性能分析（哪个函数内存分配多），参考：https://gperftools.github.io/gperftools/heapprofile.html
-* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：https://gperftools.github.io/gperftools/heapprofile.html
+* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：https://gperftools.github.io/gperftools/cpuprofile.html
 
 ## gmc内存检查
 

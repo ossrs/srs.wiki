@@ -8,25 +8,29 @@
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_GPERF) 镜像。
 
-本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考[SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
+本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
 
 valgrind一个很好用的内存和CPU分析工具，SRS已经支持。
 
-[gperf](https://github.com/gperftools/gperftools)是google用作内存和CPU分析的工具，基于tcmalloc（也是google内存分配库，替换glibc的malloc和free）。好消息是gperf可以用作srs的内存和性能分析。
+[gperf/gperftools](https://github.com/gperftools/gperftools) 是google用作内存和CPU分析的工具，基于tcmalloc（也是google内存分配库，替换glibc的malloc和free）。好消息是gperf可以用作srs的内存和性能分析。
 
 gperf主要有三个应用：
-* gmc: gperf memory check, 内存检查（泄漏，错误等），参考：https://gperftools.github.io/gperftools/heap_checker.html
-* gmp: gperf memory profile, 内存性能分析（哪个函数内存分配多），参考：https://gperftools.github.io/gperftools/heapprofile.html
-* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：https://gperftools.github.io/gperftools/heapprofile.html
+* gmc: gperf memory check, 内存检查（泄漏，错误等），参考：[heap_checker](https://gperftools.github.io/gperftools/heap_checker.html)
+* gmp: gperf memory profile, 内存性能分析（哪个函数内存分配多），参考：[heapprofile](https://gperftools.github.io/gperftools/heapprofile.html)
+* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：[cpuprofile](https://gperftools.github.io/gperftools/cpuprofile.html)
 
 ## gmc内存检查
+
+> SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/heap-checker](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/heap-checker)
+
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
 
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。除此之外，必须设置环境变量，gmc才被开启。
 
 SRS开启gmc的方法是：
 * 配置时加上gmc：`./configure --with-gperf --with-gmc`
 * 编译srs：`make`
-* 启动时指定环境变量：`env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/srs.conf`
+* 启动时指定环境变量：`env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/console.conf`
 * 停止srs，打印gmc结果：`CTRL+C` 或者发送SIGINT信号给SRS
 
 备注：make编译SRS成功后，会打印出这些操作命令。
@@ -36,7 +40,7 @@ SRS开启gmc的方法是：
 若能打印下面的信息，说明gmc成功启动：
 
 ```bash
-[winlin@dev6 srs]$ env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/srs.conf
+[winlin@dev6 srs]$ env PPROF_PATH=./objs/pprof HEAPCHECK=normal ./objs/srs -c conf/console.conf
 WARNING: Perftools heap leak checker is active -- Performance may suffer
 ```
 
@@ -86,16 +90,18 @@ Total: 9 objects
        0   0.0% 100.0%        2  22.2% SrsHlsMuxer::initialize /home/winlin/srs/src/app/srs_app_hls.cpp:370
 ```
 
-另外，SRS有例子说明如何使用gmc，参考：research/gperftools/heap-checker
-
 ## GMP内存性能
+
+> SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/heap-profiler](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/heap-profiler)
+
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
 
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
 SRS开启gmp的方法是：
 * 配置时加上gmc：`./configure --with-gperf --with-gmp`
 * 编译srs：`make`
-* 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gmp*; ./objs/srs -c conf/srs.conf`
+* 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gmp*; ./objs/srs -c conf/console.conf`
 * 停止srs，生成gmp分析文件：`CTRL+C` 或者发送SIGINT信号给SRS
 * 分析gmp文件：`./objs/pprof --text objs/srs gperf.srs.gmp*`
 
@@ -104,7 +110,7 @@ SRS开启gmp的方法是：
 若能打印下面的信息，则表示成功启动gmp：
 
 ```bash
-[winlin@dev6 srs]$ ./objs/srs -c conf/srs.conf
+[winlin@dev6 srs]$ ./objs/srs -c conf/console.conf
 Starting tracking the heap
 ```
 
@@ -122,16 +128,18 @@ Total: 0.1 MB
      0.0   0.4%  99.5%      0.0  27.9% st_init
 ```
 
-另外，SRS有例子说明如何使用gmc，参考：research/gperftools/heap-profiler
-
 ## GCP-CPU性能分析
+
+> SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/cpu-profiler](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/cpu-profiler)
+
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
 
 使用gcp时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
 SRS开启gcp的方法是：
 * 配置时加上gmc：`./configure --with-gperf --with-gcp`
 * 编译srs：`make`
-* 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gcp*; ./objs/srs -c conf/srs.conf`
+* 正常启动srs就开始内存性能分析：`rm -f gperf.srs.gcp*; ./objs/srs -c conf/console.conf`
 * 停止srs，生成gmc分析文件：`CTRL+C` 或者发送SIGINT信号给SRS
 * 分析gcp文件：`./objs/pprof --text objs/srs gperf.srs.gcp*`
 
@@ -156,8 +164,6 @@ Total: 20 samples
        0   0.0% 100.0%        5  25.0% SrsClient::fmle_publish
        0   0.0% 100.0%        1   5.0% SrsClient::process_publish_message
 ```
-
-另外，SRS有例子说明如何使用gmc，参考：research/gperftools/cpu-profiler
 
 ## 同时使用
 
