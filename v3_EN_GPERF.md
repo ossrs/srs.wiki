@@ -6,8 +6,7 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
-The valgrind is a very good memory and cpu profile tool, but the st(state-threads)
-used by SRS does not support valgrind.
+The valgrind is a very good memory and cpu profile tool, SRS support it.
 
 The [gperf](https://github.com/gperftools/gperftools) is a project of google,
 to analysis memory and cpu, base on tcmalloc. SRS can use gperf.

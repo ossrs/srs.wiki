@@ -8,7 +8,9 @@
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v3_CN_GPERF) 镜像。
 
-valgrind一个很好用的内存和CPU分析工具，srs由于使用了st(state-threads)，st是基于c函数setjmp和longjmp，valgrind不支持这两个函数，所以srs没法用valgrind分析内存错误和泄漏。
+本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考[SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
+
+valgrind一个很好用的内存和CPU分析工具，SRS 3.0已经支持。
 
 [gperf](https://github.com/gperftools/gperftools)是google用作内存和CPU分析的工具，基于tcmalloc（也是google内存分配库，替换glibc的malloc和free）。好消息是gperf可以用作srs的内存和性能分析。
 
