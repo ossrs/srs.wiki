@@ -8,7 +8,7 @@
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_GPERF) 镜像。
 
-本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
+本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 或 [CSDN](https://winlin.blog.csdn.net/article/details/53503869)
 
 valgrind一个很好用的内存和CPU分析工具，SRS已经支持。
 
@@ -23,7 +23,7 @@ gperf主要有三个应用：
 
 > SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/heap-checker](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/heap-checker)
 
-> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 或 [CSDN](https://winlin.blog.csdn.net/article/details/53503869)
 
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。除此之外，必须设置环境变量，gmc才被开启。
 
@@ -94,7 +94,7 @@ Total: 9 objects
 
 > SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/heap-profiler](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/heap-profiler)
 
-> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 或 [CSDN](https://winlin.blog.csdn.net/article/details/53503869)
 
 使用gmc时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
@@ -132,7 +132,7 @@ Total: 0.1 MB
 
 > SRS有例子说明如何集成和调用gmc，参考：[research/gperftools/cpu-profiler](https://github.com/ossrs/srs/tree/4.0release/trunk/research/gperftools/cpu-profiler)
 
-> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 。
+> 本文只描述了GPERF工具的用法，关于完整的性能分析方法，参考 [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352) 或 [CSDN](https://winlin.blog.csdn.net/article/details/53503869)
 
 使用gcp时，需要将tcmalloc编译进去（或者动态链接），具体参考官方文档。
 
