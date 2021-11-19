@@ -10,12 +10,12 @@
 
 valgrind一个很好用的内存和CPU分析工具，srs由于使用了st(state-threads)，st是基于c函数setjmp和longjmp，valgrind不支持这两个函数，所以srs没法用valgrind分析内存错误和泄漏。
 
-[gperf](https://code.google.com/p/gperftools)是google用作内存和CPU分析的工具，基于tcmalloc（也是google内存分配库，替换glibc的malloc和free）。好消息是gperf可以用作srs的内存和性能分析。
+[gperf](https://github.com/gperftools/gperftools)是google用作内存和CPU分析的工具，基于tcmalloc（也是google内存分配库，替换glibc的malloc和free）。好消息是gperf可以用作srs的内存和性能分析。
 
 gperf主要有三个应用：
-* gmc: gperf memory check, 内存检查（泄漏，错误等），参考：http://google-perftools.googlecode.com/svn/trunk/doc/heap_checker.html
-* gmp: gperf memory profile, 内存性能分析（哪个函数内存分配多），参考：http://google-perftools.googlecode.com/svn/trunk/doc/heapprofile.html
-* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：http://google-perftools.googlecode.com/svn/trunk/doc/heapprofile.html
+* gmc: gperf memory check, 内存检查（泄漏，错误等），参考：https://gperftools.github.io/gperftools/heap_checker.html
+* gmp: gperf memory profile, 内存性能分析（哪个函数内存分配多），参考：https://gperftools.github.io/gperftools/heapprofile.html
+* gcp: gperf cpu profile, CPU性能分析（函数消耗CPU多），参考：https://gperftools.github.io/gperftools/heapprofile.html
 
 ## gmc内存检查
 

@@ -9,13 +9,13 @@
 The valgrind is a very good memory and cpu profile tool, but the st(state-threads)
 used by SRS does not support valgrind.
 
-The [gperf](https://code.google.com/p/gperftools) is a project of google,
+The [gperf](https://github.com/gperftools/gperftools) is a project of google,
 to analysis memory and cpu, base on tcmalloc. SRS can use gperf.
 
 The use scenarios:
-* gmc: gperf memory check, read http://google-perftools.googlecode.com/svn/trunk/doc/heap_checker.html
-* gmp: gperf memory profile, read http://google-perftools.googlecode.com/svn/trunk/doc/heapprofile.html
-* gcp: gperf cpu profile, read http://google-perftools.googlecode.com/svn/trunk/doc/heapprofile.html
+* gmc: gperf memory check, read https://gperftools.github.io/gperftools/heap_checker.html
+* gmp: gperf memory profile, read https://gperftools.github.io/gperftools/heapprofile.html
+* gcp: gperf cpu profile, read https://gperftools.github.io/gperftools/heapprofile.html
 
 ## gmc memory check
 
