@@ -139,6 +139,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 ### Solution Guides
 
+* [陈海博：SRS在安防中的应用](https://www.bilibili.com/video/BV11S4y197Zx)
 * [肖志宏：SRS支持WebRTC级联和QUIC协议](https://www.bilibili.com/video/BV1Db4y1b77J)
 * [公众号专栏：SRS，知识库，重要功能和阶段性结果，解决方案和DEMO](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1703565147509669891&count=10#wechat_redirect)
 * [公众号专栏：深度，底层技术分析，服务器模型，协议处理，性能优化等](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1827796744709914627&count=10#wechat_redirect)
