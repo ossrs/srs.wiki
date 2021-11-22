@@ -17,20 +17,16 @@
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha2.jpg)
 
-## Forum
+## Global
 
-官方论坛是[SRS知识星球](http://bbs.ossrs.net/)。可以发问题，搜索问题，也可以发咨询，或者定制的请求。
+For global developers, but I don't always check it:
 
-欢迎来灌水。
-
-论坛对中文社区还是非常有用的，它其实是邮件组的能力，但中国都不太用邮件。
-
-* Wiki：固定知识点，主要是使用，一部分是重点知识。
-* Issue：功能和Bug的过程，沉淀的是知识。
-* 微信群：实时沟通和通知，重点是交流。
-* 论坛（公开邮件组）：半实时，有沉淀，不固定的知识，也有沟通，有点像中间状态的一个集中点。
-
-> The bbs of SRS is [SRS知识星球](http://bbs.ossrs.net/), feel free to contact us here.
+* [Email](mailto:winlin@vip.126.com)
+* [Twitter](https://twitter.com/winlinvip)
+* [Facebook](https://www.facebook.com/winlinvip)
+* [YouTube](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
+* [alternativeto.net](https://alternativeto.net/software/srs/about/)
+* [medium.com](https://medium.com/@winlinvip)
 
 <a name="github"></a>
 
@@ -42,12 +38,6 @@ SRS是一个活跃的开源项目，如果你发现有新的Bug（请先在[issu
 > SRS is a alive open source project, please file an [issue](https://github.com/ossrs/srs/issues/new), 
 > if not exists in[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+), 
 > or file [PR](https://github.com/ossrs/srs/pulls) to us.
-
-## Email
-
-我的邮箱（但我不怎么用）：[winlin@vip.126.com](mailto:winlin@vip.126.com)
-
-> My email is [winlin@vip.126.com](mailto:winlin@vip.126.com), but I don't always check it.
 
 Winlin 2015.3
 
