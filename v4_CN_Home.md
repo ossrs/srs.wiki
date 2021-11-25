@@ -106,7 +106,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
 
-> Note: 高清图请看 https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef
+> Note: 高清图请看 https://www.processon.com/view/link/619f25c37d9c083e98adb37e
 
 > Note: 别被这张图吓到，一般也用不到所有的能力，关键是要花时间看文档，了解这些部分怎么工作的。
 
