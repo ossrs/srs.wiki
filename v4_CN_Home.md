@@ -12,6 +12,10 @@
 
 SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FLV/SRT/GB28181。
 
+[![SRS Overview](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview.png)
+
+> Note: 高清大图请参考 https://www.processon.com/view/link/619f29791efad425fd699fd2
+
 对于新手来说，音视频的门槛真的非常高，SRS的目标是**降低**（不能**消除**）音视频的门槛，所以请一定要读完Wiki。
 不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
 
