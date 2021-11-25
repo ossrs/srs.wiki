@@ -101,7 +101,7 @@ in both CDN and origin servers.
 
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
 
-> Note: Please read https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef for details.
+> Note: Please read https://www.processon.com/view/link/619f25c37d9c083e98adb37e for details.
 
 > Note: Use K8S to deploy [Edge Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-edge-cluster-for-high-concurrency-streaming)和[Origin Cluster](https://github.com/ossrs/srs/wiki/v4_EN_K8s#srs-origin-cluster-for-a-large-number-of-streams)。
 
