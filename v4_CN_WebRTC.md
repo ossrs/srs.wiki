@@ -120,6 +120,18 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
   objs/srs -c conf/rtc.conf
 ```
 
+或者：
+
+```bash
+export CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}')
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
+  objs/srs -c conf/rtc.conf
+```
+
+> Note：这里以macOS为例，CentOS可以参考上面获取IP的方法。
+
 > Note：Docker的详细用法参考[srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage)，
 > 镜像地址和可用的版本参考[这里](https://hub.docker.com/r/ossrs/srs/tags)或[这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images)。
 
