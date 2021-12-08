@@ -11,20 +11,18 @@
 
 ## Wechat
 
-微信公众号(srs-server)和微信群：
+关注微信公众号(srs-server)，点菜单栏的`微信群`：
 
-> Welcome to use [wechat](https://www.wechat.com/) to contact us, the id is `srs-server`.
-
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha2.jpg)
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha3.jpg)
 
 ## Global
 
-For global developers, but I don't always check it:
+For global developers:
 
-* [Email](mailto:winlin@vip.126.com)
-* [Twitter](https://twitter.com/winlinvip)
-* [Facebook](https://www.facebook.com/winlinvip)
-* [YouTube](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
+* [![](https://badgen.net/discord/members/yZ4BnPmHAd)](https://discord.gg/yZ4BnPmHAd)
+* [![](https://badgen.net/twitter/follow/winlinvip)](https://twitter.com/winlinvip)
+* [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-facebook.svg)](https://www.facebook.com/winlinvip)
+* [![](https://img.shields.io/youtube/channel/views/UCP6ZblCL_fIJoEyUzZxC1ng?style=social)](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
 * [alternativeto.net](https://alternativeto.net/software/srs/about/)
 * [medium.com](https://medium.com/@winlinvip)
 
@@ -32,12 +30,9 @@ For global developers, but I don't always check it:
 
 ## Bug Report
 
-SRS是一个活跃的开源项目，如果你发现有新的Bug（请先在[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+)中搜索），
-欢迎提交[issue](https://github.com/ossrs/srs/issues/new)或者[提交PR](https://github.com/ossrs/srs/pulls)。
+Please read [FAQ](https://github.com/ossrs/srs/issues/2716) first, then file an issue if not found.
 
-> SRS is a alive open source project, please file an [issue](https://github.com/ossrs/srs/issues/new), 
-> if not exists in[issues](https://github.com/ossrs/srs/issues?utf8=%E2%9C%93&q=is%3Aissue+), 
-> or file [PR](https://github.com/ossrs/srs/pulls) to us.
+请先在[FAQ](https://github.com/ossrs/srs/issues/2716)中搜索，如果没有找到再提交Issue。
 
 Winlin 2015.3
 
