@@ -43,16 +43,16 @@ SRS全面支持[Docker](https://github.com/ossrs/srs-docker)。
 当时尝试过开源商业化方案，提供SRS开源免费版本，BMS是商业化收费版本，但这条路在国内不好走；中国的开源要走出中国特色的道理，
 国外的模式搬过来不一定行得通。
 
-2014.10，启动[SRS2.0][p2.0release]研发，预计6个月左右的研发周期，主要目标是完全了解和掌握st，简化服务器的客户端模型，
-以及其他小功能的完善。比较[大的方向][backlog]在3.0+支持。
+2014.10，启动[SRS2.0](https://github.com/ossrs/srs/wiki/Product#release20)研发，预计6个月左右的研发周期，主要目标是完全了解和掌握st，简化服务器的客户端模型，
+以及其他小功能的完善。比较大的方向在3.0+支持。
 
-2014.10，[SRS1.0][p1.0release]beta发布。从0到1.0，SRS花了1年时间，[17][releases]个里程碑，
-[7][1.0release]个开发版，223个修订版，43700行功能代码，15616行utest代码，1803次提交，[161][issues]个bug和功能，
-解决了[117][1.0release]个，可在[1][1.0release]个平台运行(linux)，支持4种cpu(x86/x64/arm/mips)，[11][1.0release]个核心功能(origin、
+2014.10，[SRS1.0](https://github.com/ossrs/srs/wiki/Product#release10)beta发布。从0到1.0，SRS花了1年时间，17个里程碑，
+[7](https://github.com/ossrs/srs/tree/1.0release)个开发版，223个修订版，43700行功能代码，15616行utest代码，1803次提交，161个bug和功能，
+解决了[117](https://github.com/ossrs/srs/tree/1.0release)个，可在[1](https://github.com/ossrs/srs/tree/1.0release)个平台运行(linux)，支持4种cpu(x86/x64/arm/mips)，[11](https://github.com/ossrs/srs/tree/1.0release)个核心功能(origin、
 [edge](v4_CN_Edge)、 [vhost](v4_CN_RtmpUrlVhost)、 [transcode](v4_CN_FFMPEG)、 [ingest](v4_CN_Ingest)、 [dvr](v4_CN_DVR)、
 [forward](v4_CN_FFMPEG)、 [http-api](v4_CN_HTTPApi)、 [http-callback](v4_CN_HTTPCallback)、 [reload](v4_CN_Reload)、
-[tracable-log](v4_CN_SrsLog))，[35][1.0release]个功能点，[58](v4_CN_Home)篇wiki，SRS的QQ群有245位成员，活跃成员141人，
-[2][authors]位主作者，[12][authors]位贡献者，[14][donations]位捐赠者，至少有蓝汛、VeryCloud、VeryCDN、
+[tracable-log](v4_CN_SrsLog))，[35](https://github.com/ossrs/srs/tree/1.0release)个功能点，[58](v4_CN_Home)篇wiki，SRS的QQ群有245位成员，活跃成员141人，
+2位主作者，12位贡献者，14位捐赠者，至少有蓝汛、VeryCloud、VeryCDN、
 清华电视台在[使用或基于SRS改自己的服务器](v4_CN_Sample)，数百个各种行业的公司在使用SRS主要包含视频监控、移动端、在线教育、
 秀场和KTV、互动视频、电视台、物联网、学生。
 
@@ -81,7 +81,7 @@ SRS是全球TOP1的开源视频服务器，支持直播和WebRTC，可应用于�
 
 开发代号：HuKaiqun（胡开群）。感谢我的初中老师胡开群和高昂老师，教育我热爱自己所做的事情。
 
-[SRS release 1.0][1.0release]，预计研发周期为1年左右。主要的目标是：
+[SRS release 1.0](https://github.com/ossrs/srs/tree/1.0release)，预计研发周期为1年左右。主要的目标是：
 
 - [x] 提供互联网直播的核心业务功能，即RTMP/HLS直播。能对接任意的编码器和播放器，集群支持对接任意的源站服务器。
 - [x] 提供丰富的外围流媒体功能，譬如Forward，Transcode，Ingest，DVR。方便开展多种源站业务。
@@ -90,57 +90,57 @@ SRS是全球TOP1的开源视频服务器，支持直播和WebRTC，可应用于�
 - [x] 在ARM/MIPS等嵌入式CPU设备Linux上运行。另外，提供配套的内网监控和排错，cubieboard/raspberry-pi的嵌入式服务器。
 - [x] 高性能服务器，支持2.7k并发。
 
-[SRS Release 1.0][1.0release]已经在2014.12.5如期发布。
+[SRS Release 1.0](https://github.com/ossrs/srs/tree/1.0release)已经在2014.12.5如期发布。
 
 ## Release2.0
 
 开发代号：ZhouGuowen（周国文）。感谢我的高中老师周国文老师，教我成人自立，为我翻开一个新的篇章。
 
-[SRS release 2.0][2.0release]，预计研发周期为1年左右。主要的目标是：
+[SRS release 2.0](https://github.com/ossrs/srs/tree/2.0release)，预计研发周期为1年左右。主要的目标是：
 
 - [x] 翻译中文wiki为英文。
-- [x] 提升性能，支持10k+播放和4.5k+推流。参考：[#194][bug194]，[#237][bug237]和[#251][bug251]
-- [x] srs-librtmp支持发送h.264和aac裸码流。参考：[#66][bug66]和[#212][bug212]
-- [x] 学习和简化st，只保留linux/arm部分代码。参考：[#182][bug182]
-- [x] srs-librtmp支持windows平台。参考：[bug #213][bug213], 以及[srs-librtmp][librtmp]
-- [x] 简化握手，使用模板方法代替union。参考：[#235][bug235]
-- [x] srs-librtmp支持劫持IO，应用于[srs-bench][load].
-- [x] 支持实时模式，最低支持0.1秒延迟。参考：[#257][bug257]
-- [x] 支持允许和禁止客户端推流或播放。参考：[#211][bug211]
-- [x] DVR支持[自定义文件路径][bug179]和[DVR http callback][bug274].
-- [x] 可商用的内置HTTP服务器，参考GO的http模块。参考：[#277][bug277].
-- [x] RTMP流转封装为HTTP Live flv/aac/mp3/ts流分发。参考：[#293][bug293].
-- [x] 增强的DVR，支持Append/callback，参考：[#179][bug179].
-- [x] 增强的HTTP API，支持stream/vhost查询，参考：[#316][bug316].
-- [x] 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324][bug324].
-- [x] [experimental]支持HDS，参考：[#328][bug328].
-- [x] [experimental]支持Push MPEG-TS over UDP to SRS, 参考：[#250][bug250].
-- [x] [experimental]支持Push RTSP to SRS，参考：[#133][bug133].
-- [x] [experimental]支持远程控制台，链接： [console][console].
+- [x] 提升性能，支持10k+播放和4.5k+推流。参考：[#194](https://github.com/ossrs/srs/issues/194)，[#237](https://github.com/ossrs/srs/issues/237)和[#251](https://github.com/ossrs/srs/issues/251)
+- [x] srs-librtmp支持发送h.264和aac裸码流。参考：[#66](https://github.com/ossrs/srs/issues/66)和[#212](https://github.com/ossrs/srs/issues/212)
+- [x] 学习和简化st，只保留linux/arm部分代码。参考：[#182](https://github.com/ossrs/srs/issues/182)
+- [x] srs-librtmp支持windows平台。参考：[bug #213](https://github.com/ossrs/srs/issues/213), 以及[srs-librtmp](https://github.com/winlinvip/srs.librtmp)
+- [x] 简化握手，使用模板方法代替union。参考：[#235](https://github.com/ossrs/srs/issues/235)
+- [x] srs-librtmp支持劫持IO，应用于[srs-bench](https://github.com/ossrs/srs-bench).
+- [x] 支持实时模式，最低支持0.1秒延迟。参考：[#257](https://github.com/ossrs/srs/issues/257)
+- [x] 支持允许和禁止客户端推流或播放。参考：[#211](https://github.com/ossrs/srs/issues/211)
+- [x] DVR支持[自定义文件路径](https://github.com/ossrs/srs/issues/179)和[DVR http callback](https://github.com/ossrs/srs/issues/274).
+- [x] 可商用的内置HTTP服务器，参考GO的http模块。参考：[#277](https://github.com/ossrs/srs/issues/277).
+- [x] RTMP流转封装为HTTP Live flv/aac/mp3/ts流分发。参考：[#293](https://github.com/ossrs/srs/issues/293).
+- [x] 增强的DVR，支持Append/callback，参考：[#179](https://github.com/ossrs/srs/issues/179).
+- [x] 增强的HTTP API，支持stream/vhost查询，参考：[#316](https://github.com/ossrs/srs/issues/316).
+- [x] 支持HSTRS(HTTP流触发RTMP回源)，支持HTTP-FLV等待，支持边缘回源，参考：[#324](https://github.com/ossrs/srs/issues/324).
+- [x] [experimental]支持HDS，参考：[#328](https://github.com/ossrs/srs/issues/328).
+- [x] [experimental]支持Push MPEG-TS over UDP to SRS, 参考：[#250](https://github.com/ossrs/srs/issues/250).
+- [x] [experimental]支持Push RTSP to SRS，参考：[#133](https://github.com/ossrs/srs/issues/133).
+- [x] [experimental]支持远程控制台，链接： [console](https://github.com/ossrs/srs-console).
 - [x] 其他小功能的完善。
 
-[SRS Release 2.0][2.0release]于2017.3.3正式发布。
+[SRS Release 2.0](https://github.com/ossrs/srs/tree/2.0release)于2017.3.3正式发布。
 
 ## Release3.0
 
 开发代号：OuXuli（欧旭理）。感谢我的大学老师欧旭理老师(欧工)，他创建的中勤在线让我可以在大学学习软件理论时还能实践出真知。
 感谢中勤的同学们，陈哲、刘小婧、盛谢华、易念华、马琰以及中勤的其他同学，希望SRS能带着我们最初的梦想越行越远~
 
-[SRS release 3.0][3.0release]，研发阶段。主要的目标是：
+[SRS release 3.0](https://github.com/ossrs/srs/tree/3.0release)，研发阶段。主要的目标是：
 
-- [x] 支持NGINX-RTMP的EXEC功能。参考：[#367][bug367].
-- [x] 支持NGINX-RTMP的dvr control module功能。参考：[#459][bug459].
-- [x] 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470][bug470], [#319][bug319], [#459][bug459].
-- [x] 支持DVR 为MP4文件。参考: [#738][bug738].
-- [x] 支持截图，HttpCallback和Transcoder两种方式。参考：[#502][bug502].
-- [x] [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299][bug299].
-- [x] 重写错误和日志处理，使用复杂错误，简化日志。参考：[#913][bug913].
-- [x] 重写错误处理的工作流，准确定义异常情况。参考：[#1043][bug1043].
-- [x] 学习英语，重写English WIKI。参考：[#967][bug967].
-- [x] 支持源站集群，负载均衡和热备。参考：[#464][bug464]，[RTMP 302][bug92].
-- [x] 增加UTest，覆盖核心关键逻辑代码。参考：[#1042][bug1042].
+- [x] 支持NGINX-RTMP的EXEC功能。参考：[#367](https://github.com/ossrs/srs/issues/367).
+- [x] 支持NGINX-RTMP的dvr control module功能。参考：[#459](https://github.com/ossrs/srs/issues/459).
+- [x] 支持安全的可读写的HTTP API（HTTP Security Raw Api）。参考：[#470](https://github.com/ossrs/srs/issues/470), [#319](https://github.com/ossrs/srs/issues/319), [#459](https://github.com/ossrs/srs/issues/459).
+- [x] 支持DVR 为MP4文件。参考: [#738](https://github.com/ossrs/srs/issues/738).
+- [x] 支持截图，HttpCallback和Transcoder两种方式。参考：[#502](https://github.com/ossrs/srs/issues/502).
+- [x] 重写错误和日志处理，使用复杂错误，简化日志。参考：[#913](https://github.com/ossrs/srs/issues/913).
+- [x] 重写错误处理的工作流，准确定义异常情况。参考：[#1043](https://github.com/ossrs/srs/issues/1043).
+- [x] 学习英语，重写English WIKI。参考：[#967](https://github.com/ossrs/srs/issues/967).
+- [x] 支持源站集群，负载均衡和热备。参考：[#464](https://github.com/ossrs/srs/issues/464)，[RTMP 302](https://github.com/ossrs/srs/issues/92).
+- [x] 增加UTest，覆盖核心关键逻辑代码。参考：[#1042](https://github.com/ossrs/srs/issues/1042).
+- [x] [experimental]支持MPEG-DASH，可能的未来标准。参考：[#299](https://github.com/ossrs/srs/issues/299).
 
-[SRS Release 3.0][3.0release]预计在2019年年底发布。
+[SRS Release 3.0](https://github.com/ossrs/srs/tree/3.0release)预计在2019年年底发布。
 
 ## Release4.0
 
@@ -148,86 +148,28 @@ SRS是全球TOP1的开源视频服务器，支持直播和WebRTC，可应用于�
 感谢我十几年职业生涯中遇到的Leader，包括大唐的何力和朱晖，微软的舒适，蓝汛的付亮、张玮、Michael、刘岐、苗权和文杰，快手的于冰，观止的杨默涵和雷健，
 LVS的包研，阿里的叔度、致凡、华大、文景、士豪和还剑。感谢一起成长和码代码的同学们。
 
+- [x] 支持WebRTC推流和播放，参考 [#307](https://github.com/ossrs/srs/issues/307)
+- [x] 支持RTMP转RTC，低延迟直播场景，参考 [#307](https://github.com/ossrs/srs/issues/307)
+- [x] 支持RTC转RTMP，会议录制，参考 [#307](https://github.com/ossrs/srs/issues/307)
+- [x] 支持RTC单端口复用，避免开多端口问题，参考 [#307](https://github.com/ossrs/srs/issues/307)
+- [x] 完善HTTP-API，支持WebRTC和HLS，参考[#2578](https://github.com/ossrs/srs/pull/2578), [#2483](https://github.com/ossrs/srs/pull/2483), [#2509](https://github.com/ossrs/srs/pull/2509)
+- [x] 增强HTTPS，支持[HTTPS-FLV](https://github.com/ossrs/srs/issues/1657#issuecomment-722971676), [HTTPS-API](https://github.com/ossrs/srs/issues/1657#issuecomment-722904004), [HTTPS-Callback](https://github.com/ossrs/srs/issues/1657#issuecomment-720889906)
+- [x] 支持Docker和K8S对接，云原生改造，参考 [#1579](https://github.com/ossrs/srs/issues/1579)
+- [x] 支持RTC客户端切网，多网卡切换问题，参考 [#307](https://github.com/ossrs/srs/issues/307)
+- [x] 支持回归测试，RTC自动测试，参考 [srs-bench](https://github.com/ossrs/srs-bench/tree/feature/rtc)
+- [x] [experimental]支持SRT推流，广电广泛支持的新协议。参考：[#1147](https://github.com/ossrs/srs/issues/1147).
+- [x] [feature]支持GB28181推流，摄像头通过国标协议推流。参考：[#1500](https://github.com/ossrs/srs/issues/1500).
+
 预计4.0会在2021年底发布。
 
 ## Release5.0
 
-开发代号：Bee（蜜蜂），代表SRS正式开始开源社区驱动，协作是主要的特点，也不断提示我们做开源项目需要像蜜蜂那样，持续的每天都付出时间，才能做好开源项目。感谢所有三百多位开发者，以及技术委员会的核心开发者，特别感谢[TOC](https://github.com/ossrs/srs/blob/develop/trunk/AUTHORS.md#toc)，大家一起在不断做出自己的贡献。2021年6月，SRS进入[木兰开源社区](https://mulanos.oschina.net/)孵化，感谢导师阿里云陈绪、周明辉教授、腾讯单致豪。
+开发代号：Bee（蜜蜂），代表SRS正式开始开源社区驱动，协作是主要的特点，也不断提示我们做开源项目需要像蜜蜂那样，持续的每天都付出时间，才能做好开源项目。
+感谢所有三百多位开发者，以及技术委员会的核心开发者，特别感谢[TOC](https://github.com/ossrs/srs/blob/develop/trunk/AUTHORS.md#toc)，
+大家一起在不断做出自己的贡献。2021年6月，SRS进入[木兰开源社区](https://mulanos.oschina.net/)孵化，感谢导师阿里云陈绪、周明辉教授、腾讯单致豪。
 
 预计5.0会在2022年底发布。
 
 Beijing, 2014.3<br/>
 Winlin
 
-[bug133]: https://github.com/ossrs/srs/issues/133
-[bug94]: https://github.com/ossrs/srs/issues/94
-[bug90]: https://github.com/ossrs/srs/issues/120
-[bug93]: https://github.com/ossrs/srs/issues/93
-[bug164]: https://github.com/ossrs/srs/issues/164
-[bug163]: https://github.com/ossrs/srs/issues/163
-[bug156]: https://github.com/ossrs/srs/issues/156
-[bug132]: https://github.com/ossrs/srs/issues/132
-[bug131]: https://github.com/ossrs/srs/issues/131
-[bug71]: https://github.com/ossrs/srs/issues/71
-[bug92]: https://github.com/ossrs/srs/issues/92
-[bug106]: https://github.com/ossrs/srs/issues/106
-[bug174]: https://github.com/ossrs/srs/issues/174
-[bug52]: https://github.com/ossrs/srs/issues/52
-[bug83]: https://github.com/ossrs/srs/issues/83
-[bug130]: https://github.com/ossrs/srs/issues/130
-[bug250]: https://github.com/ossrs/srs/issues/250
-[bug324]: https://github.com/ossrs/srs/issues/324
-[bug328]: https://github.com/ossrs/srs/issues/328
-[bug316]: https://github.com/ossrs/srs/issues/316
-[bug179]: https://github.com/ossrs/srs/issues/179
-[bug136]: https://github.com/ossrs/srs/issues/136
-[bug293]: https://github.com/ossrs/srs/issues/293
-[bug194]: https://github.com/ossrs/srs/issues/194
-[bug237]: https://github.com/ossrs/srs/issues/237
-[bug251]: https://github.com/ossrs/srs/issues/251
-[bug66]: https://github.com/ossrs/srs/issues/66
-[bug212]: https://github.com/ossrs/srs/issues/212
-[bug182]: https://github.com/ossrs/srs/issues/182
-[bug213]: https://github.com/ossrs/srs/issues/213
-[bug235]: https://github.com/ossrs/srs/issues/235
-[bug257]: https://github.com/ossrs/srs/issues/257#issuecomment-66773208
-[bug211]: https://github.com/ossrs/srs/issues/211
-[bug179]: https://github.com/ossrs/srs/issues/179
-[bug274]: https://github.com/ossrs/srs/issues/274
-[bug277]: https://github.com/ossrs/srs/issues/277
-[bug367]: https://github.com/ossrs/srs/issues/367
-[bug464]: https://github.com/ossrs/srs/issues/464
-[bug465]: https://github.com/ossrs/srs/issues/465
-[bug299]: https://github.com/ossrs/srs/issues/299
-[bug466]: https://github.com/ossrs/srs/issues/466
-[bug467]: https://github.com/ossrs/srs/issues/467
-[bug468]: https://github.com/ossrs/srs/issues/468
-[bug367]: https://github.com/ossrs/srs/issues/367
-[bug459]: https://github.com/ossrs/srs/issues/459
-[bug470]: https://github.com/ossrs/srs/issues/470
-[bug319]: https://github.com/ossrs/srs/issues/319
-[bug152]: https://github.com/ossrs/srs/issues/152
-[bug738]: https://github.com/ossrs/srs/issues/738
-[bug913]: https://github.com/ossrs/srs/issues/913
-[bug502]: https://github.com/ossrs/srs/issues/502#issuecomment-149428960
-[bug967]: https://github.com/ossrs/srs/issues/967
-[bug288-1]: https://github.com/ossrs/srs/issues/288#issuecomment-326446426
-[bug1043]: https://github.com/ossrs/srs/issues/1043
-[bug1042]: https://github.com/ossrs/srs/issues/1042
-
-[3.0release]: https://github.com/ossrs/srs/tree/develop
-[2.0release]: https://github.com/ossrs/srs/tree/2.0release
-[1.0release]: https://github.com/ossrs/srs/tree/1.0release
-[p2.0release]: https://github.com/ossrs/srs/wiki/Product#release20
-[p1.0release]: https://github.com/ossrs/srs/wiki/Product#release10
-[backlog]: https://github.com/ossrs/srs/wiki/Product#backlog
-[donations]: https://github.com/ossrs/srs/blob/develop/DONATIONS.txt
-[issues]: https://github.com/ossrs/srs/issues
-[releases]: https://github.com/ossrs/srs/releases
-[authors]: https://github.com/ossrs/srs/tree/develop#authors
-[librtmp]: https://github.com/winlinvip/srs.librtmp
-[load]: https://github.com/ossrs/srs-bench
-[console]: http://ossrs.net:1985/console
-
-[blog_go]: http://blog.csdn.net/win_lin/article/details/41379799
-[srs_go]: https://github.com/ossrs/go-oryx
