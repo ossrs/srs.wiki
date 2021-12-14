@@ -154,7 +154,7 @@ LVS的包研，阿里的叔度、致凡、华大、文景、士豪和还剑。�
 - [x] 支持RTC单端口复用，避免开多端口问题，参考 [#307](https://github.com/ossrs/srs/issues/307)
 - [x] 完善HTTP-API，支持WebRTC和HLS，参考[#2578](https://github.com/ossrs/srs/pull/2578), [#2483](https://github.com/ossrs/srs/pull/2483), [#2509](https://github.com/ossrs/srs/pull/2509)
 - [x] 增强HTTPS，支持[HTTPS-FLV](https://github.com/ossrs/srs/issues/1657#issuecomment-722971676), [HTTPS-API](https://github.com/ossrs/srs/issues/1657#issuecomment-722904004), [HTTPS-Callback](https://github.com/ossrs/srs/issues/1657#issuecomment-720889906)
-- [x] 支持Docker和K8S对接，云原生改造，参考 [#1579](https://github.com/ossrs/srs/issues/1579)
+- [x] 支持Docker和K8S对接，云原生改造，参考 [#1579](https://github.com/ossrs/srs/issues/1579), [#1595](https://github.com/ossrs/srs/issues/1595)
 - [x] 支持RTC客户端切网，多网卡切换问题，参考 [#307](https://github.com/ossrs/srs/issues/307)
 - [x] 支持回归测试，RTC自动测试，参考 [srs-bench](https://github.com/ossrs/srs-bench/tree/feature/rtc)
 - [x] [experimental]支持SRT推流，广电广泛支持的新协议。参考：[#1147](https://github.com/ossrs/srs/issues/1147).
