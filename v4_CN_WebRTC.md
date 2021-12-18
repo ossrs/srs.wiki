@@ -63,6 +63,13 @@ vhost rtc.vhost.srs.com {
 * `rtc.twcc`：是否开启TWCC的支持，即拥塞控制的反馈机制，默认on。
 * `rtc.dtls_role`：DTLS角色，active就是DTLS Client(主动发起)，passive是DTLS Server(被动接受)。
 
+There are some config for WebRTC:
+
+* full.conf: Section `rtc_server` and vhost `rtc.vhost.srs.com` is about WebRTC.
+* rtc.conf: WebRTC to WebRTC clients.
+* rtmp2rtc.conf: Covert RTMP to WebRTC.
+* rtc2rtmp.conf: Covert WebRTC to RTMP.
+
 ## Config: Candidate
 
 由于`candidate`特别、特别、特别的重要，大概有1/3的朋友的问题都是这个配置不对。

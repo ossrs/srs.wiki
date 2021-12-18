@@ -8,6 +8,15 @@
 
 https://github.com/ossrs/srs/issues/307
 
+## Config
+
+There are some config for WebRTC:
+
+* full.conf: Section `rtc_server` and vhost `rtc.vhost.srs.com` is about WebRTC.
+* rtc.conf: WebRTC to WebRTC clients.
+* rtmp2rtc.conf: Covert RTMP to WebRTC.
+* rtc2rtmp.conf: Covert WebRTC to RTMP.
+
 ## Config: Candidate
 
 The play will definitely fail if the `CANDIDATE` of config is not correct,
@@ -54,5 +63,36 @@ docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2
 ```
 
 > Note：About the usage of srs-docker, please read [srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage).
+
+## Stream URL
+
+Online demo URL:
+
+* Publish：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_publisher.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
+* Play：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_player.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
+
+## RTMP to RTC
+
+Please use `conf/rtmp2rtc.conf` as config.
+
+## RTC to RTC
+
+Please use `conf/rtc.conf` as config.
+
+## RTC to RTMP
+
+Please use `conf/rtc2rtmp.conf` as config.
+
+## SFU: One to One
+
+Please use `conf/rtc.conf` as config.
+
+## SFU: Video Room
+
+Please use `conf/rtc.conf` as config.
+
+## Room to Live
+
+Please use `conf/rtc.conf` as config.
 
 Winlin 2020.02
