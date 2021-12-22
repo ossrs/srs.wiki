@@ -69,7 +69,7 @@ Run SRS docker, the available images is [here](https://hub.docker.com/r/ossrs/sr
 
 ```bash
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
-    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+    ossrs/srs:4 ./objs/srs -c conf/docker.conf
 ```
 
 If need to enable WebRTC, please set the CANDIDATE and expose UDP/8000 :
@@ -77,7 +77,7 @@ If need to enable WebRTC, please set the CANDIDATE and expose UDP/8000 :
 ```bash
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
     --env CANDIDATE="192.168.1.10" -p 8000:8000/udp \
-    ossrs/srs:4 ./objs/srs -c conf/srs.conf
+    ossrs/srs:4 ./objs/srs -c conf/docker.conf
 ```
 
 > Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)。
