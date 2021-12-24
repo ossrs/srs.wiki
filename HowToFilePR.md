@@ -12,6 +12,7 @@ Thank you for your PR, please follow this guide.
 
 * Never use your `4.0release` or `develop` branch, use `bugfix/xxx` for each PR.
 * Don't close PR when update, only update the branch `bugfix/xxx`, it's simple.
+* Be focus, one PR fixes exactly one bug/feature, without any noise like space or dead codes.
 
 ## File New PR
 
