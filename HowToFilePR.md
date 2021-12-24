@@ -6,6 +6,11 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
+## Rules
+
+* Never use your `4.0release` or `develop` branch, use `bugfix/xxx` for each PR.
+* Don't close PR when update, only need to update the branch `bugfix/xxx`, it's simple.
+
 ## File New PR
 
 **Step 1:** Fork SRS
