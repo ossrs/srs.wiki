@@ -16,7 +16,7 @@ Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
 
 ```
 git clone git@github.com:your-account/srs.git
-git checkout 4.0release
+git checkout -b master origin/master
 ```
 
 > Note: You should setup your git `user.name` and `user.email`.
@@ -32,16 +32,14 @@ git fetch srs
 
 ```
 git fetch --all
-git checkout -b 4.0release origin/4.0release
-git merge srs/4.0release
 ```
 
-> Note: Never commit to your `4.0release` branch, please [Reset](HowToFilePR#git-reset) it if dirty.
+> Note: Never commit to your `4.0release` branch.
 
-**Step 5:** Checkout a new branch for PR
+**Step 5:** Checkout a new branch from srs
 
 ```
-git checkout -b bugfix/bug-summary 4.0release
+git checkout -b bugfix/bug-summary srs/4.0release
 ```
 
 > Note: Please name your branch, by summary of bug, for example `bugfix/rtc-listen-ipv6`
@@ -65,15 +63,3 @@ git push
 ```
 
 > Note: Don't file a new PR, what you need to do is to commit to your branch, the PR will be updated automatically by GitHub.
-
-## Git Reset
-
-Reset your local branch, and sync with `ossrs/srs`:
-
-```
-git fetch --all
-git checkout -b master origin/master
-git branch -D 4.0release
-git checkout -b 4.0release origin/4.0release
-git merge srs/4.0release
-```
