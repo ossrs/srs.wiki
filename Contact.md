@@ -34,5 +34,9 @@ Please read [FAQ](https://github.com/ossrs/srs/issues/2716) first, then file an 
 
 请先在[FAQ](https://github.com/ossrs/srs/issues/2716)中搜索，如果没有找到再提交Issue。
 
+## File PR
+
+Please read [HowToFilePR](HowToFilePR).
+
 Winlin 2015.3
 
