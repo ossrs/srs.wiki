@@ -15,6 +15,8 @@ Thank you for your PR, please follow this guide.
 
 ## File New PR
 
+![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/HowToFilePR.png)
+
 **Step 1:** Fork SRS
 
 Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
