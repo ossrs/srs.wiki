@@ -36,6 +36,8 @@ git checkout -b 4.0release origin/4.0release
 git merge srs/4.0release
 ```
 
+> Note: Never commit to your `4.0release` branch, please [Reset](HowToFilePR#git-reset) it if dirty.
+
 Step 5: Checkout a new branch for PR
 
 ```
