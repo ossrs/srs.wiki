@@ -13,6 +13,7 @@ Thank you for your PR, please follow this guide.
 * Never use your `4.0release` or `develop` branch, use `bugfix/bug-summary` for each PR.
 * Don't close PR when update, only update the branch `bugfix/bug-summary`, simple enough.
 * Be focus, one PR fixes exactly one bug/feature, without any noise like space or dead codes.
+* Please read [Pro Git](https://git-scm.com/book/en/v2), it's a very important and basic skill for open-source developer.
 
 ## File New PR
 
