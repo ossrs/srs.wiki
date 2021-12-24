@@ -15,7 +15,7 @@ Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
 **Step 2:** Clone your repository
 
 ```
-git clone git@github.com:xxxxxx/srs.git
+git clone git@github.com:your-account/srs.git
 git checkout 4.0release
 ```
 
@@ -41,16 +41,18 @@ git merge srs/4.0release
 **Step 5:** Checkout a new branch for PR
 
 ```
-git checkout -b bugfix/yyy 4.0release
+git checkout -b bugfix/bug-summary 4.0release
 ```
+
+> Note: Please name your branch, by summary of bug, for example `bugfix/rtc-listen-ipv6`
 
 **Step 6:** Update and push to your repository
 
 ```
-git push -u origin bugfix/yyy
+git push -u origin bugfix/bug-summary
 ```
 
-**Step 7:** File a PR from your `bugfix/yyy` to SRS `4.0release`
+**Step 7:** File a PR from your `bugfix/bug-summary` to SRS `4.0release`
 
 ## Git Reset
 
