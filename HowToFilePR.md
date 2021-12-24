@@ -54,6 +54,18 @@ git push -u origin bugfix/bug-summary
 
 **Step 7:** File a PR from your `bugfix/bug-summary` to SRS `4.0release`
 
+## Update Your PR
+
+After review, you might need to update your PR:
+
+```
+git checkout bugfix/bug-summary
+git commit -am 'Description for update'
+git push
+```
+
+> Note: Don't file a new PR, what you need to do is to commit to your branch, the PR will be updated automatically by GitHub.
+
 ## Git Reset
 
 Reset your local branch, and sync with `ossrs/srs`:
