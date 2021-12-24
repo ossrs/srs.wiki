@@ -34,8 +34,6 @@ git fetch srs
 git fetch --all
 ```
 
-> Note: Never commit to your `4.0release` branch.
-
 **Step 5:** Checkout a new branch from srs
 
 ```
