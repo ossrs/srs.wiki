@@ -6,6 +6,8 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
+Thank you for your PR, please follow this guide.
+
 ## Rules
 
 * Never use your `4.0release` or `develop` branch, use `bugfix/xxx` for each PR.
