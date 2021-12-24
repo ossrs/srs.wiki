@@ -1,0 +1,63 @@
+**[HOME](Home) > [HowToFilePR](#)**
+
+# HowToFilePR
+
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/HowToFilePR)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+
+## File New PR
+
+Step 1: Fork SRS
+
+Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
+
+Step 2: Clone your repository
+
+```
+git clone git@github.com:xxxxxx/srs.git
+git checkout 4.0release
+```
+
+> Note: You should setup your git `user.name` and `user.email`.
+
+Step 3: Add a remote srs
+
+```
+git remote add srs https://github.com/ossrs/srs.git
+git fetch srs
+```
+
+Step 4: Sync with remote before each PR
+
+```
+git fetch --all
+git checkout -b 4.0release origin/4.0release
+git merge srs/4.0release
+```
+
+Step 5: Checkout a new branch for PR
+
+```
+git checkout -b bugfix/yyy 4.0release
+```
+
+Step 6: Update and push to your repository
+
+```
+git push -u origin bugfix/yyy
+```
+
+Step 7: File a PR from your `bugfix/yyy` to SRS `4.0release`
+
+## Git Reset
+
+Reset your local branch, and sync with `ossrs/srs`:
+
+```
+git fetch --all
+git checkout -b master origin/master
+git branch -D 4.0release
+git checkout -b 4.0release origin/4.0release
+git merge srs/4.0release
+```
