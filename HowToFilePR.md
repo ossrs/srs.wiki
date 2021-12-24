@@ -8,11 +8,11 @@
 
 ## File New PR
 
-Step 1: Fork SRS
+**Step 1:** Fork SRS
 
 Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
 
-Step 2: Clone your repository
+**Step 2:** Clone your repository
 
 ```
 git clone git@github.com:xxxxxx/srs.git
@@ -21,14 +21,14 @@ git checkout 4.0release
 
 > Note: You should setup your git `user.name` and `user.email`.
 
-Step 3: Add a remote srs
+**Step 3:** Add a remote srs
 
 ```
 git remote add srs https://github.com/ossrs/srs.git
 git fetch srs
 ```
 
-Step 4: Sync with remote before each PR
+**Step 4:** Sync with remote before each PR
 
 ```
 git fetch --all
@@ -38,19 +38,19 @@ git merge srs/4.0release
 
 > Note: Never commit to your `4.0release` branch, please [Reset](HowToFilePR#git-reset) it if dirty.
 
-Step 5: Checkout a new branch for PR
+**Step 5:** Checkout a new branch for PR
 
 ```
 git checkout -b bugfix/yyy 4.0release
 ```
 
-Step 6: Update and push to your repository
+**Step 6:** Update and push to your repository
 
 ```
 git push -u origin bugfix/yyy
 ```
 
-Step 7: File a PR from your `bugfix/yyy` to SRS `4.0release`
+**Step 7:** File a PR from your `bugfix/yyy` to SRS `4.0release`
 
 ## Git Reset
 
