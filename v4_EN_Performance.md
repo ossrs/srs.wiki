@@ -124,9 +124,9 @@ Use centos to publish RTMP:
 ```bash
 for((;;)); do \
     ./objs/ffmpeg/bin/ffmpeg \
-        -re -i doc/source.200kbps.768x320.flv \
+        -re -i doc/source.flv \
         -acodec copy -vcodec copy \
-        -f flv -y rtmp://127.0.0.1:1935/live/livestream; \
+        -f flv rtmp://127.0.0.1:1935/live/livestream; \
     sleep 1; 
 done
 ```

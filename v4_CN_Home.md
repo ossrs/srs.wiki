@@ -64,7 +64,7 @@ MB0:trunk $ tail -n 30 -f ./objs/srs.log
 使用 [FFmpeg(点击下载)](https://ffmpeg.org/download.html) 或 [OBS(点击下载)](https://obsproject.com/download) 推流：
 
 ```
-ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestream
+ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 ```
 
 打开下面的页面播放流（若SRS不在本机，请将localhost更换成服务器IP）:

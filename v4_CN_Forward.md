@@ -83,10 +83,8 @@ forward也可以用作搭建小型集群。架构图如下：
 
 ```bash
 for((;;)); do\
-    ./objs/ffmpeg/bin/ffmpeg \
-    -re -i doc/source.200kbps.768x320.flv \
-    -vcodec copy -acodec copy \
-    -f flv -y rtmp://192.168.1.5:1935/live/livestream; \
+    ./objs/ffmpeg/bin/ffmpeg -re -i doc/source.flv \
+        -c copy -f flv rtmp://192.168.1.5:1935/live/livestream; \
 done
 ```
 

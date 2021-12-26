@@ -58,7 +58,7 @@ vhost your_vhost {
             # default: file
             type    file;
             # the url of file/stream.
-            url     ./doc/source.200kbps.768x320.flv;
+            url     ./doc/source.flv;
         }
         # the ffmpeg 
         ffmpeg      ./objs/ffmpeg/bin/ffmpeg;

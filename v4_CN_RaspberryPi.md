@@ -83,9 +83,9 @@ SRS支持arm，在树莓派上成功运行，本文记录了树莓派的性能�
 ```bash
 for((;;)); do \
     ./objs/ffmpeg/bin/ffmpeg \
-        -re -i doc/source.200kbps.768x320.flv \
+        -re -i doc/source.flv \
         -acodec copy -vcodec copy \
-        -f flv -y rtmp://192.168.1.105:1935/live/livestream; \
+        -f flv rtmp://192.168.1.105:1935/live/livestream; \
     sleep 1; 
 done
 ```

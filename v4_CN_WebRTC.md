@@ -199,7 +199,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 
 ```bash
 docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv \
-  -c copy -f flv -y rtmp://localhost/live/livestream
+  -c copy -f flv rtmp://localhost/live/livestream
 ```
 
 可播放的流地址：
@@ -360,7 +360,7 @@ ffmpeg -f flv -i rtmp://192.168.3.6/live/alice -f flv -i rtmp://192.168.3.6/live
      -filter_complex "[1:v]scale=w=96:h=72[ckout];[0:v][ckout]overlay=x=W-w-10:y=H-h-10[out]" -map "[out]" \
      -c:v libx264 -profile:v high -preset medium \
      -filter_complex amix -c:a aac \
-     -f flv -y rtmp://192.168.3.6/live/merge
+     -f flv rtmp://192.168.3.6/live/merge
 ```
 
 输入：

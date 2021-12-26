@@ -131,9 +131,9 @@ tcp        0      0 0.0.0.0:1935                0.0.0.0:*                   LIST
 ```bash
 for((;;)); do \
     ./objs/ffmpeg/bin/ffmpeg \
-        -re -i doc/source.200kbps.768x320.flv \
+        -re -i doc/source.flv \
         -acodec copy -vcodec copy \
-        -f flv -y rtmp://127.0.0.1:1935/live/livestream; \
+        -f flv rtmp://127.0.0.1:1935/live/livestream; \
     sleep 1; 
 done
 ```
@@ -329,7 +329,7 @@ CentOS6 x86_64虚拟机，SRS和nginx-rtmp的数据对比如下：
 
 ## Performance Banchmark 4k
 
-今天做了性能优化，默认演示流（即采集doc/source.200kbps.768x320.flv文件为流）达到4k以上并发没有问题。
+今天做了性能优化，默认演示流（即采集doc/source.flv文件为流）达到4k以上并发没有问题。
 
 ```
 [winlin@dev6 srs]$ ./objs/srs -v

@@ -53,8 +53,7 @@ Run SRS:
 Publish stream:
 
 ```
-ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
-    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1:1935/live/livestream
 ```
 
 Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
@@ -97,8 +96,7 @@ cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
 Publish stream:
 
 ```
-ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
-    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1:1935/live/livestream
 ```
 
 Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost
@@ -139,8 +137,7 @@ cd ~/git/srs/trunk && docker run --rm -it -v `pwd`:/srs -w /srs \
 Publish stream:
 
 ```
-ffmpeg -re -i doc/source.200kbps.768x320.flv -c copy \
-    -f flv -y rtmp://127.0.0.1:1935/live/livestream
+ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1:1935/live/livestream
 ```
 
 Play stream：http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream&server=localhost&port=1935&autostart=true&vhost=localhost

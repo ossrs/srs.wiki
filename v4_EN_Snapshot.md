@@ -37,7 +37,7 @@ vhost __defaultVhost__ {
         enabled on;
         input {
             type file;
-            url ./doc/source.200kbps.768x320.flv;
+            url ./doc/source.flv;
         }
         ffmpeg ./objs/ffmpeg/bin/ffmpeg;
         engine {
@@ -101,7 +101,7 @@ vhost __defaultVhost__ {
         enabled on;
         input {
             type file;
-            url ./doc/source.200kbps.768x320.flv;
+            url ./doc/source.flv;
         }
         ffmpeg ./objs/ffmpeg/bin/ffmpeg;
         engine {

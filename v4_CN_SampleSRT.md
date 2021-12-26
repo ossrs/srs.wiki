@@ -68,8 +68,8 @@ vhost __defaultVhost__ {
 
 ```bash
     for((;;)); do \
-        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
-        -vcodec copy -acodec copy \
+        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
+        -c copy \
         -f mpegts "srt://127.0.0.1:10080?streamid=#!::h=live/livestream,m=publish"; \
         sleep 1; \
     done

@@ -1048,8 +1048,7 @@ EOF
 我们停掉了之前`srs-demo-deploy`推的两个DEMO流，采用手动推流到Edge，方便演示升级时有长连接需要服务的情况：
 
 ```
-ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
-    -f flv rtmp://28.170.32.118/live/livestream
+ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://28.170.32.118/live/livestream
 ```
 
 > Note: 请将上面的EIP换成你自己的，可用命令`kubectl get svc/srs-edge-service`查看你的EIP。
@@ -1446,7 +1445,7 @@ spec:
         - "-c"
         - >
           while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
+            ffmpeg -re -i ./doc/source.flv \
               -c copy -f flv rtmp://srs-origin-service/live/livestream;
             sleep 3;
           done
@@ -1486,7 +1485,7 @@ spec:
         - "-c"
         - >
           while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+            ffmpeg -re -i ./doc/source.flv -c copy \
               -f flv rtmp://srs-edge-service/live/livestream && continue;
             sleep 3;
           done
@@ -1498,7 +1497,7 @@ spec:
         - "-c"
         - >
           while true; do
-            ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy \
+            ffmpeg -re -i ./doc/source.flv -c copy \
               -f flv rtmp://srs-edge-service/live/avatar && continue;
             sleep 3;
           done

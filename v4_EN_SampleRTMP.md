@@ -53,9 +53,9 @@ Use FFMPEG to publish stream:
 
 ```bash
     for((;;)); do \
-        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.200kbps.768x320.flv \
-        -vcodec copy -acodec copy \
-        -f flv -y rtmp://192.168.1.170/live/livestream; \
+        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
+        -c copy \
+        -f flv rtmp://192.168.1.170/live/livestream; \
         sleep 1; \
     done
 ```
