@@ -80,7 +80,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv -y rtmp://localhost/live/livestrea
 
 ## Docker
 
-推荐使用Docker直接启动SRS，可用镜像在 [这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images) :
+推荐使用Docker直接启动SRS，可用镜像在[这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images)和每个[Release](https://github.com/ossrs/srs/releases?q=v4&expanded=true)都会给出来链接:
 
 ```bash
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
