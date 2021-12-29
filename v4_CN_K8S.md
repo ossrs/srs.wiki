@@ -644,7 +644,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             origin_cluster  on;
-            coworkers       srs-origin-0.socs srs-origin-1.socs srs-origin-2.socs;
+            coworkers       srs-origin-0.socs:1985 srs-origin-1.socs:1985 srs-origin-2.socs:1985;
         }
         http_remux {
             enabled     on;
@@ -1728,7 +1728,7 @@ data:
     vhost __defaultVhost__ {
         cluster {
             origin_cluster  on;
-            coworkers       srs-origin-0-socs srs-origin-1-socs srs-origin-2-socs;
+            coworkers       srs-origin-0-socs:1985 srs-origin-1-socs:1985 srs-origin-2-socs:1985;
         }
         http_remux {
             enabled     on;
