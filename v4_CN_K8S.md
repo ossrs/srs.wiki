@@ -3,8 +3,8 @@
 # K8S
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_K8S)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_K8S) 镜像。
 
@@ -57,7 +57,7 @@ kubectl cluster-info
 
 实现该场景的架构图如下所示：
 
-![SRS: Single Origin Server](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-single-origin2.png)
+![SRS: Single Origin Server](https://ossrs.net/wiki/images/ack-srs-single-origin2.png)
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS源站服务器：
 
@@ -136,7 +136,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
-![ACK: SRS Done](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-done.png)
+![ACK: SRS Done](https://ossrs.net/wiki/images/ack-srs-done.png)
 
 ## SRS Shares Volume with Nginx
 
@@ -160,7 +160,7 @@ srs-origin-service   LoadBalancer   172.21.12.131   28.170.32.118
 
 实现该场景的架构图如下所示：
 
-![ACK: SRS Shares Volume with Nginx](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-shares-volume-with-nginx.png)
+![ACK: SRS Shares Volume with Nginx](https://ossrs.net/wiki/images/ack-srs-shares-volume-with-nginx.png)
 
 **Step 1:** 创建一个无状态应用[k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment)，运行SRS和Nginx，HLS写入共享[Volume](https://v1-14.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir)：
 
@@ -305,7 +305,7 @@ Edge Cluster实现了合并回源，对于某一路流，不管有多少客户�
 
 实现该场景的架构图如下所示：
 
-![ACK: SRS Edge Cluster for High Concurrency Streaming](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-edge-cluster-for-high-concurrency-streaming4.png)
+![ACK: SRS Edge Cluster for High Concurrency Streaming](https://ossrs.net/wiki/images/ack-srs-edge-cluster-for-high-concurrency-streaming4.png)
 
 **Step 1:** 创建SRS和Nginx源站应用和服务。
 
@@ -555,7 +555,7 @@ EOF
 
 实现该场景的架构图如下所示：
 
-![ACK: SRS Origin Cluster for a Large Number of Streams](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
+![ACK: SRS Origin Cluster for a Large Number of Streams](https://ossrs.net/wiki/images/ack-srs-origin-cluster-for-a-large-number-of-streams2.png)
 
 **Step 1:** 由于SRS和Nginx不在一个Pod可能也不在一个Node，需要创建依赖的PV(Persistent Volume)持久化卷，可[购买NAS](#ack-create-cluster-pv-nas)例如：
 
@@ -1171,7 +1171,7 @@ Canary是金丝雀发布，指试探性的发布一些版本，没有问题就�
 
 以上面的Edge集群为例，假设目前版本是`v4.0.5`，有三个Edge Pod在运行，通过SLB对外提供服务：
 
-![ACK: SRS Cluster Canary Release Starting Point](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-starting-point.png)
+![ACK: SRS Cluster Canary Release Starting Point](https://ossrs.net/wiki/images/ack-srs-cluster-canary-release-starting-point.png)
 
 ```bash
 cat <<EOF | kubectl apply --record -f -
@@ -1229,7 +1229,7 @@ srs-edge-r5-deploy-6c84cdc77b-wjdtl    1/1     Running   0          3m15s
 
 如果我们要升级到`v4.0.6`，但是只想先升级一台，这台就是金丝雀了。我们可以创建另外一个Deployment，他们的name不一样，但使用同样的Service：
 
-![ACK: SRS Cluster Canary Release with One New Pod](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-one-new-pod.png)
+![ACK: SRS Cluster Canary Release with One New Pod](https://ossrs.net/wiki/images/ack-srs-cluster-canary-release-with-one-new-pod.png)
 
 ```bash
 cat <<EOF | kubectl apply --record -f -
@@ -1300,7 +1300,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 那么接下来，只需要调整新老的Deployment的Replicas，就能调整流量的比例了，比如我们增加新版本比重，只流一台老的：
 
-![ACK: SRS Cluster Canary Release with More New Pods](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-more-new-pods.png)
+![ACK: SRS Cluster Canary Release with More New Pods](https://ossrs.net/wiki/images/ack-srs-cluster-canary-release-with-more-new-pods.png)
 
 ```bash
 kubectl scale --replicas=3 deploy/srs-edge-r6-deploy
@@ -1338,7 +1338,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 最终我们只要把老的Replicas设为0，然后就可以删除老的应用`srs-edge-r5-deploy`了，系统全部变成新的版本了，如下图所示：
 
-![ACK: SRS Cluster Canary Release with All New Pods](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-srs-cluster-canary-release-with-all-new-pods.png)
+![ACK: SRS Cluster Canary Release with All New Pods](https://ossrs.net/wiki/images/ack-srs-cluster-canary-release-with-all-new-pods.png)
 
 亲，爽吗？干净利落，谈笑间，强撸灰飞湮灭啦。
 
@@ -1361,13 +1361,13 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 * 专有网络，名称：`srs-k8s-vpc`，会在这个VPC创建网络资源。
 * 交换机，名称：`srs-k8s-node`，创建的Node(ECS)会在这个交换机的网段中。
 
-![ACK: Create Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-vpc.png)
+![ACK: Create Cluster VPC and Switch](https://ossrs.net/wiki/images/ack-create-vpc.png)
 
 **Step 2:** [可选] 创建管理机器的密钥对[KeyPair](https://ecs-cn-zhangjiakou.console.aliyun.com/#/keyPair/region/cn-zhangjiakou/create?createType=default)。
 
 * 密钥对名称：`srs-k8s-key`，可以设置ssh配置免密码登陆。
 
-![ACK: Create Security Pair](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-security-pair.png)
+![ACK: Create Security Pair](https://ossrs.net/wiki/images/ack-security-pair.png)
 
 <a name="ack-create-cluster-pv-nas"></a>
 
@@ -1379,22 +1379,22 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 * VPC网络：请选择`srs-k8s-vpc`。
 * 交换机：请选择`srs-k8s-node`。
 
-![ACK: Create Cluster PV NAS Storage](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-cluster-pv-nas.png)
+![ACK: Create Cluster PV NAS Storage](https://ossrs.net/wiki/images/ack-create-cluster-pv-nas.png)
 
 **Step 4:** 进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster/create/managed?template=managed-default)控制台，新建K8S托管集群。
 
 * 集群名称：`srs`
 * 地域：`华北3（张家口）`
 
-![ACK: Create Cluster in Zone](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-create-zone.png)
+![ACK: Create Cluster in Zone](https://ossrs.net/wiki/images/ack-create-zone.png)
 
 选择专有网络和Node(ECS)的交换机，也可以点新建创建。
 
-![ACK: Apply Cluster VPC and Switch](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-apply-vpc.png)
+![ACK: Apply Cluster VPC and Switch](https://ossrs.net/wiki/images/ack-apply-vpc.png)
 
 选择Worker实例的类型和规格、创建的台数（默认3台）、镜像、密钥对。把相关组件都选择上，尤其是ApiServer公网访问。
 
-![ACK: Create Cluster Components](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-components.png)
+![ACK: Create Cluster Components](https://ossrs.net/wiki/images/ack-components.png)
 
 > Remark: Worker推荐3台及以上，至少4CPU+8GB内存的ECS配置，太低的配置可能会造成负载太高。
 
@@ -1402,7 +1402,7 @@ while true; do ffmpeg -f flv -i rtmp://r.ossrs.net/live/livestream 2>&1|grep ser
 
 **Step 5:** 使用kubectl管理集群，进入[ACK](https://cs.console.aliyun.com/#/k8s/cluster)，点击集群查看基本信息。
 
-![ACK: Setup Tool kubectl](https://gitee.com/winlinvip/srs-wiki/raw/master/images/ack-kubectl.png)
+![ACK: Setup Tool kubectl](https://ossrs.net/wiki/images/ack-kubectl.png)
 
 配置好kubectl后，执行下面的命令应该是成功的：
 

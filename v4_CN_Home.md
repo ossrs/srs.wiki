@@ -1,8 +1,8 @@
 **[HOME](Home) > [CN](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_Home)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_Home) 镜像。
 
@@ -12,7 +12,7 @@
 
 SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FLV/SRT/GB28181。
 
-[![SRS Overview](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview-4.0.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview-4.0.png)
+[![SRS Overview](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)
 
 > Note: 高清大图请参考[这里](https://www.processon.com/view/link/619f29791efad425fd699fd2)
 
@@ -104,7 +104,7 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
 
 SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场景。下图是SRS的概览大地图，先有个大概印象：
 
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
+[![](https://ossrs.net/wiki/images/srs-arch4-1.png)](https://ossrs.net/wiki/images/srs-arch4-1.png)
 
 > Note: 高清图请看 https://www.processon.com/view/link/619f25c37d9c083e98adb37e
 

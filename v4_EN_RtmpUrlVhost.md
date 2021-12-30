@@ -3,8 +3,8 @@
 # RTMP URL/Vhost
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_RtmpUrlVhost)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 The url of RTMP is simple, and the vhost is not a new concept, although it's easy to confuse for the fresh.
 What is vhost? What is app? Why FMLE should input the app and stream?
@@ -12,7 +12,7 @@ What is vhost? What is app? Why FMLE should input the app and stream?
 Vhost(Virtual Host) is used to seperate customers or businesses.
 Let's take a look at the typical use scenaio of vhost.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-vhost-0.png)
+![](https://ossrs.net/wiki/images/srs-vhost-0.png)
 
 The benifit of RTMP and HLS, see: [HLS](v4_EN_DeliveryHLS)
 

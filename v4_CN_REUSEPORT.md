@@ -1,8 +1,8 @@
 **[HOME](Home) > [CN](v4_CN_Home) > [REUSE PORT](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_REUSEPORT)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_REUSEPORT) 镜像。
 
@@ -10,7 +10,7 @@ SRS2的性能有大幅的提升，参考[SRS2性能](https://github.com/ossrs/sr
 解决了源站的性能瓶颈，参考[OriginCluster](v4_CN_SampleOriginCluster)；对于边缘服务器，我们提供了TCP代理方案，
 参考[go-oryx](https://github.com/ossrs/go-oryx)；对于边缘服务器，我们还可以支持SO_REUSEPORT，可以在服务器上启动多个Edge进程。
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-reuseport-0.png)
+![](https://ossrs.net/wiki/images/srs-reuseport-0.png)
 
 > 注意：SO_REUSEPORT功能需要Linux Kernel 3.9+，所以如果使用CentOS6你可能需要升级你的内核，推荐使用CentOS7。
 

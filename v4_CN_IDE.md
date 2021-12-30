@@ -3,8 +3,8 @@
 # IDE
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_IDE)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_IDE) 镜像。
 
@@ -20,10 +20,10 @@ IDE操作步骤：
 
 1. 先下载和安装[CLion](http://www.jetbrains.com/clion/)
 1. 运行CLion，打开SRS的目录，打开文件 `trunk/ide/srs_clion/CMakeLists.txt`
-1. 选择右上角`Load CMake project`，就开始编译SRS的依赖，对应的是 `./configure` 命令，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-001.png) ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-003.png)
-1. 点右上角编译、启动或调试SRS，就可以启动调试，对应的是 `make && ./objs/srs -c conf/clion.conf` ，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-004.png)
+1. 选择右上角`Load CMake project`，就开始编译SRS的依赖，对应的是 `./configure` 命令，参考： ![](https://ossrs.net/wiki/images/clion-001.png) ![](https://ossrs.net/wiki/images/clion-003.png)
+1. 点右上角编译、启动或调试SRS，就可以启动调试，对应的是 `make && ./objs/srs -c conf/clion.conf` ，参考： ![](https://ossrs.net/wiki/images/clion-004.png)
 
-若执行失败，也可以右键`CMakeLists.txt`，选择`Reload CMake project`重试，参考： ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-002.png)
+若执行失败，也可以右键`CMakeLists.txt`，选择`Reload CMake project`重试，参考： ![](https://ossrs.net/wiki/images/clion-002.png)
 
 也可以直接执行命令：
 
@@ -35,7 +35,7 @@ make
 
 在IDE调试SRS，对新同学是非常友好的，各种信息扑面而来，有种信心大增的错觉：
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/clion-005.png)
+![](https://ossrs.net/wiki/images/clion-005.png)
 
 Clion的主要亮点：
 

@@ -3,12 +3,12 @@
 # Edge Server
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_Edge)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 SRS edge dedicates to support huge players for a small set of streams.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-edge-0.png)
+![](https://ossrs.net/wiki/images/srs-edge-0.png)
 
 Note: The edge server need to serve many clients, the SRS performance is ok.
 

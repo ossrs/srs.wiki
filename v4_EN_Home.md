@@ -1,8 +1,8 @@
 **[HOME](Home) > [EN](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_Home)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Remark: SRS4 is developing and not stable.
 
@@ -10,7 +10,7 @@
 
 SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC/HLS/HTTP-FLV/SRT.
 
-[![SRS Overview](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview-4.0.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/SRS-Overview-4.0.png)
+[![SRS Overview](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)
 
 > Note: See https://www.processon.com/view/link/619f29791efad425fd699fd2
 
@@ -99,7 +99,7 @@ for example, [RTMP Cluster](v4_EN_SampleRTMPCluster)、
 There're lots of [Applications](v4_EN_Sample)
 in both CDN and origin servers.
 
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch4-1.png)
+[![](https://ossrs.net/wiki/images/srs-arch4-1.png)](https://ossrs.net/wiki/images/srs-arch4-1.png)
 
 > Note: Please read https://www.processon.com/view/link/619f25c37d9c083e98adb37e for details.
 

@@ -3,15 +3,15 @@
 # OriginCluster
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_OriginCluster)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 ## Design
 
 About the design of Origin Cluster, please read the [Issue#464](https://github.com/ossrs/srs/issues/464#issuecomment-306082751).
 SRS Origin Cluster is designed for large amount of streams.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-origin-0.png)
+![](https://ossrs.net/wiki/images/srs-origin-0.png)
 
 > Remark: Origin cluster only supports RTMP, use Edge to transmux RTMP to FLV.
 

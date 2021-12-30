@@ -3,8 +3,8 @@
 # URL Specification
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_RtmpUrlVhost)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_RtmpUrlVhost) 镜像。
 
@@ -13,7 +13,7 @@ RTMP的url其实很简单，vhost其实也没有什么新的概念，但是对�
 
 Vhost(Virtual Host)就是虚拟域，用来隔离客户或业务。如下图所示：
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-vhost-0.png)
+![](https://ossrs.net/wiki/images/srs-vhost-0.png)
 
 RTMP和HLS的优势参考：[HLS](v4_CN_DeliveryHLS)
 
