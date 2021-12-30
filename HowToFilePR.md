@@ -19,7 +19,7 @@ Thank you for your PR, please follow this guide.
 
 The workflow to patch `4.0release` or any other branches:
 
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/HowToFilePR.png)](https://www.processon.com/diagraming/61c5211a1efad45a2b41e740)
+[![Workflow](https://gitee.com/winlinvip/srs-wiki/raw/master/images/HowToFilePR.png)](https://www.processon.com/diagraming/61c5211a1efad45a2b41e740)
 
 **Step 1:** Fork SRS
 
