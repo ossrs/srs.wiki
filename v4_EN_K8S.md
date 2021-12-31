@@ -34,7 +34,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 
 ## Quick Start
 
-Assumes you have access to a k8s cluster, you can easily create one in [Aliyun](#create-k8s-in-ack), say the following command should succeed:
+Assumes you have access to a k8s cluster:
 
 ```bash
 kubectl cluster-info
@@ -101,23 +101,6 @@ spec:
     targetPort: 8080
 EOF
 ```
-
-Here we create SLB and EIP automatically, you can also buy from [AlibabaCloud](https://www.alibabacloud.com) to provide service, for example:
-
-* [SLB](https://www.alibabacloud.com/product/server-load-balancer) ID: `lb-2xxyfvpao868wzfvcmx7b`
-* [EIP](https://www.alibabacloud.com/product/eip): `28.170.32.118`
-
-Then you can use your intranet SLB:
-
-```
-metadata:
-  annotations:
-    service.beta.kubernetes.io/alicloud-loadbalancer-address-type: intranet
-    service.beta.kubernetes.io/alicloud-loadbalancer-force-override-listeners: "true"
-    service.beta.kubernetes.io/alicloud-loadbalancer-id: lb-2xxyfvpao868wzfvcmx7b
-```
-
-> Remark: The SLB should be in the same VPC with your K8S cluster.
 
 **Step 3:** Done, you could get the EIP and play with SRS now.
 
