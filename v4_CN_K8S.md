@@ -19,6 +19,7 @@
 
 本文介绍了，在不同的业务场景下，如何使用[ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes)构建SRS集群。
 
+1. [Deploy to Cloud Platforms](#deploy-to-cloud-platforms): 直接部署GitHub项目到云平台K8s。
 1. [Quick Start](#quick-start): 快速入门，在ACK中部署单SRS源站服务。
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS能分发简单的HTTP，也能和Nginx配合工作提供更强大的HTTP能力，比如：SRS分发RTMP/HTTP-FLV等流协议，Nginx分发HLS。
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-for-high-concurrency-streaming): SRS边缘集群，支持高并发流媒体播放，减轻源站压力，分离源站关键业务，在SLB下自动扩容和更新。
@@ -35,6 +36,12 @@
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): 除了以StatefulSet有状态应用方式部署Origin Cluster，我们还可以选择Deployment无状态应用方式。
     1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): 资源的申请和限制，以及如何调度和限制如何生效。
     1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS侦听ConfigMap的变更，并支持自动reload。
+
+## Deploy to Cloud Platforms
+
+SRS提供了一系列的模版项目，可以快速部署到云平台K8s：
+
+* [ACK(阿里云K8s)](https://github.com/ossrs/srs-ack-template)
 
 ## Quick Start
 
