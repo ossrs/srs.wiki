@@ -334,55 +334,7 @@ curl -v -X DELETE http://192.168.1.170:1985/api/v1/clients/426 && echo ""
 
 ## Persistence Config
 
-HTTP RAW API will reload and persistence config to file.
-
-1. To reformat config without comments.
-2. To support HTTP RAW API, please read [HTTP RAW API][HttpRawAPI].
-
-> Remark: Signal `SIGUSR1` used for Log Rotate, not for persistence config anymore.
-
-The config persistence file maybe:
-
-```
-listen 1935;
-max_connections 1000;
-daemon off;
-srs_log_tank console;
-pithy_print_ms 1000;
-http_api {
-    enabled on;
-    listen 1985;
-}
-http_server {
-    enabled on;
-    listen 8080;
-}
-stream_caster {
-    enabled off;
-    caster flv;
-    output rtmp://127.0.0.1/[app]/[stream];
-    listen 8936;
-}
-vhost __defaultVhost__ {
-    ingest livestream {
-        enabled on;
-        input {
-            type file;
-            url doc/source.flv;
-        }
-        ffmpeg ./objs/ffmpeg/bin/ffmpeg;
-        engine {
-            enabled off;
-            output rtmp://127.0.0.1:[port]/live?vhost=[vhost]/livestream;
-        }
-    }
-    http_remux {
-        enabled off;
-        mount [vhost]/[app]/[stream].flv;
-        hstrs on;
-    }
-}
-```
+This feature is disabled by SRS 4.0.
 
 ## HTTP RAW API
 
