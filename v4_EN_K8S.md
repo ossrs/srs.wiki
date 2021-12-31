@@ -18,6 +18,7 @@ Why should you use [k8s](https://docs.kubernetes.io/docs/concepts/overview/what-
 
 This tutorial highlights how to build SRS cluster for a variety of scenarios in [ACK(AlibabaCloud Container Service for Kubernetes)](https://www.alibabacloud.com/product/kubernetes).
 
+1. [Deploy to Cloud Platforms](#deploy-to-cloud-platforms): Clone template project and use actions to deploy.
 1. [Quick Start](#quick-start): Deployment a SRS origin server in ACK.
 1. [SRS Shares Volume with Nginx](#srs-shares-volume-with-nginx): SRS is able to deliver simple HTTP content, or work with Nginx, SRS delivers RTMP/HTTP-FLV and write HLS to a share volume, then Nginx reads and delivers HLS.
 1. [SRS Edge Cluster for High Concurrency Streaming](#srs-edge-cluster-with-slb): SRS edge cluster, which is configured and updated automatically, to provide services for huge players.
@@ -31,6 +32,12 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
     1. [Build SRS Origin Cluster as Deployment](#build-srs-origin-cluster-as-deployment): Rather than StatefulSet, we can also use deployment to build Origin Cluster.
     1. [Managing Compute Resources for Containers](#managing-compute-resources-for-containers): Resource requests and limits, and how pods requests are scheduled and limits are run.
     1. [Auto Reload by Inotify](#auto-reload-by-inotify): SRS supports auto reload by inotify watching ConfigMap changes.
+
+## Deploy to Cloud Platforms
+
+SRS provides a set of template repository for fast deploy:
+
+* [ACK(Alibaba Cloud Container Service for Kubernetes)](https://github.com/ossrs/srs-ack-template)
 
 ## Quick Start
 
