@@ -377,6 +377,10 @@ The supported HTTP RAW APi of SRS is:
 | curl | `curl http://127.0.0.1:1985/api/v1/raw?rpc=reload` |
 | params | No params |
 
+### Other RAW APIs
+
+Other RAW APIs are disabled by SRS 4.0.
+
 Winlin 2015.8
 
 [HttpRawAPI]: https://github.com/ossrs/srs/issues/319
