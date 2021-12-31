@@ -357,55 +357,7 @@ curl -v -X DELETE http://192.168.1.170:1985/api/v1/clients/426 && echo ""
 
 ## Persistence Config
 
-调用SRS的RAW API时，会自动Reload，并将当前系统的配置写入配置文件。
-
-1. 去掉注释，没有用的配置，格式化配置。
-2. 支持HTTP API写入配置，通过HTTP API改变配置后写入然后Reload，参考：[HTTP RAW API][HttpRawAPI].
-
-> 注意：信号`SIGUSR1`用于Log Rotate，不再用于Persistence Config。调用RAW API（涉及到修改配置的API）后，会写入配置文件和Reload，SRS没有单独提供一个API写入配置和Reload（这个没有意义不是么？）。
-
-写出来的配置文件可能是：
-
-```
-listen 1935;
-max_connections 1000;
-daemon off;
-srs_log_tank console;
-pithy_print_ms 1000;
-http_api {
-    enabled on;
-    listen 1985;
-}
-http_server {
-    enabled on;
-    listen 8080;
-}
-stream_caster {
-    enabled off;
-    caster flv;
-    output rtmp://127.0.0.1/[app]/[stream];
-    listen 8936;
-}
-vhost __defaultVhost__ {
-    ingest livestream {
-        enabled on;
-        input {
-            type file;
-            url doc/source.flv;
-        }
-        ffmpeg ./objs/ffmpeg/bin/ffmpeg;
-        engine {
-            enabled off;
-            output rtmp://127.0.0.1:[port]/live?vhost=[vhost]/livestream;
-        }
-    }
-    http_remux {
-        enabled off;
-        mount [vhost]/[app]/[stream].flv;
-        hstrs on;
-    }
-}
-```
+保存日志文件的功能，已经在4.0禁用了。
 
 ## HTTP RAW API
 
@@ -448,6 +400,10 @@ SRS支持的HTTP RAW API包括：
 | curl | `curl http://127.0.0.1:1985/api/v1/raw?rpc=reload` |
 | config | `allow_reload on;`|
 | params | 无参数 |
+
+### Other RAW APIs
+
+其他RAW API已经在4.0中删除了。
 
 Winlin 2015.8
 
