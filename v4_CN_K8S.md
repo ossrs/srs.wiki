@@ -41,6 +41,7 @@
 
 SRS提供了一系列的模版项目，可以快速部署到云平台K8s：
 
+* [TKE(腾讯云K8s)](https://github.com/ossrs/srs-tke-template)
 * [ACK(阿里云K8s)](https://github.com/ossrs/srs-ack-template)
 
 ## Quick Start
