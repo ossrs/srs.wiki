@@ -37,6 +37,7 @@ This tutorial highlights how to build SRS cluster for a variety of scenarios in 
 
 SRS provides a set of template repository for fast deploy:
 
+* [General K8s](https://github.com/ossrs/srs-k8s-template)
 * [TKE(Tencent Kubernetes Engine)](https://github.com/ossrs/srs-tke-template)
 * [ACK(Alibaba Cloud Container Service for Kubernetes)](https://github.com/ossrs/srs-ack-template)
 * [EKS(Amazon Elastic Kubernetes Service)](https://github.com/ossrs/srs-eks-template)
