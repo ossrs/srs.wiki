@@ -39,6 +39,7 @@ SRS provides a set of template repository for fast deploy:
 
 * [TKE(Tencent Kubernetes Engine)](https://github.com/ossrs/srs-tke-template)
 * [ACK(Alibaba Cloud Container Service for Kubernetes)](https://github.com/ossrs/srs-ack-template)
+* [EKS(Amazon Elastic Kubernetes Service)](https://github.com/ossrs/srs-eks-template)
 * [AKS(Azure Kubernetes Service)](https://github.com/ossrs/srs-aks-template)
 
 ## Quick Start
