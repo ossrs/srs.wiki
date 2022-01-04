@@ -85,7 +85,7 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
     ossrs/srs:4 ./objs/srs -c conf/docker.conf
 ```
 
-> Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)。
+> Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)
 
 > Note: If convert RTMP to WebRTC, please use [rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152)
 
