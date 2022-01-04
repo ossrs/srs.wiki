@@ -75,7 +75,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 * H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
 * H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
 
-注意如果需要播放WebRTC流，必须使用配置文件[rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152):
+注意如果RTMP转WebRTC流播放，必须使用配置文件[rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152):
 
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
@@ -102,6 +102,8 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
 ```
 
 > Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+
+> Note: 注意如果RTMP转WebRTC流播放，必须使用配置文件[rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152)
 
 请继续阅读下面的内容，了解更多SRS的信息。
 
