@@ -22,6 +22,8 @@ Get SRS source, recommend [CentOS7](v4_EN_Build):
 git clone -b 4.0release https://gitee.com/ossrs/srs.git
 ```
 
+> Note: Recommend **[docker](v4_EN_Home#docker)**, or **[K8s](v4_EN_Home#k8s)**
+
 Build SRS in `srs/trunk`:
 
 ```
