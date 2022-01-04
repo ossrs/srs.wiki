@@ -109,6 +109,14 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
 
 推荐使用K8s部署SRS，参考[Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms)，视频教程[Bilibili: SRS-027-用K8s零命令行部署SRS](https://www.bilibili.com/video/BV1g44y1j7Vz/)
 
+SRS提供了一系列的模版项目，可以快速部署到云平台K8s：
+
+* [通用K8s](https://github.com/ossrs/srs-k8s-template)
+* [TKE(腾讯云K8s)](https://github.com/ossrs/srs-tke-template)
+* [ACK(阿里云K8s)](https://github.com/ossrs/srs-ack-template)
+* [EKS(亚马逊AWS K8s)](https://github.com/ossrs/srs-eks-template)
+* [AKS(微软Azure K8s)](https://github.com/ossrs/srs-aks-template)
+
 ## Effective SRS
 
 SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场景。下图是SRS的概览大地图，先有个大概印象：
