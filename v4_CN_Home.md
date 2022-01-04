@@ -21,7 +21,7 @@ SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FL
 
 ## Getting Started
 
-下载源码，推荐用[CentOS7](v4_CN_Build)系统：
+下载源码，推荐用CentOS7系统：
 
 ```
 git clone -b 4.0release https://gitee.com/ossrs/srs.git
@@ -72,6 +72,9 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 * RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
 * H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
 * H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+
+注意如果需要播放WebRTC流，必须使用配置文件[rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152):
+
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
 > Note: 若需要开启WebRTC能力，请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
@@ -99,6 +102,10 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
 > Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 请继续阅读下面的内容，了解更多SRS的信息。
+
+## K8s
+
+推荐使用K8s部署SRS，参考[Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms)，视频教程[Bilibili: SRS-027-用K8s零命令行部署SRS](https://www.bilibili.com/video/BV1g44y1j7Vz/)
 
 ## Effective SRS
 

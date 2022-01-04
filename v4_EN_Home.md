@@ -57,6 +57,9 @@ Play stream by:
 * RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
 * H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
 * H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+
+Note that if convert RTMP to WebRTC, please use [rtmp2rtc.conf](https://github.com/ossrs/srs/issues/2728#issuecomment-964686152):
+
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
 > Note: Please set CANDIDATE if need to enable WebRTC, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)。
@@ -83,6 +86,10 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
 > Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)。
 
 Please read more information about SRS.
+
+## K8s
+
+Highly recommend that you [Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms).
 
 ## Effective SRS
 
