@@ -117,6 +117,8 @@ SRS提供了一系列的模版项目，可以快速部署到云平台K8s：
 * [EKS(亚马逊AWS K8s)](https://github.com/ossrs/srs-eks-template)
 * [AKS(微软Azure K8s)](https://github.com/ossrs/srs-aks-template)
 
+请继续阅读下面的内容，了解更多SRS的信息。
+
 ## Effective SRS
 
 SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场景。下图是SRS的概览大地图，先有个大概印象：
