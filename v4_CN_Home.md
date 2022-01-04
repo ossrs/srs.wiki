@@ -27,7 +27,7 @@ SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FL
 git clone -b 4.0release https://gitee.com/ossrs/srs.git
 ```
 
-> Note: 推荐使用 **[docker](v4_CN_Home#docker)**, 或者 **[K8s](v4_CN_Home#k8s)**
+> Note: 推荐直接运行SRS，可以使用 **[docker](v4_CN_Home#docker)**, 或者 **[K8s](v4_CN_Home#k8s)**
 
 编译，注意需要切换到`srs/trunk`目录：
 
