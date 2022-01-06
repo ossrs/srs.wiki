@@ -13,13 +13,13 @@
 
 关注微信公众号(srs-server)，点菜单栏的`微信群`：
 
-![](https://ossrs.net/images/srs-server.jpg)
+![](https://ossrs.net/images/srs-server-alpha3.jpg)
 
 ## Wechat Live Room
 
 咨询和讨论请来扫码关注视频号，来直播间交流，每周六晚上20点。
 
-![wx_video_no_border_small](https://user-images.githubusercontent.com/2777660/141032221-a062aa6c-fbeb-4826-a90b-8caf83a50904.png)
+![](https://ossrs.net/images/wx_video3.jpg)
 
 请扫码关注视频号，并预约直播答疑，在直播间提问，任何问题都可以问，有问必答，
 
