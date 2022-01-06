@@ -6,6 +6,16 @@
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
+如何联系我们。
+
+## Wechat Live Room
+
+咨询和讨论请来扫码关注视频号，来直播间交流，每周六晚上20点。
+
+![](https://ossrs.net/images/wx_video3.jpg)
+
+请扫码关注视频号，并预约直播答疑，在直播间提问，任何问题都可以问，有问必答。
+
 <a name="weixin"/>
 <a name="dingtalk"/>
 
@@ -14,14 +24,6 @@
 关注微信公众号(srs-server)，点菜单栏的`微信群`：
 
 ![](https://ossrs.net/images/srs-server-alpha3.jpg)
-
-## Wechat Live Room
-
-咨询和讨论请来扫码关注视频号，来直播间交流，每周六晚上20点。
-
-![](https://ossrs.net/images/wx_video3.jpg)
-
-请扫码关注视频号，并预约直播答疑，在直播间提问，任何问题都可以问，有问必答，
 
 ## Global
 
