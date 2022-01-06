@@ -15,6 +15,14 @@
 
 ![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha3.jpg)
 
+## Wechat Live Room
+
+咨询和讨论请来扫码关注视频号，来直播间交流，每周六晚上20点。
+
+![wx_video_no_border_small](https://user-images.githubusercontent.com/2777660/141032221-a062aa6c-fbeb-4826-a90b-8caf83a50904.png)
+
+请扫码关注视频号，并预约直播答疑，在直播间提问，任何问题都可以问，有问必答，
+
 ## Global
 
 For global developers:
