@@ -54,6 +54,8 @@ vhost __defaultVhost__ {
 
 > Remark: Please use your HTTPS key and cert file.
 
+> Note: To enable the HTTPS API, please read [HTTPS API](v4_EN_HTTPApi#https-api)
+
 @remark For more information about config, read [following detail config](v4_EN_DeliveryHttpStream#http-live-stream-config).
 
 ## HTTP TS Live Stream

@@ -56,6 +56,8 @@ vhost __defaultVhost__ {
 
 > Remark: 请使用你的证书文件，代替上面配置中的key和cert。
 
+> Note: 若需要开启HTTPS API，请参考[HTTPS API](v4_CN_HTTPApi#https-api)
+
 配置项的详细信息参考下面的[配置章节](v4_CN_DeliveryHttpStream#http-live-stream-config)的说明。
 
 ## HTTP TS Live Stream
