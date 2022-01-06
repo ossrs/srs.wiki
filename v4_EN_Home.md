@@ -90,6 +90,15 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 \
     ossrs/srs:4 ./objs/srs -c conf/docker.conf
 ```
 
+For HTTPS, please map the HTTPS ports, and use configs like `conf/https.*`, for example, `conf/https.docker.conf`:
+
+```bash
+CANDIDATE="192.168.1.10"
+docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:8088 \
+    --env CANDIDATE=$CANDIDATE -p 8000:8000/udp \
+    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 ./objs/srs -c conf/https.docker.conf
+```
+
 > Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)
 
 > Note: If convert RTMP to WebRTC, please use [`rtmp2rtc.conf`](https://github.com/ossrs/srs/issues/2728#rtmp2rtc-en-guide)
