@@ -3,8 +3,8 @@
 # DRM
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v1_CN_DRM)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 DRM重要的功能就是防盗链，只有允许的用户，才能访问服务器的流。有多种DRM的方式：
 * refer防盗链：检查用户从哪个网站过来的。譬如不是从公司的页面过来的人都不让看。

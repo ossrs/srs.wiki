@@ -3,8 +3,8 @@
 # Video Tutorial
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/VideoTutorial)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 如果你是在微信公众号看到的这篇文章，请点文末尾"阅读原文"，跳转到Wiki阅读，会更新更快，链接可以直接点击。
 

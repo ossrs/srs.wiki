@@ -3,8 +3,8 @@
 # Contact
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/Contact)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 如何联系我们。
 
@@ -31,7 +31,7 @@ For global developers:
 
 * [![](https://badgen.net/discord/members/yZ4BnPmHAd)](https://discord.gg/yZ4BnPmHAd)
 * [![](https://badgen.net/twitter/follow/winlinvip)](https://twitter.com/winlinvip)
-* [![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-facebook.svg)](https://www.facebook.com/winlinvip)
+* [![](https://ossrs.net/wiki/images/srs-facebook.svg)](https://www.facebook.com/winlinvip)
 * [![](https://img.shields.io/youtube/channel/views/UCP6ZblCL_fIJoEyUzZxC1ng?style=social)](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
 * [alternativeto.net](https://alternativeto.net/software/srs/about/)
 * [medium.com](https://medium.com/@winlinvip)

@@ -5,7 +5,7 @@
 本文主要发布于[简书](https://www.jianshu.com/p/afbafc1c6ff9)，欢迎来简书阅读本文。完整的Markdown也在[github](https://github.com/ossrs/srs/wiki/GoDevGuide)。
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/go-guide)
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/go-guide.png)
+![image.png](https://ossrs.net/wiki/images/go-guide.png)
 
 原图链接地址：[https://www.processon.com/view/link/5df22829e4b010171a411e7d#map](https://www.processon.com/view/link/5df22829e4b010171a411e7d#map)
 
@@ -127,7 +127,7 @@ Go是面向软件工程的语言，Go在工程上的思考可以读[Go at Google
 
 [GITHUT](https://madnight.github.io/githut)上显示Go的项目和PR一直在上升，如下图所示。
 
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/githut001.png)
+![image.png](https://ossrs.net/wiki/images/githut001.png)
 
 [2014](https://redmonk.com/dberkholz/2014/03/18/go-the-emerging-language-of-cloud-infrastructure/)云计算行业中使用Go的有：[Docker](https://github.com/docker), [Kubernetes](https://github.com/kubernetes/kubernetes), Packer, Serf, InfluxDB, Cloud Foundry’s gorouter and CLI, CoreOS’s etcd and fleet, [Vitess, YouTube’s tooling for MySQL scaling](http://vitess.io/), Canonical’s Juju (rewritten in Go), Mozilla’s Heka, A Go interface to OpenStack Swift, Heroku’s Force.com and hk CLIs, Apcera’s NATS and gnatsd。
 
@@ -1787,7 +1787,7 @@ Embeding只是将内嵌的数据和函数自动全部代理了一遍而已，本
 
 由于大部分时候软件开发是要靠经验的，特别是国内填鸭式教育培养了对于数学的莫名的仇恨（“莫名”主要是早就把该忘的不该忘记的都忘记了），所以在代码中强调数学，会激发起大家心中一种特别的鄙视和怀疑，而这种鄙视和怀疑应该是以葱白和畏惧为基础——大部分时候在代码中吹数学都会被认为是装逼。而Orthogonal(正交性)则不择不扣的是个数学术语，是线性代数(就是矩阵那个玩意儿)中用来描述两个向量相关性的，在平面中就是两个线条的垂直。比如下图：
 
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/go-api-orthogonal.png)
+![image.png](https://ossrs.net/wiki/images/go-api-orthogonal.png)
 
 > Vectors A and B are orthogonal to each other.
 
@@ -2334,7 +2334,7 @@ func main() {
 
 我翻译了ST(StateThreads)总结的并发处理模型[高性能、高并发、高扩展性和可读性的网络服务器架构：State Threads for Internet Applications](https://blog.csdn.net/win_lin/article/details/8242653)，这篇文章也是理解Go并发处理的关键，本质上ST就是C语言的协程库（腾讯微信也开源过一个[libco](https://github.com/tencent/libco)协程库），而goroutine是Go语言级别的实现，本质上他们解决的领域问题是一样的，当然goroutine会更广泛一些，ST只是一个网络库。我们一起看看并发的本质目标，一起看图说话吧，先从并发相关的[性能和伸缩性问题](https://blog.csdn.net/win_lin/article/details/8242653#t5)说起：
 
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs001.png)
+![image.png](https://ossrs.net/wiki/images/srs001.png)
 
 * 横轴是客户端的数目，纵轴是吞吐率也就是正常提供服务需要能吐出的数据，比如`1000`个客户端在观看`500Kbps`码率的视频时，意味着每个客户端每秒需要500Kb的数据，那么服务器需要每秒吐出`500*1000Kb=500Mb`的数据才能正常提供服务，如果服务器因为性能问题CPU跑满了都无法达到500Mbps的吞吐率，客户端必定就会开始卡顿。
 * 图中黑色的线是客户端要求的最低吞吐率，假设每个客户端都是一样的，那么黑色的线就是一条斜率固定的直线，也就是客户端越多吞吐率就越多，基本上和客户端数目成正比。比如1个客户端需要500Kbps的吞吐率，1000个就是500Mbps吞吐率。
@@ -2840,7 +2840,7 @@ Go的GC优化之路，可以详细读[`Getting to Go: The Journey of Go's Garbag
 
 2014年Go1.4，GC还是很弱的，是决定Go生死的大短板。
 
-![image.png](https://gitee.com/winlinvip/srs-wiki/raw/master/images/twiter001.png)
+![image.png](https://ossrs.net/wiki/images/twiter001.png)
 
 上图是Twitter的线上服务监控。Go1.4的STW(Stop the World) Pause time是300毫秒，而Go1.5优化到了30毫秒。
 

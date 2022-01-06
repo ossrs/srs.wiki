@@ -1,8 +1,8 @@
 **[HOME](Home) > [EN](#)**
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v3_EN_Home)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
 ## SRS Overview
 
@@ -80,7 +80,7 @@ SRS provides variety of inputs, for example, [Push RTMP to SRS](v3_EN_SampleRTMP
 [RTMP Bandwidth Test](v3_EN_BandwidthTestTool). There're lots of [Applications](v3_EN_Sample)
 in both CDN and origin servers.
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-arch3-0.png)
+![](https://ossrs.net/wiki/images/srs-arch3-0.png)
 
 > Note: Please read https://www.processon.com/view/link/619f24137d9c083e98adab49 for details.
 
