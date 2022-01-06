@@ -103,6 +103,11 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:
 
 > Note: If convert RTMP to WebRTC, please use [`rtmp2rtc.conf`](https://github.com/ossrs/srs/issues/2728#rtmp2rtc-en-guide)
 
+> Remark: Please use your HTTPS key and cert file, please read
+> **[HTTPS API](https://github.com/ossrs/srs/wiki/v4_EN_HTTPApi#https-api)**
+> and **[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**,
+> however HTTPS proxy also works perfect with SRS such as Nginx.
+
 Please read more information about SRS.
 
 ## K8s
