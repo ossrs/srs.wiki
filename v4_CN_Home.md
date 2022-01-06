@@ -27,8 +27,6 @@ SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FL
 git clone -b 4.0release https://gitee.com/ossrs/srs.git
 ```
 
-> Note: 推荐直接运行SRS，可以使用 **[docker](v4_CN_Home#docker)**, 或者 **[K8s](v4_CN_Home#k8s)**
-
 编译，注意需要切换到`srs/trunk`目录：
 
 ```
@@ -79,7 +77,14 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
+> Note: 推荐直接运行SRS，可以使用 **[docker](v4_CN_Home#docker)**, 或者 **[K8s](v4_CN_Home#k8s)**
+
 > Note: 若需要开启WebRTC能力，请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+
+> Note: 若需要HTTPS，比如WebRTC和浏览器都要求是HTTPS，那么请参考
+> **[HTTPS API](https://github.com/ossrs/srs/wiki/v4_CN_HTTPApi#https-api)**
+> 以及**[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**，
+> 当然了HTTPS的反向代理也能和SRS工作很好，比如Nginx代理到SRS。
 
 请继续阅读下面的内容，了解更多SRS的信息。
 

@@ -22,8 +22,6 @@ Get SRS source, recommend [CentOS7](v4_EN_Build):
 git clone -b 4.0release https://gitee.com/ossrs/srs.git
 ```
 
-> Note: Recommend **[docker](v4_EN_Home#docker)**, or **[K8s](v4_EN_Home#k8s)**
-
 Build SRS in `srs/trunk`:
 
 ```
@@ -64,7 +62,14 @@ Note that if convert RTMP to WebRTC, please use [`rtmp2rtc.conf`](https://github
 
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
+> Note: Recommend **[docker](v4_EN_Home#docker)**, or **[K8s](v4_EN_Home#k8s)**
+
 > Note: Please set CANDIDATE if need to enable WebRTC, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)。
+
+> Note: If need HTTPS, by which WebRTC and modern browsers require, please read
+> **[HTTPS API](https://github.com/ossrs/srs/wiki/v4_EN_HTTPApi#https-api)**
+> and **[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**,
+> however HTTPS proxy also works perfect with SRS such as Nginx.
 
 Please read more information about SRS.
 
