@@ -13,7 +13,7 @@
 
 关注微信公众号(srs-server)，点菜单栏的`微信群`：
 
-![](https://gitee.com/winlinvip/srs-wiki/raw/master/images/srs-server-alpha3.jpg)
+![](https://ossrs.net/images/srs-server.jpg)
 
 ## Wechat Live Room
 
