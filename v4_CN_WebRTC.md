@@ -102,42 +102,31 @@ a=candidate:0 1 udp 2130706431 192.168.3.6 8000 typ host generation 0
 
 ```bash
 # For macOS
-ifconfig en0 inet| grep 'inet '|awk '{print $2}'
+CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}')
 
 # For CentOS
-ifconfig eth0|grep 'inet '|awk '{print $2}'
+CANDIDATE=$(ifconfig eth0|grep 'inet '|awk '{print $2}')
+
+# Directly set ip.
+CANDIDATE="192.168.3.10"
 ```
 
 设置环境变量，然后启动SRS：
 
 ```bash
-# For macOS
-env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
-./objs/srs -c conf/rtc.conf
+env CANDIDATE="192.168.3.10" \
+  ./objs/srs -c conf/rtc.conf
 ```
-
-> Note：这里以macOS为例，CentOS可以参考上面获取IP的方法。
 
 用Docker方式运行SRS，设置环境变量的方法：
 
 ```bash
-docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
-  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
-  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
-  objs/srs -c conf/rtc.conf
-```
-
-或者：
-
-```bash
-export CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}')
+export CANDIDATE="192.168.3.10"
 docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
   registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
   objs/srs -c conf/rtc.conf
 ```
-
-> Note：这里以macOS为例，CentOS可以参考上面获取IP的方法。
 
 > Note：Docker的详细用法参考[srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage)，
 > 镜像地址和可用的版本参考[这里](https://hub.docker.com/r/ossrs/srs/tags)或[这里](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images)。

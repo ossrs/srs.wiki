@@ -39,26 +39,29 @@ Use command `ifconfig` to retrieve the IP:
 
 ```bash
 # For macOS
-ifconfig en0 inet| grep 'inet '|awk '{print $2}'
+CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}')
 
 # For CentOS
-ifconfig eth0|grep 'inet '|awk '{print $2}'
+CANDIDATE=$(ifconfig eth0|grep 'inet '|awk '{print $2}')
+
+# Directly set ip.
+CANDIDATE="192.168.3.10"
 ```
 
 Pass it to SRS by ENV:
 
 ```bash
-# For macOS
-env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
-./objs/srs -c conf/rtc.conf
+env CANDIDATE="192.168.3.10" \
+  ./objs/srs -c conf/rtc.conf
 ```
 
 For example, to run SRS in docker, and setup the CANDIDATE:
 
 ```bash
-docker run --rm --env CANDIDATE=$(ifconfig en0 inet| grep 'inet '|awk '{print $2}') \
+export CANDIDATE="192.168.3.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
   -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
-  registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 \
+  ossrs/srs:4 \
   objs/srs -c conf/rtc.conf
 ```
 
@@ -75,24 +78,117 @@ Online demo URL:
 
 Please use `conf/rtmp2rtc.conf` as config.
 
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  ossrs/srs:4 \
+  objs/srs -c conf/rtmp2rtc.conf
+```
+
+> Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
+
 ## RTC to RTC
 
 Please use `conf/rtc.conf` as config.
+
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  ossrs/srs:4 \
+  objs/srs -c conf/rtc.conf
+```
+
+> Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
 
 ## RTC to RTMP
 
 Please use `conf/rtc2rtmp.conf` as config.
 
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  ossrs/srs:4 \
+  objs/srs -c conf/rtc2rtmp.conf
+```
+
+> Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
+
 ## SFU: One to One
 
 Please use `conf/rtc.conf` as config.
 
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  ossrs/srs:4 \
+  objs/srs -c conf/rtc.conf
+```
+
+> Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
+
+Then startup the signaling, please read [usage](https://github.com/ossrs/signaling#usage):
+
+```bash
+docker run --rm -p 1989:1989 ossrs/signaling:1
+```
+
+Use HTTPS proxy [httpx-static](https://github.com/ossrs/go-oryx/tree/develop/httpx-static#usage) as api gateway:
+
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm -p 80:80 -p 443:443 ossrs/httpx:v1.0.2 \
+    ./bin/httpx-static -http 80 -https 443 -ssk ./etc/server.key -ssc ./etc/server.crt \
+          -proxy http://$CANDIDATE:1989/sig -proxy http://$CANDIDATE:1985/rtc \
+          -proxy http://$CANDIDATE:8080/
+```
+
+To open [http://localhost/demos/one2one.html?autostart=true](http://localhost/demos/one2one.html?autostart=true)
+
+Or by the IP [https://192.168.3.6/demos/one2one.html?autostart=true](https://192.168.3.6/demos/one2one.html?autostart=true)
+
+> Note: For self-sign certificate, please type `thisisunsafe` to accept it.
+
 ## SFU: Video Room
 
-Please use `conf/rtc.conf` as config.
+Please follow [SFU: One to One](v4_EN_WebRTC#sfu-one-to-one), and open the bellow demo pages.
+
+To open [http://localhost/demos/room.html?autostart=true](http://localhost/demos/room.html?autostart=true)
+
+Or by the IP [https://192.168.3.6/demos/room.html?autostart=true](https://192.168.3.6/demos/room.html?autostart=true)
+
+> Note: For self-sign certificate, please type `thisisunsafe` to accept it.
 
 ## Room to Live
 
-Please use `conf/rtc.conf` as config.
+Please follow [SFU: One to One](v4_EN_WebRTC#sfu-one-to-one), and please convert RTC to RTMP, for FFmpeg to mix the streams.
+
+```bash
+export CANDIDATE="192.168.1.10"
+docker run --rm --env CANDIDATE=$CANDIDATE \
+  -p 1935:1935 -p 8080:8080 -p 1985:1985 -p 8000:8000/udp \
+  ossrs/srs:4 \
+  objs/srs -c conf/rtc2rtmp.conf
+```
+
+If use FFmpeg to mix streams, there is a FFmpeg CLI on the demo page, for example:
+
+```bash
+ffmpeg -f flv -i rtmp://192.168.3.6/live/alice -f flv -i rtmp://192.168.3.6/live/314d0336 \
+     -filter_complex "[1:v]scale=w=96:h=72[ckout];[0:v][ckout]overlay=x=W-w-10:y=H-h-10[out]" -map "[out]" \
+     -c:v libx264 -profile:v high -preset medium \
+     -filter_complex amix -c:a aac \
+     -f flv rtmp://192.168.3.6/live/merge
+```
+
+Input:
+* rtmp://192.168.3.6/live/alice
+* rtmp://192.168.3.6/live/314d0336
+
+Output:
+* rtmp://192.168.3.6/live/merge
 
 Winlin 2020.02
