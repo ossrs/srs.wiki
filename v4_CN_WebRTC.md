@@ -187,7 +187,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 使用RTMP推流到本机：
 
 ```bash
-docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv \
+docker run --rm --network=host registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv \
   -c copy -f flv rtmp://localhost/live/livestream
 ```
 

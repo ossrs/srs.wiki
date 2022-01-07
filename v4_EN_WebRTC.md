@@ -74,6 +74,13 @@ Online demo URL:
 * Publish：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_publisher.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
 * Play：[webrtc://d.ossrs.net/live/show](https://ossrs.net/players/rtc_player.html?vhost=d.ossrs.net&server=d.ossrs.net&api=443&autostart=true&schema=https&stream=show)
 
+The streams for SRS [usage](https://github.com/ossrs/srs/tree/4.0release#usage):
+
+* VLC(RTMP): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
+* H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
+
 ## RTMP to RTC
 
 Please use `conf/rtmp2rtc.conf` as config.
@@ -87,6 +94,18 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 ```
 
 > Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
+
+Use FFmpeg docker to push to localhost:
+
+```bash
+docker run --rm --network=host ossrs/srs:encoder ffmpeg -re -i ./doc/source.flv \
+  -c copy -f flv rtmp://localhost/live/livestream
+```
+
+Play the stream in browser:
+
+* WebRTC：[webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
+* HTTP-FLV：[http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
 
 ## RTC to RTC
 
@@ -102,6 +121,13 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 
 > Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
 
+Play the stream in browser:
+
+* Publish by WebRTC：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
+* Play by WebRTC：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
+
+> Remark: Note that if not localhost, the WebRTC publisher should be HTTPS page.
+
 ## RTC to RTMP
 
 Please use `conf/rtc2rtmp.conf` as config.
@@ -115,6 +141,13 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 ```
 
 > Note: Please set CANDIDATE as the ip of server, please read [CANDIDATE](v4_EN_WebRTC#config-candidate).
+
+The streams:
+
+* Publish by WebRTC：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_publisher.html?stream=show&autostart=true)
+* Play by WebRTC：[webrtc://localhost/live/show](http://localhost:8080/players/rtc_player.html?stream=show&autostart=true)
+* HTTP-FLV：[http://localhost:8080/live/show.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=show.flv)
+* RTMP by VLC：rtmp://localhost/live/show
 
 ## SFU: One to One
 
