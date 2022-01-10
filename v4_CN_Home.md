@@ -83,6 +83,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 
 > Note: 若需要HTTPS，比如WebRTC和浏览器都要求是HTTPS，那么请参考
 > **[HTTPS API](https://github.com/ossrs/srs/wiki/v4_CN_HTTPApi#https-api)**
+> 以及**[HTTPS Callback](https://github.com/ossrs/srs/wiki/v4_CN_HTTPCallback#https-callback)**
 > 以及**[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**，
 > 当然了HTTPS的反向代理也能和SRS工作很好，比如Nginx代理到SRS。
 
@@ -121,6 +122,7 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:
 
 > Remark: 请使用你的证书文件，代替上面配置中的key和cert，请参考
 > **[HTTPS API](https://github.com/ossrs/srs/wiki/v4_CN_HTTPApi#https-api)**
+> 以及**[HTTPS Callback](https://github.com/ossrs/srs/wiki/v4_CN_HTTPCallback#https-callback)**
 > 以及**[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**，
 > 当然了HTTPS的反向代理也能和SRS工作很好，比如Nginx代理到SRS。
 
