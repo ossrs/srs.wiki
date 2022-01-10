@@ -219,6 +219,27 @@ SRS自带了一个默认的处理HTTP Callback的服务器，启动时需要指�
 
 > Remark: For SRS4, the HTTP/HTTPS url is supported, see [#1657](https://github.com/ossrs/srs/issues/1657#issuecomment-720889906).
 
+## HTTPS Callback
+
+SRS4支持HTTPS回调，只需要简单的将回调地址，从`http://`改成`https://`即可，比如：
+
+```
+vhost your_vhost {
+    http_hooks {
+        enabled         on;
+        on_connect      https://127.0.0.1:8085/api/v1/clients;
+        on_close        https://127.0.0.1:8085/api/v1/clients;
+        on_publish      https://127.0.0.1:8085/api/v1/streams;
+        on_unpublish    https://127.0.0.1:8085/api/v1/streams;
+        on_play         https://127.0.0.1:8085/api/v1/sessions;
+        on_stop         https://127.0.0.1:8085/api/v1/sessions;
+        on_dvr          https://127.0.0.1:8085/api/v1/dvrs;
+        on_hls          https://127.0.0.1:8085/api/v1/hls;
+        on_hls_notify   https://127.0.0.1:8085/api/v1/hls/[app]/[stream]/[ts_url][param];
+    }
+}
+```
+
 ## Publish and Play
 
 推流到SRS时，会调用HTTP接口：

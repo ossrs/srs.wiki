@@ -216,6 +216,27 @@ To start it: `python research/api-server/server.py 8085`
 
 > Remark: For SRS4, the HTTP/HTTPS url is supported, see [#1657](https://github.com/ossrs/srs/issues/1657#issuecomment-720889906).
 
+## HTTPS Callback
+
+HTTPS Callback is supported by SRS4, only change the callback URL from `http://` to `https://`, for example:
+
+```
+vhost your_vhost {
+    http_hooks {
+        enabled         on;
+        on_connect      https://127.0.0.1:8085/api/v1/clients;
+        on_close        https://127.0.0.1:8085/api/v1/clients;
+        on_publish      https://127.0.0.1:8085/api/v1/streams;
+        on_unpublish    https://127.0.0.1:8085/api/v1/streams;
+        on_play         https://127.0.0.1:8085/api/v1/sessions;
+        on_stop         https://127.0.0.1:8085/api/v1/sessions;
+        on_dvr          https://127.0.0.1:8085/api/v1/dvrs;
+        on_hls          https://127.0.0.1:8085/api/v1/hls;
+        on_hls_notify   https://127.0.0.1:8085/api/v1/hls/[app]/[stream]/[ts_url][param];
+    }
+}
+```
+
 ## Publish and Play
 
 When publishing a stream to SRS, SRS will call the registered HTTP callback:
