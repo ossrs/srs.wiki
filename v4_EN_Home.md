@@ -55,7 +55,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 Or use docker of FFmpeg to publish, please replace the `192.168.1.10` by your IP:
 
 ```bash
-docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+docker run --rm ossrs/srs:encoder \
   ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
 ```
 
@@ -104,7 +104,7 @@ For HTTPS, please map the HTTPS ports, and use configs like `conf/https.*`, for 
 CANDIDATE="192.168.1.10"
 docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:8088 \
     --env CANDIDATE=$CANDIDATE -p 8000:8000/udp \
-    registry.cn-hangzhou.aliyuncs.com/ossrs/srs:4 ./objs/srs -c conf/https.docker.conf
+    ossrs/srs:4 ./objs/srs -c conf/https.docker.conf
 ```
 
 > Note: About CANDIDATE, please read [CANDIDATE](https://github.com/ossrs/srs/wiki/v4_EN_WebRTC#config-candidate)
@@ -126,7 +126,7 @@ ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
 Or use docker of FFmpeg to publish, please replace the `192.168.1.10` by your IP:
 
 ```bash
-docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+docker run --rm ossrs/srs:encoder \
   ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
 ```
 
