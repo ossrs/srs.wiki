@@ -12,7 +12,7 @@ SRS提供HTTP接口，供外部程序管理服务器，并支持跨域（js可�
 
 通过HTTP API，可以使用[srs-console](http://ossrs.net:1985/console)连接到你的服务器。
 
-## 设计原则
+## Goals
 
 SRS的HTTP接口遵循最简单原则，主要包括：
 * 只提供json数据格式接口，要求请求和响应的数据全都是json。
@@ -119,7 +119,7 @@ vhost __defaultVhost__ {
 
 > 注意：请将`192.168.1.170`或者下面提到的任何服务器IP，换成您的服务器的IP。
 
-## 性能
+## Performance
 
 机器：虚拟机CentOS6-64位，4CPU，T430笔记本，VirtualBox
 
@@ -143,7 +143,7 @@ user	0m8.223s
 sys	0m16.289s
 ```
 
-## 访问api
+## Access Api
 
 直接在浏览器中就可以访问，或者用curl发起http请求。
 

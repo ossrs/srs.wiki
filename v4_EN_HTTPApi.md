@@ -10,7 +10,7 @@ SRS provides HTTP api, to external application to manage SRS, and support crossd
 
 Once HTTP API enabled, you can use [srs-console](http://ossrs.net:1985/console) to connect to your SRS server.
 
-## Design Priciple
+## Goals
 
 The HTTP API of SRS follows the simple priciple:
 
@@ -120,7 +120,7 @@ Access api, open the url in web browser:
 
 ## Performance
 
-The HTTP api supports 370 request per seconds.
+The HTTP api supports 370 request per seconds, please test by AB(Apache Benchmark).
 
 ## Access Api
 
