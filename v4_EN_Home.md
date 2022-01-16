@@ -152,10 +152,10 @@ Highly recommend that you [Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud
 SRS provides a set of template repository for fast deploy:
 
 * [General K8s](https://github.com/ossrs/srs-k8s-template)
-* [TKE(Tencent Kubernetes Engine)](https://github.com/ossrs/srs-tke-template)
-* [ACK(Alibaba Cloud Container Service for Kubernetes)](https://github.com/ossrs/srs-ack-template)
 * [EKS(Amazon Elastic Kubernetes Service)](https://github.com/ossrs/srs-eks-template)
 * [AKS(Azure Kubernetes Service)](https://github.com/ossrs/srs-aks-template)
+* [TKE(Tencent Kubernetes Engine)](https://github.com/ossrs/srs-tke-template)
+* [ACK(Alibaba Cloud Container Service for Kubernetes)](https://github.com/ossrs/srs-ack-template)
 
 Please read more information about SRS.
 
