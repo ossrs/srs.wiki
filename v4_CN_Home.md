@@ -63,8 +63,15 @@ MB0:trunk $ tail -n 30 -f ./objs/srs.log
 
 使用 [FFmpeg(点击下载)](https://ffmpeg.org/download.html) 或 [OBS(点击下载)](https://obsproject.com/download) 推流：
 
-```
+```bash
 ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
+```
+
+或者使用FFmpeg的Docker推流，请将`192.168.1.10`换成你的内网IP：
+
+```bash
+docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
 ```
 
 打开下面的页面播放流（若SRS不在本机，请将localhost更换成服务器IP）:
@@ -125,6 +132,32 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:
 > 以及**[HTTPS Callback](https://github.com/ossrs/srs/wiki/v4_CN_HTTPCallback#https-callback)**
 > 以及**[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**，
 > 当然了HTTPS的反向代理也能和SRS工作很好，比如Nginx代理到SRS。
+
+使用 [FFmpeg(点击下载)](https://ffmpeg.org/download.html) 或 [OBS(点击下载)](https://obsproject.com/download) 推流：
+
+```bash
+ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
+```
+
+或者使用FFmpeg的Docker推流，请将`192.168.1.10`换成你的内网IP：
+
+```bash
+docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
+```
+
+或者使用FFmpeg的Docker推流，请将`192.168.1.10`换成你的内网IP：
+
+```bash
+docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
+```
+
+打开下面的页面播放流（若SRS不在本机，请将localhost更换成服务器IP）:
+
+* RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
 
 请继续阅读下面的内容，了解更多SRS的信息。
 

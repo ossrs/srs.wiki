@@ -48,8 +48,15 @@ tail -n 30 -f ./objs/srs.log
 
 Publish stream by [FFmpeg](https://ffmpeg.org/download.html) or [OBS](https://obsproject.com/download) :
 
-```
+```bash
 ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
+```
+
+Or use docker of FFmpeg to publish, please replace the `192.168.1.10` by your IP:
+
+```bash
+docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
 ```
 
 Play stream by:
@@ -109,6 +116,25 @@ docker run --rm -it -p 1935:1935 -p 1985:1985 -p 8080:8080 -p 1990:1990 -p 8088:
 > and **[HTTPS Callback](https://github.com/ossrs/srs/wiki/v4_EN_HTTPCallback#https-callback)**
 > and **[HTTPS Live Streaming](https://github.com/ossrs/srs/wiki/v4_EN_DeliveryHttpStream#https-flv-live-stream)**,
 > however HTTPS proxy also works perfect with SRS such as Nginx.
+
+Publish stream by [FFmpeg](https://ffmpeg.org/download.html) or [OBS](https://obsproject.com/download) :
+
+```bash
+ffmpeg -re -i ./doc/source.flv -c copy -f flv rtmp://localhost/live/livestream
+```
+
+Or use docker of FFmpeg to publish, please replace the `192.168.1.10` by your IP:
+
+```bash
+docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
+  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
+```
+
+Play stream by:
+
+* RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
+* H5(HTTP-FLV): [http://localhost:8080/live/livestream.flv](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.flv&port=8080&schema=http)
+* H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
 
 Please read more information about SRS.
 
