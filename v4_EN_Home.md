@@ -138,6 +138,13 @@ Play stream by:
 
 Please read more information about SRS.
 
+## Cloud Virtual Machine
+
+SRS works well on **Cloud Virtual Machine**:
+
+* [DigitalOcean Droplet](https://github.com/ossrs/srs-droplet-template), create your repository from this template, please follow the usage.
+* [Binary installer for CentOS 7](https://github.com/ossrs/srs/releases), download and install SRS, use [systemctl](v4_EN_LinuxService#systemctl) to manage the service.
+
 ## K8s
 
 Highly recommend that you [Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms).

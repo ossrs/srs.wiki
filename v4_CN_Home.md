@@ -161,6 +161,13 @@ docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
 
 请继续阅读下面的内容，了解更多SRS的信息。
 
+## Cloud Virtual Machine
+
+SRS可以在云虚拟机上工作得很好，下面是一些可用的云厂商，以及使用方式：
+
+* [CentOS 7安装包](https://github.com/ossrs/srs/releases)：手动安装SRS，使用[systemctl](v4_CN_LinuxService#systemctl)管理服务
+* [DigitalOcean Droplet](https://github.com/ossrs/srs-droplet-template)：使用模版仓库创建自己的项目，按照Usage设置Token就可以自动完成购买和部署
+
 ## K8s
 
 推荐使用K8s部署SRS，参考[Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms)，视频教程[Bilibili: SRS-027-用K8s零命令行部署SRS](https://www.bilibili.com/video/BV1g44y1j7Vz/)
