@@ -173,9 +173,9 @@ Or:
 
 ```bash
 # curl http://192.168.1.102:1985/api/v1/authors
-        "primary_authors": "winlin,wenjie.zhao",
+        "primary_authors": "xxx",
         "contributors_link": "https://github.com/ossrs/srs/blob/master/AUTHORS.txt",
-        "contributors": "winlin<winlin@vip.126.com> wenjie.zhao<740936897@qq.com> xiangcheng.liu<liuxc0116@foxmail.com> naijia.liu<youngcow@youngcow.net> alcoholyi<alcoholyi@qq.com> "
+        "contributors": "xxx"
 ```
 
 The Api of SRS is self-describes api.
@@ -261,6 +261,12 @@ http_api {
 > Remark: Please use your HTTPS key and cert file.
 
 > Note: To enable the HTTPS live streaming, please read [HTTPS FLV Live Stream](v4_EN_DeliveryHttpStream#https-flv-live-stream)
+
+## HTTP and HTTPS Proxy
+
+SRS works very well with HTTP/HTTPS proxy, like [Nginx](https://github.com/ossrs/srs/issues/2881#nginx-proxy),
+[HTTPX](https://github.com/ossrs/srs/issues/2881#httpx-proxy), [CaddyServer](https://github.com/ossrs/srs/issues/2881#caddy-proxy),
+etc. Please read [#2881](https://github.com/ossrs/srs/issues/2881) for details.
 
 ## Server ID
 

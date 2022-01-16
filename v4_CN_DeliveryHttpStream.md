@@ -60,6 +60,12 @@ vhost __defaultVhost__ {
 
 配置项的详细信息参考下面的[配置章节](v4_CN_DeliveryHttpStream#http-live-stream-config)的说明。
 
+## HTTP and HTTPS Proxy
+
+SRS可以和HTTP/HTTPS代理一起工作得很好，比如[Nginx](https://github.com/ossrs/srs/issues/2881#nginx-proxy),
+[HTTPX](https://github.com/ossrs/srs/issues/2881#httpx-proxy), [CaddyServer](https://github.com/ossrs/srs/issues/2881#caddy-proxy),
+等等。详细配置请参考 [#2881](https://github.com/ossrs/srs/issues/2881)。
+
 ## HTTP TS Live Stream
 
 SRS支持将RTMP流转封装为HTTP ts流，即在publish发布RTMP流时，在SRS的http模块中挂载一个对应的http地址（根据配置），用户在访问这个http ts文件时，从rtmp流转封装为ts分发给用户。

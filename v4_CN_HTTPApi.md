@@ -196,9 +196,9 @@ SRS提供了api的面包屑，可以从根目录开始导航，不需要任何�
 
 ```bash
 # curl http://192.168.1.170:1985/api/v1/authors
-        "primary_authors": "winlin,wenjie.zhao",
+        "primary_authors": "xxx",
         "contributors_link": "https://github.com/ossrs/srs/blob/master/AUTHORS.txt",
-        "contributors": "winlin<winlin@vip.126.com> wenjie.zhao<740936897@qq.com> xiangcheng.liu<liuxc0116@foxmail.com> naijia.liu<youngcow@youngcow.net> alcoholyi<alcoholyi@qq.com> "
+        "contributors": "xxx"
 ```
 
 SRS的API属于“自解释型，HTTP RESTful API”
@@ -284,6 +284,12 @@ http_api {
 > Remark: 请使用你的证书文件，代替上面配置中的key和cert。
 
 > Note: 若需要开启HTTPS直播流，请参考[HTTPS FLV Live Stream](v4_CN_DeliveryHttpStream#https-flv-live-stream)
+
+## HTTP and HTTPS Proxy
+
+SRS可以和HTTP/HTTPS代理一起工作得很好，比如[Nginx](https://github.com/ossrs/srs/issues/2881#nginx-proxy),
+[HTTPX](https://github.com/ossrs/srs/issues/2881#httpx-proxy), [CaddyServer](https://github.com/ossrs/srs/issues/2881#caddy-proxy),
+等等。详细配置请参考 [#2881](https://github.com/ossrs/srs/issues/2881)。
 
 ## Server ID
 

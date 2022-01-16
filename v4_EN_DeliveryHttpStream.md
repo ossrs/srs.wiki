@@ -58,6 +58,12 @@ vhost __defaultVhost__ {
 
 @remark For more information about config, read [following detail config](v4_EN_DeliveryHttpStream#http-live-stream-config).
 
+## HTTP and HTTPS Proxy
+
+SRS works very well with HTTP/HTTPS proxy, like [Nginx](https://github.com/ossrs/srs/issues/2881#nginx-proxy),
+[HTTPX](https://github.com/ossrs/srs/issues/2881#httpx-proxy), [CaddyServer](https://github.com/ossrs/srs/issues/2881#caddy-proxy),
+etc. Please read [#2881](https://github.com/ossrs/srs/issues/2881) for details.
+
 ## HTTP TS Live Stream
 
 SRS supports remux the rtmp stream to http ts stream, when publish rtmp stream on SRS, SRS will mount a http ts url and when user access the ts url, SRS will remux the rtmp stream to user.
