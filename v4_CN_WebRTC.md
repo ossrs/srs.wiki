@@ -172,7 +172,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtmp2rtc.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Remark: SRS 4.0.14+支持RTMP推流，WebRTC播放。
 
@@ -212,7 +212,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtc.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Remark: SRS 4.0.76+支持WebRTC推流，WebRTC播放。
 
@@ -237,7 +237,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtc2rtmp.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Remark: SRS 4.0.95+支持WebRTC推流，RTMP/HTTP-FLV播放，参考[#2303](https://github.com/ossrs/srs/pull/2303)。
 
@@ -270,7 +270,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtc.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images).
 
@@ -294,7 +294,7 @@ docker run --rm -p 80:80 -p 443:443 registry.cn-hangzhou.aliyuncs.com/ossrs/http
           -proxy http://$CANDIDATE:8080/
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 本机(localhost)可以直接打开[http://localhost/demos/one2one.html?autostart=true](http://localhost/demos/one2one.html?autostart=true)。
 
@@ -331,7 +331,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtc2rtmp.conf
 ```
 
-> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[CANDIDATE](v4_CN_WebRTC#config-candidate)。
+> Note: 请将CANDIDATE设置为服务器的外网地址，详细请阅读[WebRTC: CANDIDATE](v4_CN_WebRTC#config-candidate)。
 
 > Note: More images and version is [here](https://cr.console.aliyun.com/repository/cn-hangzhou/ossrs/srs/images).
 
