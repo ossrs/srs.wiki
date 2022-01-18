@@ -15,6 +15,8 @@ SRS only support some exec introduced by NGINX RTMP:
 1. exec_play: Not support.
 1. exec_record_done: Not support.
 
+> Note: You could use [HTTP Callback](v4_EN_HTTPCallback) to start FFmpeg on your backend server. It's much better solution.
+
 ## Config
 
 The config for SRS EXEC list bellow, you can refer to `conf/exec.conf`.
