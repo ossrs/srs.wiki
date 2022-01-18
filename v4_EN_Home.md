@@ -14,6 +14,8 @@ SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC
 
 > Note: See https://www.processon.com/view/link/619f29791efad425fd699fd2
 
+<a name='getting-started'></a>
+<a name='build-from-source'></a>
 ## Getting Started
 
 Get SRS source, recommend [CentOS7](v4_EN_Build):
