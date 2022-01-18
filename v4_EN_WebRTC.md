@@ -65,7 +65,7 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
   objs/srs -c conf/rtc.conf
 ```
 
-> Note：About the usage of srs-docker, please read [srs-docker](https://github.com/ossrs/srs-docker/tree/v4#usage).
+> Note：About the usage of srs-docker, please read [srs-docker](https://github.com/ossrs/dev-docker/tree/v4#usage).
 
 ## Stream URL
 

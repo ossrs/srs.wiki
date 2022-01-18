@@ -11,8 +11,8 @@ You can directly use the release binaries, or build SRS step by step. See: [Gith
 ## OS
 
 * <strong>CentOS6/CentOS7</strong> is recommended.
-* Use [srs-docker](https://github.com/ossrs/srs-docker/tree/dev) to build SRS.
-* Use [srs-docker](https://github.com/ossrs/srs-docker) to run SRS.
+* Use [srs-docker](https://github.com/ossrs/dev-docker/tree/dev) to build SRS.
+* Use [srs-docker](https://github.com/ossrs/dev-docker) to run SRS.
 
 ## Iptables and Selinux
 
@@ -52,7 +52,7 @@ More usages, please read: [Usage](https://github.com/ossrs/srs/tree/3.0release#u
 
 For service management, please read [Service](v3_EN_LinuxService).
 
-Run SRS in docker, please read [srs-docker](https://github.com/ossrs/srs-docker#usage)
+Run SRS in docker, please read [srs-docker](https://github.com/ossrs/dev-docker#usage)
 
 ## ARM
 

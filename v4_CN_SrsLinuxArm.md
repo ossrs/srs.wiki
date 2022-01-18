@@ -37,7 +37,7 @@ SRS可以直接在ARM Server上编译和运行，不用交叉编译。参考 [#1
 ./configure && make
 ```
 
-如果想编译出arm的二进制，在arm服务器上运行，比如在mac上编译出二进制后放在鲲鹏服务器上跑，也可以用arm docker编译，参考[aarch64](https://github.com/ossrs/srs-docker/tree/aarch64#usage)。
+如果想编译出arm的二进制，在arm服务器上运行，比如在mac上编译出二进制后放在鲲鹏服务器上跑，也可以用arm docker编译，参考[aarch64](https://github.com/ossrs/dev-docker/tree/aarch64#usage)。
 
 ```
 docker run -it --rm -v `pwd`:/srs -w /srs ossrs/srs:aarch64 \

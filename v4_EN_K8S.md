@@ -53,7 +53,7 @@ kubectl cluster-info
 
 Let's take a look at a single SRS origin server in k8s.
 
-![SRS: Single Origin Server](./images/ack-srs-single-origin2.png)
+![SRS: Single Origin Server](https://ossrs.net/wiki/images/ack-srs-single-origin2.png)
 
 **Step 1:** Create a [k8s deployment](https://v1-14.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment) for SRS origin server:
 
@@ -129,7 +129,7 @@ Then you can publish and play with `28.170.32.118`:
 * Play HTTP-FLV from [http://28.170.32.118:8080/live/livestream.flv](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.flv&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 * Play HLS from [http://28.170.32.118:8080/live/livestream.m3u8](http://ossrs.net/players/srs_player.html?app=live&stream=livestream.m3u8&server=28.170.32.118&port=8080&autostart=true&vhost=28.170.32.118&schema=http)
 
-![ACK: SRS Done](./images/ack-srs-done.png)
+![ACK: SRS Done](https://ossrs.net/wiki/images/ack-srs-done.png)
 
 ## SRS Shares Volume with Nginx
 

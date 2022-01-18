@@ -8,9 +8,10 @@
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_WindowsSRS) 镜像。
 
-SRS不支持直接在windows上运行，但你可以用docker镜像[ossrs/srs:dev](https://github.com/ossrs/srs-docker/tree/dev#usage)编译和调试，
-以及[ossrs/srs:3](https://github.com/ossrs/srs-docker#windows)运行。
+SRS现在有Windows版本了，是基于cygwin64实现的，请参考[srs-windows](https://github.com/ossrs/srs-windows)。
 
-![SRS for windows](./images/srs-docker-windows.jpg)
+当然，可以使用Docker运行SRS，请使用[ossrs/srs:dev](https://github.com/ossrs/dev-docker/tree/dev#usage)。
+
+![SRS for windows](https://ossrs.net/wiki/images/srs-docker-windows.jpg)
 
 Winlin 2014.5

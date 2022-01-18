@@ -31,7 +31,7 @@ User is able to build and run SRS on ARM servers. Please don't use crossbuild.
 ./configure && make
 ```
 
-Build SRS in ARM server docker, see [aarch64](https://github.com/ossrs/srs-docker/tree/aarch64#usage)
+Build SRS in ARM server docker, see [aarch64](https://github.com/ossrs/dev-docker/tree/aarch64#usage)
 
 ```
 docker run -it --rm -v `pwd`:/srs -w /srs ossrs/srs:aarch64 \

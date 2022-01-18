@@ -27,7 +27,7 @@
 [11月支持HTTPS](https://mp.weixin.qq.com/s/FvmqXSGMaGsRHR9_CAjqpw)，[12月成为全球Top1开源视频服务器](https://mp.weixin.qq.com/s/8arzMkgmiOUpiZutiDfh8w)。
 
 2019.12，SRS3核心协议HTTP/RTMP覆盖率95%，总体覆盖率42%，稳定性工作有了关键进展。开始进入Alpha发布阶段。
-SRS全面支持[Docker](https://github.com/ossrs/srs-docker)。
+SRS全面支持[Docker](https://github.com/ossrs/dev-docker)。
 
 2018.02，支持[源站集群](https://mp.weixin.qq.com/s/mATtX0yY5pabRQ2YgEgvbw)，直播集群（源站集群和边缘集群）完善。
 

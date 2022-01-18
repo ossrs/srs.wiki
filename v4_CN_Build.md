@@ -13,8 +13,8 @@
 ## OS
 
 * 推荐使用<strong>CentOS6/CentOS7</strong>.
-* 若需要开发和编译SRS，建议用[srs-docker](https://github.com/ossrs/srs-docker/tree/dev).
-* 建议直接使用[srs-docker](https://github.com/ossrs/srs-docker)运行SRS.
+* 若需要开发和编译SRS，建议用[srs-docker](https://github.com/ossrs/dev-docker/tree/dev).
+* 建议直接使用[srs-docker](https://github.com/ossrs/dev-docker)运行SRS.
 
 ## IPTABLES and SELINUX
 
@@ -54,7 +54,7 @@ selinux也需要disable，运行命令`getenforce`，若不是Disabled，执行�
 
 服务管理，参考[Service](v4_CN_LinuxService)
 
-Docker启动SRS，参考[srs-docker](https://github.com/ossrs/srs-docker#usage)
+Docker启动SRS，参考[srs-docker](https://github.com/ossrs/dev-docker#usage)
 
 ## ARM
 

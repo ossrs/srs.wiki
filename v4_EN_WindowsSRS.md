@@ -6,10 +6,11 @@
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
-Although you can't directly run SRS on windows, but there's a workaround to use docker
-[ossrs/srs:dev](https://github.com/ossrs/srs-docker/tree/dev#usage) to build and debug SRS and
-[ossrs/srs:3](https://github.com/ossrs/srs-docker#windows) to run SRS.
+SRS is available on Windows ported by cygwin64, please see [srs-windows](https://github.com/ossrs/srs-windows).
 
-![SRS for windows](./images/srs-docker-windows.jpg)
+However,  there's a workaround to use docker [ossrs/srs:dev](https://github.com/ossrs/dev-docker/tree/dev#usage)
+to build and debug SRS on Windows.
+
+![SRS for windows](https://ossrs.net/wiki/images/srs-docker-windows.jpg)
 
 Winlin 2014.5

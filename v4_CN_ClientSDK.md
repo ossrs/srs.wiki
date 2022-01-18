@@ -41,8 +41,8 @@
 
 > 注意：OBS推流时，流名称的翻译有问题，**流名称**是要写在**流密钥**这里的，如下图所示。
 
-![OBS](./images/obs.png)
+![OBS](https://ossrs.net/wiki/images/obs.png)
 
-![OBS](./images/obs02.png)
+![OBS](https://ossrs.net/wiki/images/obs02.png)
 
 Winlin 2017.4

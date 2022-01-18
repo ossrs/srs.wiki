@@ -40,8 +40,8 @@ Although the number of PC users are smaller, there are still some use scenarios 
 
 > Remark: For publishing by OBS, the **Stream Key** should be filled by stream name.
 
-![OBS](./images/obs.png)
+![OBS](https://ossrs.net/wiki/images/obs.png)
 
-![OBS](./images/obs02.png)
+![OBS](https://ossrs.net/wiki/images/obs02.png)
 
 Winlin 2017.4
