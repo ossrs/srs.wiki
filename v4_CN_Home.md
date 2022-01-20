@@ -20,8 +20,12 @@ SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FL
 不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
 
 <a name='getting-started'></a>
-<a name='build-from-source'></a>
 ## Getting Started
+
+SRS支持下面多种方式启动，请使用你最熟悉的方式。
+
+<a name='build-from-source'></a>
+## Build From Source
 
 下载源码，推荐用CentOS7系统：
 
@@ -167,6 +171,7 @@ docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
 
 SRS可以在云虚拟机上工作得很好，下面是一些可用的云厂商，以及使用方式：
 
+* [TencentCloud LightHouse](https://www.bilibili.com/video/BV1844y1L7dL/)：一键部署带公网IP的SRS，其他工具请在[#2856](https://github.com/ossrs/srs/issues/2856)留言
 * [CentOS 7安装包](https://github.com/ossrs/srs/releases)：在所有云厂商的虚拟机上，手动安装SRS，使用[systemctl](v4_CN_LinuxService#systemctl)管理服务
 * [DigitalOcean Droplet](https://github.com/ossrs/srs-droplet-template)：使用模版仓库创建自己的项目，按照Usage设置Token就可以自动完成购买和部署
 

@@ -15,8 +15,12 @@ SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC
 > Note: See https://www.processon.com/view/link/619f29791efad425fd699fd2
 
 <a name='getting-started'></a>
-<a name='build-from-source'></a>
 ## Getting Started
+
+To learn the basics of SRS, you may choose one of the following favorite methods.
+
+<a name='build-from-source'></a>
+## Build From Source
 
 Get SRS source, recommend [CentOS7](v4_EN_Build):
 
@@ -145,6 +149,7 @@ Please read more information about SRS.
 SRS works well on **Cloud Virtual Machine**:
 
 * [DigitalOcean Droplet](https://github.com/ossrs/srs-droplet-template), create your repository from this template, please follow the usage.
+* [TencentCloud LightHouse](https://www.bilibili.com/video/BV1844y1L7dL/): Deploy SRS to Tencent LightHouse.
 * [Binary installer for CentOS 7](https://github.com/ossrs/srs/releases), download and install SRS, use [systemctl](v4_EN_LinuxService#systemctl) to manage the service.
 
 ## K8s
