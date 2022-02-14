@@ -74,3 +74,16 @@ git push
 ```
 
 > Note: Don't file a new PR, what you need to do is to commit to your branch, the PR will be updated automatically by GitHub.
+
+## Setup Your Email
+
+Please setup your [GitHub: Email](https://github.com/settings/emails) and git account by:
+
+```bash
+cd ~/git/srs
+git config --local user.name "username"
+git config --local user.email "useremail@xxx.com"
+git config --list
+```
+
+Please setup these settings to ensure you're in the [SRS: Contributors](https://github.com/ossrs/srs/graphs/contributors).
