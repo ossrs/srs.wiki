@@ -77,7 +77,7 @@ git push
 
 ## Setup Your Email
 
-Please setup your [GitHub: Email](https://github.com/settings/emails).
+Please setup your [GitHub: Email](https://github.com/settings/emails), please **DONOT** select the `Keep my email addresses private`, which makes the commit with strange email address.
 
 And setup user for `git commit` by:
 
