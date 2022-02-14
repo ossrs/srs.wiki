@@ -77,7 +77,9 @@ git push
 
 ## Setup Your Email
 
-Please setup your [GitHub: Email](https://github.com/settings/emails) and git account by:
+Please setup your [GitHub: Email](https://github.com/settings/emails).
+
+And setup user for `git commit` by:
 
 ```bash
 cd ~/git/srs
