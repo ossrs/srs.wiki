@@ -30,7 +30,7 @@
 For global developers:
 
 * [![](https://badgen.net/discord/members/yZ4BnPmHAd)](https://discord.gg/yZ4BnPmHAd)
-* [![](https://badgen.net/twitter/follow/winlinvip)](https://twitter.com/winlinvip)
+* [![](https://badgen.net/twitter/follow/srs_server)](https://twitter.com/srs_server)
 * [![](https://ossrs.net/wiki/images/srs-facebook.svg)](https://www.facebook.com/winlinvip)
 * [![](https://img.shields.io/youtube/channel/views/UCP6ZblCL_fIJoEyUzZxC1ng?style=social)](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
 * [alternativeto.net](https://alternativeto.net/software/srs/about/)
