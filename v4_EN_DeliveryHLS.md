@@ -385,8 +385,6 @@ SRS does not support HLS multiple bitrates.
 
 ### live.m3u8
 
-http://ossrs.net/hls/live.m3u8
-
 ```
 #EXTM3U
 #EXT-X-VERSION:3
@@ -402,8 +400,6 @@ news-432.ts
 ```
 
 ### event.m3u8
-
-http://ossrs.net/hls/event.m3u8
 
 ```
 #EXTM3U
@@ -421,8 +417,6 @@ news-432.ts
 ```
 
 ### vod.m3u8
-
-http://ossrs.net/hls/vod.m3u8
 
 ```
 #EXTM3U
