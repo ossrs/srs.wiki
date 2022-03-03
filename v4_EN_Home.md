@@ -14,7 +14,7 @@ SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC
 flowchart LR;
     subgraph rtc[WebRTC Clients]
         direction LR;
-        H5[Chrome/Firefox];
+        H5[Chrome/Firefox<br/>/Edge/Safari etc];
         Native[iOS/Android];
     end
     subgraph live[Live Streaming Clients]
