@@ -10,31 +10,6 @@
 
 SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC/HLS/HTTP-FLV/SRT.
 
-```mermaid
-flowchart LR;
-    subgraph rtc[WebRTC Clients]
-        direction LR;
-        H5[Chrome/Firefox<br/>/Edge/Safari etc];
-        Native[iOS/Android];
-    end
-    subgraph live[Live Streaming Clients]
-        direction LR;
-        encoder[FFmpeg/OBS <br/> Encoders];
-        player[H5/VLC/ffplay <br/> Players];
-    end
-    subgraph origin[SRS 4.0 Overview <br/> Single Node ]
-        direction TB;
-        srs[SRS 4.0 Origin <br/> Server];
-    end
-    srs --WebRTC--- rtc;
-    srs --RTMP/SRT--- encoder;
-    srs --HLS/FLV/RTMP/SRT---> player;
-    srs --CloudStorage<br/>HLS/DASH/HDS---> player;
-    srs --VoD System<br/>DVR FLV/MP4---> player;
-```
-
-> Note: The single node architecture for SRS, generally and major use scenario.
-
 [![SRS Overview](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)
 
 > Note: See https://www.processon.com/view/link/619f29791efad425fd699fd2
