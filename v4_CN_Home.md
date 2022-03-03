@@ -28,19 +28,11 @@ flowchart LR;
         direction TB;
         srs[SRS 4.0 Origin <br/> Server];
     end
-    subgraph storage[Cloud Storage]
-        Storage[NAS, COS, <br/> S3, etc]
-    end
-    subgraph vod[VoD System]
-        VoD[CDN, TikTok, <br/> YouTube, etc]
-    end
-    rtc --WebRTC--- srs;
-    srs --RTMP--- encoder;
-    srs --RTMP/FLV---> player;
-    srs ---> storage;
-    storage --HLS/DASH---> player;
-    srs --DVR---> vod;
-    vod --MP4---> player;
+    srs --WebRTC--- rtc;
+    srs --RTMP/SRT--- encoder;
+    srs --HLS/FLV/RTMP/SRT---> player;
+    srs --CloudStorage<br/>HLS/DASH/HDS---> player;
+    srs --VoD System<br/>DVR FLV/MP4---> player;
 ```
 
 > Note: 简单的单节点架构，适用于大多数场景。
