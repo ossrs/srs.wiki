@@ -61,6 +61,8 @@ git checkout -b bugfix/bug-summary srs/4.0release
 git push -u origin bugfix/bug-summary
 ```
 
+> Note: Please use English in code, logs, commit and other text.
+
 **Step 7:** File a [PR](https://github.com/ossrs/srs/compare) from your `bugfix/bug-summary` to SRS `4.0release`
 
 ## Update Your PR
