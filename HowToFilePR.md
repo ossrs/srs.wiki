@@ -30,6 +30,7 @@ Open [ossrs/srs](https://github.com/ossrs/srs), click `Fork` to your repository.
 ```
 git clone git@github.com:your-account/srs.git
 git checkout -b master origin/master
+cd srs
 ```
 
 > Note: You should setup your git `user.name` and `user.email`.
