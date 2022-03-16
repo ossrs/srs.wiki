@@ -255,6 +255,42 @@ When playing a stream on SRS, SRS will call the registered HTTP callback:
 127.0.0.1 - - [27/Feb/2014:09:41:50] "POST /api/v1/clients HTTP/1.1" 200 1 "" "srs(simple rtmp server)0.9.2"
 ```
 
+## Response
+
+If success, you must response `something` to identify the success, or SRS will reject the client, which enable you to reject the illegal client, please read [Callback Error Code](v4_EN_HTTPApi#error-code). 
+
+> Note: The `on_publish` callback also could be used as advanced security, to `allow` or `deny` a client by its IP, or token in request url, or any other information of client.
+
+Where `something` means:
+
+* HTTP/200, which is HTTP success.
+* `AND` response and int value 0, or JSON object with field code 0.
+
+Like this:
+
+```
+HTTP/1.1 200 OK
+Content-Length: 1
+0
+```
+
+OR:
+
+```
+HTTP/1.1 200 OK
+Content-Length: 11
+{"code": 0}
+```
+
+You could run the example HTTP callback server by:
+
+```
+cd srs/trunk
+python research/api-server/server.py 8085
+```
+
+And you will finger out what's the `right` response.
+
 ## Snapshot
 
 The HttpCallback can used to snapshot, please read [snapshot](https://github.com/ossrs/srs/wiki/v4_EN_Snapshot#httpcallback)
