@@ -256,6 +256,38 @@ vhost your_vhost {
 127.0.0.1 - - [27/Feb/2014:09:41:50] "POST /api/v1/clients HTTP/1.1" 200 1 "" "srs(simple rtmp server)0.9.2"
 ```
 
+## Response
+
+如果回调成功，必须响应正确的格式的数值，否则就会返回错误给客户端导致推流或播放失败。格式是：
+
+* HTTP/200, 必须返回200否则认为是错误。
+* 并且，响应的内容必须是int值0，或者是JSON对象带字段code值为0。
+
+比如：
+
+```
+HTTP/1.1 200 OK
+Content-Length: 1
+0
+```
+
+或者：
+
+```
+HTTP/1.1 200 OK
+Content-Length: 11
+{"code": 0}
+```
+
+可以查看实例回调的响应：
+
+```
+cd srs/trunk
+python research/api-server/server.py 8085
+```
+
+你会明白什么是正确的响应格式。
+
 ## Snapshot
 
 HttpCallback也可以用来截图，参考[snapshot](https://github.com/ossrs/srs/wiki/v4_CN_Snapshot#httpcallback)
