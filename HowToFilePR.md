@@ -92,3 +92,39 @@ git config --list
 ```
 
 Please setup these settings to ensure you're in the [SRS: Contributors](https://github.com/ossrs/srs/graphs/contributors).
+
+## TOC: Update PR
+
+Generally, TOC who has write access to SRS also are able to update the PR, please read [this post](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/committing-changes-to-a-pull-request-branch-created-from-a-fork).
+
+Let's take a example of [PR #2908](https://github.com/ossrs/srs/pull/2908):
+
+* Title: `SRT: url supports multiple QueryStrings`
+* Fork: `https://github.com/zhouxiaojun2008/srs/tree/bugfix/fix-srt-url`
+* Branch: `bugfix/fix-srt-url`
+
+**Step 1:** Add a remote of PR fork, use SSH to clone the fork repository.
+
+```bash
+git remote add tmp git@github.com:zhouxiaojun2008/srs.git
+```
+
+**Step 2:** Update the fork repository, to get the branch.
+
+```bash
+git fetch tmp
+```
+
+**Step 3:** Now we got the branch of PR, switch to it.
+
+```bash
+git checkout bugfix/fix-srt-url
+```
+
+**Step 4:** Please update the branch, then push to the fork repository.
+
+```bash
+git push tmp bugfix/fix-srt-url
+```
+
+The PR should be updated automatically.
