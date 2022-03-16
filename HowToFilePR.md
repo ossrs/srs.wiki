@@ -66,6 +66,8 @@ git push -u origin bugfix/bug-summary
 
 **Step 7:** File a [PR](https://github.com/ossrs/srs/compare) from your `bugfix/bug-summary` to SRS `4.0release`
 
+> Remark: Please check the `Allow edits and access to secrets by maintainers`, so we could update the PR.
+
 ## Update Your PR
 
 After review, you might need to update your PR:
