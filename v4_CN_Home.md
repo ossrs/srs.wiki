@@ -156,13 +156,6 @@ docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
   ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
 ```
 
-或者使用FFmpeg的Docker推流，请将`192.168.1.10`换成你的内网IP：
-
-```bash
-docker run --rm registry.cn-hangzhou.aliyuncs.com/ossrs/srs:encoder \
-  ffmpeg -re -i ./doc/source.200kbps.768x320.flv -c copy -f flv rtmp://192.168.1.10/live/livestream
-```
-
 打开下面的页面播放流（若SRS不在本机，请将localhost更换成服务器IP）:
 
 * RTMP (by [VLC](https://www.videolan.org/)): rtmp://localhost/live/livestream
