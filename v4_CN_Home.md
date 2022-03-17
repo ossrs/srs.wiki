@@ -276,12 +276,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 ### Solution Guides
 
-* [技术解码 | SRT和RIST协议综述](https://mp.weixin.qq.com/s/jjtD4ik-9noMyWbecogXHg)
 * [陈海博：SRS在安防中的应用](https://www.bilibili.com/video/BV11S4y197Zx)
-* [肖志宏：SRS支持WebRTC级联和QUIC协议](https://www.bilibili.com/video/BV1Db4y1b77J)
-* [公众号专栏：SRS，知识库，重要功能和阶段性结果，解决方案和DEMO](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1703565147509669891&count=10#wechat_redirect)
-* [公众号专栏：深度，底层技术分析，服务器模型，协议处理，性能优化等](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA4NTQ3MzQ5OA==&action=getalbum&album_id=2156820160114900994#wechat_redirect)
-* [公众号专栏：动态，关于最新的会议和动态，新闻，社区等](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA4NTQ3MzQ5OA==&action=getalbum&album_id=1683217451712299009&count=10#wechat_redirect)
 * [B站专栏(视频)：SRS开源服务器](https://space.bilibili.com/430256302/channel/detail?cid=136049)
 * [零声学院(视频)：SRS流媒体服务器实战](https://www.bilibili.com/video/BV1XZ4y1P7um)
 * [音视频开发为什么要学SRS流媒体服务器](https://zhuanlan.zhihu.com/p/190182314)
@@ -298,7 +293,6 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 * [IOS 直播方面探索（服务器搭建，推流，拉流）](https://www.jianshu.com/p/1aa677d99d17)
 * [WebRTC 的现状和未来：专访 W3C WebRTC Chair Bernard Aboba](https://mp.weixin.qq.com/s/0HzzWSb5irvpNKNnSJL6Bg)
 * [国产开源流媒体SRS4.0对视频监控GB28181的支持](https://mp.weixin.qq.com/s/VIPSPaBB5suUk7_I2oOkMw)
-* [历经5代跨越25年的RTC架构演化史](https://mp.weixin.qq.com/s/fO-FcKU_9Exdqh4xb_U5Xw)
 
 <a name="client-sdk-guide"></a>
 <a name="develop-guide"></a>
@@ -314,8 +308,10 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 * [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
 * [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑，类结构图，线程模型，模块架构。
 * [深度: 掀起你的汇编来：如何移植ST协程到其他系统或CPU？](https://mp.weixin.qq.com/s/dARz99INVlGuoFW6K7SXaw)
+* [肖志宏：SRS支持WebRTC级联和QUIC协议](https://www.bilibili.com/video/BV1Db4y1b77J)
 * [StateThreads源码分析](https://www.xianwaizhiyin.net/?cat=24)
 * [SRS 4.0源码分析](https://www.xianwaizhiyin.net/?cat=21)
+* [历经5代跨越25年的RTC架构演化史](https://mp.weixin.qq.com/s/fO-FcKU_9Exdqh4xb_U5Xw)
 
 <a name="migrate-from-nginx-rtmp"></a>
 
@@ -335,6 +331,13 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 * [Docs](v4_CN_Docs): SRS的详细文档。
 * [Compare][compare]: SRS和其他服务器的对比。
 * [Performance][performance]: SRS的性能测试报告。
+
+## Tech Docs
+
+* [技术解码 | SRT和RIST协议综述](https://mp.weixin.qq.com/s/jjtD4ik-9noMyWbecogXHg)
+* [公众号专栏：SRS，知识库，重要功能和阶段性结果，解决方案和DEMO](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA4NTQ3MzQ5OA==&scene=1&album_id=1703565147509669891&count=10#wechat_redirect)
+* [公众号专栏：深度，底层技术分析，服务器模型，协议处理，性能优化等](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA4NTQ3MzQ5OA==&action=getalbum&album_id=2156820160114900994#wechat_redirect)
+* [公众号专栏：动态，关于最新的会议和动态，新闻，社区等](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA4NTQ3MzQ5OA==&action=getalbum&album_id=1683217451712299009&count=10#wechat_redirect)
 
 <a name="join-us"></a>
 
