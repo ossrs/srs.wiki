@@ -314,9 +314,6 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 * [轻量线程分析](https://github.com/ossrs/state-threads#analysis)，分析SRS依赖的库ST的关键技术。
 * [SRS代码分析](https://github.com/xialixin/srs_code_note/blob/master/doc/srs_note.md)，分析SRS结构和代码逻辑，类结构图，线程模型，模块架构。
 * [深度: 掀起你的汇编来：如何移植ST协程到其他系统或CPU？](https://mp.weixin.qq.com/s/dARz99INVlGuoFW6K7SXaw)
-* [深度: SRS高精度低误差定时器](https://mp.weixin.qq.com/s/DDSzRKHyJ-uYQ9QQC9VOZg)
-* [深度：协程原理：函数调用过程、参数和寄存器](https://mp.weixin.qq.com/s/2TsYSiV8ysyLrELHdlHtjg)
-* [深度：性能优化：SRS为何能做到同类的三倍](https://mp.weixin.qq.com/s/r2jn1GAcHe08IeTW32OyuQ)
 * [StateThreads源码分析](https://www.xianwaizhiyin.net/?cat=24)
 * [SRS 4.0源码分析](https://www.xianwaizhiyin.net/?cat=21)
 
