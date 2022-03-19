@@ -37,13 +37,13 @@ rtmp协议中publish消息表示是对该url进行拉流
 
 ### srt常规地址(无vhost)
 srt url举例：
-* 推流地址: srt://127.0.0.1:10080?streamid=#!::h=live/livestream,m=publish <br/>
-* 拉流地址: srt://127.0.0.1:10080?streamid=#!::h=live/livestream,m=request <br/>
+* 推流地址: srt://127.0.0.1:10080?streamid=#!::r=live/livestream,m=publish <br/>
+* 拉流地址: srt://127.0.0.1:10080?streamid=#!::r=live/livestream,m=request <br/>
 <br/>
 其中：<br/>
 1) #!:: <br/>
 #!::为开始，符合yaml格式标准 <br/>
-2) h <br/>
+2) r <br/>
 映射到rtmp地址中的appname/streamname；<br/>
 3) m <br/>
 publish表示推流。<br/>
@@ -53,15 +53,17 @@ request表示拉流。<br/>
 
 ### srt复杂地址(有vhost)
 srt url举例：
-* 推流地址: srt://127.0.0.1:10080?streamid=#!::h=srs.srt.com.cn/live/livestream,m=publish <br/>
-* 拉流地址: srt://127.0.0.1:10080?streamid=#!::h=srs.srt.com.cn/live/livestream,m=request <br/>
+* 推流地址: srt://127.0.0.1:10080?streamid=#!::h=srs.srt.com.cn,r=live/livestream,m=publish <br/>
+* 拉流地址: srt://127.0.0.1:10080?streamid=#!::h=srs.srt.com.cn,r=live/livestream,m=request <br/>
 <br/>
 其中：<br/>
 1) #!:: <br/>
 #!::为开始，符合yaml格式标准 <br/>
 2) h <br/>
-映射到rtmp地址中的vhost/appname/streamname；<br/>
-3) m <br/>
+映射到rtmp地址中的vhost；<br/>
+3) r <br/>
+映射到rtmp地址中的appname/streamname；<br/>
+4) m <br/>
 publish表示推流。<br/>
 request表示拉流。<br/>
 <br/>
