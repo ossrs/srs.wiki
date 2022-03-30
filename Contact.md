@@ -30,10 +30,10 @@
 For global developers:
 
 * [![](https://badgen.net/discord/members/yZ4BnPmHAd)](https://discord.gg/yZ4BnPmHAd)
-* [#general on Slack](https://join.slack.com/t/srs-ywu7982/shared_invite/zt-1689trxqu-_xSz~53_MgHJap_rxJiqRA)
 * [![](https://badgen.net/twitter/follow/srs_server)](https://twitter.com/srs_server)
-* [![](https://ossrs.net/wiki/images/srs-facebook.svg)](https://www.facebook.com/winlinvip)
-* [![](https://img.shields.io/youtube/channel/views/UCP6ZblCL_fIJoEyUzZxC1ng?style=social)](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
+* [#general on Slack](https://join.slack.com/t/srs-ywu7982/shared_invite/zt-1689trxqu-_xSz~53_MgHJap_rxJiqRA)
+* [Facebook](https://www.facebook.com/winlinvip)
+* [YouTube](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
 * [alternativeto.net](https://alternativeto.net/software/srs/about/)
 * [medium.com](https://medium.com/@winlinvip)
 
