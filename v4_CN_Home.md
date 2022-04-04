@@ -257,6 +257,7 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 * [Origin Cluster](v4_CN_OriginCluster): 如何支持源站集群，扩展源站能力。
 * [Edge Cluster: RTMP](v4_CN_SampleRTMPCluster): 如何部署RTMP分发集群，譬如CDN支持RTMP分发。
 * [Edge Cluster: FLV](v4_CN_SampleHttpFlvCluster): 如何部署HTTP-FLV分发集群，譬如CDN支持HTTP-FLV分发。
+* [Edge Cluster: HLS](v4_CN_SampleHlsCluster): 如何部署HLS分发集群，比如CDN支持HLS分发。
 * [VHOST](v4_CN_RtmpUrlVhost): 如何一个集群支持多个用户，即Vhost。
 * [Reload](v4_CN_Reload): 如何不中断服务的前提下应用新的配置，即Reload。
 * [Tracable Log](v4_CN_SrsLog): 如何在集群中追溯错误和日志，基于连接的日志，排错日志。
