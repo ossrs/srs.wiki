@@ -131,5 +131,16 @@ NGINX边缘的HLS流: `http://192.168.1.170:8081/live/livestream.m3u8`
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
+<strong>第八步，压测和添加更多的边缘NGINX。</strong>
+
+可以使用[srs-bench](https://github.com/ossrs/srs-bench#usage)，模拟很多客户端，播放HLS流：
+
+```bash
+docker run --rm -it --network=host --name sb ossrs/srs:sb \
+  ./objs/sb_hls_load -c 100 -r http://192.168.1.170:8081/live/livestream.m3u8
+```
+
+可以多找几台服务器，用同样的配置文件启动NGINX，就成了一个边缘集群了。
+
 Winlin 2014.3
 
