@@ -29,7 +29,7 @@ git pull
 ./configure && make
 ```
 
-<strong>Step 3, Config origin srs, to generate HLS files.</strong> See [HLS](v4_CN_DeliveryHLS).
+<strong>Step 3, Config origin srs, to generate HLS files.</strong> See [HLS](v4_EN_DeliveryHLS).
 
 Please use config `conf/hls.origin.conf`, or create a config file by:
 
