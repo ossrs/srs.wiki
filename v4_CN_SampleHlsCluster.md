@@ -39,8 +39,8 @@ git pull
 # conf/hls.origin.conf
 listen              1935;
 max_connections     1000;
-pid                 objs/origin.pid;
-srs_log_file        ./objs/origin.log;
+daemon              off;
+srs_log_tank        console;
 http_server {
     enabled         on;
     listen          8080;
@@ -75,7 +75,7 @@ http {
         proxy_cache_lock on;
         proxy_cache_lock_age 300s;
         proxy_cache_lock_timeout 300s;
-        proxy_cache_key $scheme$proxy_host$uri;
+        proxy_cache_key $scheme$proxy_host$uri$args;
         proxy_cache_min_uses 1;
 
         location ~ /.+/.*\.(m3u8)$ {
@@ -97,42 +97,38 @@ http {
 <strong>第五步，启动SRS源站和NGINX边缘。</strong>
 
 ```bash
-./objs/srs -c conf/hls.origin.conf &
-./objs/srs -c conf/edge.conf &
+nginx -c $(pwd)/conf/hls.edge.conf
+./objs/srs -c conf/edge.conf
 ```
 
-<strong>第六步，启动推流编码器。</strong>详细参考[RTMP分发](v4_CN_DeliveryRTMP)和[Edge](v4_CN_Edge)
+> Note: 请参考[NGINX](https://nginx.org/)的说明下载和安装，只要是NGINX就可以，没有特别的要求。
+
+<strong>第六步，启动推流编码器，推流到SRS，生成HLS文件。</strong>
 
 使用FFMPEG命令推流：
 
 ```bash
-    for((;;)); do \
-        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
-        -c copy \
-        -f flv rtmp://192.168.1.170/live/livestream; \
-        sleep 1; \
-    done
+for((;;)); do \
+    ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
+    -c copy -f flv rtmp://192.168.1.170/live/livestream; \
+    sleep 1; \
+done
 ```
 
-或使用FMLE推流：
+或使用OBS推流：
 
 ```bash
-FMS URL: rtmp://192.168.1.170/live
-Stream: livestream
+Server: rtmp://192.168.1.170/live
+StreamKey: livestream
 ```
 
-<strong>第七步，观看RTMP流。</strong>详细参考[RTMP分发](v4_CN_DeliveryRTMP)和[Edge](v4_CN_Edge)
+<strong>第七步，观看HLS流。</strong>
 
-源站RTMP流地址为：`rtmp://192.168.1.170:19350/live/livestream`，可以使用VLC观看。或者使用在线SRS播放器播放：[srs-player-19350][srs-player-19350]
+SRS源站的HLS流: `http://192.168.1.170:8080/live/livestream.m3u8`
 
-边缘RTMP流地址为：`rtmp://192.168.1.170/live/livestream`，可以使用VLC观看。或者使用在线SRS播放器播放：[srs-player][srs-player]
+NGINX边缘的HLS流: `http://192.168.1.170:8081/live/livestream.m3u8`
 
 备注：请将所有实例的IP地址192.168.1.170都换成部署的服务器IP地址。
 
 Winlin 2014.3
 
-[nginx]: http://192.168.1.170:8080/nginx.html
-[srs-player]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
-[srs-player-19350]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
-[srs-player-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
-[jwplayer]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
