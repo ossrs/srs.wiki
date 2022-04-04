@@ -37,8 +37,8 @@ Please use config `conf/hls.origin.conf`, or create a config file by:
 # conf/hls.origin.conf
 listen              1935;
 max_connections     1000;
-pid                 objs/origin.pid;
-srs_log_file        ./objs/origin.log;
+daemon              off;
+srs_log_tank        console;
 http_server {
     enabled         on;
     listen          8080;
@@ -73,7 +73,7 @@ http {
         proxy_cache_lock on;
         proxy_cache_lock_age 300s;
         proxy_cache_lock_timeout 300s;
-        proxy_cache_key $scheme$proxy_host$uri;
+        proxy_cache_key $scheme$proxy_host$uri$args;
         proxy_cache_min_uses 1;
 
         location ~ /.+/.*\.(m3u8)$ {
@@ -95,44 +95,38 @@ http {
 <strong>Step 5, Start SRS Origin and NGINX Edge Server.</strong>
 
 ```bash
-./objs/srs -c conf/hls.origin.conf &
-./objs/srs -c conf/edge.conf &
+nginx -c $(pwd)/conf/hls.edge.conf
+./objs/srs -c conf/hls.origin.conf
 ```
 
-<strong>Step 6, start encoder.</strong> For detail, read [RTMP](v4_EN_DeliveryRTMP) and [Edge](v4_EN_Edge)
+> Note: Please follow instructions of [NGINX](https://nginx.org/) to download and install.
+
+<strong>Step 6, Publish RTMP stream to SRS Origin, to generate HLS files.
 
 Use FFMPEG to publish stream:
 
 ```bash
-    for((;;)); do \
-        ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
-        -c copy \
-        -f flv rtmp://192.168.1.170/live/livestream; \
-        sleep 1; \
-    done
+for((;;)); do \
+    ./objs/ffmpeg/bin/ffmpeg -re -i ./doc/source.flv \
+    -c copy -f flv rtmp://192.168.1.170/live/livestream; \
+    sleep 1; \
+done
 ```
 
-Or use FMLE to publish:
+Or use OBS to publish:
 
 ```bash
-FMS URL: rtmp://192.168.1.170/live
-Stream: livestream
+Server: rtmp://192.168.1.170/live
+StreamKey: livestream
 ```
 
-<strong>Step 7, play RTMP.</strong> For detail, read [RTMP](v4_EN_DeliveryRTMP) and [Edge](v4_EN_Edge)
+<strong>Step 7, Play HLS stream.</strong>
 
-Origin RTMP url is: `rtmp://192.168.1.170:19350/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player-19350][srs-player-19350]
+HLS by SRS Origin: `http://192.168.1.170:8080/live/livestream.m3u8`
 
-Edge RTMP url is: `rtmp://192.168.1.170:1935/live/livestream`, User can use vlc to play the RTMP stream. Or, use online SRS player: [srs-player][srs-player]
+HLS by NGINX Edge: `http://192.168.1.170:8081/live/livestream.m3u8`
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 
 Winlin 2014.11
-
-[nginx]: http://192.168.1.170:8080/nginx.html
-[srs-player]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=1935
-[srs-player-19350]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream&port=19350
-[srs-player-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?vhost=__defaultVhost__&autostart=true&server=192.168.1.170&app=live&stream=livestream_ff
-[jwplayer]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
-[jwplayer-ff]: http://ossrs.net/srs.release/trunk/research/players/srs_player.html?app=live&stream=livestream_ff.m3u8&server=192.168.1.170&port=8080&autostart=true&vhost=192.168.1.170&schema=http&hls_autostart=true&hls_port=8080
 
