@@ -99,7 +99,7 @@ docker run --rm -it --network=host --name sb ossrs/srs:sb \
 首先，启动SRS源站：
 
 ```bash
-docker run --rm -it --name origin -p 1935:1935 -p 8080:8080 ossrs/srs:4
+./objs/srs -c conf/hls.origin.conf
 ```
 
 然后，启动NGINX源站：
