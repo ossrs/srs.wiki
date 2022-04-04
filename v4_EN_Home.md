@@ -228,6 +228,7 @@ The examples here are aimed for deploying and maintaining origin/edge cluster.
 * [Origin Cluster](v4_EN_OriginCluster): Origin Cluster for huge streams or fault tolerance.
 * [Edge Cluster: RTMP](v4_EN_SampleRTMPCluster): Edge Cluster for RTMP streaming.
 * [Edge Cluster: FLV](v4_EN_SampleHttpFlvCluster): Edge Cluster for HTTP-FLV streaming.
+* [Edge Cluster: HLS](v4_EN_SampleHlsCluster): Edge Cluster for HLS streaming.
 * [VHOST](v4_EN_RtmpUrlVhost): Support multiple customers in the same cluster by vhost.
 * [Reload](v4_EN_Reload): Apply changed config by reload.
 * [Tracable Log](v4_EN_SrsLog): Debug and trace user in cluster log.
