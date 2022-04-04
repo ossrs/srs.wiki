@@ -93,4 +93,64 @@ http {
 
 > Note: 一般不要修改`location`配置，除非你知道代表什么含义，要改也先跑起来了再改。
 
-未完待续...
+一定不能只配置成纯Proxy，这样会把负载透传到SRS，系统支持的客户端数目，还是SRS支持的数目。
+
+开启Cache后，无论NGINX多少负载，SRS都只有一个流。这样我们可以扩展多个NGINX，实现支持非常多的观看并发了。
+
+比如1Mbps的HLS流，1000个客户端播放NGINX，那么NGINX的带宽就是1Gbps，而SRS只有1Mbps。
+
+如果我们扩展10个NGINX，每个NGINX是10Gbps带宽，那么整个系统的带宽是100Gbps，能支持10万并发，SRS的带宽消耗只有10Mbps。
+
+## Benchmark
+
+如何压测这个系统呢？可以用[srs-bench](https://github.com/ossrs/srs-bench#usage)，使用起来非常方便，可以用docker直接启动：
+
+```bash
+docker run --rm -it --network=host --name sb ossrs/srs:sb \
+  ./objs/sb_hls_load -c 500 -r http://your_server_public_ipv4/live/livestream.m3u8
+```
+
+而且也可以压测RTMP和HTTP-FLV：
+
+```bash
+docker run --rm -it --network=host --name sb ossrs/srs:sb \
+  ./objs/sb_http_load -c 500 -r http://your_server_public_ipv4/live/livestream.flv
+```
+
+> Note: 每个SB模拟的客户端并发在500到1000个，具体以CPU不要超过80%为准，可以启动多个进程压测。
+
+## Example
+
+下面我们用docker来构建一个HLS的分发集群。
+
+首先，启动SRS源站：
+
+```bash
+docker run --rm -it --name origin -p 1935:1935 -p 8080:8080 ossrs/srs:4
+```
+
+然后，启动NGINX源站，我们用SRS的配置文件：
+
+```bash
+nginx -c $(pwd)/conf/hls.edge.conf
+```
+
+最后，推流到源站：
+
+```bash
+ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1/live/livestream
+```
+
+播放HLS：
+
+* SRS源站：http://127.0.0.1:8080/live/livestream.m3u8
+* NGINX边缘：http://127.0.0.1:8081/live/livestream.m3u8
+
+启动压测，从NGINX取HLS：
+
+```bash
+docker run --rm -it --network=host --name sb ossrs/srs:sb \
+  ./objs/sb_hls_load -c 500 -r http://192.168.0.14:8081/live/livestream.m3u8
+```
+
+可是看到SRS的压力并不大，CPU消耗都在NGINX上。
