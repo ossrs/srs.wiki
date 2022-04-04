@@ -154,3 +154,29 @@ location ~ /.+/.*\.(flv)$ {
 ```
 
 这样HLS由NGINX管理缓存和回源，而FLV则由SRS Edge缓存和回源。
+
+## NGINX Origin Server
+
+由于HLS就是普通的文件，因此也可以直接使用NGINX作为HLS源站。
+
+在超高并发的NGINX Edge集群中，也可以形成机房级别的小集群，从某个NGINX中集中回源，这样可以支持更高的并发。
+
+使用NGINX分发HLS文件，其实很简单，只需要设置root就可以了：
+
+```text
+  # For HLS delivery
+  location ~ /.+/.*\.(m3u8)$ {
+    root /usr/local/srs/objs/nginx/html;
+    add_header Cache-Control "public, max-age=10";
+  }
+  location ~ /.+/.*\.(ts)$ {
+    root /usr/local/srs/objs/nginx/html;
+    add_header Cache-Control "public, max-age=86400";
+  }
+```
+
+> Note: 这里我们设置了m3u8的缓存时间是10秒，需要根据切片的大小调整。
+
+> Note: 由于目前SRS支持HLS variant，实现HLS的播放统计，因此没有NGINX这么高效，参考 [#2995](https://github.com/ossrs/srs/issues/2995)
+
+> Note: SRS应该要设置`Cache-Control`，因为切片的服务才能动态设置正确的缓存时间，减少延迟，参考 [#2991](https://github.com/ossrs/srs/issues/2991)
