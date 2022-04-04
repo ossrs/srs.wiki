@@ -129,7 +129,7 @@ docker run --rm -it --network=host --name sb ossrs/srs:sb \
 docker run --rm -it --name origin -p 1935:1935 -p 8080:8080 ossrs/srs:4
 ```
 
-然后，启动NGINX源站，我们用SRS的配置文件：
+然后，启动NGINX源站：
 
 ```bash
 nginx -c $(pwd)/conf/hls.edge.conf
