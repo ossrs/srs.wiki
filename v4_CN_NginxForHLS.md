@@ -16,33 +16,6 @@
 
 本文描述的就是HLS或DASH等切片的边缘集群，基于NGINX实现，所以也叫NGINX Edge Cluster。
 
-## Work with SRS Edge Server
-
-NGINX边缘集群，也可以和SRS Edge Server一起工作，可以实现HLS和HTTP-FLV的分发。
-
-```text
-+------------+           +------------+
-| SRS Origin +--RTMP-->--+ SRS Edge   +
-+-----+------+           +----+-------+
-      |                       |               +------------+
-      |                       +---HTTP-FLV->--+   NGINX    +              +-----------+
-      |                                       +   Edge     +--HLS/FLV-->--+ Visitors  +
-      +-------HLS--->-------------------------+   Servers  +              +-----------+
-                                              +------------+
-```
-
-实现起来很简单，只需要在NGINX的服务器上，部署一个SRS，并让NGINX工作在反向代理模式就可以。
-
-```text
-# For SRS streaming, for example:
-#   http://r.ossrs.net/live/livestream.flv
-location ~ /.+/.*\.(flv)$ {
-   proxy_pass http://127.0.0.1:8080$request_uri;
-}
-```
-
-这样HLS由NGINX管理缓存和回源，而FLV则由SRS Edge缓存和回源。
-
 ## NGINX Edge Cluster
 
 NGINX边缘集群，本质上就是带有缓存的反向代理，也就是NGNIX Proxy with Cache。
@@ -154,3 +127,30 @@ docker run --rm -it --network=host --name sb ossrs/srs:sb \
 ```
 
 可是看到SRS的压力并不大，CPU消耗都在NGINX上。
+
+## Work with SRS Edge Server
+
+NGINX边缘集群，也可以和SRS Edge Server一起工作，可以实现HLS和HTTP-FLV的分发。
+
+```text
++------------+           +------------+
+| SRS Origin +--RTMP-->--+ SRS Edge   +
++-----+------+           +----+-------+
+      |                       |               +------------+
+      |                       +---HTTP-FLV->--+   NGINX    +              +-----------+
+      |                                       +   Edge     +--HLS/FLV-->--+ Visitors  +
+      +-------HLS--->-------------------------+   Servers  +              +-----------+
+                                              +------------+
+```
+
+实现起来很简单，只需要在NGINX的服务器上，部署一个SRS，并让NGINX工作在反向代理模式就可以。
+
+```text
+# For SRS streaming, for example:
+#   http://r.ossrs.net/live/livestream.flv
+location ~ /.+/.*\.(flv)$ {
+   proxy_pass http://127.0.0.1:8080$request_uri;
+}
+```
+
+这样HLS由NGINX管理缓存和回源，而FLV则由SRS Edge缓存和回源。
