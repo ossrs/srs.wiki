@@ -52,7 +52,7 @@ vhost __defaultVhost__ {
 }
 ```
 
-<strong>第四步，编写NGINX边缘配置文件，分发HLS文件。</strong>详细参考[Nginx for HLS](v4_EN_NginxForHLS)。
+<strong>第四步，编写NGINX边缘配置文件，分发HLS文件。</strong>详细参考[Nginx for HLS](v4_CN_NginxForHLS)。
 
 将以下内容保存为文件，譬如`conf/hls.edge.conf`，服务器启动时指定该配置文件(srs的conf文件夹有该文件)。
 
