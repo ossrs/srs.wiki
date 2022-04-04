@@ -43,4 +43,54 @@ location ~ /.+/.*\.(flv)$ {
 
 这样HLS由NGINX管理缓存和回源，而FLV则由SRS Edge缓存和回源。
 
+## NGINX Edge Cluster
+
+NGINX边缘集群，本质上就是带有缓存的反向代理，也就是NGNIX Proxy with Cache。
+
+```text
++------------+          +------------+          +------------+          +------------+
++ FFmpeg/OBS +--RTMP-->-+ SRS Origin +--HLS-->--+ NGINX      +--HLS-->--+ Visitors   +
++------------+          +------------+          + Servers    +          +------------+
+                                                +------------+          
+```
+
+只需要配置NGINX的缓存策略就可以，不需要额外插件，NGINX本身就支持：
+
+```text
+http {
+    # For Proxy Cache.
+    proxy_cache_path  /tmp/nginx-cache levels=1:2 keys_zone=srs_cache:8m max_size=1000m inactive=600m;
+    proxy_temp_path /tmp/nginx-cache/tmp; 
+
+    server {
+        listen       8081;
+        # For Proxy Cache.
+        proxy_cache_valid  404      10s;
+        proxy_cache_lock on;
+        proxy_cache_lock_age 300s;
+        proxy_cache_lock_timeout 300s;
+        proxy_cache_min_uses 1;
+
+        location ~ /.+/.*\.(m3u8)$ {
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri$args;
+            proxy_cache_valid  200 302  10s;
+        }
+        location ~ /.+/.*\.(ts)$ {
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri;
+            proxy_cache_valid  200 302  60m;
+        }
+    }
+}
+```
+
+> Note: 可以配置缓存的目录`proxy_cache_path`和`proxy_temp_path`，改成能访问的目录就可以。
+
+> Note: 一般不要修改`location`配置，除非你知道代表什么含义，要改也先跑起来了再改。
+
 未完待续...
