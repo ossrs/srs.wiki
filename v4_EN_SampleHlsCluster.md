@@ -73,20 +73,21 @@ http {
         proxy_cache_lock on;
         proxy_cache_lock_age 300s;
         proxy_cache_lock_timeout 300s;
-        proxy_cache_key $scheme$proxy_host$uri$args;
         proxy_cache_min_uses 1;
 
         location ~ /.+/.*\.(m3u8)$ {
-           proxy_pass http://127.0.0.1:8080$request_uri;
-           # For Proxy Cache.
-           proxy_cache srs_cache;
-           proxy_cache_valid  200 302  10s;
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri$args;
+            proxy_cache_valid  200 302  10s;
         }
         location ~ /.+/.*\.(ts)$ {
-           proxy_pass http://127.0.0.1:8080$request_uri;
-           # For Proxy Cache.
-           proxy_cache srs_cache;
-           proxy_cache_valid  200 302  60m;
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri;
+            proxy_cache_valid  200 302  60m;
         }
     }
 }
