@@ -170,8 +170,8 @@ SRS可以在云虚拟机上工作得很好，下面是一些可用的云厂商�
 
 * [TencentCloud LightHouse](https://www.bilibili.com/video/BV1844y1L7dL/)：不仅仅是SRS，这是个微缩视频云，参考[#2856](https://github.com/ossrs/srs/issues/2856#lighthouse)。
 * [TencentCloud CVM](https://mp.weixin.qq.com/s/x-PjoKjJj6HRF-eCKX0KzQ)：不仅仅是SRS，这是个微缩视频云，参考[#2856](https://github.com/ossrs/srs/issues/2856#lighthouse)。
-* [CentOS 7安装包](https://github.com/ossrs/srs/releases)：在所有云厂商的虚拟机上，手动安装SRS，使用[systemctl](v4_CN_LinuxService#systemctl)管理服务
-* [DigitalOcean Droplet](https://github.com/ossrs/srs-droplet-template)：使用模版仓库创建自己的项目，按照Usage设置Token就可以自动完成购买和部署
+* [DigitalOcean Droplet](https://mp.weixin.qq.com/s/_GcJm15BGv1qbmHixPQAGQ)：海外用户，直接创建SRS Droplet。
+* [CentOS 7安装包](https://github.com/ossrs/srs/releases)：在所有云厂商的虚拟机上，手动安装SRS，使用[systemctl](v4_CN_LinuxService#systemctl)管理服务。
 
 ## K8s
 
