@@ -180,3 +180,30 @@ location ~ /.+/.*\.(flv)$ {
 > Note: 由于目前SRS支持HLS variant，实现HLS的播放统计，因此没有NGINX这么高效，参考 [#2995](https://github.com/ossrs/srs/issues/2995)
 
 > Note: SRS应该要设置`Cache-Control`，因为切片的服务才能动态设置正确的缓存时间，减少延迟，参考 [#2991](https://github.com/ossrs/srs/issues/2991)
+
+## Debugging
+
+如何判断缓存有没有生效呢？可以在NGINX日志中，加入一个字段`upstream_cache_status`，分析NGINX日志来判断缓存是否生效：
+
+```text
+log_format  main  '$upstream_cache_status $remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"';
+access_log  /var/log/nginx/access.log main;
+```
+
+第一个字段就是缓存状态，可以用下面的命令分析，比如只看：
+
+```bash
+cat /var/log/nginx/access.log | grep '.ts HTTP' | awk '{print $1}' | sort | uniq -c | sort -r
+```
+
+可以看到哪些是HIT缓存了，就不会从SRS下载文件，而直接从NGINX获取文件了。
+
+也可以直接在响应头加入这个字段，这样可以在浏览器中看每个请求，是否HIT了：
+
+```text
+add_header X-Cache-Status $upstream_cache_status;
+```
+
+> Note: 关于缓存生效时间，参考字段[proxy_cache_valid](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_valid)的定义，实际上若源站指定了`Cache-Control`会覆盖这个配置。
