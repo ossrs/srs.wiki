@@ -129,5 +129,16 @@ HLS by NGINX Edge: `http://192.168.1.170:8081/live/livestream.m3u8`
 
 Note: Please replace all ip 192.168.1.170 to your server ip.
 
+<strong>Step 8: Benchmark and More NGINX Edge Servers.</strong>
+
+Please use [srs-bench](https://github.com/ossrs/srs-bench#usage) to simulate a set of visitors:
+
+```bash
+docker run --rm -it --network=host --name sb ossrs/srs:sb \
+  ./objs/sb_hls_load -c 100 -r http://192.168.1.170:8081/live/livestream.m3u8
+```
+
+You could run more NGINX from another server, use the same config.
+
 Winlin 2014.11
 
