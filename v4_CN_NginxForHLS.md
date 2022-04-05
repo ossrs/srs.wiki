@@ -196,7 +196,7 @@ log_format  main  '$upstream_cache_status $remote_addr - $remote_user [$time_loc
 access_log  /var/log/nginx/access.log main;
 ```
 
-第一个字段就是缓存状态，可以用下面的命令分析，比如只看：
+第一个字段就是缓存状态，可以用下面的命令分析，比如只看TS文件的缓存情况：
 
 ```bash
 cat /var/log/nginx/access.log | grep '.ts HTTP' \
