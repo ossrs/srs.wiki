@@ -80,14 +80,16 @@ http {
 
 ```bash
 docker run --rm -it --network=host --name sb ossrs/srs:sb \
-  ./objs/sb_hls_load -c 500 -r http://your_server_public_ipv4/live/livestream.m3u8
+  ./objs/sb_hls_load -c 500 \
+  -r http://your_server_public_ipv4/live/livestream.m3u8
 ```
 
 而且也可以压测RTMP和HTTP-FLV：
 
 ```bash
 docker run --rm -it --network=host --name sb ossrs/srs:sb \
-  ./objs/sb_http_load -c 500 -r http://your_server_public_ipv4/live/livestream.flv
+  ./objs/sb_http_load -c 500 \
+  -r http://your_server_public_ipv4/live/livestream.flv
 ```
 
 > Note: 每个SB模拟的客户端并发在500到1000个，具体以CPU不要超过80%为准，可以启动多个进程压测。
@@ -111,7 +113,8 @@ nginx -c $(pwd)/conf/hls.edge.conf
 最后，推流到源站：
 
 ```bash
-ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1/live/livestream
+ffmpeg -re -i doc/source.flv -c copy \
+  -f flv rtmp://127.0.0.1/live/livestream
 ```
 
 播放HLS：
@@ -123,7 +126,8 @@ ffmpeg -re -i doc/source.flv -c copy -f flv rtmp://127.0.0.1/live/livestream
 
 ```bash
 docker run --rm -it --network=host --name sb ossrs/srs:sb \
-  ./objs/sb_hls_load -c 500 -r http://192.168.0.14:8081/live/livestream.m3u8
+  ./objs/sb_hls_load -c 500 \
+  -r http://192.168.0.14:8081/live/livestream.m3u8
 ```
 
 可是看到SRS的压力并不大，CPU消耗都在NGINX上。
@@ -195,7 +199,8 @@ access_log  /var/log/nginx/access.log main;
 第一个字段就是缓存状态，可以用下面的命令分析，比如只看：
 
 ```bash
-cat /var/log/nginx/access.log | grep '.ts HTTP' | awk '{print $1}' | sort | uniq -c | sort -r
+cat /var/log/nginx/access.log | grep '.ts HTTP' \
+  | awk '{print $1}' | sort | uniq -c | sort -r
 ```
 
 可以看到哪些是HIT缓存了，就不会从SRS下载文件，而直接从NGINX获取文件了。
