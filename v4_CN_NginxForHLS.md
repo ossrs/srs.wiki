@@ -74,6 +74,8 @@ http {
 
 如果我们扩展10个NGINX，每个NGINX是10Gbps带宽，那么整个系统的带宽是100Gbps，能支持10万并发，SRS的带宽消耗只有10Mbps。
 
+如何验证系统正常工作呢？这就要用到Benchmark了。
+
 ## Benchmark
 
 如何压测这个系统呢？可以用[srs-bench](https://github.com/ossrs/srs-bench#usage)，使用起来非常方便，可以用docker直接启动：
@@ -93,6 +95,8 @@ docker run --rm -it --network=host --name sb ossrs/srs:sb \
 ```
 
 > Note: 每个SB模拟的客户端并发在500到1000个，具体以CPU不要超过80%为准，可以启动多个进程压测。
+
+那就让我们动手搞个HLS集群出来吧。
 
 ## Example
 
@@ -132,6 +136,10 @@ docker run --rm -it --network=host --name sb ossrs/srs:sb \
 
 可是看到SRS的压力并不大，CPU消耗都在NGINX上。
 
+​NGINX边缘集群成功解决了HLS的分发问题，如果同时需要做​低延迟直播，分发HTTP-FLV，怎么做呢？如果要支持HTTPS HLS，或者HTTPS-FLV呢？
+
+NGINX完全没问题，下面就看如何配合SRS Edge Server，实现HTTP-FLV和HLS通过​NGINX分发。
+
 ## Work with SRS Edge Server
 
 NGINX边缘集群，也可以和SRS Edge Server一起工作，可以实现HLS和HTTP-FLV的分发。
@@ -158,6 +166,8 @@ location ~ /.+/.*\.(flv)$ {
 ```
 
 这样HLS由NGINX管理缓存和回源，而FLV则由SRS Edge缓存和回源。
+
+这个架构虽好，实际上NGINX可以直接作为HLS源站，这样可以更高性能，是否可以呢​？完全没问题，我们看如何完全用NGINX分发HLS。​
 
 ## NGINX Origin Server
 
