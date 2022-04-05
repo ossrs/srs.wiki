@@ -20,6 +20,8 @@ RTMP和HLS的比较参考：[RTMP PK HLS](v4_CN_RTMP.PK.HTTP)
 
 部署分发HLS的实例，参考：[Usage: HLS](v4_CN_SampleHLS)
 
+部署HLS的分发集群，边缘分发集群，解决海量的观看问题，请参考[Nginx for HLS](v4_CN_NginxForHLS)
+
 ## Use Scenario
 
 HLS主要的应用场景包括：
