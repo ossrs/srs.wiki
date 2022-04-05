@@ -18,6 +18,8 @@ For information comparing RTMP and HLS, read [RTMP PK HLS](v4_EN_RTMP.PK.HTTP).
 
 For information about how to deploy SRS to support HLS, read [Usage: HLS](v4_EN_SampleHLS).
 
+For cluster to deliver HLS, to serve a vast set of visitors, please see [Nginx for HLS](v4_EN_NginxForHLS).
+
 ## Use Scenario
 
 The main use scenario of HLS:
