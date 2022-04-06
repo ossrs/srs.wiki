@@ -12,7 +12,7 @@
 
 SRS是一个简单高效的实时视频服务器，支持RTMP/WebRTC/HLS/HTTP-FLV/SRT/GB28181。
 
-[![SRS Overview](https://ossrs.net/wiki/images/SRS-SingleNode-4.0-sd.jpg?v=113)](https://ossrs.net/wiki/images/SRS-SingleNode-4.0-hd.jpg)
+[![SRS Overview](https://ossrs.net/wiki/images/SRS-SingleNode-4.0-sd.png?v=114)](https://ossrs.net/wiki/images/SRS-SingleNode-4.0-hd.png)
 
 > Note: 简单的单节点架构，适用于大多数场景，大图请看[figma](https://www.figma.com/file/333POxVznQ8Wz1Rxlppn36/SRS-4.0-Server-Arch)。
 
