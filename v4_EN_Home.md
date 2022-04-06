@@ -12,7 +12,7 @@ SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC
 
 [![SRS Overview](https://ossrs.net/wiki/images/SRS-SingleNode-4.0.png?v=110)](https://ossrs.net/wiki/images/SRS-SingleNode-4.0.png)
 
-> Note: The single node architecture for SRS, generally and major use scenario, please see [figma](https://www.figma.com/file/333POxVznQ8Wz1Rxlppn36/SRS-4.0-Server-Arch).
+> Note: The single node architecture for SRS, general and major use scenario, please see [figma](https://www.figma.com/file/333POxVznQ8Wz1Rxlppn36/SRS-4.0-Server-Arch).
 
 [![SRS Overview](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)
 
