@@ -19,7 +19,7 @@ Thank you for your PR, please follow this guide.
 
 The workflow to patch `4.0release` or any other branches:
 
-[![Workflow](https://ossrs.net/wiki/images/HowToFilePR.png?v=1043)](https://www.figma.com/file/5yAeoq2r3wwrXZwq1f93UH/How-to-File-PR-to-SRS)
+[![Workflow](https://ossrs.net/wiki/images/HowToFilePR.png?v=1044)](https://www.figma.com/file/5yAeoq2r3wwrXZwq1f93UH/How-to-File-PR-to-SRS)
 
 **Step 1:** Fork SRS
 
