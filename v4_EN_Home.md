@@ -16,7 +16,7 @@ SRS is a simple, high efficiency and realtime video server, supports RTMP/WebRTC
 
 [![SRS Overview](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)](https://ossrs.net/wiki/images/SRS-Overview-4.0.png)
 
-> Note: The cluster architecture, please see https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef
+> Note: The cluster architecture, for detail picture please see [here](https://www.processon.com/view/link/5e3f5581e4b0a3daae80ecef)
 
 <a name='getting-started'></a>
 ## Getting Started
