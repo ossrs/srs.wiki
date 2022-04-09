@@ -35,7 +35,7 @@ For global developers:
 * [Facebook](https://www.facebook.com/winlinvip)
 * [YouTube](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
 * [alternativeto.net](https://alternativeto.net/software/srs/about/)
-* [medium.com](https://medium.com/@winlinvip)
+* [medium.com/ossrs](https://blog.ossrs.io/)
 
 <a name="github"></a>
 
