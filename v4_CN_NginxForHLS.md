@@ -222,3 +222,42 @@ add_header X-Cache-Status $upstream_cache_status;
 ```
 
 > Note: 关于缓存生效时间，参考字段[proxy_cache_valid](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_valid)的定义，实际上若源站指定了`Cache-Control`会覆盖这个配置。
+
+## aaPanel Configuration
+
+若使用宝塔，那么可以新增一个站点，然后在站点的配置中写入如下配置：
+
+```nginx
+    # For Proxy Cache.
+    proxy_cache_path  /tmp/nginx-cache levels=1:2 keys_zone=srs_cache:8m max_size=1000m inactive=600m;
+    proxy_temp_path /tmp/nginx-cache/tmp; 
+
+    server {
+        listen       80;
+        server_name your.domain.com;
+
+        # For Proxy Cache.
+        proxy_cache_valid  404      10s;
+        proxy_cache_lock on;
+        proxy_cache_lock_age 300s;
+        proxy_cache_lock_timeout 300s;
+        proxy_cache_min_uses 1;
+
+        location ~ /.+/.*\.(m3u8)$ {
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri$args;
+            proxy_cache_valid  200 302  10s;
+        }
+        location ~ /.+/.*\.(ts)$ {
+            proxy_pass http://127.0.0.1:8080$request_uri;
+            # For Proxy Cache.
+            proxy_cache srs_cache;
+            proxy_cache_key $scheme$proxy_host$uri;
+            proxy_cache_valid  200 302  60m;
+        }
+    }
+```
+
+> 注意：一般宝塔新增站点侦听的是80端口，域名server_name是自己填的域名，其他配置同宝塔配置。或者在宝塔的这个站点配置中，加入上面的cache和location的配置也可以。
