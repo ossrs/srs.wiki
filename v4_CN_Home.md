@@ -217,8 +217,10 @@ SRS是一个服务器，也可以扩展成集群，还涉及多种协议和场�
 
 如果你更喜欢看视频，可以移步看下面的视频专栏介绍，最后还是要墙裂劝说看一遍Wiki：
 
-* [B站专栏(视频)：SRS开源服务器](https://space.bilibili.com/430256302/channel/collectiondetail?sid=44177&ctype=0)
-* [B站专栏(视频)：SRS云服务器](https://space.bilibili.com/430256302/channel/collectiondetail?sid=180263&ctype=0)
+* [SRS答疑FAQ，精彩剪辑，大家有的疑问，你也可能有，推荐观看](https://space.bilibili.com/430256302/channel/collectiondetail?sid=239740)
+* [SRS云服务器，无门槛入门，推荐大家先使用SRS云服务器，先熟悉和跑通场景](https://space.bilibili.com/430256302/channel/collectiondetail?sid=180263&ctype=0)
+* [如何使用OBS做直播，OBS的使用分享，一些有用的插件，推荐用OBS推流](https://space.bilibili.com/430256302/channel/collectiondetail?sid=44145&ctype=0)
+* [SRS使用和定制开发，核心能力分析，如何定制，推荐有一定基础的朋友观看](https://space.bilibili.com/430256302/channel/collectiondetail?sid=44177&ctype=0)
 * [零声学院(视频)：SRS4.0入门系列](https://ke.qq.com/course/3202131)
 
 > 再啰嗦一遍：不读Wiki一定扑街，不读文档请不要提Issue，不读文档请不要提问题，任何文档中明确说过的疑问都不会解答。
