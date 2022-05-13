@@ -31,11 +31,10 @@ For global developers:
 
 * [![](https://badgen.net/discord/members/yZ4BnPmHAd)](https://discord.gg/yZ4BnPmHAd)
 * [![](https://badgen.net/twitter/follow/srs_server)](https://twitter.com/srs_server)
-* [#general on Slack](https://join.slack.com/t/srs-server/shared_invite/zt-1689trxqu-_xSz~53_MgHJap_rxJiqRA)
-* [Facebook](https://www.facebook.com/winlinvip)
 * [YouTube](https://www.youtube.com/channel/UCP6ZblCL_fIJoEyUzZxC1ng)
-* [alternativeto.net](https://alternativeto.net/software/srs/about/)
 * [medium.com/ossrs](https://blog.ossrs.io/)
+* [alternativeto.net](https://alternativeto.net/software/srs/about/)
+* [#general on Slack](https://join.slack.com/t/srs-server/shared_invite/zt-1689trxqu-_xSz~53_MgHJap_rxJiqRA)
 
 <a name="github"></a>
 
