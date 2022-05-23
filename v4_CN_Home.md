@@ -6,7 +6,7 @@
 
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_Home) 镜像。
 
-> 注意：SRS4属于开发版，不稳定。
+> 注意：SRS4已经发布，属于稳定版，可用于生产环境。
 
 ## SRS Overview
 
