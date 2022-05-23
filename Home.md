@@ -27,7 +27,7 @@ SRS 3.0 was released at 2020.06.
 
 ## SRS 4.0 wiki
 
-SRS 4.0 is released at 2022.12.
+SRS 4.0 is released at 2021.12.
 
 * [SRS 4.0 English](v4_EN_Home)
 * [SRS 4.0 Chinese](v4_CN_Home) 中文文档
