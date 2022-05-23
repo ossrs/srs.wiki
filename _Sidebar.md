@@ -23,3 +23,9 @@ Please select your language:
 Please select your language:
 * [SRS 4.0 English](v4_EN_Home)
 * [SRS 4.0 Chinese](v4_CN_Home)中文文档
+
+## SRS 5.0 wiki
+
+Please select your language:
+* [SRS 5.0 English](v5_EN_Home)
+* [SRS 5.0 Chinese](v5_CN_Home)中文文档
