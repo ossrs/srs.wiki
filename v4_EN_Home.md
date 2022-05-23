@@ -159,7 +159,7 @@ SRS works well on **Cloud Virtual Machine**:
 
 ## K8s
 
-Highly recommend that you [Deploy to Cloud Platforms](#v4_CN_K8s#deploy-to-cloud-platforms).
+Highly recommend that you [Deploy to Cloud Platforms](#v4_EN_K8s#deploy-to-cloud-platforms).
 
 SRS provides a set of template repository for fast deploy:
 

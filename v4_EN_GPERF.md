@@ -6,6 +6,6 @@
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
-No English version, please read [v4_CN_GPERF](v4_CN_GPERF) or [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
+No English version, please read [v4_EN_GPERF](v4_EN_GPERF) or [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
 
 Winlin 2014.11

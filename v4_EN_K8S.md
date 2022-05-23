@@ -255,7 +255,7 @@ EOF
 
 > Note: We expose ports for external services through k8s LoadBalancer Service, where RTMP(1935)/FLV(8080)/API(1985) is served by SRS and HLS(80) is served by Nginx.
 
-> Note: Here we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_CN_K8s#ack-srs-buy-slb-eip).
+> Note: Here we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_EN_K8s#ack-srs-buy-slb-eip).
 
 Step 3: Great job. You can publish and play streams now. the HLS stream can by played from SRS(8080) or Nginx(80).
 * Publish RTMP to rtmp://28.170.32.118/live/livestream or Publish Demo Streams to SRS.
@@ -411,7 +411,7 @@ EOF
 
 > Note: The srs-http-service provide HLS distribution service with Nginx’s 80 port exported, and provide API service with SRS’s 1985 port exported.
 
-> Note: Here we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_CN_K8s#ack-srs-buy-slb-eip)
+> Note: Here we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_EN_K8s#ack-srs-buy-slb-eip)
 
 Step 2: Create Deployment and Service for SRS edge.
 
@@ -512,11 +512,11 @@ Note: The Edge Server has been configured to work in cluster mode:remote, it wil
 
 Note: The srs-edge-service provide RTMP service with SRS’s 1935 port exported, and provide HTTP-FLV service with SRS’s 80 port.
 
-Note: we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_CN_K8s#ack-srs-buy-slb-eip).
+Note: we choose ACK to create SLB and EIP automatically, or you can specify SLB manually, refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_EN_K8s#ack-srs-buy-slb-eip).
 
 Step 3: Now, you made it. you can push retmp stream to the edge, and pull hls stream from Nginx, pull RTMP, HTTP-FLV from SRS.
 
-* Publish RTMP to rtmp://28.170.32.118/live/livestream or [Publish Demo Streams to SRS](https://github.com/ossrs/srs/wiki/v4_CN_K8s#ack-srs-publish-demo-stream-to-edge).
+* Publish RTMP to rtmp://28.170.32.118/live/livestream or [Publish Demo Streams to SRS](https://github.com/ossrs/srs/wiki/v4_EN_K8s#ack-srs-publish-demo-stream-to-edge).
 
 * Play RTMP from [rtmp://28.170.32.118/live/livestream](http://ossrs.net/players/srs_player.html?app=live&stream=livestream&server=28.170.32.118&port=1935&autostart=true&vhost=28.170.32.118)
 
@@ -526,7 +526,7 @@ Step 3: Now, you made it. you can push retmp stream to the edge, and pull hls st
 
 > Note: Please change the EIP in the stream address to yourself. you can exec 'kubectl get svc/srs-http-service' or 'kubectl get svc/srs-edge-service’ command to check your EIP address.
 
-> Note: If the SLB and EIP are created automatically, the HLS and RTMP/HTTP-FLV’s EIP are different. you can choose to specify the SLB manually, and both services can use the same SLB, for details please refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_CN_K8s#ack-srs-buy-slb-eip).
+> Note: If the SLB and EIP are created automatically, the HLS and RTMP/HTTP-FLV’s EIP are different. you can choose to specify the SLB manually, and both services can use the same SLB, for details please refer to [Use One SLB and EIP for All Streaming Service](https://github.com/ossrs/srs/wiki/v4_EN_K8s#ack-srs-buy-slb-eip).
 
 ## SRS Origin Cluster for a Large Number of Streams
 

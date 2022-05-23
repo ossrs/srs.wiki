@@ -2,11 +2,11 @@
 
 # SRT参数配置
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_CN_SRTParams)
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_CN_SRTParams)
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
-> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v4_CN_SRTParams) 镜像。
+> Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v5_CN_SRTParams) 镜像。
 
 SRT有一些重要的参数配置，在SRT的流收发中非常重要。SRS支持对SRT重要参数的配置。<br/>
 了解更多的srt，请访问[srt wiki](v4_CN_SRTWiki)。

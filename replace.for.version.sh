@@ -37,6 +37,8 @@ function do_replace() {
 # for v4 wikis, update v2 to v4.
 #do_replace "v2" "v4"
 # for v4 wikis, update v3 to v4.
-do_replace "v3" "v4"
+#do_replace "v3" "v4"
+# for v5 wikis, update v4 to v5.
+do_replace "v4" "v5"
 
 echo "ok"
