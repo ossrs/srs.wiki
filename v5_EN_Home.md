@@ -4,7 +4,7 @@
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
-> Remark: SRS4 is developing and not stable.
+> Remark: SRS5 is developing and not stable.
 
 ## SRS Overview
 
