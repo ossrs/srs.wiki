@@ -1,0 +1,225 @@
+**[HOME](Home) > [EN](v5_EN_Home) > [Index](#)**
+
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_EN_Docs)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+
+Welcome to the srs wiki!
+
+## [How To Ask Questions](v5_EN_HowToAskQuestion)
+
+To ask questions or file bug reports. Please read [HowToAskQuestion](v5_EN_HowToAskQuestion)
+
+## [SRS Product](v5_EN_Product)
+
+What's the product plan of SRS? What are the key features? Please read [SRS Product](v5_EN_Product)
+
+## [Product Comparison](v5_EN_Compare)
+
+For a comparison of SRS and other streaming media servers. Please read [Product Comparison](v5_EN_Compare)
+
+## [SRS Features](v5_EN_Features)
+
+The key features of SRS, the implementation, both planned and not planned. Please read [SRS Features](v5_EN_Features)
+
+## [Applications](v5_EN_Sample)
+
+Who is using SRS? What can you use SRS for, for your project and customers? Please read [Applications](v5_EN_Sample)
+
+## [Build SRS](v5_EN_Build)
+
+How to build SRS? How to enable or disable the feature of SRS? How to build and start the demo pages of SRS? Please read [Build SRS](v5_EN_Build)
+
+## [SRS Init.d Script](v5_EN_LinuxService)
+
+How to use init.d script to start SRS as a system service? How to run SRS as a daemon? How to auto start SRS when the system restarts? How to start SRS demo pages (including the players, encoders and video meeting demo)? Please read [SRS Init.d Script](v5_EN_LinuxService)
+
+## [SRS Log](v5_EN_SrsLog)
+
+How to get the SRS logs? How to trace logs to console? How to get less verbose logs because the log files are too large? How to get more detailed log levels? How to get warning level log only? Please read [SRS Log](v5_EN_SrsLog)
+
+## [RTMP URL & Vhost](v5_EN_RtmpUrlVhost)
+
+What is the vhost or app or stream of RTMP? How to pass the authentication params to the server in the RTMP URL? Please read [RTMP URL & Vhost](v5_EN_RtmpUrlVhost)
+
+## [RTMP Handshake](v5_EN_RTMPHandshake)
+
+Why build openssl for RTMP server? What are the simple and complex handshakes of RTMP? Which scenarios should use simple handshake? Please read [RTMP Handshake](v5_EN_RTMPHandshake)
+
+## [FFMPEG Live Transcoding](v5_EN_FFMPEG)
+
+How to use SRS to transcode live streams? How to transcode audio only? How to passthrough audio or video? How to add a logo to a stream? What are the transcode params and the sequence for FFPMEG? Please read [FFMPEG Live Transcoding](v5_EN_FFMPEG)
+
+## [RTMP Delivery](v5_EN_DeliveryRTMP)
+
+How to support RTMP streaming with SRS? How to configure SRS to support RTMP? What is the benefit of RTMP? Please read [RTMP Delivery](v5_EN_DeliveryRTMP)
+
+## [HLS Delivery](v5_EN_DeliveryHLS)
+
+How to convert RTMP to be delivered as HLS? What is HLS? How to configure HLS in SRS? Please read [HLS Delivery](v5_EN_DeliveryHLS)
+
+## [HDS Delivery](v5_EN_DeliveryHDS)
+
+How to convert RTMP to be delivered as HDS? What is HDS? How to configure HDS in SRS? Please read [HDS Delivery](v5_EN_DeliveryHDS)
+
+## [HTTP Stream Delivery](v5_EN_DeliveryHttpStream)
+
+How to deliver FLV VOD stream, or to support `xxx.flv?start=offset`? How to deliver FLV live stream, or to remux RTMP to FLV? How to deliver HTTP AAC stream? How to deliver HTTP TS stream? How to deliver HTTP MP3 stream? Please read [HTTP Stream Delivery](v5_EN_DeliveryHttpStream)
+
+## [Delivery Method](v5_EN_DeliveryMethod)
+
+How to choose a delivery protocol? What about RTMP? What about HTTP? What about HLS? What about DASH? The history and use scenarios of RTMP, HTTP and HLS. Please read [Delivery Method](v5_EN_DeliveryMethod)
+
+## [Embedded HTTP Server](v5_EN_HTTPServer)
+
+Can SRS support HTTP? How to deliver files over HTTP with SRS? Why does SRS support an embedded HTTP server? Can you use an external HTTP Server? Please read [Embedded HTTP Server](v5_EN_HTTPServer)
+
+## [DVR record live stream](v5_EN_DVR)
+
+How to record a live stream to an FLV file? How to record to pieces of files which start from keyframes with similar duration? What is the DVR plan, for example, segment and session plan? How to specify the path and filename? Please read [DVR record live stream](v5_EN_DVR)
+
+## [DRM](v5_EN_DRM)
+
+How to support hotlink denial? Does SRS support DRM? How to configure referrer DRM? How to implement token DRM? Does SRS support FMS token traversal? Please read [DRM](v5_EN_DRM)
+
+## [Reload](v5_EN_Reload)
+
+How to reload SRS? How to add new vhosts without restarting the server? How to change the configuration without restarting the server? Please read [Reload](v5_EN_Reload)
+
+## [Low Latency](v5_EN_LowLatency)
+
+How to use SRS in pseudo realtime? What is the latency? What is the minimum latency of SRS in a commercial scenario, for example, CDN networks? Please read [Low Latency](v5_EN_LowLatency)
+
+## [HTTP Callback](v5_EN_HTTPCallback)
+
+About the HttpCallback or HttpHooks. How to authenticate the client? How to make callbacks to external HTTP APIs when clients publish a stream? How to notify your system when clients connect or disconnect? How to hook into the DVR? Please read [HTTP Callback](v5_EN_HTTPCallback)
+
+## [HTTP Management API](v5_EN_HTTPApi)
+
+How to manage the server via the HTTP management API? How to manage the server, for example, to get server status in HTML pages? How can PHP/python management systems manage SRS? Please read [HTTP Management API](v5_EN_HTTPApi)
+
+## [Ingest](v5_EN_Ingest)
+
+How does SRS pull specified RTMP/RTSP/HTTP streams and deliver them? How to deliver your RTSP stream from your ancient RTSP camera to RTMP, then deliver it to CDNs as RTMP or HLS? How to encode the signals from a device to output to SRS and then deliver them to the Internet? Please read [Ingest](v5_EN_Ingest)
+
+## [Stream Cast Service](v5_EN_Streamer)
+
+How to push RTSP to SRS? How does SRS accept RTSP streams? How to push MPEG-TS over UDP to SRS? How does SRS accept streams over other protocols? Read [Streamer](v5_EN_Streamer)
+
+## [Edge: Huge Live Cluster](v5_EN_Edge)
+
+How to use SRS with CDNs? Does SRS support the key features for CDN: vhost, edge, reload, HTTP API and MIT source code? Why forwarding and ingesting is not okay for huge live clusters? Does SRS support FMS edge mode? Please read [Edge: Huge Live Cluster](v5_EN_Edge)
+
+## [Forward: Tiny Live Cluster](v5_EN_Forward)
+
+How to use SRS for a small number of streams and server cluster? How to build origin fault backup with only one stream? Please read [Forward: Tiny Live Cluster](v5_EN_Forward)
+
+## [Security: Allow or Deny Clients](v5_EN_Security)
+
+How to apply a security strategy? How to deny all publishing and allow all playback? How to deny clients by specified IP addresses? Please read [Security: Allow or Deny Clients](v5_EN_Security)
+
+## [Exec: Fork external program](v5_EN_NgExec)
+
+How to support exec or exec_publish like nginx-rtmp? Please read [Exec: Fork external program](v5_EN_NgExec)
+
+## [Performance Benchmark](v5_EN_Performance)
+
+How many concurrent connections can SRS serve? What about the performance of SRS? We compare the high performance server nginx-rtmp and SRS, and provide some benchmarks for server performance checks. Please read [Performance Benchmark](v5_EN_Performance)
+
+## [RaspberryPi Performance Benchmark](v5_EN_RaspberryPi)
+
+What about the performance benchmark on arm (raspberrypi)? How many concurrent connections are supported on arm for SRS? Please read [RaspberryPi Performance Benchmark](v5_EN_RaspberryPi)
+
+## [SRS for linux-arm](v5_EN_SrsLinuxArm)
+
+How to use SRS on linux-arm devices to deliver RTMP? What is the performance of SRS on linux-arm? Please read [SRS for linux-arm](v5_EN_SrsLinuxArm)
+
+## [SRS Windows Branch](v5_EN_WindowsSRS)
+
+What is the status of the SRS Windows branch? Why is the SRS Windows branch experimental and not recommended for use? What about the srs-librtmp Windows branch? Why is srs-librtmp Windows branch okay for Windows? Please read [SRS windows Branch](v5_EN_WindowsSRS)
+
+## [RTMP ATC](v5_EN_RTMP-ATC)
+
+How to deliver streams with ATC timestamp? How to support HDS/HLS origin server fault-backup? Please read [RTMP ATC](v5_EN_RTMP-ATC)
+
+## [TimeJitter Timestamp Correct](v5_EN_TimeJitter)
+
+How does SRS correct the timestamps of streams? How to correct the time jitter? How to ensure the timestamp of RTMP to increase monotonically? Please read [TimeJitter Timestamp Correct](v5_EN_TimeJitter)
+
+## [FLV VOD stream](v5_EN_FlvVodStream)
+
+Does SRS support VOD? What about the FLV VOD stream? How to support time-shift for live streams? How to deliver DVR files as VOD streams? Please read [FLV VOD stream](v5_EN_FlvVodStream)
+
+## [GPERF Memory and Performance Analysis](v5_EN_GPERF)
+
+How to figure out memory leaks? Why use gmc? Why isn't valgrind supported by SRS? How to figure out performance bottlenecks? Please read [GPERF Memory and Performance Analysis](v5_EN_GPERF)
+
+## [GPROF Performance Analysis](v5_EN_GPROF)
+
+How to figure out the performance issues of SRS? How to use gprof? How to draw performance graphs using dot? Please read [GPROF Performance Analysis](v5_EN_GPROF)
+
+## [Perf Performance Analysis](v5_EN_Perf)
+
+How to use the kernel performance tool perf to figure out the performance issues of SRS? Please read [Perf Performance Analysis](v5_EN_Perf)
+
+## [GIT Usage](v5_EN_Git)
+
+How to get the stable release of SRS? How to merge master with your branch? How to use CSDN mirror in China? Please read [GIT Usage](v5_EN_Git)
+
+## [Client SDK](v5_EN_ClientSDK)
+
+How to publish or play stream on mobile platform? What about Android encoder? What about Android player? What about iOS encoder? What about iOS player? Please read [Client SDK](v5_EN_ClientSDK)
+
+## [Usage: RTMP](v5_EN_SampleRTMP)
+
+Usage: How to use SRS to deliver RTMP? Please read [Usage: RTMP](v5_EN_SampleRTMP)
+
+## [Usage: RTMP Cluster](v5_EN_SampleRTMPCluster)
+
+Usage: How to use SRS to deliver RTMP cluster? Please read [Usage: RTMP Cluster](v5_EN_SampleRTMPCluster)
+
+## [Usage: HTTP FLV](v5_EN_SampleHttpFlv)
+
+Usage: How to use SRS to deliver HTTP FLV live streaming? Please read [Usage: HTTP FLV](v5_EN_SampleHttpFlv)
+
+## [Usage: HTTP FLV Cluster](v5_EN_SampleHttpFlvCluster)
+
+Usage: How to use SRS to deliver HTTP FLV live streaming cluster? Please read [Usage: HTTP FLV Cluster](v5_EN_SampleHttpFlvCluster)
+
+## [Usage: HLS](v5_EN_SampleHLS)
+
+Usage: How to use SRS to deliver HLS? Please read [Usage: HLS](v5_EN_SampleHLS)
+
+## [Usage: Transcode2HLS](v5_EN_SampleTranscode2HLS)
+
+Usage: How to use SRS to transcode stream (non H.264+AAC) to deliver HLS? Please read [Usage: Transcode2HLS](v5_EN_SampleTranscode2HLS)
+
+## [Usage: FFMPEG](v5_EN_SampleFFMPEG)
+
+Usage: How to use SRS to transcode streams? How to transcode codecs for HLS? Please read [Usage: FFMPEG](v5_EN_SampleFFMPEG)
+
+## [Usage: Ingest](v5_EN_SampleIngest)
+
+Usage: How to ingest files to live stream? How to ingest existing streams to SRS? How to use SRS for virtual live streaming? How to ingest RTSP to SRS? Please read [Usage: Ingest](v5_EN_SampleIngest)
+
+## [Usage: Forward](v5_EN_SampleForward)
+
+Usage: How to use SRS to build tiny clusters? How to build an origin backup cluster when you only have one stream? How to forward streams to other servers from SRS? How to forward streams to a backup server from SRS? Please read [Usage: Forward](v5_EN_SampleForward)
+
+## [Usage: Realtime](v5_EN_SampleRealtime)
+
+Usage: How to decrease the latency to <1s? How to configure SRS in minimum latency mode? Please read [Usage: Realtime](v5_EN_SampleRealtime)
+
+## [Usage: ARM](v5_EN_SampleARM)
+
+Usage: How to run SRS on ARM linux? Please read [Usage: ARM](v5_EN_SampleARM)
+
+## [Usage: HTTP](v5_EN_SampleHTTP)
+
+Usage: How to deliver HLS without an external HTTP server? How to use the embedded HTTP server of SRS? Please read [Usage: HTTP](v5_EN_SampleHTTP)
+
+## [Usage: DEMO](v5_EN_SampleDemo)
+
+Usage: How to deploy the demo of SRS? The SRS demo provides players, flash encoders, live meeting demo, flash HLS player, and transcoding. Please read [Usage: DEMO](v5_EN_SampleDemo)
+
+Winlin 2015.5

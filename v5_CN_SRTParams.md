@@ -1,4 +1,4 @@
-**[HOME](Home) > [CN](v4_CN_Home) > [SRT](v4_CN_SRTWiki) > [SRT Parameters](#)**
+**[HOME](Home) > [CN](v5_CN_Home) > [SRT](v5_CN_SRTWiki) > [SRT Parameters](#)**
 
 # SRT参数配置
 
@@ -9,7 +9,7 @@
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v5_CN_SRTParams) 镜像。
 
 SRT有一些重要的参数配置，在SRT的流收发中非常重要。SRS支持对SRT重要参数的配置。<br/>
-了解更多的srt，请访问[srt wiki](v4_CN_SRTWiki)。
+了解更多的srt，请访问[srt wiki](v5_CN_SRTWiki)。
 
 ## 如何配置SRT参数
 
