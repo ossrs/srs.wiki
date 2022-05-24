@@ -9,7 +9,8 @@
 > Note: 如果觉得Github的Wiki访问太慢，可以访问 [Gitee](https://gitee.com/ossrs/srs/wikis/v5_CN_SRTParams) 镜像。
 
 SRT有一些重要的参数配置，在SRT的流收发中非常重要。SRS支持对SRT重要参数的配置。<br/>
-了解更多的srt，请访问[srt wiki](v5_CN_SRTWiki)。
+了解更多的SRT，请访问[srt wiki](v5_CN_SRTWiki)。
+> Note: [libSRT所有的参数](https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md#list-of-options)
 
 ## 如何配置SRT参数
 
@@ -67,6 +68,12 @@ true 或者 false，默认是true <br/>
 因为srt是针对于音视频的传输协议，接收方是基于报文时间戳或编码bitrate来上送报文给上层应用的。<br/>
 也就是说，如果报文在接收方latency timeout后到达，报文也会应为太晚到达而被丢弃。<br/>
 在直播模式下，tlpkdrop默认是true，因为直播对延时要求高。<br/>
+
+### tsbpdmode
+
+true 或者 false，默认是true <br/>
+按时间戳投递包模式(Timestamp based packet delivery)<br/>
+给每一个报文打上时间戳，应用层读取时，会按照报文时间戳的间隔读取。<br/>
 
 ### maxbw
 
