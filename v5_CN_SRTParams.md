@@ -1,6 +1,6 @@
 **[HOME](Home) > [CN](v5_CN_Home) > [SRT](v5_CN_SRTWiki) > [SRT Parameters](#)**
 
-# SRT参数配置
+# SRT Config
 
 ![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_CN_SRTParams)
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
@@ -12,7 +12,7 @@ SRT有一些重要的参数配置，在SRT的流收发中非常重要。SRS支�
 了解更多的SRT，请访问[srt wiki](v5_CN_SRTWiki)。
 > Note: [libSRT所有的参数](https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md#list-of-options)
 
-## 如何配置SRT参数
+## How to config SRT
 
 在srs的配置中，srt_server中有独立的配置，如下：<br/>
 <pre>
@@ -110,8 +110,9 @@ srt接收buffer大小；
 因为srt承载的媒体数据是mpegts封装，而每个mpegts的最小包是188bytes，所以payloadsize是188的倍数，默认是1316bytes(188x7)
 
 
-# 推荐配置
-### 延迟优先，允许花屏，允许丢包
+# Recommend SRT config
+### Delay first
+延迟优先，允许花屏，允许丢包
 对于赛事、活动、电视制作等长距离推流，链路一般都是提前准备好，且独占稳定的。这类场景下，需要满足固定延迟，允许一定程度的丢包（极小概率）<br/>
 一般会在推流开始前探测链路的RTT， 并作为依据进行配置SRT推拉流参数。<br/>
 推荐配置如下
@@ -130,7 +131,8 @@ srt_server {
 </pre>
 
 
-### 延迟自适应，不允许花屏，不允许丢包
+### Common Live
+延迟自适应，不允许花屏，不允许丢包
 在公网环境使用SRT，链路不稳定，非独占，RTT也会动态变化。对于低延迟直播场景，需要自适应延迟，而且一定不能丢包。<br/>
 推荐配置如下
 <br/>
