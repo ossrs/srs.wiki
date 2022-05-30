@@ -140,25 +140,6 @@ Root directory:
     }
 ```
 
-The urls is the apis to access:
-
-```bash
-# curl http://192.168.1.102:1985/api/
-    "urls": {
-        "v1": "the api version 1.0"
-    }
-```
-
-Go on:
-
-```bash
-# curl http://192.168.1.102:1985/api/v1/
-    "urls": {
-        "versions": "the version of SRS",
-        "authors": "the primary authors and contributors"
-    }
-```
-
 Go on:
 
 ```bash

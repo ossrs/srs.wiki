@@ -163,25 +163,6 @@ SRS提供了api的面包屑，可以从根目录开始导航，不需要任何�
     }
 ```
 
-返回的urls表示子链接可以访问。接着访问：
-
-```bash
-# curl http://192.168.1.170:1985/api/
-    "urls": {
-        "v1": "the api version 1.0"
-    }
-```
-
-继续：
-
-```bash
-# curl http://192.168.1.170:1985/api/v1/
-    "urls": {
-        "versions": "the version of SRS",
-        "authors": "the primary authors and contributors"
-    }
-```
-
 继续：
 
 ```bash
