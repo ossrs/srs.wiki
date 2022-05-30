@@ -312,8 +312,28 @@ Please see [srs.sdk.js](https://github.com/ossrs/srs/blob/develop/trunk/research
 
 To pull or play stream from SRS using WebRTC, please request the bellow API with the same request as WebRTC publish.
 
+For example:
+
 ```
 POST /rtc/v1/play/
+
+Body in JSON:
+
+{
+  "api": "https://d.ossrs.net/rtc/v1/play/"
+  "streamurl": "webrtc://d.ossrs.net/live/3abd9f34",
+  "sdp": "v=0\r\n......\r\na=ssrc:2064016335 label:c8243ce9-ace5-4d17-9184-41a2543101b5\r\n"
+}
+```
+
+Server response the SDP for WebRTC:
+
+```
+{
+  "code": 0
+  "sdp": "v=0\r\n......\r\na=candidate:1 1 udp 2130706431 172.18.0.4 8000 typ host generation 0\r\n"
+  "sessionid": "186tj710:hMub"
+}
 ```
 
 Please see [srs.sdk.js](https://github.com/ossrs/srs/blob/develop/trunk/research/players/js/srs.sdk.js) for detail.

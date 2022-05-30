@@ -331,10 +331,28 @@ Body in JSON:
 
 ## WebRTC Play
 
-拉流或播放时，需要调用另外的API，请求格式和publish一样。
+拉流或播放时，需要调用另外的API，请求格式和publish一样。例如：
 
 ```
 POST /rtc/v1/play/
+
+Body in JSON:
+
+{
+  "api": "https://d.ossrs.net/rtc/v1/play/"
+  "streamurl": "webrtc://d.ossrs.net/live/3abd9f34",
+  "sdp": "v=0\r\n......\r\na=ssrc:2064016335 label:c8243ce9-ace5-4d17-9184-41a2543101b5\r\n"
+}
+```
+
+服务器响应对应的SDP如下：
+
+```
+{
+  "code": 0
+  "sdp": "v=0\r\n......\r\na=candidate:1 1 udp 2130706431 172.18.0.4 8000 typ host generation 0\r\n"
+  "sessionid": "186tj710:hMub"
+}
 ```
 
 具体调用和使用请参考[srs.sdk.js](https://github.com/ossrs/srs/blob/develop/trunk/research/players/js/srs.sdk.js)
