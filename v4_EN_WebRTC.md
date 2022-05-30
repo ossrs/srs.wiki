@@ -81,6 +81,10 @@ The streams for SRS [usage](https://github.com/ossrs/srs/tree/4.0release#usage):
 * H5(HLS): [http://localhost:8080/live/livestream.m3u8](http://localhost:8080/players/srs_player.html?autostart=true&stream=livestream.m3u8&port=8080&schema=http)
 * H5(WebRTC): [webrtc://localhost/live/livestream](http://localhost:8080/players/rtc_player.html?autostart=true)
 
+## HTTP API
+
+About the API for WebRTC, please read [publish](v4_EN_HTTPApi#webrtc-publish) and [play](v4_EN_HTTPApi#webrtc-play).
+
 ## RTMP to RTC
 
 Please use `conf/rtmp2rtc.conf` as config.

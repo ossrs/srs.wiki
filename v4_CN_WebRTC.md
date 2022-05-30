@@ -158,6 +158,10 @@ docker run --rm --env CANDIDATE=$CANDIDATE \
 
 SRS的URL定义，遵守的是HTTP的URL定义，不同的流的schema不同，比如RTC的是`webrtc`。
 
+## HTTP API
+
+关于SRS的WebRTC API，请参考[publish](v4_CN_HTTPApi#webrtc-publish)和[play](v4_CN_HTTPApi#webrtc-play).
+
 ## RTMP to RTC
 
 WebRTC可以作为直播的一个播放器，播放直播流，延迟比RTMP还要低，更能抗网络抖动。
