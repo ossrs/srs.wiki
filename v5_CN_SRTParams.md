@@ -92,7 +92,12 @@ true 或者 false，默认是true <br/>
 ### connect_timeout
 
 单位：ms(毫秒)，默认值是3000ms。 <br/>
-srt连接超时时间。
+srt建立连接超时时间。
+
+### peer_idle_timeout
+
+单位：ms(毫秒)，默认值是10000ms。 <br/>
+srt对端超时时间。
 
 ### sendbuf
 
