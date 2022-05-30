@@ -92,7 +92,12 @@ The max segment size of SRT, in IP layer. <br/>
 ### connect_timeout
 
 Unit: millisecond, default value 3000ms. <br/>
-The timeout time of SRT connection. When the SRT connection is idle more than this config, it will be close.
+The timeout time of the SRT connection on the sender side. When SRT connects to a peer costs time more than this config, it will be close.
+
+### peer_idle_timeout
+
+Unit: millisecond, default value 10000ms. <br/>
+The timeout time of SRT connection on the receiver side. When the peer SRT connection is idle more than this config, it will be close.
 
 ### sendbuf
 
