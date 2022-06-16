@@ -8,7 +8,7 @@
 * [Release2.0](#release20), 2015~2017，开发代号：ZhouGuowen（周国文）。
 * [Release3.0](#release30), 2018~2019，开发代号：OuXuli（欧旭理）。
 * [Release4.0](#release40), 2020~2021，开发代号：Leo（付亮）。
-* [Release5.0](#release50), 2022，开发代号：Bee（蜜蜂）。
+* [Release5.0](#release50), 2022~至今，开发代号：Bee（蜜蜂）。
 
 ## History
 
@@ -166,9 +166,9 @@ LVS的包研，阿里的叔度、致凡、华大、文景、士豪和还剑。�
 
 开发代号：Bee（蜜蜂），代表SRS正式开始开源社区驱动，协作是主要的特点，也不断提示我们做开源项目需要像蜜蜂那样，持续的每天都付出时间，才能做好开源项目。
 感谢所有三百多位开发者，以及技术委员会的核心开发者，特别感谢[TOC](https://github.com/ossrs/srs/blob/develop/trunk/AUTHORS.md#toc)，
-大家一起在不断做出自己的贡献。2021年6月，SRS进入[木兰开源社区](https://mulanos.oschina.net/)孵化，感谢导师阿里云陈绪、周明辉教授、腾讯单致豪。
+大家一起在不断做出自己的贡献。2021年6月，SRS进入[木兰开源社区](https://mulanos.oschina.net/)孵化，感谢导师阿里云陈绪、周明辉教授、腾讯单致豪。特别感谢腾讯Tommy(李郁韬)、Eddie(薛迪)、Leo(刘连响)、Vulture(李志成)，以及各位开发者领导对于SRS的认可和对开发者参与开源贡献的支持。
 
-预计5.0会在2022年底发布。
+预计5.0会在2023年底发布。
 
 Beijing, 2014.3<br/>
 Winlin
