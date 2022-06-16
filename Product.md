@@ -168,7 +168,7 @@ LVS的包研，阿里的叔度、致凡、华大、文景、士豪和还剑。�
 感谢所有三百多位开发者，以及技术委员会的核心开发者，特别感谢[TOC](https://github.com/ossrs/srs/blob/develop/trunk/AUTHORS.md#toc)，
 大家一起在不断做出自己的贡献。2021年6月，SRS进入[木兰开源社区](https://mulanos.oschina.net/)孵化，感谢导师阿里云陈绪、周明辉教授、腾讯单致豪。特别感谢腾讯Tommy(李郁韬)、Eddie(薛迪)、Leo(刘连响)、Vulture(李志成)，以及各位开发者领导对于SRS的认可和对开发者参与开源贡献的支持。
 
-- [x] 优化SRT，支持协程原生架构。#3010
+- [x] 优化SRT，支持协程原生架构。[#3010](https://github.com/ossrs/srs/issues/3010)
 
 预计5.0会在2023年底发布。
 
