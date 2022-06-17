@@ -14,7 +14,9 @@
 
 简单介绍下SRS的历史吧，我们倒着说。
 
-2021年，[1月开源技术委员会成立](https://mp.weixin.qq.com/s/NM7zOKYNUbMZPPZLi1wGeA)，
+2022年6月，组件了SRS的TOC和开发者社区，开发者人数达到42人。
+
+2021年1月，[开源技术委员会成立](https://mp.weixin.qq.com/s/NM7zOKYNUbMZPPZLi1wGeA)，
 [4月在LVS分享SRS在阿里云的最佳实践](https://mp.weixin.qq.com/s/keeVd2Lu3ZEYERo_jvZSFg)并支持[AV1](https://mp.weixin.qq.com/s/v7jp58geuvrcet8zskDxdQ)，
 5月完善RTC文档包括[RTC和RTMP转换](https://mp.weixin.qq.com/s/SMGER9vso14cqDtB-XkGNw)、[一对一通话](https://mp.weixin.qq.com/s/xWe6f9WRhtwnpJQ8SO0Eeg)、
 [直播连麦](https://mp.weixin.qq.com/s/7xexl07rrWBdh8xennXK3w)和[多人会议](https://mp.weixin.qq.com/s/CM2h99A1e_masL5sjkp4Zw)，
