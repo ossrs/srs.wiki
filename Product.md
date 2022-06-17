@@ -14,7 +14,7 @@
 
 简单介绍下SRS的历史吧，我们倒着说。
 
-2022年6月，组件了SRS的TOC和开发者社区，开发者人数达到42人。
+2022年6月，组件了SRS的TOC和开发者社区，活跃开发者人数达到42人。
 
 2021年1月，[开源技术委员会成立](https://mp.weixin.qq.com/s/NM7zOKYNUbMZPPZLi1wGeA)，
 [4月在LVS分享SRS在阿里云的最佳实践](https://mp.weixin.qq.com/s/keeVd2Lu3ZEYERo_jvZSFg)并支持[AV1](https://mp.weixin.qq.com/s/v7jp58geuvrcet8zskDxdQ)，
