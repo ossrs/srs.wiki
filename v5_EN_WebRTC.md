@@ -177,7 +177,7 @@ Use HTTPS proxy [httpx-static](https://github.com/ossrs/go-oryx/tree/develop/htt
 
 ```bash
 export CANDIDATE="192.168.1.10"
-docker run --rm -p 80:80 -p 443:443 ossrs/httpx:v1.0.2 \
+docker run --rm -p 80:80 -p 443:443 ossrs/httpx:1 \
     ./bin/httpx-static -http 80 -https 443 -ssk ./etc/server.key -ssc ./etc/server.crt \
           -proxy http://$CANDIDATE:1989/sig -proxy http://$CANDIDATE:1985/rtc \
           -proxy http://$CANDIDATE:8080/
