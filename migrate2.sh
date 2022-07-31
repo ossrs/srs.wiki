@@ -12,6 +12,23 @@ DeliveryRTMP
 #DeliveryMethod
 #Docs
 Edge
+SampleFFMPEG
+SampleARM
+SampleDASH
+#SampleDemo
+SampleForward
+SampleHLS
+SampleHTTP
+SampleHlsCluster
+SampleHttpFlv
+SampleHttpFlvCluster
+SampleIngest
+SampleOriginCluster
+SampleRTMPCluster
+SampleRTMP
+SampleRealtime
+SampleSRT
+SampleTranscode2HLS
 FFMPEG
 #Features
 FlvVodStream
@@ -33,8 +50,8 @@ LowLatency
 NgExec
 NginxForHLS
 OriginCluster
-Perf
 Performance
+Perf
 #Product
 REUSEPORT
 RTMP-ATC
@@ -48,23 +65,6 @@ SRTParams
 SRTURL
 #SRTWiki
 Sample
-SampleARM
-SampleDASH
-#SampleDemo
-SampleFFMPEG
-SampleForward
-SampleHLS
-SampleHTTP
-SampleHlsCluster
-SampleHttpFlv
-SampleHttpFlvCluster
-SampleIngest
-SampleOriginCluster
-SampleRTMP
-SampleRTMPCluster
-SampleRealtime
-SampleSRT
-SampleTranscode2HLS
 Security
 #Setup
 Snapshot
@@ -93,6 +93,23 @@ delivery-rtmp
 #delivery-method
 #docs
 edge
+sample-ffmpeg
+sample-arm
+sample-dash
+#sample-demo
+sample-forward
+sample-hls
+sample-http
+sample-hls-cluster
+sample-http-flv
+sample-http-flv-cluster
+sample-ingest
+sample-origin-cluster
+sample-rtmp-cluster
+sample-rtmp
+sample-realtime
+sample-srt
+sample-transcode-to-hls
 ffmpeg
 #features
 flv-vod-stream
@@ -114,8 +131,8 @@ low-latency
 nginx-exec
 nginx-for-hls
 origin-cluster
-perf
 performance
+perf
 #product
 reuse-port
 rtmp-atc
@@ -129,23 +146,6 @@ srt-params
 srt-url
 #srt-wiki
 sample
-sample-arm
-sample-dash
-#sample-demo
-sample-ffmpeg
-sample-forward
-sample-hls
-sample-http
-sample-hls-cluster
-sample-http-flv
-sample-http-flv-cluster
-sample-ingest
-sample-origin-cluster
-sample-rtmp
-sample-rtmp-cluster
-sample-realtime
-sample-srt
-sample-transcode-to-hls
 security
 #setup
 snapshot
@@ -162,21 +162,6 @@ hevc
 
 # shellcheck disable=SC2045
 for target in $(ls *.conf); do
-  for ((i=0; i<${#files[@]}; i++)); do
-    file=${files[$i]};
-    file2=${files2[$i]};
-    for prefix in v1_CN v1_EN v2_CN v2_EN v3_CN v3_EN v4_CN v4_EN v5_CN v5_EN; do
-      echo "Handle target=$target prefix=$prefix file=$file file2=$file2"
-      echo $prefix| grep -q CN; if [[ $? -eq 0 ]]; then
-        sed -i '' "s|see https://github.com/ossrs/srs/wiki/${prefix}_${file}|see https://ossrs.net/lts/zh-cn/docs/v4/doc/${file2}|g" $target
-      else
-        sed -i '' "s|see https://github.com/ossrs/srs/wiki/${prefix}_${file}|see https://ossrs.io/lts/en-us/docs/v4/doc/${file2}|g" $target
-      fi
-    done
-  done
-done
-
-for target in $(find . -follow -name *.md); do
   for ((i=0; i<${#files[@]}; i++)); do
     file=${files[$i]};
     file2=${files2[$i]};
