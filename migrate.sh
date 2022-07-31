@@ -22,7 +22,7 @@ Git
 HTTPApi
 HTTPCallback
 HTTPServer
-#Home
+Home
 #HowToAskQuestion
 IDE
 Ingest
@@ -103,7 +103,7 @@ git
 http-api
 http-callback
 http-server
-#home
+introduction
 #how-to-ask-question
 ide
 ingest
