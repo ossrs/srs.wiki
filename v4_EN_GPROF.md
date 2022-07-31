@@ -1,11 +1,3 @@
-**[HOME](Home) > [EN](v4_EN_Home) > [GPROF](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/gprof)
 
-# gprof performance analysis
-
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_GPROF)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-Please read [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
-
-Winlin 2014.11
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v4_EN_gprof)

@@ -1,0 +1,17 @@
+**[HOME](Home) > [EN](v5_EN_Home) > [IDE](#)**
+
+# IDE
+
+![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_EN_IDE)
+[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
+[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
+
+SRS supports JetBrains [CLion](http://www.jetbrains.com/clion/)
+
+## JetBrains
+
+The clion of JetBrains, please open `trunk/ide/srs_clion/CMakeLists.txt`
+
+Read [http://www.jetbrains.com/clion/](http://www.jetbrains.com/clion/)
+
+Winlin 2015.10

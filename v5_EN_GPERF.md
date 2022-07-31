@@ -1,11 +1,3 @@
-**[HOME](Home) > [EN](v5_EN_Home) > [GPERF](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/gperf)
 
-# Gperf memory and cpu analysis
-
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_EN_GPERF)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-No English version, please read [v5_EN_GPERF](v5_EN_GPERF) or [SRS性能(CPU)、内存优化工具用法](https://www.jianshu.com/p/6d4a89359352)。
-
-Winlin 2014.11
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v5_EN_gperf)

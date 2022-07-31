@@ -1,9 +1,3 @@
-**[HOME](Home) > [EN](v5_EN_Home) > [HLS](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/nginx-for-hls)
 
-# Nginx for HLS
-
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_EN_NginxForHLS)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-On the way...
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v5_EN_nginx-for-hls)

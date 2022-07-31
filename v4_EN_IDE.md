@@ -1,17 +1,3 @@
-**[HOME](Home) > [EN](v4_EN_Home) > [IDE](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/ide)
 
-# IDE
-
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_IDE)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-SRS supports JetBrains [CLion](http://www.jetbrains.com/clion/)
-
-## JetBrains
-
-The clion of JetBrains, please open `trunk/ide/srs_clion/CMakeLists.txt`
-
-Read [http://www.jetbrains.com/clion/](http://www.jetbrains.com/clion/)
-
-Winlin 2015.10
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v4_EN_ide)

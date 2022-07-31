@@ -1,28 +1,3 @@
-**[HOME](Home) > [EN](v5_EN_Home) > [RTMP Handshake](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/rtmp-handshake)
 
-# RTMP Handshake
-
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v5_EN_RTMPHandshake)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-The rtmp specification 1.0 defines the RTMP handshake:
-* c0/s0: 1 bytes, specifies the protocol is RTMP or RTMPE/RTMPS.
-* c1/s1: 1536 bytes, first 4 bytes is time, next 4 bytes is 0x00, 1528 random bytes.
-* c2/s2: 1536 bytes, first 4 bytes is time echo, next 4 bytes is time, 1528 bytes c2==s1 and s2==c1.
-This is the simple handshake, the standard handshake, and the FMLE use this handshake.
-
-While the server connected by flash player only support simple handshake, the flash player can only play the vp6 codec, and do not support h.264+aac. Adobe changed the simple handshake to encrypted complex handshake, see: [Changed Handshake of RTMP](http://blog.csdn.net/win_lin/article/details/13006803)
-
-The handshake summary: | 
-
-| Handshake | Depends | Player | Client | SRS | Use Scenario |
-| ---- | ----- | --------------------- | -------- | --- | ---- |
-| Simple<br/>Standard | No | vp6+mp3/speex | All | Supprted | Encoder, for examle, FMLE, FFMPEG |
-| Complex | openssl | vp6+mp3/speex<br/>h264+aac | Flash | Supported | Flash player requires complex handshake to play h.264+aac codec. |
-
-Player(Flash palyer): The supported codec for flash player.
-
-Notes: When compile SRS with SSL, SRS will try complex, then simple.
-
-Winlin 2014.10
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v5_EN_rtmp-handshake)

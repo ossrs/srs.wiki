@@ -1,4 +1,3 @@
-**[HOME](Home) > [CN](v5_EN_Home) > [HEVC](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/hevc)
 
-SRS does not support HEVC.
-
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v5_EN_hevc)

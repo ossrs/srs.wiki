@@ -1,11 +1,3 @@
-**[HOME](Home) > [EN](v4_EN_Home) > [SRT](v4_EN_SRTWiki) > [SRT URL](#)**
+Wiki already migrated to [ossrs.io](https://ossrs.io/lts/en-us/docs/v4/doc/srt-url)
 
-![](http://ossrs.net/gif/v1/sls.gif?site=github.com&path=/wiki/v4_EN_SRTURL)
-[![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
-[![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
-
-## SRT URL
-
-Coming soon...
-
-Runner365 2020.02
+> Note: The page in GitHub won't be updated, however, you can view it at [here](migrate_v4_EN_srt-url)
