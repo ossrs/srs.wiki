@@ -229,11 +229,37 @@ for target in $(find . -follow -name *.md); do
     for prefix in v1_CN v1_EN v2_CN v2_EN v3_CN v3_EN v4_CN v4_EN v5_CN v5_EN; do
       echo "Handle target=$target prefix=$prefix file=$file file2=$file2"
       echo $prefix| grep -q CN; if [[ $? -eq 0 ]]; then
-        sed -i '' "s|https://github.com/ossrs/srs/wiki/${prefix}_${file}|https://ossrs.net/lts/zh-cn/docs/v4/doc/${file2}|g" $target
+        sed -i '' "s|http://ossrs.net/srs.release/wiki/${prefix}_${file}|https://ossrs.net/lts/zh-cn/docs/v4/doc/${file2}|g" $target
       else
-        sed -i '' "s|https://github.com/ossrs/srs/wiki/${prefix}_${file}|https://ossrs.io/lts/en-us/docs/v4/doc/${file2}|g" $target
+        sed -i '' "s|http://ossrs.net/srs.release/wiki/${prefix}_${file}|https://ossrs.io/lts/en-us/docs/v4/doc/${file2}|g" $target
       fi
     done
   done
+done
+
+# shellcheck disable=SC2045
+for target in $(ls *.md); do
+  for ((i=0; i<${#files[@]}; i++)); do
+    file=${files[$i]};
+    file2=${files2[$i]};
+    for prefix in v1_CN v1_EN v2_CN v2_EN v3_CN v3_EN v4_CN v4_EN v5_CN v5_EN; do
+      echo "Handle target=$target prefix=$prefix file=$file file2=$file2"
+      sed -i '' "s|${prefix}_${file}|./${file2}|g" $target
+    done
+  done
+done
+
+for target in $(find . -follow -name *.md); do
+  echo $target
+done
+
+for target in $(find . -follow -name *.md); do
+  path=$(echo $target| sed 's|^./||' | sed 's|.md$||' | sed 's|.0||');
+  cat << END >> $target
+
+![](https://ossrs.net/gif/v1/sls.gif?site=ossrs.io&path=/lts/$path)
+
+
+END
 done
 
