@@ -4,6 +4,10 @@ Welcome to SRS wiki!
 [![](https://ossrs.net/wiki/images/wechat-badge4.svg)](Contact#wechat)
 [![](https://ossrs.net/wiki/images/srs-faq.svg)](https://github.com/ossrs/srs/issues/2716)
 
+## Latest version
+
+For the latest version of SRS Wiki, please visit website https://ossrs.io
+
 ## SRS 5.0 wiki
 
 SRS 5.0 is developing.
