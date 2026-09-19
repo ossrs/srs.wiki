@@ -6,7 +6,7 @@ Welcome to SRS wiki!
 
 ## Latest version
 
-For the latest version of SRS Wiki, please visit website https://ossrs.io
+For the other versions including the latest version of SRS Wiki, please visit website https://ossrs.io
 
 ## SRS 5.0 wiki
 
